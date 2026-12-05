@@ -1,3 +1,13 @@
+import {
+  crosshairDrawing,
+  grenadeReticle,
+} from '@setposgg/cs2-crosshair';
+import {
+  crosshairToCanvas,
+  reticleToCanvas,
+} from '@setposgg/cs2-crosshair/renderers';
+import { toCs2PixelStruct } from './shareCode.js';
+
 export const CROSSHAIR_COLOR_PRESETS = [
   { id: 'cyan', label: 'Cyan', r: 0, g: 255, b: 247 },
   { id: 'green', label: 'Green', r: 0, g: 255, b: 68 },
@@ -26,8 +36,9 @@ export function hexToRgb(hex) {
 
 /**
  * Draw any CS2 crosshair onto a 2D HTML5 Canvas.
- * Supports static, CS2 dynamic spread + style 2 split tips, outline thickness,
- * center dot, T-style, alpha, and cl_crosshair_recoil screen displacement.
+ * Uses Valve CS2 (1.41.9.0 / Oct 2026) exact pixel shader geometry via @setposgg/cs2-crosshair
+ * when rendering static/circle/quad styles, plus live dynamic spread, follow-recoil displacement,
+ * Half-Outlines, Outline RGBA, and optional Grenade Lineup Reticle overlay.
  */
 export function drawCrosshairOnCanvas(
   ctx,
@@ -40,13 +51,56 @@ export function drawCrosshairOnCanvas(
 ) {
   ctx.clearRect(0, 0, width, height);
 
-  const cx = width / 2 + (ch.followRecoil ? recoilOffsetPx.x : 0);
-  const cy = height / 2 + (ch.followRecoil ? recoilOffsetPx.y : 0);
+  const offX = ch.followRecoil ? (recoilOffsetPx.x || 0) : 0;
+  const offY = ch.followRecoil ? (recoilOffsetPx.y || 0) : 0;
 
-  const baseAlpha = Math.max(0, Math.min(255, Number(ch.alpha ?? 255))) / 255;
+  // Optional CS2 Official Grenade Line-Up Reticle overlay
+  if (ch.grenadeReticle) {
+    try {
+      const ret = grenadeReticle({ width, height, fov: 90, labels: true });
+      const rCol = [
+        Math.round(Number(ch.red ?? 0)),
+        Math.round(Number(ch.green ?? 255)),
+        Math.round(Number(ch.blue ?? 247)),
+        Math.round(Math.max(110, Number(ch.alpha ?? 220))),
+      ];
+      reticleToCanvas(ctx, ret, { color: rCol });
+    } catch {
+      // Ignore if viewport too narrow
+    }
+  }
+
   const styleNum = Number(ch.style ?? 4);
-  const isDynamic = [0, 1, 2, 3, 5, 7].includes(styleNum);
-  const extraGap = isDynamic ? dynamicSpreadPx : 0;
+  const isDynamicStyle = [0, 1, 2, 3, 5, 7].includes(styleNum);
+
+  // Use exact Oct-2026 CS2 shader geometry when static or for styles 1, 3, 7, 8, 9
+  if (dynamicSpreadPx <= 0.1 || [1, 3, 7, 8, 9].includes(styleNum)) {
+    try {
+      const struct = toCs2PixelStruct(ch);
+      if (dynamicSpreadPx > 0.1) {
+        struct.gap = Math.round(struct.gap + dynamicSpreadPx * 0.45);
+      }
+      const frameH = Math.max(240, Math.round(height));
+      const drawing = crosshairDrawing(
+        { ...struct, screenHeight: Math.round(struct.screenHeight * (960 / Math.max(540, frameH * 1.4))) },
+        { width: Math.round(width), height: frameH },
+      );
+      ctx.save();
+      if (offX !== 0 || offY !== 0) {
+        ctx.translate(offX, offY);
+      }
+      crosshairToCanvas(ctx, drawing);
+      ctx.restore();
+      return;
+    } catch {
+      // Fallback below
+    }
+  }
+
+  const cx = width / 2 + offX;
+  const cy = height / 2 + offY;
+  const baseAlpha = Math.max(0, Math.min(255, Number(ch.alpha ?? 255))) / 255;
+  const extraGap = isDynamicStyle ? dynamicSpreadPx : 0;
 
   const scale = displayScale;
   const armLen = Math.max(0, Number(ch.length ?? 2) * scale);
@@ -55,98 +109,103 @@ export function drawCrosshairOnCanvas(
   const gap = baseGap + (styleNum === 2 ? extraGap * 0.28 : extraGap);
   const outlineMode = Number(ch.outlineMode ?? 0);
   const customOutline = Number(ch.outlineThickness ?? 1);
-  const outlineWidth =
+  const outlineW =
     outlineMode === 1
-      ? Math.max(0.6, Math.min(3, customOutline) * 1.15)
+      ? Math.max(0.8, Math.min(3, customOutline))
       : outlineMode === 2
-        ? Math.max(0.5, Math.min(3, customOutline) * 0.65)
+        ? Math.max(0.6, Math.min(2, customOutline) * 0.7)
         : 0;
+  const oR = Number(ch.outlineRed ?? 0);
+  const oG = Number(ch.outlineGreen ?? 0);
+  const oB = Number(ch.outlineBlue ?? 0);
+  const oA = Math.max(0, Math.min(255, Number(ch.outlineAlpha ?? 255))) / 255;
 
-    const drawRectWithOutline = (x, y, w, h, partAlpha = 1) => {
-      if (w <= 0 || h <= 0 || partAlpha <= 0.01) return;
-      const rx = Math.round(x * 2) / 2;
-      const ry = Math.round(y * 2) / 2;
-      const finalAlpha = Math.max(0, Math.min(1, baseAlpha * partAlpha));
-      if (outlineWidth > 0) {
-        ctx.fillStyle = `rgba(0, 0, 0, ${Math.min(1, finalAlpha * 0.92)})`;
-        ctx.fillRect(
-          rx - outlineWidth,
-          ry - outlineWidth,
-          w + outlineWidth * 2,
-          h + outlineWidth * 2,
-        );
+  const drawRectWithOutline = (x, y, w, h, partAlpha = 1) => {
+    if (w <= 0 || h <= 0 || partAlpha <= 0.01) return;
+    const rx = Math.round(x * 2) / 2;
+    const ry = Math.round(y * 2) / 2;
+    const finalAlpha = Math.max(0, Math.min(1, baseAlpha * partAlpha));
+    if (outlineMode > 0 && outlineW > 0) {
+      ctx.fillStyle = `rgba(${oR}, ${oG}, ${oB}, ${Math.min(1, finalAlpha * oA)})`;
+      if (outlineMode === 2) {
+        // Half-outline (top & left only — matches CS2 Sep 2026)
+        ctx.fillRect(rx - outlineW, ry - outlineW, w + outlineW, h + outlineW);
+      } else {
+        ctx.fillRect(rx - outlineW, ry - outlineW, w + outlineW * 2, h + outlineW * 2);
       }
-      ctx.fillStyle = `rgba(${ch.red}, ${ch.green}, ${ch.blue}, ${finalAlpha})`;
-      ctx.fillRect(rx, ry, w, h);
-    };
+    }
+    ctx.fillStyle = `rgba(${ch.red}, ${ch.green}, ${ch.blue}, ${finalAlpha})`;
+    ctx.fillRect(rx, ry, w, h);
+  };
 
-    const halfT = thickness / 2;
+  const halfT = thickness / 2;
 
-        if (styleNum !== 6 && armLen > 0) {
-          if (styleNum === 2) {
-            const innerAlpha = Math.max(0, Math.min(1, Number(ch.innerSplitAlpha ?? 1)));
-            const outerAlpha = Math.max(0, Math.min(1, Number(ch.outerSplitAlpha ?? 0.5)));
-            const ratio = Math.max(0, Math.min(1, Number(ch.splitSizeRatio ?? 0.3)));
-            const splitDist = Math.max(1, Number(ch.splitDistance ?? 6)) * (scale * 0.65) + extraGap;
+  if (styleNum !== 6 && armLen > 0) {
+    if (styleNum === 2) {
+      const innerAlpha = Math.max(0, Math.min(1, Number(ch.innerSplitAlpha ?? 1)));
+      const outerAlpha = Math.max(0, Math.min(1, Number(ch.outerSplitAlpha ?? 0.5)));
+      const ratio = Math.max(0, Math.min(1, Number(ch.splitSizeRatio ?? 0.3)));
+      const splitDist = Math.max(1, Number(ch.splitDistance ?? 6)) * (scale * 0.65) + extraGap;
 
-            const innerLen = Math.max(0.5, armLen * (1 - ratio * 0.45));
-            const outerLen = Math.max(1, armLen * Math.max(0.25, ratio));
-            const outerStart = gap + splitDist;
+      const innerLen = Math.max(0.5, armLen * (1 - ratio * 0.45));
+      const outerLen = Math.max(1, armLen * Math.max(0.25, ratio));
+      const outerStart = gap + splitDist;
 
-            drawRectWithOutline(cx - gap - innerLen, cy - halfT, innerLen, thickness, innerAlpha);
-            drawRectWithOutline(cx + gap, cy - halfT, innerLen, thickness, innerAlpha);
-            drawRectWithOutline(cx - halfT, cy + gap, thickness, innerLen, innerAlpha);
-            if (!ch.tStyleEnabled) {
-              drawRectWithOutline(cx - halfT, cy - gap - innerLen, thickness, innerLen, innerAlpha);
-            }
+      drawRectWithOutline(cx - gap - innerLen, cy - halfT, innerLen, thickness, innerAlpha);
+      drawRectWithOutline(cx + gap, cy - halfT, innerLen, thickness, innerAlpha);
+      drawRectWithOutline(cx - halfT, cy + gap, thickness, innerLen, innerAlpha);
+      if (!ch.tStyleEnabled) {
+        drawRectWithOutline(cx - halfT, cy - gap - innerLen, thickness, innerLen, innerAlpha);
+      }
 
-            drawRectWithOutline(cx - outerStart - outerLen, cy - halfT, outerLen, thickness, outerAlpha);
-            drawRectWithOutline(cx + outerStart, cy - halfT, outerLen, thickness, outerAlpha);
-            drawRectWithOutline(cx - halfT, cy + outerStart, thickness, outerLen, outerAlpha);
-            if (!ch.tStyleEnabled) {
-              drawRectWithOutline(cx - halfT, cy - outerStart - outerLen, thickness, outerLen, outerAlpha);
-            }
-          } else {
-            drawRectWithOutline(cx - gap - armLen, cy - halfT, armLen, thickness, 1);
-            drawRectWithOutline(cx + gap, cy - halfT, armLen, thickness, 1);
-            drawRectWithOutline(cx - halfT, cy + gap, thickness, armLen, 1);
-            if (!ch.tStyleEnabled) {
-              drawRectWithOutline(cx - halfT, cy - gap - armLen, thickness, armLen, 1);
-            }
-          }
-        }
+      drawRectWithOutline(cx - outerStart - outerLen, cy - halfT, outerLen, thickness, outerAlpha);
+      drawRectWithOutline(cx + outerStart, cy - halfT, outerLen, thickness, outerAlpha);
+      drawRectWithOutline(cx - halfT, cy + outerStart, thickness, outerLen, outerAlpha);
+      if (!ch.tStyleEnabled) {
+        drawRectWithOutline(cx - halfT, cy - outerStart - outerLen, thickness, outerLen, outerAlpha);
+      }
+    } else {
+      drawRectWithOutline(cx - gap - armLen, cy - halfT, armLen, thickness, 1);
+      drawRectWithOutline(cx + gap, cy - halfT, armLen, thickness, 1);
+      drawRectWithOutline(cx - halfT, cy + gap, thickness, armLen, 1);
+      if (!ch.tStyleEnabled) {
+        drawRectWithOutline(cx - halfT, cy - gap - armLen, thickness, armLen, 1);
+      }
+    }
+  }
 
-          if (ch.centerDotEnabled || styleNum === 6) {
-            const dotSize = Math.max(2, thickness);
-            drawRectWithOutline(cx - dotSize / 2, cy - dotSize / 2, dotSize, dotSize, 1);
-          }
-        }
+  if (ch.centerDotEnabled || styleNum === 6) {
+    const dotSize = Math.max(2, thickness);
+    drawRectWithOutline(cx - dotSize / 2, cy - dotSize / 2, dotSize, dotSize, 1);
+  }
+}
 
-        export function buildCrosshairMiniSvg(ch) {
-          const size = 44;
-          const cx = size / 2;
-          const cy = size / 2;
-          const scale = 1.65;
-          const len = Math.max(0, Math.min(14, (ch.length ?? 2) * scale));
-          const thick = Math.max(1.2, Math.min(6, (ch.thickness ?? 2) * scale));
-          const gap = Math.max(-2, Math.min(9, (ch.gap ?? 1) * scale));
-          const halfT = thick / 2;
-          const color = `rgba(${ch.red}, ${ch.green}, ${ch.blue}, ${(ch.alpha ?? 255) / 255})`;
-          const strokeAttr = ch.outlineMode > 0 ? `stroke="rgba(0,0,0,0.9)" stroke-width="0.9"` : '';
+export function buildCrosshairMiniSvg(ch) {
+  const size = 44;
+  const cx = size / 2;
+  const cy = size / 2;
+  const scale = 1.65;
+  const len = Math.max(0, Math.min(14, (ch.length ?? 2) * scale));
+  const thick = Math.max(1.2, Math.min(6, (ch.thickness ?? 2) * scale));
+  const gap = Math.max(-2, Math.min(9, (ch.gap ?? 1) * scale));
+  const halfT = thick / 2;
+  const color = `rgba(${ch.red}, ${ch.green}, ${ch.blue}, ${(ch.alpha ?? 255) / 255})`;
+  const oCol = `rgba(${ch.outlineRed ?? 0}, ${ch.outlineGreen ?? 0}, ${ch.outlineBlue ?? 0}, ${(ch.outlineAlpha ?? 255) / 255})`;
+  const strokeAttr = ch.outlineMode > 0 ? `stroke="${oCol}" stroke-width="0.9"` : '';
 
-          const rects = [];
-          if (ch.style !== 6 && len > 0) {
-            rects.push(`<rect x="${cx - gap - len}" y="${cy - halfT}" width="${len}" height="${thick}" fill="${color}" ${strokeAttr} />`);
-            rects.push(`<rect x="${cx + gap}" y="${cy - halfT}" width="${len}" height="${thick}" fill="${color}" ${strokeAttr} />`);
-            rects.push(`<rect x="${cx - halfT}" y="${cy + gap}" width="${thick}" height="${len}" fill="${color}" ${strokeAttr} />`);
-            if (!ch.tStyleEnabled) {
-              rects.push(`<rect x="${cx - halfT}" y="${cy - gap - len}" width="${thick}" height="${len}" fill="${color}" ${strokeAttr} />`);
-            }
-          }
-          if (ch.centerDotEnabled || ch.style === 6) {
-            const d = Math.max(2, thick);
-            rects.push(`<rect x="${cx - d / 2}" y="${cy - d / 2}" width="${d}" height="${d}" fill="${color}" ${strokeAttr} />`);
-          }
+  const rects = [];
+  if (ch.style !== 6 && len > 0) {
+    rects.push(`<rect x="${cx - gap - len}" y="${cy - halfT}" width="${len}" height="${thick}" fill="${color}" ${strokeAttr} />`);
+    rects.push(`<rect x="${cx + gap}" y="${cy - halfT}" width="${len}" height="${thick}" fill="${color}" ${strokeAttr} />`);
+    rects.push(`<rect x="${cx - halfT}" y="${cy + gap}" width="${thick}" height="${len}" fill="${color}" ${strokeAttr} />`);
+    if (!ch.tStyleEnabled) {
+      rects.push(`<rect x="${cx - halfT}" y="${cy - gap - len}" width="${thick}" height="${len}" fill="${color}" ${strokeAttr} />`);
+    }
+  }
+  if (ch.centerDotEnabled || ch.style === 6) {
+    const d = Math.max(2, thick);
+    rects.push(`<rect x="${cx - d / 2}" y="${cy - d / 2}" width="${d}" height="${d}" fill="${color}" ${strokeAttr} />`);
+  }
 
-          return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">${rects.join('')}</svg>`;
-        }
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">${rects.join('')}</svg>`;
+}

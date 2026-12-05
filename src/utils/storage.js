@@ -1,21 +1,26 @@
 const STORAGE_KEY = 'cs2studio_state_v1';
 
 export const DEFAULT_CROSSHAIR = {
-  style: 4, // 4 = Classic Static, 2 = Classic Dynamic, 0 = Classic Hybrid, 5 = Shot Feedback, 6 = Dot Only
+  style: 4, // 0-9 (CS2 Oct 2026 supports 7=Dynamic Quad, 8=Static Square, 9=Static Quadrant)
   length: 2,
   thickness: 2,
   gap: 1,
-  outlineMode: 0, // 0 = Off, 1 = Full Outline, 2 = Half Outline
+  outlineMode: 0, // 0 = Off, 1 = Full Outline, 2 = Half Outline (Top & Left)
   outlineThickness: 1,
+  outlineRed: 0,
+  outlineGreen: 0,
+  outlineBlue: 0,
+  outlineAlpha: 255,
   centerDotEnabled: false,
   tStyleEnabled: false,
   followRecoil: false,
+  grenadeReticle: false,
   red: 0,
   green: 255,
   blue: 247,
   alpha: 255,
   sniperWidth: 1,
-  screenHeight: 960,
+  screenHeight: 1080,
   splitDistance: 6,
   innerSplitAlpha: 1,
   outerSplitAlpha: 0.5,
@@ -71,7 +76,7 @@ export const DEFAULT_ARENA_SETTINGS = {
 
 export function getDefaultState() {
   return {
-    version: '0.1.0',
+    version: '0.2.0',
     crosshair: { ...DEFAULT_CROSSHAIR },
     viewmodel: { ...DEFAULT_VIEWMODEL },
     buyBinds: structuredClone(DEFAULT_BUY_BINDS),
@@ -88,7 +93,7 @@ export function loadState() {
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
     return {
-      version: '0.1.0',
+      version: '0.2.0',
       crosshair: { ...defaults.crosshair, ...(parsed.crosshair || {}) },
       viewmodel: { ...defaults.viewmodel, ...(parsed.viewmodel || {}) },
       buyBinds: parsed.buyBinds && typeof parsed.buyBinds === 'object' ? parsed.buyBinds : defaults.buyBinds,
@@ -103,19 +108,18 @@ export function loadState() {
 export function saveState(state) {
   if (typeof localStorage === 'undefined') return;
   try {
+    state.version = '0.2.0';
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    window.dispatchEvent(new CustomEvent('cs2studio:state-updated', { detail: state }));
   } catch {
-    // Ignore storage quota errors in private browsing
+    // Ignore storage quota errors
   }
 }
 
 export function resetStoredState() {
-  if (typeof localStorage !== 'undefined') {
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Ignore
-    }
-  }
-  return getDefaultState();
+  const fresh = getDefaultState();
+  saveState(fresh);
+  return fresh;
 }
+
+export const resetState = resetStoredState;

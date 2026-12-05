@@ -14,7 +14,7 @@ import {
 
 interface Props {
   lang?: string;
-  pageKey?: 'home' | 'spray-arena' | 'crosshair' | 'viewmodel' | 'buy-binds' | 'autoexec';
+  pageKey?: 'home' | 'singapore-major' | 'crosshair' | 'spray-arena' | 'viewmodel' | 'buy-binds' | 'autoexec';
   title?: string;
   description?: string;
   isPrefixed?: boolean;
@@ -40,11 +40,10 @@ const canonicalPath = getLocalizedPath(lang, pageKey, isPrefixed);
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const xDefaultUrl = `${siteOrigin}${getLocalizedPath('en', pageKey, false)}`;
 
-// Trim injected client runtime dict strictly to toast/interactive feedback keys
 const clientDict = {
   arena: {
     proApplied: dict?.arena?.proApplied || "Applied {{player}}'s crosshair!",
-    invalidCode: dict?.arena?.invalidCode || 'Invalid CSGO crosshair share code.',
+    invalidCode: dict?.arena?.invalidCode || 'Invalid CS2 / CSGO crosshair share code.',
     codeImported: dict?.arena?.codeImported || 'Crosshair share code imported!',
     codeCopied: dict?.arena?.codeCopied || 'Crosshair share code copied!',
     conVarsCopied: dict?.arena?.conVarsCopied || 'Crosshair ConVars copied!',
@@ -62,41 +61,64 @@ const clientDict = {
     downloadSuccess: dict?.autoexec?.downloadSuccess || 'autoexec.cfg downloaded!',
     resetAll: dict?.autoexec?.resetAll || 'Reset Studio',
   },
-  common: dict?.common || { yes: 'Yes', cancel: 'Cancel', reset: 'Reset' },
+  singapore: {
+    stage1Title: dict?.singapore?.stage1Title,
+    stage2Title: dict?.singapore?.stage2Title,
+    stage3Title: dict?.singapore?.stage3Title,
+    playoffsTitle: dict?.singapore?.playoffsTitle,
+    playoffsDesc: dict?.singapore?.playoffsDesc,
+    stage3Desc: dict?.singapore?.stage3Desc,
+    completedStageHint: dict?.singapore?.completedStageHint,
+    pickemVsReality: dict?.singapore?.pickemVsReality,
+    yourChampPick: dict?.singapore?.yourChampPick,
+    simChampResult: dict?.singapore?.simChampResult,
+    playoffsPickHint: dict?.singapore?.playoffsPickHint,
+  },
+  common: dict?.common || { yes: 'Yes', cancel: 'Cancel', reset: 'Reset', copy: 'Copy', savedLocal: 'Saved locally' },
 };
 
 const navLinks = [
-  { key: 'home' as const, label: t('nav.home'), href: getLocalizedPath(lang, 'home', isPrefixed) },
-  { key: 'spray-arena' as const, label: t('nav.arena'), href: getLocalizedPath(lang, 'spray-arena', isPrefixed) },
-  { key: 'crosshair' as const, label: t('nav.crosshair'), href: getLocalizedPath(lang, 'crosshair', isPrefixed) },
-  { key: 'viewmodel' as const, label: t('nav.viewmodel'), href: getLocalizedPath(lang, 'viewmodel', isPrefixed) },
-  { key: 'buy-binds' as const, label: t('nav.buyBinds'), href: getLocalizedPath(lang, 'buy-binds', isPrefixed) },
-  { key: 'autoexec' as const, label: t('nav.autoexec'), href: getLocalizedPath(lang, 'autoexec', isPrefixed) },
+  { key: 'home' as const, label: t('nav.home'), href: getLocalizedPath(lang, 'home', isPrefixed), isLive: false },
+  { key: 'singapore-major' as const, label: t('nav.singaporeMajor') || 'Singapore 2026', href: getLocalizedPath(lang, 'singapore-major', isPrefixed), isLive: true },
+  { key: 'crosshair' as const, label: t('nav.crosshair'), href: getLocalizedPath(lang, 'crosshair', isPrefixed), isLive: false },
+  { key: 'spray-arena' as const, label: t('nav.arena'), href: getLocalizedPath(lang, 'spray-arena', isPrefixed), isLive: false },
+  { key: 'viewmodel' as const, label: t('nav.viewmodel'), href: getLocalizedPath(lang, 'viewmodel', isPrefixed), isLive: false },
+  { key: 'buy-binds' as const, label: t('nav.buyBinds'), href: getLocalizedPath(lang, 'buy-binds', isPrefixed), isLive: false },
+  { key: 'autoexec' as const, label: t('nav.autoexec'), href: getLocalizedPath(lang, 'autoexec', isPrefixed), isLive: false },
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'CS2 Studio',
-  applicationCategory: 'GameApplication',
-  operatingSystem: 'Web Browser',
-  softwareVersion: '0.1.0',
-  url: canonicalUrl,
-  inLanguage: lang,
-  description: pageDescription,
-  keywords: 'CS2 3D crosshair generator, CS2 spray test online, cl_crosshair_recoil, CS2 Dust2 arena, CS2 visual autoexec maker, pro CS2 crosshairs, CS2 buy binds, CS2 viewmodel simulator',
-  offers: {
-    '@type': 'Offer',
-    price: '0',
-    priceCurrency: 'USD',
-  },
-  author: {
-    '@type': 'Organization',
-    name: 'CS2 Studio',
-    email: 'cs2studio@haking.tr',
-    url: siteOrigin,
-  },
-};
+const jsonLd =
+  pageKey === 'singapore-major'
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'SportsEvent',
+        name: 'PGL Major Singapore 2026',
+        startDate: '2026-11-24',
+        endDate: '2026-12-13',
+        eventStatus: 'https://schema.org/EventScheduled',
+        location: {
+          '@type': 'Place',
+          name: 'Singapore Indoor Stadium',
+          address: { '@type': 'PostalAddress', addressLocality: 'Singapore', addressCountry: 'SG' },
+        },
+        url: canonicalUrl,
+        description: pageDescription,
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'CS2 Studio',
+        applicationCategory: 'GameApplication',
+        operatingSystem: 'Web Browser',
+        softwareVersion: '0.2.0',
+        url: canonicalUrl,
+        inLanguage: lang,
+        description: pageDescription,
+        keywords:
+          'CS2 late-2026 crosshair generator, CS2 Singapore Major 2026 PickEm, CS2 spray test arena, CS2 buy binds, CS2 autoexec generator',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        author: { '@type': 'Organization', name: 'CS2 Studio', email: 'cs2studio@haking.tr', url: siteOrigin },
+      };
 ---
 
 <!doctype html>
@@ -108,19 +130,21 @@ const jsonLd = {
     <meta name="description" content={pageDescription} />
     <meta
       name="keywords"
-      content="CS2 3D crosshair generator, CS2 spray test online, CS2 visual autoexec maker, pro CS2 crosshairs, CS2 viewmodel FOV, CS2 buy binds generator"
+      content="CS2 3D crosshair generator, PGL Major Singapore 2026 PickEm, CS2 Buchholz simulator, CS2 spray test online, CS2 visual autoexec maker, pro CS2 crosshairs, CS2 viewmodel FOV, CS2 buy binds generator"
     />
-    <meta name="theme-color" content="#0b0f17" />
+    <meta name="theme-color" content="#090b0f" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="icon" href="/assets/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="/assets/logo.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/assets/logo.png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
@@ -178,24 +202,25 @@ const jsonLd = {
     </script>
   </head>
 
-  <body class="min-h-screen flex flex-col cs2-grid-bg cs2-noise selection:bg-amber-500/30 selection:text-amber-200">
-    <!-- Top Tactical Navbar -->
-    <header class="sticky top-0 z-40 border-b border-slate-800/90 bg-[#0b0f17]/92 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.45)]">
-      <div class="h-0.5 w-full bg-gradient-to-r from-amber-500 via-orange-500 to-transparent opacity-80"></div>
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-        <!-- Brand Logo (Raster PNG, Zero SVG) -->
+  <body class="min-h-screen flex flex-col cs2-grid-bg cs2-noise selection:bg-amber-400/25 selection:text-amber-100">
+    <!-- Frosted Eye-Comfortable Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#090b0f]/88 backdrop-blur-xl">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <!-- Brand Mark (Generated Nano Banana Emblem + Wordmark) -->
         <a href={getLocalizedPath(lang, 'home', isPrefixed)} class="flex items-center gap-3 shrink-0 group">
-          <img
-            src="/assets/logo.png"
-            alt="CS2 Studio Logo"
-            width="40"
-            height="40"
-            class="w-10 h-10 object-contain drop-shadow-[0_0_12px_rgba(255,157,0,0.45)] transition-transform group-hover:scale-105"
-          />
+          <div class="w-10 h-10 rounded-xl bg-[#11161f] border border-white/10 group-hover:border-amber-400/45 flex items-center justify-center p-1.5 transition-all">
+            <img
+              src="/assets/logo.png"
+              alt="CS2 Studio Logo"
+              width="36"
+              height="36"
+              class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="font-display font-bold uppercase tracking-wider text-white text-2xl leading-none">{t('nav.brand')}</span>
-              <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-sm bg-[#ff9d00]/15 text-[#ff9d00] border border-[#ff9d00]/40">
+              <span class="font-display font-bold uppercase tracking-wider text-slate-100 text-2xl leading-none">{t('nav.brand')}</span>
+              <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-amber-400/12 text-amber-300 border border-amber-400/25">
                 {t('nav.version')}
               </span>
             </div>
@@ -203,20 +228,23 @@ const jsonLd = {
           </div>
         </a>
 
-        <!-- Multi-Page Navigation Links -->
-        <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-1 text-xs font-bold uppercase tracking-wider">
+        <!-- Multi-Page Navigation Pills -->
+        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-1 text-xs font-semibold">
           {navLinks.map((item) => {
             const active = item.key === pageKey;
             return (
               <a
                 href={item.href}
-                class={`px-3.5 py-2 rounded-sm transition-all border-b-2 ${
+                class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all border ${
                   active
-                    ? 'bg-[#ff9d00]/12 text-[#ff9d00] border-[#ff9d00] shadow-[inset_0_-12px_20px_-14px_rgba(255,157,0,0.5)]'
-                    : 'text-slate-300 hover:text-white hover:bg-slate-800/70 border-transparent hover:border-slate-600'
+                    ? 'bg-amber-400/12 text-amber-300 border-amber-400/35'
+                    : item.isLive
+                      ? 'text-emerald-300 bg-emerald-500/[0.08] border-emerald-500/25 hover:border-emerald-400/50'
+                      : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border-transparent'
                 }`}
               >
-                {item.label}
+                {item.isLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
+                <span>{item.label}</span>
               </a>
             );
           })}
@@ -230,7 +258,7 @@ const jsonLd = {
             href="https://www.buymeacoffee.com/haking"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-sm cs2-chamfer font-bold text-xs uppercase tracking-wider bg-[#ff9d00] hover:bg-amber-400 text-[#0b0f17] shadow-[0_0_20px_rgba(255,157,0,0.3)] transition-all hover:scale-[1.02]"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-bold text-xs bg-amber-400 hover:bg-amber-300 text-[#090b0f] transition-all"
           >
             <span aria-hidden="true">☕</span>
             <span class="hidden sm:inline">{t('nav.supportBmc')}</span>
@@ -238,20 +266,23 @@ const jsonLd = {
         </div>
       </div>
 
-      <!-- Mobile Horizontal Nav -->
-      <nav aria-label="Mobile Navigation" class="lg:hidden border-t border-slate-800/70 px-4 py-2 flex items-center gap-1.5 overflow-x-auto text-[11px] font-bold uppercase tracking-wider">
+      <!-- Tablet / Mobile Horizontal Nav -->
+      <nav aria-label="Mobile Navigation" class="xl:hidden border-t border-white/[0.06] px-4 py-2 flex items-center gap-1.5 overflow-x-auto text-[11px] font-semibold">
         {navLinks.map((item) => {
           const active = item.key === pageKey;
           return (
             <a
               href={item.href}
-              class={`px-2.5 py-1 rounded-sm shrink-0 transition-colors border ${
+              class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg shrink-0 transition-colors border ${
                 active
-                  ? 'bg-[#ff9d00]/15 text-[#ff9d00] border-[#ff9d00]/50'
-                  : 'text-slate-300 hover:text-white bg-slate-900/80 border-slate-800'
+                  ? 'bg-amber-400/15 text-amber-300 border-amber-400/35'
+                  : item.isLive
+                    ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/25'
+                    : 'text-slate-300 hover:text-white bg-[#11161f] border-white/[0.07]'
               }`}
             >
-              {item.label}
+              {item.isLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
+              <span>{item.label}</span>
             </a>
           );
         })}
@@ -263,19 +294,19 @@ const jsonLd = {
       <slot />
     </main>
 
-    <!-- Footer -->
-    <footer class="border-t border-slate-800/90 bg-[#080b11] mt-12">
+    <!-- Clean Matte Obsidian Footer -->
+    <footer class="border-t border-white/[0.07] bg-[#07090d] mt-14">
       <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex items-center gap-3">
           <img src="/assets/logo.png" alt="CS2 Studio" width="32" height="32" class="w-8 h-8 object-contain" />
           <div>
-            <div class="font-display text-lg uppercase tracking-wider font-bold text-white leading-none">CS2 Studio v0.1.0</div>
+            <div class="font-display text-lg uppercase tracking-wider font-bold text-slate-100 leading-none">CS2 Studio v0.2.0</div>
             <p class="text-xs text-slate-400 mt-0.5">{t('footer.madeFor')}</p>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
-          <a href={`mailto:cs2studio@haking.tr`} class="hover:text-[#ff9d00] transition-colors font-mono">
+          <a href="mailto:cs2studio@haking.tr" class="hover:text-amber-300 transition-colors font-mono">
             {t('footer.contact')}: cs2studio@haking.tr
           </a>
           <span class="text-slate-700">|</span>
@@ -283,7 +314,7 @@ const jsonLd = {
             href="https://www.buymeacoffee.com/haking"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-[#ff9d00] hover:text-amber-300 font-semibold"
+            class="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-semibold"
           >
             <span>☕</span>
             <span>buymeacoffee.com/haking</span>
@@ -292,13 +323,13 @@ const jsonLd = {
       </div>
 
       <!-- Localized Crawl Links for SEO Discovery -->
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-6 border-t border-slate-900 pt-4">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-6 border-t border-white/[0.05] pt-4">
         <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
           {SUPPORTED_LANGUAGES.map((l) => (
             <a
               href={getLocalizedPath(l.code, pageKey, true)}
               data-lang-link={l.code}
-              class={`hover:text-[#ff9d00] transition-colors ${l.code === lang ? 'text-[#ff9d00] font-semibold' : ''}`}
+              class={`hover:text-amber-300 transition-colors ${l.code === lang ? 'text-amber-300 font-semibold' : ''}`}
             >
               {l.flag} {l.nativeName}
             </a>
@@ -306,7 +337,9 @@ const jsonLd = {
         </div>
       </div>
     </footer>
+
     <script is:inline define:vars={{ langStorageKey: LANG_STORAGE_KEY }}>
+      // Footer localized link persistence
       document.addEventListener('click', function (e) {
         var link = e.target && e.target.closest ? e.target.closest('[data-lang-link]') : null;
         if (!link) return;
@@ -317,6 +350,15 @@ const jsonLd = {
           } catch (err) {}
         }
       });
+
+      // Subtle eye-safe cursor spotlight on interactive panels
+      document.addEventListener('pointermove', function (e) {
+        var card = e.target && e.target.closest ? e.target.closest('[data-spotlight]') : null;
+        if (!card) return;
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+      }, { passive: true });
     </script>
   </body>
 </html>

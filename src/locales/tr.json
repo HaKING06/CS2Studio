@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.1.0",
+    "version": "v0.2.0",
     "arena": "3D Sprey Arenası",
     "buyBinds": "Buy Bindleri",
     "viewmodel": "Viewmodel",
@@ -13,7 +13,8 @@
     "supportBmc": "Kahve Ismarla",
     "language": "Dil",
     "home": "Ana Sayfa",
-    "crosshair": "Crosshair"
+    "crosshair": "Crosshair",
+    "singaporeMajor": "Singapur Major 2026"
   },
   "hero": {
     "badge": "%100 İstemci Taraflı • Kayıt Gerektirmez • Anında Autoexec",
@@ -170,6 +171,30 @@
     "autoexecTitle": "CS2 Autoexec.cfg Oluşturucu ve Dışa Aktarıcı — CS2 Studio",
     "autoexecDesc": "Crosshair, viewmodel, buy bindler ve FPS optimizasyonlarını tek tıkla indirilebilir autoexec.cfg dosyasına dönüştürün.",
     "crosshairTitle": "CS2 Crosshair Oluşturucu, Follow Recoil & Paylaşım Kodu — CS2 Studio",
-    "crosshairDesc": "CS2 cl_crosshair_recoil, dinamik saçılma, dış çizgi kalınlığı ve sniper genişliğini özelleştirin; CS2 paylaşım kodu üretin veya içe aktarın."
+    "crosshairDesc": "CS2 cl_crosshair_recoil, dinamik saçılma, dış çizgi kalınlığı ve sniper genişliğini özelleştirin; CS2 paylaşım kodu üretin veya içe aktarın.",
+    "singaporeMajorTitle": "PGL Major Singapur 2026 Pick’Em Tahmin ve Canlı Buchholz Simülatörü — CS2 Studio",
+    "singaporeMajorDesc": "Singapur Major 2026 canlı maç sonuçlarını takip et, kendi Pick’Em tahminlerin ile aktif durumu karşılaştır, 'kim kazanırsa kimle oynar' Buchholz simülasyonu yap."
+  },
+  "singapore": {
+    "heroTitle": "PGL Major Singapur 2026 · Pick’Em & Canlı Simülatör",
+    "heroSubtitle": "Kendi Pick’Em tahminlerini gerçek turnuva puan durumuyla karşılaştır, Stage 3 5. Tur için 'Şu Kazanır­sa Bunla Oynayacak' Buchholz senaryolarını test et ve Çeyrek Final eşleşmelerini canlı gör. Tarayıcında otomatik kaydedilir.",
+    "pickBuilder": "Pick’Em Tahmin Seçici",
+    "pickemVsReality": "Senin Pick’Em Tahminin vs Aktif Durum",
+    "whatIfTitle": "Şu Kazanır­sa Bunla Oynayacak · Çeyrek Final & Pick’Em Etkisi",
+    "standingsTitle": "İsviçre Sistemi Puan Durumu & Buchholz Tiebreaker",
+    "sandboxMode": "Geçmiş Turları Kilitsiz Aç (R1–R4)",
+    "monteCarlo": "2.000 Buchholz Simülasyonu Çalıştır",
+    "resetSim": "Canlı Gerçeğe Sıfırla",
+    "autoFill": "Seribaşı Doldur",
+    "yourChampPick": "Şampiyonluk Tahminin",
+    "simChampResult": "Simüle Edilen Şampiyon",
+    "playoffsPickHint": "Şampiyonluk tahminini kaydetmek ve kupa yolunu simüle etmek için aşağıdaki Çeyrek/Yarı Final ve Final eşleşmelerinden takımlara tıkla.",
+    "stage1Title": "1. Aşama — Açılış İsviçre (24–27 Kasım)",
+    "stage2Title": "2. Aşama — Eleme İsviçre (28 Kasım–1 Aralık)",
+    "stage3Title": "3. Aşama — Canlı İsviçre (2–6 Aralık)",
+    "stage3Desc": "1–4. Tur resmi sonuçları işlendi (2–5 Aralık). 5. Tur kazananlarını seçerek Çeyrek Final eşleşmelerini ve Pick’Em durumunu anında gör!",
+    "playoffsTitle": "Playoff Aşaması — Singapore Indoor Stadium (10–13 Aralık)",
+    "playoffsDesc": "3. Aşama Buchholz sıralamasına göre otomatik Çeyrek Final (Bo3), Yarı Final (Bo3) ve Bo5 Büyük Final eşleşmeleri.",
+    "completedStageHint": "Tamamlanmış resmi aşama. Kaydettiğin tahminleri resmi sonuçlarla karşılaştır."
   }
 }

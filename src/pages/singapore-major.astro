@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SingaporeMajorWidget from '../components/SingaporeMajorWidget.astro';
+import { getDictionary, translateKey } from '../utils/i18n.js';
+
+const dict = getDictionary('en');
+const t = (key: string) => translateKey(dict, key);
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="singapore-major"
+  isPrefixed={false}
+  title={t('pages.singaporeMajorTitle') || 'PGL Major Singapore 2026 Pick’Em & Live Buchholz Simulator — CS2 Studio'}
+  description={t('pages.singaporeMajorDesc') || 'Interactive CS2 PGL Major Singapore 2026 Pick’Em tracker, What-If Buchholz Swiss simulator, Quarterfinals matchup predictor & official team logos.'}
+>
+  <SingaporeMajorWidget lang="en" />
+</BaseLayout>

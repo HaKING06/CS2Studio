@@ -1,6 +1,6 @@
 import { buildCrosshairMiniSvg } from '../utils/crosshairCanvas.js';
 import { filterProCrosshairs, getProCrosshairById } from '../utils/proCrosshairs.js';
-import { decodeAnyShareCode, encodeCrosshairCode } from '../utils/shareCode.js';
+import { decodeAnyShareCode, encodeCrosshairCode, encodeOct2026ShareCode } from '../utils/shareCode.js';
 import { notify, t } from './clientBridge.js';
 
 const PAGE_SIZE = 20;
@@ -184,10 +184,7 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
 
   function syncShareCodeField() {
     if (shareInputEl) {
-      const activePro = state.crosshair.activeProId
-        ? getProCrosshairById(state.crosshair.activeProId)
-        : null;
-      shareInputEl.value = activePro?.shareCode || encodeCrosshairCode(state.crosshair);
+      shareInputEl.value = encodeOct2026ShareCode(state.crosshair) || encodeCrosshairCode(state.crosshair);
     }
     renderTable();
   }
@@ -273,7 +270,7 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
     const pro = getProCrosshairById(row.dataset.proId);
     if (!pro) return;
     onApplyCrosshair({ ...pro.settings, activeProId: pro.id });
-    if (shareInputEl) shareInputEl.value = pro.shareCode;
+    if (shareInputEl) shareInputEl.value = encodeOct2026ShareCode(pro.settings) || pro.shareCode;
     notify('success', t('arena.proApplied', { player: `${pro.player} (${pro.year})` }));
   });
 

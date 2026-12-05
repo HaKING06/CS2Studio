@@ -31,6 +31,7 @@ export function mountCrosshairPage() {
   const resetBtnEl = document.getElementById('btn-ch-reset');
   const testSpreadEl = document.getElementById('ch-test-spread');
   const scopePreviewEl = document.getElementById('ch-scope-preview');
+  const grenadeReticleEl = document.getElementById('ch-grenade-reticle');
   const weaponToggleEl = document.getElementById('ch-show-weapon');
   const conVarsOutEl = document.getElementById('ch-convars-output');
   const viewBadgeEl = document.getElementById('ch-viewport-badge');
@@ -54,6 +55,7 @@ export function mountCrosshairPage() {
   const splitRatioEl = document.getElementById('ch-split-ratio');
   const spreadLimitEl = document.getElementById('ch-spread-limit');
   const colorPickerEl = document.getElementById('ch-color-picker');
+  const outlineColorPickerEl = document.getElementById('ch-outline-color');
   const colorSwatchesEl = document.getElementById('ch-color-swatches');
 
   const valEls = {
@@ -265,6 +267,7 @@ export function mountCrosshairPage() {
         if (dotEl) dotEl.checked = Boolean(ch.centerDotEnabled);
         if (tStyleEl) tStyleEl.checked = Boolean(ch.tStyleEnabled);
         if (followRecoilEl) followRecoilEl.checked = Boolean(ch.followRecoil);
+        if (grenadeReticleEl) grenadeReticleEl.checked = Boolean(ch.grenadeReticle);
         if (sniperEl) sniperEl.value = String(ch.sniperWidth ?? 1);
         if (splitDistEl) splitDistEl.value = String(ch.splitDistance ?? 6);
         if (innerAlphaEl) innerAlphaEl.value = String(ch.innerSplitAlpha ?? 1);
@@ -272,6 +275,7 @@ export function mountCrosshairPage() {
         if (splitRatioEl) splitRatioEl.value = String(ch.splitSizeRatio ?? 0.3);
         if (spreadLimitEl) spreadLimitEl.value = String(ch.dynamicSpreadLimit ?? 227);
         if (colorPickerEl) colorPickerEl.value = rgbToHex(ch.red, ch.green, ch.blue);
+        if (outlineColorPickerEl) outlineColorPickerEl.value = rgbToHex(ch.outlineRed ?? 0, ch.outlineGreen ?? 0, ch.outlineBlue ?? 0);
 
         if (valEls.length) valEls.length.textContent = String(ch.length);
         if (valEls.thickness) valEls.thickness.textContent = String(ch.thickness);
@@ -311,6 +315,7 @@ export function mountCrosshairPage() {
       dotEl?.addEventListener('change', () => updateCrosshair({ centerDotEnabled: dotEl.checked, activeProId: null }));
       tStyleEl?.addEventListener('change', () => updateCrosshair({ tStyleEnabled: tStyleEl.checked, activeProId: null }));
       followRecoilEl?.addEventListener('change', () => updateCrosshair({ followRecoil: followRecoilEl.checked, activeProId: null }));
+      grenadeReticleEl?.addEventListener('change', () => updateCrosshair({ grenadeReticle: grenadeReticleEl.checked }));
       sniperEl?.addEventListener('input', () => updateCrosshair({ sniperWidth: Number(sniperEl.value), activeProId: null }));
       splitDistEl?.addEventListener('input', () => updateCrosshair({ splitDistance: Number(splitDistEl.value), activeProId: null }));
       innerAlphaEl?.addEventListener('input', () => updateCrosshair({ innerSplitAlpha: Number(innerAlphaEl.value), activeProId: null }));
@@ -321,6 +326,11 @@ export function mountCrosshairPage() {
       colorPickerEl?.addEventListener('input', () => {
         const rgb = hexToRgb(colorPickerEl.value);
         if (rgb) updateCrosshair({ red: rgb.r, green: rgb.g, blue: rgb.b, activeProId: null });
+      });
+
+      outlineColorPickerEl?.addEventListener('input', () => {
+        const rgb = hexToRgb(outlineColorPickerEl.value);
+        if (rgb) updateCrosshair({ outlineRed: rgb.r, outlineGreen: rgb.g, outlineBlue: rgb.b, activeProId: null });
       });
 
       colorSwatchesEl?.addEventListener('click', (e) => {

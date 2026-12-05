@@ -1,0 +1,21 @@
+{
+  "name": "CS2 Studio",
+  "short_name": "CS2 Studio",
+  "description": "Free client-side CS2 Configuration Suite, Late-2026 Crosshair Generator, 3D Spray Arena & PGL Major Singapore 2026 Pick'Em Simulator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b0f",
+  "theme_color": "#090b0f",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

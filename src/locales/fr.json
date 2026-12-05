@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.1.0",
+    "version": "v0.2.0",
     "arena": "Arène 3D Spray",
     "buyBinds": "Binds d'Achat",
     "viewmodel": "Viewmodel",
@@ -13,7 +13,8 @@
     "supportBmc": "M'offrir un Café",
     "language": "Langue",
     "home": "Tableau de bord",
-    "crosshair": "Viseur"
+    "crosshair": "Viseur",
+    "singaporeMajor": "Singapour 2026"
   },
   "hero": {
     "badge": "100% Côté Client • Sans Connexion • Autoexec Instantané",
@@ -170,6 +171,30 @@
     "autoexecTitle": "Générateur Autoexec.cfg CS2 — CS2 Studio",
     "autoexecDesc": "Compilez viseur, viewmodel, binds et optimisations FPS dans un fichier autoexec.cfg propre.",
     "crosshairTitle": "Générateur de Viseur CS2, Follow Recoil & Share Codes — CS2 Studio",
-    "crosshairDesc": "Personnalisez cl_crosshair_recoil, dispersion dynamique, épaisseur du contour, largeur sniper et codes de partage CS2."
+    "crosshairDesc": "Personnalisez cl_crosshair_recoil, dispersion dynamique, épaisseur du contour, largeur sniper et codes de partage CS2.",
+    "singaporeMajorTitle": "PGL Major Singapour 2026 Pick’Em & Simulateur Buchholz — CS2 Studio",
+    "singaporeMajorDesc": "Tracker Pick’Em interactif du PGL Major Singapore 2026 avec système suisse et scores Buchholz."
+  },
+  "singapore": {
+    "heroTitle": "PGL Major Singapore 2026 · Pick’Em & Simulateur",
+    "heroSubtitle": "Comparez vos pronostics Pick’Em avec les résultats en direct, simulez les affiches Buchholz du 5e tour et anticipez les Playoffs.",
+    "pickBuilder": "Pick’Em Slot Selector",
+    "pickemVsReality": "Your Pick’Em vs Live Reality",
+    "whatIfTitle": "If X Wins → Quarterfinal Matchup & Pick’Em Impact",
+    "standingsTitle": "Stage Swiss Table & Buchholz Tiebreakers",
+    "sandboxMode": "What-If Unlock R1–R4",
+    "monteCarlo": "Run 2,000 Buchholz Sims",
+    "resetSim": "Sync Official Reality",
+    "autoFill": "Auto-Seed",
+    "yourChampPick": "Your Champion Pick",
+    "simChampResult": "Projected Bracket Winner",
+    "playoffsPickHint": "Click teams inside Quarterfinals, Semifinals & Grand Final below to save your Champions Pick’Em & simulate the Singapore trophy path.",
+    "stage1Title": "Stage 1 — Opening Swiss (Nov 24–27)",
+    "stage2Title": "Stage 2 — Elimination Swiss (Nov 28–Dec 1)",
+    "stage3Title": "Stage 3 — Live Elimination Swiss (Dec 2–6)",
+    "stage3Desc": "Rounds 1–4 verified (Dec 2–5). Click Round 5 winners below to simulate Quarterfinals & your Pick’Em survival!",
+    "playoffsTitle": "Champions Stage — Singapore Indoor Stadium (Dec 10–13)",
+    "playoffsDesc": "Quarterfinals (Bo3), Semifinals (Bo3) & Bo5 Grand Final generated live from Stage 3 Buchholz seeds.",
+    "completedStageHint": "Completed official stage. Compare your saved Pick’Em picks against official results."
   }
 }
