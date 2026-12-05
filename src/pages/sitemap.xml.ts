@@ -40,7 +40,7 @@ export function GET() {
     );
   }
 
-  // Localized /[lang]/... static routes (20 languages x 6 pages = 120 routes)
+  // Localized /[lang]/... static routes (20 languages x 8 pages = 160 routes + 8 default = 168 routes)
   for (const l of SUPPORTED_LANGUAGES) {
     for (const pageKey of PAGE_KEYS) {
       const loc = `${SITE}${getLocalizedPath(l.code, pageKey, true)}`;

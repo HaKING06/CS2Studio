@@ -17,55 +17,63 @@ const round5Count = STAGE_3_OFFICIAL_MATCHES.filter((m) => m.round === 5).length
 const modules = [
   {
     key: 'singapore-major' as const,
-    meta: 'Live Tournament Tracker',
-    title: t('nav.singaporeMajor') || 'Singapore Major 2026',
+    meta: t('home.badgeMajor'),
+    title: t('nav.singaporeMajor'),
     desc: t('pages.singaporeMajorDesc'),
     statusId: null,
-    statusText: `${finishedS3}/33 matches played · R5 live`,
+    statusText: `${finishedS3}/33 ${t('home.matchesSummary')}`,
   },
   {
     key: 'crosshair' as const,
-    meta: 'Oct 2026 Pixel Spec',
+    meta: t('home.badgeCrosshair'),
     title: t('nav.crosshair'),
     desc: t('pages.crosshairDesc'),
     statusId: 'dash-crosshair-code',
     previewId: 'dash-crosshair-preview',
   },
   {
+    key: 'commands' as const,
+    meta: t('home.badgeCommands'),
+    title: t('nav.commands'),
+    desc: t('pages.commandsDesc'),
+    statusId: null,
+    statusText: t('home.commandsStatus'),
+  },
+  {
     key: 'spray-arena' as const,
-    meta: '3D WebGL Range',
+    meta: t('home.badgeArena'),
     title: t('nav.arena'),
     desc: t('pages.arenaDesc'),
     statusId: null,
-    statusText: 'Dust2 & Cache · Recoil trace',
+    statusText: t('home.arenaStatus'),
   },
   {
     key: 'viewmodel' as const,
-    meta: 'Weapon Camera & FOV',
+    meta: t('home.badgeViewmodel'),
     title: t('nav.viewmodel'),
     desc: t('pages.viewmodelDesc'),
     statusId: 'dash-viewmodel-summary',
   },
   {
     key: 'buy-binds' as const,
-    meta: 'Interactive Keyboard',
+    meta: t('home.badgeBinds'),
     title: t('nav.buyBinds'),
     desc: t('pages.buyBindsDesc'),
     statusId: 'dash-binds-count',
   },
   {
     key: 'autoexec' as const,
-    meta: 'CFG Export',
+    meta: t('home.badgeAutoexec'),
     title: t('nav.autoexec'),
     desc: t('pages.autoexecDesc'),
     statusId: null,
-    statusText: 'Client-side export',
+    statusText: t('home.clientExport'),
   },
 ];
 ---
 
-<!-- Mainline Editorial Hero (Clean Two-Column Typography + Vertical Dashed Divider) -->
-<section class="pt-4 pb-10 lg:pt-8 lg:pb-14 studio-reveal">
+<!-- Mainline Editorial Hero -->
+<section class="pt-4 pb-10 lg:pt-8 lg:pb-12 studio-reveal">
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
     <div class="lg:col-span-7 space-y-5">
       <div class="inline-flex items-center gap-2 text-xs font-medium text-zinc-400">
@@ -86,25 +94,25 @@ const modules = [
           href={getLocalizedPath(lang, 'singapore-major', isPrefixed)}
           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors"
         >
-          <span>{t('nav.singaporeMajor') || 'Singapore Major 2026'}</span>
+          <span>{t('nav.singaporeMajor')}</span>
           <span aria-hidden="true">→</span>
         </a>
         <a
-          href={getLocalizedPath(lang, 'crosshair', isPrefixed)}
+          href={getLocalizedPath(lang, 'commands', isPrefixed)}
           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-100 transition-colors"
         >
-          {t('nav.crosshair')}
+          {t('nav.commands')}
         </a>
         <a
-          href={getLocalizedPath(lang, 'spray-arena', isPrefixed)}
+          href={getLocalizedPath(lang, 'crosshair', isPrefixed)}
           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors"
         >
-          {t('nav.arena')}
+          {t('nav.crosshair')}
         </a>
       </div>
     </div>
 
-    <!-- Right Editorial Summary Panel (Zero Glow, Dashed Separator like Mainline) -->
+    <!-- Right Editorial Summary Panel -->
     <div class="lg:col-span-5 flex lg:pl-8 relative">
       <div class="dashed-divider-v hidden lg:block absolute left-0 top-0 bottom-0"></div>
       <div class="dashed-divider-h lg:hidden mb-6"></div>
@@ -127,23 +135,23 @@ const modules = [
               <div class="text-xs text-zinc-400">{MAJOR_META.dates} · {MAJOR_META.venue}</div>
             </div>
           </div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full">
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full shrink-0">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            Live
+            {t('home.liveStatus')}
           </span>
         </div>
 
         <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.06] text-xs">
           <div>
-            <div class="text-zinc-500">Qualified</div>
-            <div class="font-medium text-zinc-100 mt-0.5">FURIA, FUT, VIT, G2, ONE</div>
+            <div class="text-zinc-500">{t('home.qualifiedLabel')}</div>
+            <div class="font-medium text-zinc-100 mt-0.5">FUT, FURIA, VIT, G2, ONE</div>
           </div>
           <div>
-            <div class="text-zinc-500">Stage 3 R5</div>
-            <div class="font-medium text-zinc-100 mt-0.5">{round5Count || 3} Deciders</div>
+            <div class="text-zinc-500">{t('home.r5Label')}</div>
+            <div class="font-medium text-zinc-100 mt-0.5">{round5Count || 3} {t('home.decidersText')}</div>
           </div>
           <div>
-            <div class="text-zinc-500">Sync Source</div>
+            <div class="text-zinc-500">{t('home.syncSource')}</div>
             <div class="font-medium text-amber-400 mt-0.5">Liquipedia API</div>
           </div>
         </div>
@@ -152,16 +160,13 @@ const modules = [
   </div>
 </section>
 
-<!-- Editorial Horizontal Divider -->
 <div class="dashed-divider-h mb-10"></div>
 
-<!-- Clean 3x2 Workspace Grid -->
-<section class="studio-reveal studio-delay-1">
-  <div class="flex flex-wrap items-baseline justify-between gap-2 mb-6">
-    <div>
-      <h2 class="text-2xl font-semibold tracking-tight text-zinc-100">{t('home.featuresTitle')}</h2>
-      <p class="text-sm text-zinc-400 mt-1">{t('home.syncedBadge')}</p>
-    </div>
+<!-- Modular Suite Grid -->
+<section class="studio-reveal studio-delay-1 space-y-8">
+  <div>
+    <h2 class="text-2xl font-semibold tracking-tight text-zinc-100">{t('home.featuresTitle')}</h2>
+    <p class="text-sm text-zinc-400 mt-1">{t('home.syncedBadge')}</p>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -186,17 +191,32 @@ const modules = [
         <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/[0.06] text-xs">
           {item.statusId ? (
             <span id={item.statusId} class="font-mono text-zinc-300 truncate max-w-[200px]">
-              Synced
+              {t('home.syncedText')}
             </span>
           ) : (
             <span class="text-zinc-500">{item.statusText}</span>
           )}
-          <span class="font-medium text-zinc-400 group-hover:text-zinc-100 transition-colors">
+          <span class="font-medium text-zinc-400 group-hover:text-zinc-100 transition-colors whitespace-nowrap">
             {t('home.openModule')} →
           </span>
         </div>
       </a>
     ))}
+  </div>
+
+  <!-- Home FAQ -->
+  <div class="cs2-panel p-5 space-y-4">
+    <h2 class="text-base font-semibold text-zinc-100">{t('home.faqHeading')}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 space-y-1">
+        <h3 class="font-semibold text-zinc-100">{t('faq.homeQ1')}</h3>
+        <p class="text-zinc-400 leading-relaxed">{t('faq.homeA1')}</p>
+      </div>
+      <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 space-y-1">
+        <h3 class="font-semibold text-zinc-100">{t('faq.homeQ2')}</h3>
+        <p class="text-zinc-400 leading-relaxed">{t('faq.homeA2')}</p>
+      </div>
+    </div>
   </div>
 </section>
 

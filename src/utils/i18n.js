@@ -31,6 +31,7 @@ export const PAGE_SLUGS = {
   'spray-arena': 'spray-arena',
   viewmodel: 'viewmodel',
   'buy-binds': 'buy-binds',
+  commands: 'commands',
   autoexec: 'autoexec',
 };
 

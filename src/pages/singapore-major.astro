@@ -5,14 +5,20 @@ import { getDictionary, translateKey } from '../utils/i18n.js';
 
 const dict = getDictionary('en');
 const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('faq.majorQ1'), a: t('faq.majorA1') },
+  { q: t('faq.majorQ2'), a: t('faq.majorA2') },
+];
 ---
 
 <BaseLayout
   lang="en"
   pageKey="singapore-major"
   isPrefixed={false}
-  title={t('pages.singaporeMajorTitle') || 'PGL Major Singapore 2026 Pick’Em & Live Buchholz Simulator — CS2 Studio'}
-  description={t('pages.singaporeMajorDesc') || 'Interactive CS2 PGL Major Singapore 2026 Pick’Em tracker, What-If Buchholz Swiss simulator, Quarterfinals matchup predictor & official team logos.'}
+  title={t('pages.singaporeMajorTitle')}
+  description={t('pages.singaporeMajorDesc')}
+  keywords={t('pages.singaporeMajorKeywords')}
+  faqs={faqs}
 >
   <SingaporeMajorWidget lang="en" />
 </BaseLayout>

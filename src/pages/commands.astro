@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CommandsWidget from '../components/CommandsWidget.astro';
+import { getDictionary, translateKey } from '../utils/i18n.js';
+
+const dict = getDictionary('en');
+const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('faq.commandsQ1'), a: t('faq.commandsA1') },
+  { q: t('faq.commandsQ2'), a: t('faq.commandsA2') },
+];
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="commands"
+  isPrefixed={false}
+  title={t('pages.commandsTitle')}
+  description={t('pages.commandsDesc')}
+  keywords={t('pages.commandsKeywords')}
+  faqs={faqs}
+>
+  <CommandsWidget lang="en" />
+</BaseLayout>

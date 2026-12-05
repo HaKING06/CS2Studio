@@ -178,8 +178,69 @@ export function mountSingaporeMajorPage() {
   const bracketEl = document.getElementById('major-playoffs-bracket');
   const swissPanelWrap = document.getElementById('major-swiss-container');
   const playoffsPanelWrap = document.getElementById('major-playoffs-container');
+  const standingsWrapEl = document.getElementById('major-standings-wrap');
   const stageHeaderTitleEl = document.getElementById('major-stage-heading');
   const stageHeaderSubEl = document.getElementById('major-stage-subheading');
+  let pglResizeObserver = null;
+
+  function drawSwissConnectors(treeEl) {
+    if (!treeEl) return;
+    const prevSvg = treeEl.querySelector(':scope > svg.pgl-connector-svg');
+    if (prevSvg) prevSvg.remove();
+
+    const treeRect = treeEl.getBoundingClientRect();
+    if (!treeRect.width || !treeRect.height) return;
+
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('class', 'pgl-connector-svg pointer-events-none absolute inset-0 w-full h-full z-[1]');
+    svg.setAttribute('viewBox', `0 0 ${treeRect.width} ${treeRect.height}`);
+    svg.setAttribute('aria-hidden', 'true');
+
+    const edges = [
+      ['r1-0-0', 'r2-1-0'],
+      ['r1-0-0', 'r2-0-1'],
+      ['r2-1-0', 'r3-2-0'],
+      ['r2-1-0', 'r3-1-1'],
+      ['r2-0-1', 'r3-1-1'],
+      ['r2-0-1', 'r3-0-2'],
+      ['r3-2-0', 'q-3-0'],
+      ['r3-2-0', 'r4-2-1'],
+      ['r3-1-1', 'r4-2-1'],
+      ['r3-1-1', 'r4-1-2'],
+      ['r3-0-2', 'r4-1-2'],
+      ['r3-0-2', 'e-0-3'],
+      ['r4-2-1', 'q-3-1'],
+      ['r4-2-1', 'r5-2-2'],
+      ['r4-1-2', 'r5-2-2'],
+      ['r4-1-2', 'e-1-3'],
+      ['r5-2-2', 'q-3-2'],
+      ['r5-2-2', 'e-2-3'],
+    ];
+
+    for (const [fromId, toId] of edges) {
+      const aEl = treeEl.querySelector(`[data-pgl-node="${fromId}"]`);
+      const bEl = treeEl.querySelector(`[data-pgl-node="${toId}"]`);
+      if (!aEl || !bEl) continue;
+
+      const aRect = aEl.getBoundingClientRect();
+      const bRect = bEl.getBoundingClientRect();
+      const x1 = aRect.right - treeRect.left;
+      const y1 = aRect.top + aRect.height / 2 - treeRect.top;
+      const x2 = bRect.left - treeRect.left;
+      const y2 = bRect.top + bRect.height / 2 - treeRect.top;
+      const midX = x1 + (x2 - x1) / 2;
+
+      const pathEl = document.createElementNS(svgNS, 'path');
+      pathEl.setAttribute('d', `M ${x1.toFixed(1)} ${y1.toFixed(1)} H ${midX.toFixed(1)} V ${y2.toFixed(1)} H ${x2.toFixed(1)}`);
+      pathEl.setAttribute('fill', 'none');
+      pathEl.setAttribute('stroke', 'rgba(255,255,255,0.16)');
+      pathEl.setAttribute('stroke-width', '1.25');
+      svg.appendChild(pathEl);
+    }
+
+    treeEl.prepend(svg);
+  }
 
   function getResolvedStage3() {
     const rawR1to4 = liveS3Matches.filter((m) => m.round < 5);
@@ -566,9 +627,12 @@ export function mountSingaporeMajorPage() {
         });
 
         const left = el('div', 'flex items-center gap-2 min-w-0');
+        const label = t('singapore.ifWinsLabel')
+          ? `${t('singapore.ifWinsLabel', { team: team.short })} → QF #${imp.seedNum} vs ${imp.oppShort}`
+          : `${team.short} wins → QF #${imp.seedNum} vs ${imp.oppShort}`;
         left.append(
           createTeamLogoImg(team, 'w-4 h-4'),
-          el('span', 'text-xs font-medium truncate', `${team.short} wins → QF #${imp.seedNum} vs ${imp.oppShort}`),
+          el('span', 'text-xs font-medium truncate', label),
         );
         row.append(left, el('span', 'text-[11px] font-mono text-zinc-400 shrink-0', `${imp.pickemHits}/5`));
         card.appendChild(row);
@@ -579,107 +643,256 @@ export function mountSingaporeMajorPage() {
     impactStripEl.replaceChildren(...cards);
   }
 
-  function renderRoundsBoard(ctx) {
-    if (!roundsBoardEl) return;
-    const byRound = new Map();
-    for (const m of ctx.matches) {
-      if (!byRound.has(m.round)) byRound.set(m.round, []);
-      byRound.get(m.round).push(m);
+  function extractShortDateLabel(rawDate, boFallback = 'DEC') {
+    const str = String(rawDate || '');
+    const m = str.match(/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d+/i);
+    return m ? m[0].toUpperCase() : boFallback;
+  }
+
+  function extractClockTime(rawDate) {
+    const str = String(rawDate || '');
+    const m = str.match(/\b(\d{1,2}:\d{2})\b/);
+    return m ? m[1] : null;
+  }
+
+  function buildPlaceholderCrest() {
+    const svgNS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('class', 'w-6 h-6 text-zinc-700');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '1.5');
+    const path = document.createElementNS(svgNS, 'path');
+    path.setAttribute('d', 'M12 3 5 6v6c0 4.5 3 7.8 7 9 4-1.2 7-4.5 7-9V6l-7-3Z');
+    svg.appendChild(path);
+    return svg;
+  }
+
+  function buildOutcomeCard(nodeId, title, isQual, teamsList, slotCount) {
+    const card = el('div', 'pgl-outcome-card');
+    card.setAttribute('data-pgl-node', nodeId);
+    card.appendChild(
+      el('div', isQual ? 'pgl-outcome-header-qual' : 'pgl-outcome-header-elim', title),
+    );
+    const body = el('div', 'px-2.5 py-2.5 flex items-center justify-center gap-3 min-h-[46px]');
+    const slots = Math.max(slotCount, teamsList.length);
+    for (let i = 0; i < slots; i++) {
+      const st = teamsList[i];
+      if (st) {
+        const team = SINGAPORE_TEAMS[st.id] || st;
+        const wrap = el('div', `flex flex-col items-center gap-0.5 ${isQual ? '' : 'opacity-55 grayscale-[45%]'}`);
+        wrap.title = team.name;
+        const img = createTeamLogoImg(team, 'w-6 h-6 sm:w-7 sm:h-7');
+        wrap.appendChild(img);
+        body.appendChild(wrap);
+      } else {
+        const emptySlot = el('div', 'flex items-center justify-center w-6 h-6');
+        emptySlot.appendChild(buildPlaceholderCrest());
+        body.appendChild(emptySlot);
+      }
+    }
+    card.appendChild(body);
+    return card;
+  }
+
+  function buildPoolCard(ctx, nodeId, poolLabel, matches, isLiveR5Col) {
+    const card = el('div', 'pgl-pool-card');
+    card.setAttribute('data-pgl-node', nodeId);
+
+    const sample = matches[0] || {};
+    const boTag = `BO${sample.bo || (poolLabel === '0-0' || poolLabel === '1-0' || poolLabel === '0-1' ? 1 : 3)}`;
+    const dateTag = extractShortDateLabel(sample.date, isLiveR5Col ? 'DEC 06' : '');
+
+    const hdr = el('div', 'pgl-pool-header');
+    hdr.append(
+      el('span', 'text-left text-zinc-400', boTag),
+      el('span', 'text-center text-zinc-300', dateTag),
+      el('span', 'text-right font-mono text-zinc-100', poolLabel),
+    );
+    card.appendChild(hdr);
+
+    const list = el('div', 'divide-y divide-white/[0.06]');
+    if (matches.length === 0) {
+      list.appendChild(el('div', 'px-2 py-2.5 text-center text-[11px] font-mono text-zinc-600', 'TBD'));
     }
 
-    const roundCols = Array.from(byRound.entries())
-      .sort((a, b) => b[0] - a[0])
-      .map(([roundNum, matches]) => {
-        const col = el('div', 'space-y-3');
-        const isLiveR5 = roundNum === 5 && ctx.key === 'stage3';
-        const header = el('div', 'flex items-center justify-between px-0.5');
-        header.append(
-          el('span', 'text-sm font-semibold text-zinc-100', `Round ${roundNum}`),
-          el(
-            'span',
-            `text-[11px] font-mono px-2 py-0.5 rounded-full border ${
-              isLiveR5
-                ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
-                : 'bg-zinc-900 border-white/[0.08] text-zinc-400'
-            }`,
-            isLiveR5 ? 'Deciders (Dec 6)' : `${matches.length} matches`,
-          ),
-        );
-        col.appendChild(header);
+    for (const m of matches) {
+      const teamA = SINGAPORE_TEAMS[m.teamA];
+      const teamB = SINGAPORE_TEAMS[m.teamB];
+      if (!teamA || !teamB) continue;
 
-        const matchGrid = el('div', 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5');
-        for (const m of matches) {
-          const teamA = SINGAPORE_TEAMS[m.teamA];
-          const teamB = SINGAPORE_TEAMS[m.teamB];
-          if (!teamA || !teamB) continue;
-          const canClick = (isLiveR5 && !m.status?.includes('finished')) || (ctx.isInteractiveSwiss && state.sandboxUnlocked) || (isLiveR5 && !liveS3Matches.find((x) => x.id === m.id && x.winnerId));
+      const isDecider = m.round === 5 && ctx.key === 'stage3';
+      const hasOfficialWinner = liveS3Matches.some((x) => x.id === m.id && x.winnerId);
+      const canClick = (isDecider && !hasOfficialWinner) || (ctx.isInteractiveSwiss && state.sandboxUnlocked);
 
-          const card = el(
-            'div',
-            `p-3 rounded-xl border transition-colors ${
-              m.status === 'live'
-                ? 'bg-[#141418] border-emerald-500/35'
-                : 'bg-[#09090b] border-white/[0.08]'
-            }`,
-          );
-          const meta = el('div', 'flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500 mb-2');
-          meta.append(
-            el('span', m.status === 'live' ? 'text-emerald-400 font-medium' : 'text-zinc-400', m.status === 'live' ? `● LIVE · Bo${m.bo}` : `${m.pool ? `${m.pool} · ` : ''}Bo${m.bo}`),
-            el('span', 'truncate', m.maps || m.date || ''),
-          );
-          card.appendChild(meta);
+      const aWin = m.winnerId === teamA.id;
+      const bWin = m.winnerId === teamB.id;
+      const isLiveNow = m.status === 'live' && !m.winnerId;
 
-          const teamRow = (team, otherId, scoreVal) => {
-            const isWin = m.winnerId === team.id;
-            const isLoss = m.winnerId === otherId;
-            const btn = el(
-              'button',
-              `w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-left transition-colors ${
-                canClick ? 'cursor-pointer hover:border-white/25' : 'cursor-default'
-              } ${
-                isWin
-                  ? 'bg-emerald-500/10 border-emerald-500/30 text-zinc-50'
-                  : isLoss
-                    ? 'bg-transparent border-transparent text-zinc-500'
-                    : 'bg-[#111113] border-white/[0.07] text-zinc-200'
-              }`,
-            );
-            btn.type = 'button';
-            if (canClick) {
-              btn.addEventListener('click', () => {
-                if (isLiveR5 && !state.sandboxUnlocked) {
-                  state.simRound5Winners[m.id] = team.id;
-                } else {
-                  state.simSandboxOverrides[m.id] = team.id;
-                }
-                persist();
-                renderAll();
-              });
+      const row = el(
+        'div',
+        `grid grid-cols-[1fr_auto_1fr] items-center gap-1 px-2 py-1.5 text-[11px] ${
+          isLiveNow ? 'bg-emerald-500/[0.06]' : 'bg-transparent'
+        }`,
+      );
+
+      const makeTeamSide = (team, isLeft, isWinner, isLoser) => {
+        const clsBase = `flex items-center gap-1.5 min-w-0 py-0.5 px-1 rounded transition-colors ${
+          isLeft ? 'justify-end text-right' : 'justify-start text-left'
+        } ${canClick ? 'cursor-pointer hover:bg-white/[0.06]' : 'cursor-default'}`;
+
+        const isSimulatedPick = (isDecider || state.sandboxUnlocked) && isWinner && (m.scoreA === null || m.scoreA === undefined);
+        const clsState = isSimulatedPick
+          ? 'bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 font-semibold'
+          : isWinner
+            ? 'text-zinc-50 font-semibold'
+            : isLoser
+              ? 'text-zinc-500 opacity-50'
+              : 'text-zinc-200 font-medium';
+
+        const btn = el(canClick ? 'button' : 'div', `${clsBase} ${clsState}`);
+        if (canClick) {
+          btn.type = 'button';
+          btn.title = team.name;
+          btn.addEventListener('click', () => {
+            if (isDecider && !state.sandboxUnlocked) {
+              state.simRound5Winners[m.id] = team.id;
+            } else {
+              state.simSandboxOverrides[m.id] = team.id;
             }
-
-            const l = el('div', 'flex items-center gap-2 min-w-0');
-            l.append(
-              createTeamLogoImg(team, 'w-4 h-4'),
-              el('span', 'text-xs font-medium truncate', team.name),
-            );
-            const scoreLabel = scoreVal !== null && scoreVal !== undefined ? String(scoreVal) : isWin ? 'W' : isLoss ? 'L' : canClick ? 'Pick' : '—';
-            btn.append(l, el('span', `text-[11px] font-mono font-semibold ${isWin ? 'text-emerald-400' : 'text-zinc-400'}`, scoreLabel));
-            return btn;
-          };
-
-          const stack = el('div', 'space-y-1');
-          stack.append(
-            teamRow(teamA, teamB.id, m.scoreA),
-            teamRow(teamB, teamA.id, m.scoreB),
-          );
-          card.appendChild(stack);
-          matchGrid.appendChild(card);
+            persist();
+            renderAll();
+          });
         }
-        col.appendChild(matchGrid);
-        return col;
-      });
 
-    roundsBoardEl.replaceChildren(...roundCols);
+        const shortEl = el('span', 'truncate tracking-tight text-[11px]', team.short);
+        const logoEl = createTeamLogoImg(team, 'w-4 h-4');
+        if (isLeft) {
+          btn.append(shortEl, logoEl);
+        } else {
+          btn.append(logoEl, shortEl);
+        }
+        return btn;
+      };
+
+      const scoreMid = el('div', 'px-1 text-center font-mono font-bold text-[11px] whitespace-nowrap');
+      if (m.winnerId) {
+        if (m.scoreA !== null && m.scoreA !== undefined && m.scoreB !== null && m.scoreB !== undefined) {
+          const sA = el('span', aWin ? 'text-zinc-50' : 'text-zinc-500', String(m.scoreA));
+          const dash = el('span', 'text-zinc-600 mx-0.5', '-');
+          const sB = el('span', bWin ? 'text-zinc-50' : 'text-zinc-500', String(m.scoreB));
+          scoreMid.append(sA, dash, sB);
+        } else {
+          scoreMid.appendChild(el('span', 'text-emerald-400', aWin ? 'W - L' : 'L - W'));
+        }
+      } else {
+        const clk = extractClockTime(m.date);
+        scoreMid.appendChild(
+          el('span', isLiveNow ? 'text-emerald-400 animate-pulse' : 'text-amber-300 font-semibold', isLiveNow ? 'LIVE' : clk || 'VS'),
+        );
+      }
+
+      row.append(
+        makeTeamSide(teamA, true, aWin, bWin),
+        scoreMid,
+        makeTeamSide(teamB, false, bWin, aWin),
+      );
+      list.appendChild(row);
+    }
+
+    card.appendChild(list);
+    return card;
+  }
+
+  function renderRoundsBoard(ctx) {
+    if (!roundsBoardEl) return;
+    if (pglResizeObserver) {
+      pglResizeObserver.disconnect();
+      pglResizeObserver = null;
+    }
+
+    const byPool = new Map();
+    for (const m of ctx.matches) {
+      const pKey = m.pool || `r${m.round}`;
+      if (!byPool.has(pKey)) byPool.set(pKey, []);
+      byPool.get(pKey).push(m);
+    }
+    const getPool = (pool, roundFallback) => {
+      const exact = byPool.get(pool);
+      if (exact && exact.length > 0) return exact;
+      return ctx.matches.filter((m) => m.round === roundFallback && (!m.pool || m.pool === pool));
+    };
+
+    const st = ctx.standings || [];
+    const q30 = st.filter((x) => x.wins === 3 && x.losses === 0);
+    const q31 = st.filter((x) => x.wins === 3 && x.losses === 1);
+    const q32 = st.filter((x) => x.wins === 3 && x.losses === 2);
+    const e03 = st.filter((x) => x.wins === 0 && x.losses === 3);
+    const e13 = st.filter((x) => x.wins === 1 && x.losses === 3);
+    const e23 = st.filter((x) => x.wins === 2 && x.losses === 3);
+
+    const roundLabel = t('singapore.roundLabel') || 'ROUND';
+    const finalLabel = t('singapore.finalLabel') || 'FINAL';
+    const qualText = t('singapore.qualifiedLabel') || 'QUALIFIED';
+    const elimText = t('singapore.eliminatedLabel') || 'ELIMINATED';
+
+    const scrollWrap = el('div', 'overflow-x-auto pb-2');
+    const tree = el('div', 'pgl-swiss-tree relative grid grid-cols-6 gap-4 min-w-[1120px] items-stretch select-none');
+    tree.setAttribute('dir', 'ltr');
+
+    const makeCol = (title, bodyClass, children) => {
+      const col = el('div', 'flex flex-col relative z-[2]');
+      const hdr = el(
+        'div',
+        'text-[10px] font-bold tracking-[0.14em] uppercase text-zinc-400 text-center pb-2 mb-3 border-b border-white/[0.12]',
+        title,
+      );
+      const body = el('div', `flex-1 flex flex-col ${bodyClass}`);
+      children.forEach((c) => body.appendChild(c));
+      col.append(hdr, body);
+      return col;
+    };
+
+    const col1 = makeCol(`${roundLabel} 1`, 'justify-center', [
+      buildPoolCard(ctx, 'r1-0-0', '0-0', getPool('0-0', 1), false),
+    ]);
+    const col2 = makeCol(`${roundLabel} 2`, 'justify-around gap-4', [
+      buildPoolCard(ctx, 'r2-1-0', '1-0', getPool('1-0', 2), false),
+      buildPoolCard(ctx, 'r2-0-1', '0-1', getPool('0-1', 2), false),
+    ]);
+    const col3 = makeCol(`${roundLabel} 3`, 'justify-between gap-3', [
+      buildPoolCard(ctx, 'r3-2-0', '2-0', getPool('2-0', 3), false),
+      buildPoolCard(ctx, 'r3-1-1', '1-1', getPool('1-1', 3), false),
+      buildPoolCard(ctx, 'r3-0-2', '0-2', getPool('0-2', 3), false),
+    ]);
+    const col4 = makeCol(`${roundLabel} 4`, 'justify-between gap-3', [
+      buildOutcomeCard('q-3-0', `${qualText} 3-0`, true, q30, 2),
+      buildPoolCard(ctx, 'r4-2-1', '2-1', getPool('2-1', 4), false),
+      buildPoolCard(ctx, 'r4-1-2', '1-2', getPool('1-2', 4), false),
+      buildOutcomeCard('e-0-3', `${elimText} 0-3`, false, e03, 2),
+    ]);
+    const col5 = makeCol(`${roundLabel} 5`, 'justify-around gap-4 py-4', [
+      buildOutcomeCard('q-3-1', `${qualText} 3-1`, true, q31, 3),
+      buildPoolCard(ctx, 'r5-2-2', '2-2', ctx.r5Pairings?.length ? ctx.r5Pairings : getPool('2-2', 5), true),
+      buildOutcomeCard('e-1-3', `${elimText} 1-3`, false, e13, 3),
+    ]);
+    const col6 = makeCol(finalLabel, 'justify-center gap-8', [
+      buildOutcomeCard('q-3-2', `${qualText} 3-2`, true, q32, 3),
+      buildOutcomeCard('e-2-3', `${elimText} 2-3`, false, e23, 3),
+    ]);
+
+    tree.append(col1, col2, col3, col4, col5, col6);
+    scrollWrap.appendChild(tree);
+    roundsBoardEl.replaceChildren(scrollWrap);
+
+    if (typeof requestAnimationFrame === 'function') {
+      requestAnimationFrame(() => drawSwissConnectors(tree));
+    }
+    if (typeof ResizeObserver === 'function') {
+      pglResizeObserver = new ResizeObserver(() => drawSwissConnectors(tree));
+      pglResizeObserver.observe(tree);
+    }
   }
 
   function renderStandingsTable(ctx) {
@@ -700,10 +913,10 @@ export function mountSingaporeMajorPage() {
       const tr = el('tr', 'border-b border-white/[0.06] hover:bg-white/[0.02] transition-colors');
       const statusBadge =
         st.status === 'qualified'
-          ? { text: 'Qualified', cls: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25' }
+          ? { text: t('singapore.qualifiedLabel') || 'Qualified', cls: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25' }
           : st.status === 'eliminated'
-            ? { text: 'Eliminated', cls: 'bg-rose-500/10 text-rose-300 border-rose-500/25' }
-            : { text: 'Round 5', cls: 'bg-amber-500/10 text-amber-300 border-amber-500/25' };
+            ? { text: t('singapore.eliminatedLabel') || 'Eliminated', cls: 'bg-rose-500/10 text-rose-300 border-rose-500/25' }
+            : { text: t('singapore.aliveLabel') || '2-2 Decider', cls: 'bg-amber-500/10 text-amber-300 border-amber-500/25' };
 
       const cRank = el('td', 'py-2.5 px-3 font-mono text-xs text-zinc-500', `#${idx + 1}`);
       const cTeam = el('td', 'py-2.5 px-3');
@@ -834,6 +1047,7 @@ export function mountSingaporeMajorPage() {
 
     const isPlayoffsView = state.activeTab === 'playoffs';
     swissPanelWrap?.classList.toggle('hidden', isPlayoffsView);
+    standingsWrapEl?.classList.toggle('hidden', isPlayoffsView);
     playoffsPanelWrap?.classList.toggle('hidden', !isPlayoffsView);
 
     const s3 = getResolvedStage3();
@@ -851,7 +1065,7 @@ export function mountSingaporeMajorPage() {
 
   async function syncLiveFromApi(manual = false) {
     if (typeof fetch !== 'function') return;
-    if (syncLiveBtn) syncLiveBtn.textContent = '↻ Syncing...';
+    if (syncLiveBtn) syncLiveBtn.textContent = `↻ ${t('singapore.syncingLabel') || 'Syncing...'}`;
     let payload = null;
 
     // 1. Direct CORS-enabled Liquipedia API (zero backend proxy needed, live real-time Stage 3 + Playoffs)
@@ -934,7 +1148,7 @@ export function mountSingaporeMajorPage() {
       notify('info', 'Using latest built-in official snapshot');
     }
 
-    if (syncLiveBtn) syncLiveBtn.textContent = '↻ Refresh Live Data';
+    if (syncLiveBtn) syncLiveBtn.textContent = `↻ ${t('singapore.refreshLive') || 'Refresh Live Data'}`;
   }
 
   stageTabs.forEach((btn) => {

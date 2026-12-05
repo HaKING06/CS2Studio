@@ -1,0 +1,26 @@
+# CS2 Studio
+
+> Free 100% client-side Counter-Strike 2 toolkit & esports simulator at https://cs2studio.haking.tr
+
+CS2 Studio requires zero login and saves every configuration locally in browser LocalStorage across 20 languages (`/en/`, `/tr/`, `/ru/`, `/de/`, `/fr/`, `/es/`, `/pt/`, `/pl/`, `/uk/`, `/zh/`, `/ko/`, `/ja/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/cs/`, `/ro/`, `/ar/`).
+
+## Core Modules
+
+- **PGL Major Singapore 2026 Pick'Em & Buchholz Simulator**: https://cs2studio.haking.tr/singapore-major
+  Live-synced via Liquipedia API with Stage 1–3 official 6-column PGL Swiss progression trees, Round 5 What-If Quarterfinal predictors, Valve Buchholz seeding ties, Monte Carlo odds, and Indoor Stadium Playoffs brackets.
+- **CS2 Console Commands & 1v1 Library**: https://cs2studio.haking.tr/commands
+  Searchable catalog of Source 2 CVars including 1v1 wallhack (`sv_cheats 1`, `ent_skeleton PLAYER`), smoke landing camera (`sv_grenade_trajectory_prac_pipreview 1`), re-throw grenade (`sv_rethrow_last_grenade`), bot placement (`bot_place`), live FPS/network telemetry (`cl_hud_telemetry_*`), and custom `;`-joined console command combiner.
+- **CS2 Crosshair Generator & Pro Database**: https://cs2studio.haking.tr/crosshair
+  Live pixel-accurate Oct 2026 crosshair editor (`cl_crosshair_recoil`, share code encode/decode) plus authentic pro settings (`donk`, `m0NESY`, `ZywOo`, `NiKo`, `s1mple`, `ropz`).
+- **3D WebGL Crosshair Spray Arena**: https://cs2studio.haking.tr/spray-arena
+  Interactive 3D spray pattern test bench with real recoil traces and Source 2 weapon models.
+- **Live Viewmodel Simulator**: https://cs2studio.haking.tr/viewmodel
+  Real-time `viewmodel_fov` and `offset_x/y/z` editor with Desktop, Couch, and Classic presets.
+- **Visual Buy Binds Builder**: https://cs2studio.haking.tr/buy-binds
+  Drag-and-drop mechanical keyboard CS2 buy script generator.
+- **Autoexec.cfg Exporter**: https://cs2studio.haking.tr/autoexec
+  Combines crosshair, viewmodel, buy binds, FPS tweaks, and radar/audio ConVars into downloadable `autoexec.cfg`.
+
+## Machine Indexing
+- Sitemap: https://cs2studio.haking.tr/sitemap.xml
+- Live Tournament Snapshot: https://cs2studio.haking.tr/data/singapore2026.json

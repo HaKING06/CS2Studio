@@ -14,9 +14,11 @@ import {
 
 interface Props {
   lang?: string;
-  pageKey?: 'home' | 'singapore-major' | 'crosshair' | 'spray-arena' | 'viewmodel' | 'buy-binds' | 'autoexec';
+  pageKey?: 'home' | 'singapore-major' | 'crosshair' | 'spray-arena' | 'viewmodel' | 'buy-binds' | 'commands' | 'autoexec';
   title?: string;
   description?: string;
+  keywords?: string;
+  faqs?: Array<{ q: string; a: string }>;
   isPrefixed?: boolean;
 }
 
@@ -25,6 +27,8 @@ const {
   pageKey = 'home',
   title,
   description,
+  keywords,
+  faqs = [],
   isPrefixed = true,
 } = Astro.props;
 
@@ -34,11 +38,15 @@ const t = (key: string, vars?: Record<string, any>) => translateKey(dict, key, v
 
 const pageTitle = title || t('meta.title');
 const pageDescription = description || t('meta.description');
+const pageKeywords =
+  keywords ||
+  'CS2 3D crosshair generator, PGL Major Singapore 2026 PickEm, CS2 Buchholz simulator, CS2 console commands, CS2 1v1 wallhack command, ent_skeleton PLAYER, CS2 spray test online, CS2 visual autoexec maker, pro CS2 crosshairs, CS2 buy binds';
 
 const siteOrigin = 'https://cs2studio.haking.tr';
 const canonicalPath = getLocalizedPath(lang, pageKey, isPrefixed);
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const xDefaultUrl = `${siteOrigin}${getLocalizedPath('en', pageKey, false)}`;
+const homeUrl = `${siteOrigin}${getLocalizedPath(lang, 'home', isPrefixed)}`;
 
 const clientDict = {
   arena: {
@@ -61,18 +69,9 @@ const clientDict = {
     downloadSuccess: dict?.autoexec?.downloadSuccess || 'autoexec.cfg downloaded!',
     resetAll: dict?.autoexec?.resetAll || 'Reset Studio',
   },
+  commands: dict?.commands || {},
   singapore: {
-    stage1Title: dict?.singapore?.stage1Title,
-    stage2Title: dict?.singapore?.stage2Title,
-    stage3Title: dict?.singapore?.stage3Title,
-    playoffsTitle: dict?.singapore?.playoffsTitle,
-    playoffsDesc: dict?.singapore?.playoffsDesc,
-    stage3Desc: dict?.singapore?.stage3Desc,
-    completedStageHint: dict?.singapore?.completedStageHint,
-    pickemVsReality: dict?.singapore?.pickemVsReality,
-    yourChampPick: dict?.singapore?.yourChampPick,
-    simChampResult: dict?.singapore?.simChampResult,
-    playoffsPickHint: dict?.singapore?.playoffsPickHint,
+    ...(dict?.singapore || {}),
   },
   common: dict?.common || { yes: 'Yes', cancel: 'Cancel', reset: 'Reset', copy: 'Copy', savedLocal: 'Saved locally' },
 };
@@ -84,13 +83,15 @@ const navLinks = [
   { key: 'spray-arena' as const, label: t('nav.arena'), href: getLocalizedPath(lang, 'spray-arena', isPrefixed), isLive: false },
   { key: 'viewmodel' as const, label: t('nav.viewmodel'), href: getLocalizedPath(lang, 'viewmodel', isPrefixed), isLive: false },
   { key: 'buy-binds' as const, label: t('nav.buyBinds'), href: getLocalizedPath(lang, 'buy-binds', isPrefixed), isLive: false },
+  { key: 'commands' as const, label: t('nav.commands') || 'Commands', href: getLocalizedPath(lang, 'commands', isPrefixed), isLive: false },
   { key: 'autoexec' as const, label: t('nav.autoexec'), href: getLocalizedPath(lang, 'autoexec', isPrefixed), isLive: false },
 ];
 
-const jsonLd =
+const currentNavItem = navLinks.find((n) => n.key === pageKey);
+
+const primarySchema =
   pageKey === 'singapore-major'
     ? {
-        '@context': 'https://schema.org',
         '@type': 'SportsEvent',
         name: 'PGL Major Singapore 2026',
         startDate: '2026-11-24',
@@ -104,21 +105,73 @@ const jsonLd =
         url: canonicalUrl,
         description: pageDescription,
       }
-    : {
-        '@context': 'https://schema.org',
-        '@type': 'SoftwareApplication',
-        name: 'CS2 Studio',
-        applicationCategory: 'GameApplication',
-        operatingSystem: 'Web Browser',
-        softwareVersion: '0.3.0',
-        url: canonicalUrl,
-        inLanguage: lang,
-        description: pageDescription,
-        keywords:
-          'CS2 late-2026 crosshair generator, CS2 Singapore Major 2026 PickEm, CS2 spray test arena, CS2 buy binds, CS2 autoexec generator',
-        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        author: { '@type': 'Organization', name: 'CS2 Studio', email: 'cs2studio@haking.tr', url: siteOrigin },
-      };
+    : pageKey === 'commands'
+      ? {
+          '@type': 'TechArticle',
+          headline: pageTitle,
+          description: pageDescription,
+          keywords: pageKeywords,
+          inLanguage: lang,
+          url: canonicalUrl,
+          author: { '@type': 'Organization', name: 'CS2 Studio', url: siteOrigin },
+          publisher: {
+            '@type': 'Organization',
+            name: 'CS2 Studio',
+            logo: { '@type': 'ImageObject', url: `${siteOrigin}/assets/logo.png` },
+          },
+        }
+      : {
+          '@type': 'SoftwareApplication',
+          name: 'CS2 Studio',
+          applicationCategory: 'GameApplication',
+          operatingSystem: 'Web Browser',
+          softwareVersion: '0.4.0',
+          url: canonicalUrl,
+          inLanguage: lang,
+          description: pageDescription,
+          keywords: pageKeywords,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          author: { '@type': 'Organization', name: 'CS2 Studio', email: 'cs2studio@haking.tr', url: siteOrigin },
+        };
+
+const breadcrumbSchema = {
+  '@type': 'BreadcrumbList',
+  itemListElement:
+    pageKey === 'home'
+      ? [{ '@type': 'ListItem', position: 1, name: t('nav.home'), item: homeUrl }]
+      : [
+          { '@type': 'ListItem', position: 1, name: t('nav.home'), item: homeUrl },
+          { '@type': 'ListItem', position: 2, name: currentNavItem?.label || pageTitle, item: canonicalUrl },
+        ],
+};
+
+const graphNodes: any[] = [
+  {
+    '@type': 'WebSite',
+    name: 'CS2 Studio',
+    url: siteOrigin,
+  },
+  primarySchema,
+  breadcrumbSchema,
+];
+
+if (Array.isArray(faqs) && faqs.length > 0) {
+  graphNodes.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs
+      .filter((f) => f && f.q && f.a)
+      .map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+  });
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': graphNodes,
+};
 ---
 
 <!doctype html>
@@ -128,11 +181,9 @@ const jsonLd =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <meta name="app-version" content="0.3.0" />
-    <meta
-      name="keywords"
-      content="CS2 3D crosshair generator, PGL Major Singapore 2026 PickEm, CS2 Buchholz simulator, CS2 spray test online, CS2 visual autoexec maker, pro CS2 crosshairs, CS2 viewmodel FOV, CS2 buy binds generator"
-    />
+    <meta name="keywords" content={pageKeywords} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="app-version" content="0.4.0" />
     <meta name="theme-color" content="#09090b" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -204,49 +255,49 @@ const jsonLd =
   </head>
 
   <body class="min-h-screen flex flex-col selection:bg-amber-400/20 selection:text-zinc-50">
-    <!-- Clean Minimalist Mainline Navigation Shell -->
+    <!-- Clean Single-Line Mainline Navigation Shell -->
     <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-xl">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
-        <a href={getLocalizedPath(lang, 'home', isPrefixed)} class="flex items-center gap-2.5 shrink-0 group">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <a href={getLocalizedPath(lang, 'home', isPrefixed)} class="flex items-center gap-2 shrink-0 whitespace-nowrap group">
           <img
             src="/assets/logo.png"
             alt="CS2 Studio Logo"
             width="24"
             height="24"
-            class="w-6 h-6 object-contain transition-transform duration-200 group-hover:scale-105"
+            class="w-6 h-6 object-contain transition-transform duration-200 group-hover:scale-105 shrink-0"
           />
-          <span class="font-semibold tracking-tight text-zinc-100 text-[15px]">{t('nav.brand')}</span>
+          <span class="font-semibold tracking-tight text-zinc-100 text-[15px] whitespace-nowrap">{t('nav.brand')}</span>
         </a>
 
-        <!-- Quiet Text Links Navigation -->
-        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-1 text-[13px] font-medium">
+        <!-- Desktop Single-Row Links Navigation -->
+        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0.5 text-[12.5px] font-medium min-w-0">
           {navLinks.map((item) => {
             const active = item.key === pageKey;
             return (
               <a
                 href={item.href}
-                class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${
+                class={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                   active
                     ? 'bg-zinc-800 text-zinc-50'
                     : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
                 }`}
               >
-                {item.isLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
+                {item.isLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>}
                 <span>{item.label}</span>
               </a>
             );
           })}
         </nav>
 
-        <!-- Language + Subtle Support Link -->
-        <div class="flex items-center gap-2">
+        <!-- Language + Compact Support Button -->
+        <div class="flex items-center gap-2 shrink-0">
           <LanguageSwitcher lang={lang} pageKey={pageKey} />
 
           <a
             href="https://www.buymeacoffee.com/haking"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors whitespace-nowrap shrink-0"
           >
             <span aria-hidden="true">☕</span>
             <span class="hidden sm:inline">{t('nav.supportBmc')}</span>
@@ -254,20 +305,20 @@ const jsonLd =
         </div>
       </div>
 
-      <!-- Compact Mobile Horizontal Navigation -->
+      <!-- Compact Mobile / Tablet Horizontal Scroll Navigation -->
       <nav aria-label="Mobile Navigation" class="xl:hidden border-t border-white/[0.06] px-4 py-2 flex items-center gap-1 overflow-x-auto text-xs font-medium">
         {navLinks.map((item) => {
           const active = item.key === pageKey;
           return (
             <a
               href={item.href}
-              class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg shrink-0 transition-colors ${
+              class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                 active
                   ? 'bg-zinc-800 text-zinc-50'
                   : 'text-zinc-400 hover:text-zinc-100'
               }`}
             >
-              {item.isLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
+              {item.isLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>}
               <span>{item.label}</span>
             </a>
           );
@@ -276,25 +327,29 @@ const jsonLd =
     </header>
 
     <!-- Spacious Page Canvas -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <main class="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
       <slot />
     </main>
 
     <!-- Quiet Clean Mainline Footer -->
     <footer class="border-t border-white/[0.08] mt-16">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <img src="/assets/logo.png" alt="CS2 Studio" width="22" height="22" class="w-5.5 h-5.5 object-contain" />
           <div class="text-xs text-zinc-400">
             <span class="font-medium text-zinc-200">CS2 Studio</span>
             <span class="text-zinc-600 mx-1.5">·</span>
-            <span>v0.3.0</span>
+            <span>v0.4.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>{t('footer.madeFor')}</span>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
+          <a href={getLocalizedPath(lang, 'commands', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {t('nav.commands')}
+          </a>
+          <span class="text-zinc-700">|</span>
           <a href="mailto:cs2studio@haking.tr" class="hover:text-zinc-100 transition-colors">
             cs2studio@haking.tr
           </a>
@@ -311,7 +366,7 @@ const jsonLd =
       </div>
 
       <!-- Localized SEO Discovery Row -->
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-6 border-t border-white/[0.05] pt-4">
+      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 pb-6 border-t border-white/[0.05] pt-4">
         <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-zinc-500">
           {SUPPORTED_LANGUAGES.map((l) => (
             <a

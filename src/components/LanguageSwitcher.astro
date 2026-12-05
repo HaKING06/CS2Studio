@@ -3,24 +3,24 @@ import { SUPPORTED_LANGUAGES, LANG_STORAGE_KEY, getLocalizedPath } from '../util
 
 interface Props {
   lang: string;
-  pageKey: 'home' | 'singapore-major' | 'spray-arena' | 'crosshair' | 'viewmodel' | 'buy-binds' | 'autoexec';
+  pageKey: 'home' | 'singapore-major' | 'spray-arena' | 'crosshair' | 'viewmodel' | 'buy-binds' | 'commands' | 'autoexec';
 }
 
 const { lang, pageKey } = Astro.props;
 ---
 
-<div class="relative flex items-center">
+<div class="relative flex items-center shrink-0">
   <label for="lang-switcher" class="sr-only">Language</label>
   <select
     id="lang-switcher"
     aria-label="Language Selector"
     data-current-lang={lang}
     data-storage-key={LANG_STORAGE_KEY}
-    class="bg-zinc-900 hover:bg-zinc-800/80 border border-white/10 hover:border-white/20 text-zinc-200 text-xs font-medium rounded-lg px-2.5 py-1.5 pr-6 focus:outline-none focus:ring-1 focus:ring-white/30 cursor-pointer transition-colors"
+    class="bg-zinc-900 hover:bg-zinc-800/80 border border-white/10 hover:border-white/20 text-zinc-200 text-xs font-medium rounded-lg px-2 py-1.5 max-w-[132px] truncate focus:outline-none focus:ring-1 focus:ring-white/30 cursor-pointer transition-colors whitespace-nowrap"
   >
     {SUPPORTED_LANGUAGES.map((l) => (
       <option value={getLocalizedPath(l.code, pageKey, true)} data-lang={l.code} selected={l.code === lang}>
-        {l.flag} {l.nativeName} ({l.code.toUpperCase()})
+        {l.flag} {l.nativeName}
       </option>
     ))}
   </select>

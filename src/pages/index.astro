@@ -5,8 +5,19 @@ import { getDictionary, translateKey } from '../utils/i18n.js';
 
 const dict = getDictionary('en');
 const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('faq.homeQ1'), a: t('faq.homeA1') },
+  { q: t('faq.homeQ2'), a: t('faq.homeA2') },
+];
 ---
 
-<BaseLayout lang="en" pageKey="home" isPrefixed={false} title={t('meta.title')} description={t('meta.description')}>
+<BaseLayout
+  lang="en"
+  pageKey="home"
+  isPrefixed={false}
+  title={t('meta.title')}
+  description={t('meta.description')}
+  faqs={faqs}
+>
   <HomeDashboardWidget lang="en" isPrefixed={false} />
 </BaseLayout>

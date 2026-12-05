@@ -8,8 +8,19 @@ export const getStaticPaths = getStaticLangPaths;
 const { lang } = Astro.params;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('faq.homeQ1'), a: t('faq.homeA1') },
+  { q: t('faq.homeQ2'), a: t('faq.homeA2') },
+];
 ---
 
-<BaseLayout lang={lang} pageKey="home" isPrefixed={true} title={t('meta.title')} description={t('meta.description')}>
+<BaseLayout
+  lang={lang}
+  pageKey="home"
+  isPrefixed={true}
+  title={t('meta.title')}
+  description={t('meta.description')}
+  faqs={faqs}
+>
   <HomeDashboardWidget lang={lang} isPrefixed={true} />
 </BaseLayout>
