@@ -35,6 +35,8 @@ export const DEFAULT_VIEWMODEL = {
   offsetY: 0,
   offsetZ: -1.5,
   presetpos: 2, // 1=Desktop, 2=Couch, 3=Classic, 0=Custom
+  leftHanded: false,
+  classicBob: true,
 };
 
 export const DEFAULT_BUY_BINDS = {
@@ -65,6 +67,9 @@ export const DEFAULT_AUTOEXEC_OPTS = {
   compAudio: true,
   tacticalRadar: true,
   cleanMouse: true,
+  instantUnscope: true,
+  classicBob: true,
+  hideFriendlyWarning: false,
 };
 
 export const DEFAULT_ARENA_SETTINGS = {
@@ -72,11 +77,13 @@ export const DEFAULT_ARENA_SETTINGS = {
   distanceMeters: 20,
   mode: 'control', // 'control' | 'wall'
   showGhostGuide: true,
+  targetType: 'silhouette', // 'silhouette' | 'rings'
+  backdropId: '3d-dust2', // '3d-dust2' | 'img-*'
 };
 
 export function getDefaultState() {
   return {
-    version: '0.2.0',
+    version: '0.4.2',
     crosshair: { ...DEFAULT_CROSSHAIR },
     viewmodel: { ...DEFAULT_VIEWMODEL },
     buyBinds: structuredClone(DEFAULT_BUY_BINDS),
@@ -93,7 +100,7 @@ export function loadState() {
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
     return {
-      version: '0.2.0',
+      version: '0.4.2',
       crosshair: { ...defaults.crosshair, ...(parsed.crosshair || {}) },
       viewmodel: { ...defaults.viewmodel, ...(parsed.viewmodel || {}) },
       buyBinds: parsed.buyBinds && typeof parsed.buyBinds === 'object' ? parsed.buyBinds : defaults.buyBinds,
@@ -108,7 +115,7 @@ export function loadState() {
 export function saveState(state) {
   if (typeof localStorage === 'undefined') return;
   try {
-    state.version = '0.2.0';
+    state.version = '0.4.2';
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     window.dispatchEvent(new CustomEvent('cs2studio:state-updated', { detail: state }));
   } catch {

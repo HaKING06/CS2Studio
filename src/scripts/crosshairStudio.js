@@ -150,31 +150,43 @@ export function mountCrosshairPage() {
           renderer.shadowMap.enabled = true;
           renderer.shadowMap.type = THREE.PCFSoftShadowMap;
           renderer.toneMapping = THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.05;
+          renderer.toneMappingExposure = 1.12;
+          renderer.outputColorSpace = THREE.SRGBColorSpace;
 
           scene = new THREE.Scene();
           const { maxAniso } = setupDust2Lighting(scene, renderer);
 
-          camera = new THREE.PerspectiveCamera(Number(state.viewmodel?.fov || 68), 16 / 9, 0.04, 180);
+          camera = new THREE.PerspectiveCamera(74, 16 / 9, 0.04, 180);
           camera.rotation.order = 'YXZ';
           scene.add(camera);
 
           weaponRig = new THREE.Group();
-          scene.add(weaponRig);
           camera.add(weaponRig);
-          const vm = state.viewmodel || { offsetX: 2.5, offsetY: 0, offsetZ: -1.5 };
+          const vm = state.viewmodel || { offsetX: 2.5, offsetY: 0, offsetZ: -1.5, leftHanded: false };
+          const handSign = vm.leftHanded ? -1 : 1;
           const pose = FPS_POSES.ak47;
           weaponRig.position.set(
-            pose.pos[0] + (vm.offsetX - 2.5) * 0.025,
-            pose.pos[1] + vm.offsetZ * 0.02,
+            (pose.pos[0] + (vm.offsetX - 2.5) * 0.025) * handSign,
+            pose.pos[1] + (vm.offsetZ + 1.5) * 0.025,
             pose.pos[2] - vm.offsetY * 0.03,
           );
-          weaponRig.rotation.set(...pose.rot);
+          weaponRig.rotation.set(pose.rot[0], pose.rot[1] * handSign, pose.rot[2] * handSign);
+          weaponRig.scale.set(handSign, 1, 1);
           weaponRig.visible = showWeapon;
 
           loadNormalizedWeapon('/models/ak47.glb')
             .then((root) => {
-              if (weaponRig && root) weaponRig.add(root);
+              if (weaponRig && root) {
+                if (vm.leftHanded) {
+                  root.traverse((obj) => {
+                    if (obj.isMesh && obj.material) {
+                      const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+                      mats.forEach((m) => { m.side = THREE.DoubleSide; });
+                    }
+                  });
+                }
+                weaponRig.add(root);
+              }
             })
             .catch(() => {
               // Ignore optional GLB load fallback cleanly

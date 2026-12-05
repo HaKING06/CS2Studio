@@ -7,12 +7,17 @@ export const VIEWMODEL_PRESETS = {
 };
 
 export function generateViewmodelConVars(vm) {
+  const leftHanded = vm.leftHanded ? 1 : 0;
+  const newBob = vm.classicBob === false ? 1 : 0;
   return [
     `viewmodel_fov "${Number(vm.fov ?? 68).toFixed(0)}"`,
     `viewmodel_offset_x "${Number(vm.offsetX ?? 2.5).toFixed(2)}"`,
     `viewmodel_offset_y "${Number(vm.offsetY ?? 0).toFixed(2)}"`,
     `viewmodel_offset_z "${Number(vm.offsetZ ?? -1.5).toFixed(2)}"`,
     `viewmodel_presetpos "${Number(vm.presetpos ?? 0)}"`,
+    `cl_prefer_lefthanded "${leftHanded}"`,
+    `cl_usenewbob "${newBob}"`,
+    `bind "v" "switchhands"`,
   ].join('\n');
 }
 
@@ -35,13 +40,13 @@ export function buildAutoexecText(state) {
 
   const sections = [
     `// ============================================================================`,
-    `// CS2 STUDIO v${state.version || '0.2.0'} — Competitive Counter-Strike 2 Config`,
+    `// CS2 STUDIO (CS2 Stüdyo) v0.4.2 — Competitive Counter-Strike 2 Config`,
     `// Generated at https://cs2studio.haking.tr | Support: cs2studio@haking.tr`,
     `// Place in: Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg`,
     `// Launch Option: +exec autoexec.cfg`,
     `// ============================================================================`,
     ``,
-    `// --- 1. ENGINE & PERFORMANCE ---`,
+    `// --- 1. ENGINE & 2026 PERFORMANCE ---`,
     `fps_max "${Math.max(0, Math.round(Number(opts.fpsMax ?? 400)))}"`,
     `fps_max_ui "120"`,
   ];
@@ -49,6 +54,7 @@ export function buildAutoexecText(state) {
   if (opts.lowLatency) {
     sections.push(
       `engine_low_latency_sleep_after_client_tick "1"`,
+      `engine_low_latency "1"`,
       `r_drawtracers_firstperson "1"`,
       `cl_predict_body_shot_fx "0"`,
       `cl_predict_head_shot_fx "0"`,
@@ -61,13 +67,14 @@ export function buildAutoexecText(state) {
       `cl_hud_telemetry_frametime_show "2"`,
       `cl_hud_telemetry_ping_show "2"`,
       `cl_hud_telemetry_net_misdelivery_show "1"`,
+      `cl_hud_telemetry_serverrecvmargin_graph_show "1"`,
       `cl_showfps "0"`,
     );
   }
 
   sections.push(
     ``,
-    `// --- 2. MOUSE & SENSITIVITY ---`,
+    `// --- 2. MOUSE, SNIPER & SENSITIVITY ---`,
     `sensitivity "${Number(opts.sensitivity ?? 1.85).toFixed(3)}"`,
     `zoom_sensitivity_ratio "${Number(opts.zoomSensitivity ?? 1.0).toFixed(2)}"`,
   );
@@ -80,6 +87,14 @@ export function buildAutoexecText(state) {
     );
   }
 
+  if (opts.instantUnscope !== false) {
+    sections.push(`cl_sniper_delay_unscope "0"`);
+  }
+
+  if (opts.hideFriendlyWarning) {
+    sections.push(`cl_crosshair_friendly_warning "0"`);
+  }
+
   if (opts.tacticalRadar) {
     sections.push(
       ``,
@@ -89,6 +104,7 @@ export function buildAutoexecText(state) {
       `cl_radar_icon_scale_min "0.7"`,
       `cl_hud_radar_scale "1.15"`,
       `cl_radar_rotate "1"`,
+      `cl_teamid_overhead_mode "2"`,
     );
   }
 
@@ -112,7 +128,7 @@ export function buildAutoexecText(state) {
     `// --- 5. CROSSHAIR (Share Code: ${shareCode || 'custom'}) ---`,
     crosshairLines,
     ``,
-    `// --- 6. VIEWMODEL ---`,
+    `// --- 6. VIEWMODEL & HANDEDNESS ---`,
     viewmodelLines,
   );
 

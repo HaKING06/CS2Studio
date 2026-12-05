@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.4.0",
+    "version": "v0.4.2",
     "arena": "3D 压枪",
     "buyBinds": "买枪绑定",
     "viewmodel": "视角模型",
@@ -84,7 +84,13 @@
     "copyCmds": "ConVars",
     "cmdsCopied": "Player console commands copied!",
     "noResults": "No matching pros found.",
-    "dragToLook": "Drag 3D scene to look around"
+    "dragToLook": "Drag 3D scene to look around",
+    "targetAgent": "Agent Target",
+    "targetRings": "Rings",
+    "switchHandsBtn": "Left / Right",
+    "recenterBtn": "Recenter",
+    "fpsLockTooltip": "Enables 1:1 FPS mouse look & WASD movement (with auto Virtual FPS fallback if browser blocks lock)",
+    "fireHintExtended": "Left Click: Spray • Right Drag: Look • WASD: Move • R: Reload & Center • V: Hands"
   },
   "buyBinds": {
     "title": "可视化买枪绑定工作室",
@@ -117,7 +123,9 @@
     "presetCouch": "沙发模式 (2)",
     "presetClassic": "经典模式 (3)",
     "resetDefault": "恢复默认设置",
-    "bobHint": "实时 3D 预览已与 autoexec.cfg 同步"
+    "bobHint": "实时 3D 预览已与 autoexec.cfg 同步",
+    "leftHandToggle": "Left-Handed",
+    "classicBobToggle": "Classic Minimal Bob"
   },
   "autoexec": {
     "title": "Autoexec 生成与导出器",
@@ -139,7 +147,10 @@
     "downloadSuccess": "autoexec.cfg 已下载！请放入 csgo/cfg/ 文件夹并在启动项中添加 +exec autoexec.cfg。",
     "installPathTitle": "autoexec.cfg 存放路径",
     "installPath": "Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg",
-    "launchOption": "+exec autoexec.cfg"
+    "launchOption": "+exec autoexec.cfg",
+    "optInstantUnscope": "Instant Sniper Unscope (cl_sniper_delay_unscope 0)",
+    "optClassicBob": "Classic Minimal Weapon Bob (cl_usenewbob 0)",
+    "optHideFriendlyWarn": "Hide Teammate Crosshair Warning (friendly_warning 0)"
   },
   "footer": {
     "madeFor": "专为 Counter-Strike 2 竞技社区打造 • 100% 纯静态与 LocalStorage 本地存储驱动",

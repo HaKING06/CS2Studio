@@ -1,20 +1,37 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
 export const DUST2_MAP_PATH = '/models/de_dust2_slice.glb';
 
 /**
- * Configure authentic Dust2 A-site/Long daylight sky, fog, and directional sun lighting.
+ * Configure authentic Dust2 A-site/Long daylight sky, fog, directional sun,
+ * and PMREM studio environment map so CS2 PBR weapon metals shine realistically.
  */
 export function setupDust2Lighting(scene, renderer) {
-  scene.background = new THREE.Color('#b9cde2');
-  scene.fog = new THREE.FogExp2('#d7cdb8', 0.0085);
+  scene.background = new THREE.Color('#c2d6ea');
+  scene.fog = new THREE.FogExp2('#d8cdb8', 0.0075);
 
-  const hemiLight = new THREE.HemisphereLight(0x8aa6cf, 0x807868, 0.82);
+  let envTexture = null;
+  if (renderer) {
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const roomEnv = new RoomEnvironment();
+      envTexture = pmrem.fromScene(roomEnv, 0.04).texture;
+      scene.environment = envTexture;
+      roomEnv.dispose();
+      pmrem.dispose();
+    } catch {
+      // Safe fallback in minimal WebGL environments
+    }
+  }
+
+  const hemiLight = new THREE.HemisphereLight(0xa3c0e8, 0x8c7b65, 1.05);
   scene.add(hemiLight);
 
-  const sunDir = new THREE.Vector3(0.78, 0.80, 0.62).normalize().multiplyScalar(42);
-  const sunLight = new THREE.DirectionalLight(0xffe6c8, 3.85);
+  const sunDir = new THREE.Vector3(0.75, 0.85, 0.58).normalize().multiplyScalar(42);
+  const sunLight = new THREE.DirectionalLight(0xfff0d6, 3.4);
   sunLight.position.copy(sunDir);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.set(2048, 2048);
@@ -24,14 +41,18 @@ export function setupDust2Lighting(scene, renderer) {
   sunLight.shadow.camera.right = 35;
   sunLight.shadow.camera.top = 35;
   sunLight.shadow.camera.bottom = -35;
-  sunLight.shadow.bias = -0.0005;
+  sunLight.shadow.bias = -0.0004;
   scene.add(sunLight);
 
-  const rimFill = new THREE.AmbientLight(0xdbe6f2, 0.35);
+  const fillLight = new THREE.DirectionalLight(0xc7dbf4, 0.95);
+  fillLight.position.set(-18, 12, -16);
+  scene.add(fillLight);
+
+  const rimFill = new THREE.AmbientLight(0xe5edf7, 0.42);
   scene.add(rimFill);
 
   const maxAniso = renderer?.capabilities?.getMaxAnisotropy?.() || 4;
-  return { maxAniso: Math.min(8, maxAniso) };
+  return { maxAniso: Math.min(8, maxAniso), envTexture };
 }
 
 function tuneMapMaterials(root, maxAniso) {

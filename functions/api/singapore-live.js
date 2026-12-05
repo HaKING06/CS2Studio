@@ -4,13 +4,16 @@ import {
 } from '../../src/utils/liquipediaParser.js';
 
 const HEADERS = {
-  'User-Agent': 'CS2Studio-Edge/0.3.0 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
+  'User-Agent': 'CS2Studio-Edge/0.4.2 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
   Accept: 'application/json',
 };
 
 async function fetchLiquipediaPage(pageTitle) {
   const url = `https://liquipedia.net/counterstrike/api.php?action=parse&page=${encodeURIComponent(pageTitle)}&prop=wikitext|revid&format=json`;
-  const res = await fetch(url, { headers: HEADERS });
+  const res = await fetch(url, {
+    headers: HEADERS,
+    signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(7000) : undefined,
+  });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   return {

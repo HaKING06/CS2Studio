@@ -22,6 +22,9 @@ export function mountAutoexecPage() {
   const toggleRadar = document.getElementById('opt-tactical-radar');
   const toggleAudio = document.getElementById('opt-comp-audio');
   const toggleMouse = document.getElementById('opt-clean-mouse');
+  const toggleUnscope = document.getElementById('opt-instant-unscope');
+  const toggleClassicBob = document.getElementById('opt-classic-bob');
+  const toggleHideWarn = document.getElementById('opt-hide-friendly-warn');
   const toggleJump = document.getElementById('opt-jump-helpers');
 
   const summaryChEl = document.getElementById('summary-crosshair-code');
@@ -49,6 +52,9 @@ export function mountAutoexecPage() {
     if (toggleRadar) toggleRadar.checked = Boolean(o.tacticalRadar);
     if (toggleAudio) toggleAudio.checked = Boolean(o.compAudio);
     if (toggleMouse) toggleMouse.checked = Boolean(o.cleanMouse);
+    if (toggleUnscope) toggleUnscope.checked = o.instantUnscope !== false;
+    if (toggleClassicBob) toggleClassicBob.checked = state.viewmodel.classicBob !== false;
+    if (toggleHideWarn) toggleHideWarn.checked = Boolean(o.hideFriendlyWarning);
     if (toggleJump) toggleJump.checked = Boolean(o.jumpThrowHelpers);
     refreshOutput();
   }
@@ -68,6 +74,13 @@ export function mountAutoexecPage() {
   toggleRadar?.addEventListener('change', () => updateOpt({ tacticalRadar: toggleRadar.checked }));
   toggleAudio?.addEventListener('change', () => updateOpt({ compAudio: toggleAudio.checked }));
   toggleMouse?.addEventListener('change', () => updateOpt({ cleanMouse: toggleMouse.checked }));
+  toggleUnscope?.addEventListener('change', () => updateOpt({ instantUnscope: toggleUnscope.checked }));
+  toggleClassicBob?.addEventListener('change', () => {
+    state.viewmodel.classicBob = toggleClassicBob.checked;
+    refreshOutput();
+    persist();
+  });
+  toggleHideWarn?.addEventListener('change', () => updateOpt({ hideFriendlyWarning: toggleHideWarn.checked }));
   toggleJump?.addEventListener('change', () => updateOpt({ jumpThrowHelpers: toggleJump.checked }));
 
   copyBtn?.addEventListener('click', async () => {
@@ -76,7 +89,13 @@ export function mountAutoexecPage() {
       await navigator.clipboard.writeText(cfg);
       notify('success', t('autoexec.copiedSuccess'));
     } catch {
-      notify('error', 'Clipboard blocked');
+      const ta = document.createElement('textarea');
+      ta.value = cfg;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      notify('success', t('autoexec.copiedSuccess'));
     }
   });
 

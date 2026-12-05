@@ -73,9 +73,11 @@ export function normalizeWeaponScene(rawScene, modelKey = 'ak47') {
       if (obj.material) {
         const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
         mats.forEach((mat) => {
-          mat.metalness = Math.min(0.88, (mat.metalness ?? 0.35) + 0.15);
-          mat.roughness = Math.max(0.24, Math.min(0.68, mat.roughness ?? 0.45));
-          mat.envMapIntensity = 1.25;
+          mat.metalness = Math.min(0.82, Math.max(0.18, mat.metalness ?? 0.42));
+          mat.roughness = Math.max(0.22, Math.min(0.65, mat.roughness ?? 0.42));
+          mat.envMapIntensity = 1.45;
+          if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
+          mat.needsUpdate = true;
         });
       }
     }

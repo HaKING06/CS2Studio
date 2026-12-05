@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.4.0",
+    "version": "v0.4.2",
     "arena": "Spray 3D",
     "buyBinds": "Tasti",
     "viewmodel": "Viewmodel",
@@ -84,7 +84,13 @@
     "copyCmds": "ConVars",
     "cmdsCopied": "Player console commands copied!",
     "noResults": "No matching pros found.",
-    "dragToLook": "Drag 3D scene to look around"
+    "dragToLook": "Drag 3D scene to look around",
+    "targetAgent": "Agent Target",
+    "targetRings": "Rings",
+    "switchHandsBtn": "Left / Right",
+    "recenterBtn": "Recenter",
+    "fpsLockTooltip": "Enables 1:1 FPS mouse look & WASD movement (with auto Virtual FPS fallback if browser blocks lock)",
+    "fireHintExtended": "Left Click: Spray • Right Drag: Look • WASD: Move • R: Reload & Center • V: Hands"
   },
   "buyBinds": {
     "title": "Studio Visivo dei Bind d'Acquisto",
@@ -117,7 +123,9 @@
     "presetCouch": "Divano (2)",
     "presetClassic": "Classico (3)",
     "resetDefault": "Ripristina Predefiniti",
-    "bobHint": "Anteprima 3D dal vivo sincronizzata con autoexec.cfg"
+    "bobHint": "Anteprima 3D dal vivo sincronizzata con autoexec.cfg",
+    "leftHandToggle": "Left-Handed",
+    "classicBobToggle": "Classic Minimal Bob"
   },
   "autoexec": {
     "title": "Generatore ed Esportatore Autoexec",
@@ -139,7 +147,10 @@
     "downloadSuccess": "autoexec.cfg scaricato! Posizionalo in csgo/cfg/ e aggiungi +exec autoexec.cfg alle opzioni di avvio.",
     "installPathTitle": "Dove posizionare autoexec.cfg",
     "installPath": "Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg",
-    "launchOption": "+exec autoexec.cfg"
+    "launchOption": "+exec autoexec.cfg",
+    "optInstantUnscope": "Instant Sniper Unscope (cl_sniper_delay_unscope 0)",
+    "optClassicBob": "Classic Minimal Weapon Bob (cl_usenewbob 0)",
+    "optHideFriendlyWarn": "Hide Teammate Crosshair Warning (friendly_warning 0)"
   },
   "footer": {
     "madeFor": "Creato per la community competitiva di Counter-Strike 2 • 100% Statico e LocalStorage",

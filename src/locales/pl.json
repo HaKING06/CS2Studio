@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.4.0",
+    "version": "v0.4.2",
     "arena": "Spray 3D",
     "buyBinds": "Bindy",
     "viewmodel": "Viewmodel",
@@ -84,7 +84,13 @@
     "copyCmds": "ConVars",
     "cmdsCopied": "Skopiowano komendy konsoli!",
     "noResults": "Nie znaleziono pasujących graczy.",
-    "dragToLook": "Przeciągnij scenę 3D, aby się rozejrzeć"
+    "dragToLook": "Przeciągnij scenę 3D, aby się rozejrzeć",
+    "targetAgent": "Agent Target",
+    "targetRings": "Rings",
+    "switchHandsBtn": "Left / Right",
+    "recenterBtn": "Recenter",
+    "fpsLockTooltip": "Enables 1:1 FPS mouse look & WASD movement (with auto Virtual FPS fallback if browser blocks lock)",
+    "fireHintExtended": "Left Click: Spray • Right Drag: Look • WASD: Move • R: Reload & Center • V: Hands"
   },
   "buyBinds": {
     "title": "Wizualne Studio Bindów Zakupowych",
@@ -117,7 +123,9 @@
     "presetCouch": "Kanapowa (2)",
     "presetClassic": "Klasyczna (3)",
     "resetDefault": "Przywróć Domyślne",
-    "bobHint": "Podgląd 3D na żywo zsynchronizowany z autoexec.cfg"
+    "bobHint": "Podgląd 3D na żywo zsynchronizowany z autoexec.cfg",
+    "leftHandToggle": "Left-Handed",
+    "classicBobToggle": "Classic Minimal Bob"
   },
   "autoexec": {
     "title": "Generator i Eksporter Autoexec",
@@ -139,7 +147,10 @@
     "downloadSuccess": "autoexec.cfg pobrany! Umieść go w csgo/cfg/ i dodaj +exec autoexec.cfg do opcji uruchamiania.",
     "installPathTitle": "Gdzie umieścić autoexec.cfg",
     "installPath": "Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg",
-    "launchOption": "+exec autoexec.cfg"
+    "launchOption": "+exec autoexec.cfg",
+    "optInstantUnscope": "Instant Sniper Unscope (cl_sniper_delay_unscope 0)",
+    "optClassicBob": "Classic Minimal Weapon Bob (cl_usenewbob 0)",
+    "optHideFriendlyWarn": "Hide Teammate Crosshair Warning (friendly_warning 0)"
   },
   "footer": {
     "madeFor": "Stworzone dla społeczności turniejowej Counter-Strike 2 • 100% Statyczne i Zasilane przez LocalStorage",

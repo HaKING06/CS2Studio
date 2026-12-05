@@ -72,13 +72,14 @@ export function drawCrosshairOnCanvas(
 
   const styleNum = Number(ch.style ?? 4);
   const isDynamicStyle = [0, 1, 2, 3, 5, 7].includes(styleNum);
+  const spreadGap = isDynamicStyle ? dynamicSpreadPx : 0;
 
-  // Use exact Oct-2026 CS2 shader geometry when static or for styles 1, 3, 7, 8, 9
-  if (dynamicSpreadPx <= 0.1 || [1, 3, 7, 8, 9].includes(styleNum)) {
+  // Use exact Oct-2026 CS2 shader geometry cleanly (and expand gap accurately only for dynamic styles)
+  if (spreadGap <= 0.1 || [1, 3, 4, 6, 7, 8, 9].includes(styleNum)) {
     try {
       const struct = toCs2PixelStruct(ch);
-      if (dynamicSpreadPx > 0.1) {
-        struct.gap = Math.round(struct.gap + dynamicSpreadPx * 0.45);
+      if (isDynamicStyle && spreadGap > 0.1) {
+        struct.gap = Math.round(struct.gap + spreadGap * 0.45);
       }
       const frameH = Math.max(240, Math.round(height));
       const drawing = crosshairDrawing(

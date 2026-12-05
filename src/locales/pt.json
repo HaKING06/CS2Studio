@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.4.0",
+    "version": "v0.4.2",
     "arena": "Spray 3D",
     "buyBinds": "Binds",
     "viewmodel": "Viewmodel",
@@ -84,7 +84,13 @@
     "copyCmds": "ConVars",
     "cmdsCopied": "Comandos copiados!",
     "noResults": "Nenhum jogador encontrado.",
-    "dragToLook": "Arraste a cena 3D para olhar ao redor"
+    "dragToLook": "Arraste a cena 3D para olhar ao redor",
+    "targetAgent": "Agent Target",
+    "targetRings": "Rings",
+    "switchHandsBtn": "Left / Right",
+    "recenterBtn": "Recenter",
+    "fpsLockTooltip": "Enables 1:1 FPS mouse look & WASD movement (with auto Virtual FPS fallback if browser blocks lock)",
+    "fireHintExtended": "Left Click: Spray • Right Drag: Look • WASD: Move • R: Reload & Center • V: Hands"
   },
   "buyBinds": {
     "title": "Estúdio Visual de Binds de Compra",
@@ -117,7 +123,9 @@
     "presetCouch": "Sofá (2)",
     "presetClassic": "Clássico (3)",
     "resetDefault": "Restaurar Padrões",
-    "bobHint": "Prévia 3D ao vivo sincronizada com autoexec.cfg"
+    "bobHint": "Prévia 3D ao vivo sincronizada com autoexec.cfg",
+    "leftHandToggle": "Left-Handed",
+    "classicBobToggle": "Classic Minimal Bob"
   },
   "autoexec": {
     "title": "Gerador e Exportador de Autoexec",
@@ -139,7 +147,10 @@
     "downloadSuccess": "autoexec.cfg baixado! Coloque em csgo/cfg/ e adicione +exec autoexec.cfg nas opções de inicialização.",
     "installPathTitle": "Onde colocar o autoexec.cfg",
     "installPath": "Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg",
-    "launchOption": "+exec autoexec.cfg"
+    "launchOption": "+exec autoexec.cfg",
+    "optInstantUnscope": "Instant Sniper Unscope (cl_sniper_delay_unscope 0)",
+    "optClassicBob": "Classic Minimal Weapon Bob (cl_usenewbob 0)",
+    "optHideFriendlyWarn": "Hide Teammate Crosshair Warning (friendly_warning 0)"
   },
   "footer": {
     "madeFor": "Criado para a comunidade competitiva de Counter-Strike 2 • 100% Estático e LocalStorage",

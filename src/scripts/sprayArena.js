@@ -21,69 +21,183 @@ import {
   rgbToHex,
   hexToRgb,
 } from '../utils/crosshairCanvas.js';
-import { DEFAULT_FALLBACK_BACKDROP } from '../utils/mapBackdrops.js';
+import { CS2_MAP_BACKDROPS, DEFAULT_FALLBACK_BACKDROP } from '../utils/mapBackdrops.js';
 import { loadState, saveState } from '../utils/storage.js';
-import { attachGlbDropHandler } from './clientBridge.js';
+import { attachGlbDropHandler, notify } from './clientBridge.js';
 import { mountProDatabase } from './proDatabaseWidget.js';
 
 const RECOIL_RAD_SCALE = 0.00055;
-const MAX_DECALS = 90;
+const MAX_DECALS = 120;
 
-function createTargetTexture() {
+function createTargetTexture(type = 'silhouette') {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 512;
+  canvas.width = 1024;
+  canvas.height = 1024;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 1024, 1024);
+
+  if (type === 'silhouette') {
+    // Crisp high-res CS2 bot/agent silhouette board
+    ctx.fillStyle = 'rgba(9, 9, 11, 0.72)';
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(140, 64, 744, 896, 36);
+    ctx.fill();
+    ctx.stroke();
+
+    // Faint tactical grid
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    ctx.lineWidth = 2;
+    for (let g = 200; g <= 840; g += 80) {
+      ctx.beginPath();
+      ctx.moveTo(g, 80);
+      ctx.lineTo(g, 944);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(156, g);
+      ctx.lineTo(868, g);
+      ctx.stroke();
+    }
+
+    // Torso / Chest armor silhouette
+    ctx.fillStyle = 'rgba(39, 39, 46, 0.92)';
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.moveTo(310, 920);
+    ctx.lineTo(328, 520);
+    ctx.quadraticCurveTo(335, 360, 415, 345);
+    ctx.lineTo(609, 345);
+    ctx.quadraticCurveTo(689, 360, 696, 520);
+    ctx.lineTo(714, 920);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Inner chest lethal zone
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.ellipse(512, 540, 110, 145, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Neck + Head hitbox (centered at ~y=220 in 1024px -> +0.52m on 1.85m board)
+    ctx.fillStyle = 'rgba(63, 63, 70, 0.95)';
+    ctx.fillRect(472, 285, 80, 70);
+
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.26)';
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(512, 224, 72, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Head inner bullseye
+    ctx.fillStyle = '#fbbf24';
+    ctx.beginPath();
+    ctx.arc(512, 224, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crosshair alignment guides
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
+    ctx.setLineDash([10, 10]);
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(512, 85);
+    ctx.lineTo(512, 935);
+    ctx.moveTo(160, 224);
+    ctx.lineTo(864, 224);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  } else {
+    // Classic high-res CS2 pro calibration rings (1024x1024)
+    ctx.fillStyle = 'rgba(9, 12, 18, 0.68)';
+    ctx.beginPath();
+    ctx.arc(512, 512, 460, 0, Math.PI * 2);
+    ctx.fill();
+
+    const rings = [
+      { r: 440, stroke: 'rgba(245, 158, 11, 0.55)', fill: 'rgba(15, 23, 42, 0.25)', lw: 5 },
+      { r: 300, stroke: 'rgba(255, 255, 255, 0.38)', fill: 'rgba(15, 23, 42, 0.16)', lw: 3 },
+      { r: 160, stroke: '#f59e0b', fill: 'rgba(245, 158, 11, 0.15)', lw: 5 },
+      { r: 58, stroke: '#ef4444', fill: 'rgba(239, 68, 68, 0.5)', lw: 6 },
+    ];
+    rings.forEach((ring) => {
+      ctx.beginPath();
+      ctx.arc(512, 512, ring.r, 0, Math.PI * 2);
+      ctx.fillStyle = ring.fill;
+      ctx.fill();
+      ctx.lineWidth = ring.lw;
+      ctx.strokeStyle = ring.stroke;
+      ctx.stroke();
+    });
+
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.moveTo(512, 56);
+    ctx.lineTo(512, 968);
+    ctx.moveTo(56, 512);
+    ctx.lineTo(968, 512);
+    ctx.stroke();
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  return tex;
+}
+
+function createBulletDecalTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
   const ctx = canvas.getContext('2d');
 
-  ctx.clearRect(0, 0, 512, 512);
-  ctx.fillStyle = 'rgba(11, 15, 23, 0.56)';
-  ctx.beginPath();
-  ctx.arc(256, 256, 224, 0, Math.PI * 2);
-  ctx.fill();
-
-  const rings = [
-    { r: 210, stroke: 'rgba(255, 157, 0, 0.48)', fill: 'rgba(15, 23, 42, 0.22)', lw: 3 },
-    { r: 140, stroke: 'rgba(255, 255, 255, 0.35)', fill: 'rgba(15, 23, 42, 0.14)', lw: 2 },
-    { r: 74, stroke: '#ff9d00', fill: 'rgba(255, 157, 0, 0.14)', lw: 3 },
-    { r: 26, stroke: '#ef4444', fill: 'rgba(239, 68, 68, 0.45)', lw: 3 },
-  ];
-  rings.forEach((ring) => {
-    ctx.beginPath();
-    ctx.arc(256, 256, ring.r, 0, Math.PI * 2);
-    ctx.fillStyle = ring.fill;
-    ctx.fill();
-    ctx.lineWidth = ring.lw;
-    ctx.strokeStyle = ring.stroke;
-    ctx.stroke();
-  });
-
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(256, 38);
-  ctx.lineTo(256, 474);
-  ctx.moveTo(38, 256);
-  ctx.lineTo(474, 256);
-  ctx.stroke();
+  const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 54);
+  grad.addColorStop(0, 'rgba(5, 5, 6, 0.99)');
+  grad.addColorStop(0.26, 'rgba(22, 18, 16, 0.94)');
+  grad.addColorStop(0.54, 'rgba(92, 78, 64, 0.5)');
+  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
-function createBulletDecalTexture() {
+function createMuzzleStarTexture() {
   const canvas = document.createElement('canvas');
-  canvas.width = 64;
-  canvas.height = 64;
+  canvas.width = 256;
+  canvas.height = 256;
   const ctx = canvas.getContext('2d');
+  const cx = 128;
+  const cy = 128;
 
-  const grad = ctx.createRadialGradient(32, 32, 2, 32, 32, 28);
-  grad.addColorStop(0, 'rgba(10, 10, 10, 0.98)');
-  grad.addColorStop(0.28, 'rgba(28, 25, 23, 0.92)');
-  grad.addColorStop(0.55, 'rgba(90, 75, 60, 0.45)');
-  grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 64, 64);
+  const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, 110);
+  glow.addColorStop(0, 'rgba(255, 255, 240, 1)');
+  glow.addColorStop(0.25, 'rgba(253, 224, 71, 0.92)');
+  glow.addColorStop(0.55, 'rgba(249, 115, 22, 0.45)');
+  glow.addColorStop(1, 'rgba(249, 115, 22, 0)');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, 256, 256);
+
+  ctx.fillStyle = 'rgba(255, 250, 210, 0.92)';
+  for (let i = 0; i < 6; i++) {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate((i * Math.PI) / 3);
+    ctx.beginPath();
+    ctx.moveTo(0, -10);
+    ctx.lineTo(116, 0);
+    ctx.lineTo(0, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -104,7 +218,7 @@ class SynthAudio {
       this.ctx = new AudioCtx();
     }
     if (this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => { });
+      this.ctx.resume().catch(() => {});
     }
     return this.ctx;
   }
@@ -112,17 +226,16 @@ class SynthAudio {
   playShot(weaponId) {
     const ctx = this.ensureCtx();
     if (!ctx) return;
-
     const now = ctx.currentTime;
     const isSilenced = weaponId === 'm4a1s' || weaponId === 'usps';
     const isHeavy = weaponId === 'awp' || weaponId === 'deagle' || weaponId === 'ak47';
 
-    const duration = isSilenced ? 0.06 : isHeavy ? 0.15 : 0.1;
+    const duration = isSilenced ? 0.065 : isHeavy ? 0.16 : 0.1;
     const bufSize = Math.floor(ctx.sampleRate * duration);
     const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
     for (let i = 0; i < bufSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.24));
     }
 
     const noise = ctx.createBufferSource();
@@ -130,11 +243,11 @@ class SynthAudio {
 
     const filter = ctx.createBiquadFilter();
     filter.type = isSilenced ? 'bandpass' : 'lowpass';
-    filter.frequency.setValueAtTime(isSilenced ? 1800 : isHeavy ? 1400 : 2400, now);
-    filter.frequency.exponentialRampToValueAtTime(240, now + duration);
+    filter.frequency.setValueAtTime(isSilenced ? 1750 : isHeavy ? 1450 : 2300, now);
+    filter.frequency.exponentialRampToValueAtTime(220, now + duration);
 
     const gain = ctx.createGain();
-    const vol = isSilenced ? 0.14 : isHeavy ? 0.26 : 0.2;
+    const vol = isSilenced ? 0.12 : isHeavy ? 0.24 : 0.18;
     gain.gain.setValueAtTime(vol, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
 
@@ -146,14 +259,31 @@ class SynthAudio {
     const osc = ctx.createOscillator();
     const oscGain = ctx.createGain();
     osc.type = 'triangle';
-    osc.frequency.setValueAtTime(isHeavy ? 145 : 190, now);
-    osc.frequency.exponentialRampToValueAtTime(42, now + 0.08);
-    oscGain.gain.setValueAtTime(isSilenced ? 0.08 : 0.22, now);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+    osc.frequency.setValueAtTime(isHeavy ? 140 : 185, now);
+    osc.frequency.exponentialRampToValueAtTime(40, now + 0.085);
+    oscGain.gain.setValueAtTime(isSilenced ? 0.07 : 0.2, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
     osc.connect(oscGain);
     oscGain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.09);
+  }
+
+  playHeadshotDing() {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(1480, now);
+    osc.frequency.exponentialRampToValueAtTime(2200, now + 0.06);
+    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.13);
   }
 }
 
@@ -164,20 +294,17 @@ export function mountSprayArenaPage() {
   const hudCanvas = document.getElementById('arena-crosshair');
   if (!stageEl || !glCanvas || !hudCanvas) return;
 
-  const showScreenshotBackdrop = () => {
-    if (fallbackImg) {
-      fallbackImg.src = DEFAULT_FALLBACK_BACKDROP;
-      fallbackImg.classList.remove('hidden');
-    }
-  };
-
   const state = loadState();
   const persist = () => saveState(state);
 
   const weaponSelectEl = document.getElementById('arena-weapon');
+  const backdropSelectEl = document.getElementById('arena-backdrop-select');
   const rangeBtns = document.querySelectorAll('[data-arena-range]');
   const modeBtns = document.querySelectorAll('[data-arena-mode]');
+  const targetBtns = document.querySelectorAll('[data-arena-target]');
   const ghostToggleEl = document.getElementById('arena-ghost-toggle');
+  const switchHandsBtnEl = document.getElementById('btn-switch-hands');
+  const recenterBtnEl = document.getElementById('btn-recenter-aim');
   const clearBtnEl = document.getElementById('btn-clear-decals');
   const resetStatsBtnEl = document.getElementById('btn-reset-stats');
   const pointerLockBtnEl = document.getElementById('btn-pointer-lock');
@@ -185,10 +312,14 @@ export function mountSprayArenaPage() {
 
   const statShotsEl = document.getElementById('stat-shots');
   const statHitsEl = document.getElementById('stat-hits');
+  const statHsEl = document.getElementById('stat-hs');
   const statAccuracyEl = document.getElementById('stat-accuracy');
   const magCounterEl = document.getElementById('arena-mag-counter');
   const weaponBadgeEl = document.getElementById('arena-weapon-badge');
   const mapBadgeEl = document.getElementById('arena-map-badge');
+  const fpsStatusBadgeEl = document.getElementById('arena-fps-status');
+  const telemetryHudEl = document.getElementById('arena-telemetry-hud');
+  const burstReportEl = document.getElementById('arena-burst-report');
 
   if (weaponSelectEl) {
     weaponSelectEl.innerHTML = ARENA_WEAPON_LIST.map((id) => {
@@ -197,32 +328,55 @@ export function mountSprayArenaPage() {
     }).join('');
     weaponSelectEl.value = state.arena.weaponId || 'ak47';
   }
+  if (backdropSelectEl) {
+    backdropSelectEl.value = state.arena.backdropId || '3d-dust2';
+  }
 
-  // Three.js Scene + Authentic Dust2 Daylight Rig (falls back to HD CS2 screenshot if WebGL fails)
+  // Dual-Pass Source 2 Renderer (World Scene + Depth-Isolated Viewmodel Scene)
   let renderer = null;
+  let webglAvailable = false;
   try {
-    renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({
+      canvas: glCanvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: 'high-performance',
+    });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.12;
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.autoClear = false;
+    webglAvailable = true;
   } catch {
-    showScreenshotBackdrop();
     glCanvas.classList.add('hidden');
   }
 
-  const scene = new THREE.Scene();
-  const { maxAniso } = setupDust2Lighting(scene, renderer);
-  if (!renderer) {
-    scene.background = null;
-  }
+  const worldScene = new THREE.Scene();
+  const { maxAniso, envTexture } = setupDust2Lighting(worldScene, renderer);
 
-  const camera = new THREE.PerspectiveCamera(Number(state.viewmodel.fov || 68), 16 / 9, 0.04, 180);
-  camera.rotation.order = 'YXZ';
-  scene.add(camera);
+  // Authentic CS2 Vertical World FOV (~73.7° vertical = 106.26° 16:9 horizontal)
+  const worldCamera = new THREE.PerspectiveCamera(74, 16 / 9, 0.05, 180);
+  worldCamera.rotation.order = 'YXZ';
+  worldScene.add(worldCamera);
+
+  // Isolated Depth Viewmodel Scene so guns never clip into walls and match exact viewmodel_fov
+  const vmScene = new THREE.Scene();
+  if (envTexture) vmScene.environment = envTexture;
+  const vmHemi = new THREE.HemisphereLight(0xbcd4f5, 0x706556, 1.15);
+  const vmSun = new THREE.DirectionalLight(0xfff1dc, 2.8);
+  vmSun.position.set(1.5, 2.5, 1.2);
+  const vmRim = new THREE.DirectionalLight(0x9bc2f2, 1.1);
+  vmRim.position.set(-2.0, 1.0, -1.5);
+  vmScene.add(vmHemi, vmSun, vmRim);
+
+  const vmCamera = new THREE.PerspectiveCamera(Number(state.viewmodel.fov || 68), 16 / 9, 0.01, 10);
+  vmScene.add(vmCamera);
 
   let mapMeshes = [];
+  let has3dMap = false;
   let rangeLayout = {
     cameraPos: new THREE.Vector3(-4.08, 1.62, -7.2),
     wallPoint: new THREE.Vector3(15.92, 1.62, -7.2),
@@ -232,19 +386,54 @@ export function mountSprayArenaPage() {
     actualDistance: Number(state.arena.distanceMeters || 20),
   };
 
-  camera.position.copy(rangeLayout.cameraPos);
-  camera.rotation.set(0, rangeLayout.yaw, 0);
+  function applyBackdropMode() {
+    const chosen = state.arena.backdropId || '3d-dust2';
+    const isScreenshot = !webglAvailable || chosen !== '3d-dust2' || !has3dMap;
+    if (isScreenshot) {
+      const entry = CS2_MAP_BACKDROPS.find((m) => m.id === chosen) || CS2_MAP_BACKDROPS[0];
+      if (fallbackImg) {
+        fallbackImg.src = entry.src || DEFAULT_FALLBACK_BACKDROP;
+        fallbackImg.classList.remove('hidden');
+      }
+      worldScene.background = null;
+      worldScene.fog = null;
+      renderer?.setClearColor(0x000000, 0);
+      mapMeshes.forEach((m) => {
+        m.visible = false;
+      });
+      if (mapBadgeEl) {
+        mapBadgeEl.textContent = `CS2 1080p · ${entry.label} · ${Math.round(rangeLayout.actualDistance)}m`;
+      }
+    } else {
+      fallbackImg?.classList.add('hidden');
+      worldScene.background = new THREE.Color('#c2d6ea');
+      worldScene.fog = new THREE.FogExp2('#d8cdb8', 0.0075);
+      mapMeshes.forEach((m) => {
+        m.visible = true;
+      });
+      if (mapBadgeEl) {
+        mapBadgeEl.textContent = `3D de_dust2 · ${Math.round(rangeLayout.actualDistance)}m`;
+      }
+    }
+  }
 
-  const targetTex = createTargetTexture();
+  // Target Board & Bullet Impact System
+  const targetTypeInit = state.arena.targetType || 'silhouette';
+  let targetTex = createTargetTexture(targetTypeInit);
   const decalTex = createBulletDecalTexture();
+  const muzzleTex = createMuzzleStarTexture();
 
   const targetWallGroup = new THREE.Group();
-  scene.add(targetWallGroup);
+  worldScene.add(targetWallGroup);
 
-  const targetPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.75, 1.75),
-    new THREE.MeshBasicMaterial({ map: targetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1 }),
-  );
+  const targetMat = new THREE.MeshBasicMaterial({
+    map: targetTex,
+    transparent: true,
+    depthWrite: false,
+    polygonOffset: true,
+    polygonOffsetFactor: -1,
+  });
+  const targetPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 1.85), targetMat);
   targetWallGroup.add(targetPlane);
 
   const ghostGroup = new THREE.Group();
@@ -252,13 +441,18 @@ export function mountSprayArenaPage() {
   targetWallGroup.add(ghostGroup);
 
   const guideDotMesh = new THREE.Mesh(
-    new THREE.RingGeometry(0.036, 0.062, 24),
-    new THREE.MeshBasicMaterial({ color: '#ff9d00', transparent: true, opacity: 0.95, side: THREE.DoubleSide }),
+    new THREE.RingGeometry(0.035, 0.058, 28),
+    new THREE.MeshBasicMaterial({ color: '#f59e0b', transparent: true, opacity: 0.95, side: THREE.DoubleSide }),
   );
-  guideDotMesh.position.set(0, 0, 0.02);
+  guideDotMesh.position.set(0, 0, 0.025);
   ghostGroup.add(guideDotMesh);
 
   let ghostPathLine = null;
+  function getTargetAimOffsetY() {
+    // Silhouette head center sits at +0.52m above board center
+    return (state.arena.targetType || 'silhouette') === 'silhouette' ? 0.52 : 0;
+  }
+
   function rebuildGhostPattern() {
     if (ghostPathLine) {
       ghostGroup.remove(ghostPathLine);
@@ -271,61 +465,68 @@ export function mountSprayArenaPage() {
     const dist = rangeLayout.actualDistance || Number(state.arena.distanceMeters || 20);
     const pts = getCumulativeWallPoints(wId, 1);
     const isControl = state.arena.mode === 'control';
+    const yBase = getTargetAimOffsetY();
 
     const vertices = pts.map((pt) => {
       const sign = isControl ? -1 : 1;
       const dxRad = sign * pt.cumX * RECOIL_RAD_SCALE;
       const dyRad = sign * pt.cumY * RECOIL_RAD_SCALE;
-      return new THREE.Vector3(Math.tan(dxRad) * dist, Math.tan(dyRad) * dist, 0.014);
+      return new THREE.Vector3(Math.tan(dxRad) * dist, yBase + Math.tan(dyRad) * dist, 0.016);
     });
 
     const geom = new THREE.BufferGeometry().setFromPoints(vertices);
     const mat = new THREE.LineBasicMaterial({
-      color: isControl ? '#ff9d00' : '#fbbf24',
+      color: isControl ? '#f59e0b' : '#38bdf8',
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.78,
     });
     ghostPathLine = new THREE.Line(geom, mat);
     ghostGroup.add(ghostPathLine);
     ghostGroup.visible = Boolean(state.arena.showGhostGuide);
   }
 
-  function applyRangePosition() {
-    rangeLayout = computeDust2RangeLayout(mapMeshes, Number(state.arena.distanceMeters || 20));
-    camera.position.copy(rangeLayout.cameraPos);
-
-    targetWallGroup.position
-      .copy(rangeLayout.wallPoint)
-      .addScaledVector(rangeLayout.wallNormal, 0.018);
-    targetWallGroup.lookAt(
-      rangeLayout.wallPoint.clone().addScaledVector(rangeLayout.wallNormal, 2),
-    );
+  function setTargetType(type) {
+    state.arena.targetType = type;
+    if (targetTex) targetTex.dispose();
+    targetTex = createTargetTexture(type);
+    targetMat.map = targetTex;
+    targetMat.needsUpdate = true;
+    guideDotMesh.position.y = getTargetAimOffsetY();
     rebuildGhostPattern();
   }
 
-  // Load real de_dust2_slice.glb asynchronously; fall back to HD CS2 in-game screenshot if missing
-  loadDust2Map(scene, maxAniso).then((res) => {
+  const moveOffset = new THREE.Vector3(0, 0, 0);
+
+  function applyRangePosition() {
+    rangeLayout = computeDust2RangeLayout(mapMeshes, Number(state.arena.distanceMeters || 20));
+    moveOffset.set(0, 0, 0);
+    worldCamera.position.copy(rangeLayout.cameraPos);
+
+    // Align target height comfortably with eye level
+    const boardCenter = rangeLayout.wallPoint.clone();
+    boardCenter.y = rangeLayout.cameraPos.y - (getTargetAimOffsetY() > 0 ? 0.42 : 0);
+
+    targetWallGroup.position.copy(boardCenter).addScaledVector(rangeLayout.wallNormal, 0.02);
+    targetWallGroup.lookAt(boardCenter.clone().addScaledVector(rangeLayout.wallNormal, 2));
+    rebuildGhostPattern();
+    applyBackdropMode();
+  }
+
+  applyRangePosition();
+
+  loadDust2Map(worldScene, maxAniso).then((res) => {
     mapMeshes = res.mapMeshes;
+    has3dMap = !res.isFallback && res.mapMeshes.length > 0;
     applyRangePosition();
-    if (res.isFallback) {
-      scene.background = null;
-      renderer?.setClearColor(0x000000, 0);
-      showScreenshotBackdrop();
-    }
-    if (mapBadgeEl) {
-      mapBadgeEl.textContent = res.isFallback
-          ? 'CS2 1080p · de_dust2'
-          : 'de_dust2 • Long A';
-      if (res.isFallback) {
-        mapBadgeEl.classList.add('text-amber-300', 'border-amber-500/40');
-      }
-    }
   });
 
+  // Impact Decals, Tracers & Sparks
   const decalsWorldGroup = new THREE.Group();
-  scene.add(decalsWorldGroup);
+  worldScene.add(decalsWorldGroup);
   const decalPool = [];
   const tracers = [];
+  const sparks = [];
+
   const decalMat = new THREE.MeshBasicMaterial({
     map: decalTex,
     transparent: true,
@@ -333,17 +534,28 @@ export function mountSprayArenaPage() {
     polygonOffset: true,
     polygonOffsetFactor: -2,
   });
-  const decalGeom = new THREE.PlaneGeometry(0.11, 0.11);
+  const decalGeom = new THREE.PlaneGeometry(0.105, 0.105);
 
-  function addBulletDecalWorld(worldPt, worldNormal) {
+  function addBulletDecalWorld(worldPt, worldNormal, isHs = false) {
     const mesh = new THREE.Mesh(decalGeom, decalMat);
-    mesh.position.copy(worldPt).addScaledVector(worldNormal, 0.012 + decalPool.length * 0.0003);
+    mesh.position.copy(worldPt).addScaledVector(worldNormal, 0.014 + (decalPool.length % 40) * 0.00025);
     mesh.lookAt(worldPt.clone().add(worldNormal));
     mesh.rotateZ(Math.random() * Math.PI * 2);
     decalsWorldGroup.add(mesh);
     decalPool.push(mesh);
     if (decalPool.length > MAX_DECALS) {
       decalsWorldGroup.remove(decalPool.shift());
+    }
+    if (isHs) {
+      // Headshot golden marker spark ring
+      const hsMesh = new THREE.Mesh(
+        new THREE.RingGeometry(0.035, 0.055, 20),
+        new THREE.MeshBasicMaterial({ color: '#fbbf24', transparent: true, opacity: 0.95, side: THREE.DoubleSide }),
+      );
+      hsMesh.position.copy(worldPt).addScaledVector(worldNormal, 0.025);
+      hsMesh.lookAt(worldPt.clone().add(worldNormal));
+      worldScene.add(hsMesh);
+      sparks.push({ mesh: hsMesh, vel: new THREE.Vector3(), life: 0.25, maxLife: 0.25, grow: true });
     }
   }
 
@@ -353,26 +565,66 @@ export function mountSprayArenaPage() {
     }
   }
 
-  function spawnTracer(startWorld, endWorld) {
+  function spawnTracer(endWorld) {
+    const handSign = state.viewmodel.leftHanded ? -1 : 1;
+    const rightVec = new THREE.Vector3(1, 0, 0).applyEuler(worldCamera.rotation);
+    const upVec = new THREE.Vector3(0, 1, 0).applyEuler(worldCamera.rotation);
+    const fwdVec = new THREE.Vector3(0, 0, -1).applyEuler(worldCamera.rotation);
+    const startWorld = worldCamera.position
+      .clone()
+      .addScaledVector(rightVec, 0.16 * handSign)
+      .addScaledVector(upVec, -0.14)
+      .addScaledVector(fwdVec, 0.45);
+
     const geom = new THREE.BufferGeometry().setFromPoints([startWorld, endWorld]);
-    const mat = new THREE.LineBasicMaterial({ color: '#fde68a', transparent: true, opacity: 0.88 });
+    const mat = new THREE.LineBasicMaterial({ color: '#fef08a', transparent: true, opacity: 0.9 });
     const line = new THREE.Line(geom, mat);
-    scene.add(line);
+    worldScene.add(line);
     tracers.push({ line, life: 0.075 });
   }
 
+  function spawnImpactSparks(point, normal) {
+    for (let i = 0; i < 4; i++) {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(0.018, 0.018, 0.018),
+        new THREE.MeshBasicMaterial({ color: '#fde047', transparent: true, opacity: 0.95 }),
+      );
+      m.position.copy(point).addScaledVector(normal, 0.03);
+      const vel = normal
+        .clone()
+        .multiplyScalar(1.4 + Math.random() * 1.8)
+        .add(new THREE.Vector3((Math.random() - 0.5) * 2.2, Math.random() * 1.6, (Math.random() - 0.5) * 2.2));
+      worldScene.add(m);
+      sparks.push({ mesh: m, vel, life: 0.2, maxLife: 0.2, grow: false });
+    }
+  }
+
+  // Viewmodel Rig inside isolated vmScene
   const viewmodelRig = new THREE.Group();
-  camera.add(viewmodelRig);
+  vmCamera.add(viewmodelRig);
 
   const weaponContainer = new THREE.Group();
   viewmodelRig.add(weaponContainer);
 
-  const muzzleFlash = new THREE.Mesh(
-    new THREE.SphereGeometry(0.042, 8, 8),
-    new THREE.MeshBasicMaterial({ color: '#fef08a', transparent: true, opacity: 0 }),
-  );
-  const muzzleLight = new THREE.PointLight('#fbbf24', 0, 4);
-  weaponContainer.add(muzzleFlash);
+  // Additive 3-plane Star Muzzle Flash
+  const muzzleFlashGroup = new THREE.Group();
+  const flashMat = new THREE.MeshBasicMaterial({
+    map: muzzleTex,
+    color: '#fffbeb',
+    transparent: true,
+    opacity: 0,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  for (let i = 0; i < 3; i++) {
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.22), flashMat);
+    p.rotation.z = (i * Math.PI) / 3;
+    p.rotation.y = i === 1 ? Math.PI / 5 : 0;
+    muzzleFlashGroup.add(p);
+  }
+  const muzzleLight = new THREE.PointLight('#fb923c', 0, 5);
+  weaponContainer.add(muzzleFlashGroup);
   weaponContainer.add(muzzleLight);
 
   let currentWeaponMesh = null;
@@ -381,20 +633,34 @@ export function mountSprayArenaPage() {
   function applyViewmodelTransform() {
     const vm = state.viewmodel;
     const pose = FPS_POSES[activeModelKey] || FPS_POSES.ak47;
+    const isLeft = Boolean(vm.leftHanded);
+    const handSign = isLeft ? -1 : 1;
 
-    camera.fov = Math.max(54, Math.min(75, Number(vm.fov ?? 68)));
-    camera.updateProjectionMatrix();
+    vmCamera.fov = Math.max(54, Math.min(68, Number(vm.fov ?? 68)));
+    vmCamera.updateProjectionMatrix();
 
     const xShift = (Number(vm.offsetX ?? 2.5) - 2.5) * 0.025;
     const yShift = -(Number(vm.offsetY ?? 0)) * 0.036;
     const zShift = (Number(vm.offsetZ ?? -1.5) + 1.5) * 0.025;
 
     viewmodelRig.position.set(
-      pose.pos[0] + xShift,
+      (pose.pos[0] + xShift) * handSign,
       pose.pos[1] + zShift,
       pose.pos[2] + yShift,
     );
-    viewmodelRig.rotation.set(pose.rot[0], pose.rot[1], pose.rot[2]);
+    viewmodelRig.rotation.set(pose.rot[0], pose.rot[1] * handSign, pose.rot[2] * handSign);
+    viewmodelRig.scale.set(handSign, 1, 1);
+
+    if (currentWeaponMesh) {
+      currentWeaponMesh.traverse((obj) => {
+        if (obj.isMesh && obj.material) {
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach((m) => {
+            m.side = isLeft ? THREE.DoubleSide : THREE.FrontSide;
+          });
+        }
+      });
+    }
   }
 
   function mountWeaponObject(normalizedGroup, labelText) {
@@ -407,10 +673,10 @@ export function mountSprayArenaPage() {
 
     const muzzleObj = currentWeaponMesh.getObjectByName('Muzzle');
     if (muzzleObj) {
-      muzzleFlash.position.copy(muzzleObj.position);
+      muzzleFlashGroup.position.copy(muzzleObj.position);
       muzzleLight.position.copy(muzzleObj.position);
     } else {
-      muzzleFlash.position.set(0, 0.05, -0.45);
+      muzzleFlashGroup.position.set(0, 0.05, -0.45);
       muzzleLight.position.set(0, 0.05, -0.45);
     }
 
@@ -424,17 +690,17 @@ export function mountSprayArenaPage() {
     const data = getWeaponData(weaponId);
     activeModelKey = inferModelKey(data.modelUrl);
     if (weaponBadgeEl) {
-      weaponBadgeEl.textContent = `${data.name} • $${data.price}`;
+      weaponBadgeEl.textContent = `${data.name} · $${data.price}`;
     }
 
     try {
       const normalized = await loadNormalizedWeapon(data.modelUrl);
-      mountWeaponObject(normalized, `${data.name} • $${data.price}`);
+      mountWeaponObject(normalized, `${data.name} · $${data.price}`);
     } catch {
       notify('error', `Could not load model: ${data.modelUrl}`);
     }
 
-    resetWeaponBurst();
+    resetWeaponBurst(true);
     rebuildGhostPattern();
     updateHudStats();
   }
@@ -445,14 +711,23 @@ export function mountSprayArenaPage() {
     notify('success', file.name);
   });
 
-  // Firing & Recoil State
+  // Ballistic, Recoil & FPS State
   const audio = new SynthAudio();
-  const stats = { shots: 0, hits: 0, bullseyes: 0 };
+  const stats = { shots: 0, hits: 0, headshots: 0 };
   const shotRaycaster = new THREE.Raycaster();
+  const keysDown = new Set();
 
   let isFiring = false;
+  let isRightOrbiting = false;
   let isPointerLocked = false;
+  let virtualFpsActive = false;
+
+  let magAmmo = getWeaponData(state.arena.weaponId || 'ak47').magSize;
   let burstIndex = 0;
+  let burstShots = 0;
+  let burstHits = 0;
+  let burstHs = 0;
+  let reloadTimer = 0;
   let nextShotTime = 0;
   let recoilYaw = 0;
   let recoilPitch = 0;
@@ -461,36 +736,83 @@ export function mountSprayArenaPage() {
   let kickOffset = 0;
   let dynamicSpreadPx = 0;
   let muzzleFlashTimer = 0;
+  let hitmarkerTimer = 0;
+  let hitmarkerIsHs = false;
   let lastPointer = { x: 0, y: 0 };
 
   function updateMagCounter() {
     const w = getWeaponData(state.arena.weaponId || 'ak47');
     if (magCounterEl) {
-      magCounterEl.textContent = `${Math.max(0, w.magSize - burstIndex)} / ${w.magSize}`;
+      magCounterEl.textContent = reloadTimer > 0 ? 'RELOADING...' : `${Math.max(0, magAmmo)} / ${w.magSize}`;
     }
   }
 
-  function resetWeaponBurst() {
+  function finishBurstSummary() {
+    if (burstShots >= 4 && burstReportEl) {
+      const pct = Math.round((burstHits / burstShots) * 100);
+      burstReportEl.textContent = `Spray: ${burstHits}/${burstShots} (${pct}%) · ${burstHs} HS`;
+      burstReportEl.classList.remove('hidden');
+    }
+    burstShots = 0;
+    burstHits = 0;
+    burstHs = 0;
+  }
+
+  function resetWeaponBurst(refillMag = true) {
+    const w = getWeaponData(state.arena.weaponId || 'ak47');
     burstIndex = 0;
     recoilYaw = 0;
     recoilPitch = 0;
+    if (refillMag) {
+      magAmmo = w.magSize;
+      reloadTimer = 0;
+    }
     updateMagCounter();
   }
 
   function updateHudStats() {
     if (statShotsEl) statShotsEl.textContent = String(stats.shots);
     if (statHitsEl) statHitsEl.textContent = String(stats.hits);
+    if (statHsEl) statHsEl.textContent = String(stats.headshots);
     const pct = stats.shots > 0 ? Math.round((stats.hits / stats.shots) * 100) : 100;
     if (statAccuracyEl) statAccuracyEl.textContent = `${pct}%`;
     updateMagCounter();
   }
 
+  function recenterAim() {
+    aimYaw = 0;
+    aimPitch = getTargetAimOffsetY() > 0 ? 0.015 : 0;
+    moveOffset.set(0, 0, 0);
+    worldCamera.position.copy(rangeLayout.cameraPos);
+  }
+
+  function syncFpsUi() {
+    const fpsActive = isPointerLocked || virtualFpsActive;
+    stageEl.classList.toggle('is-aiming', fpsActive);
+    if (fpsStatusBadgeEl) {
+      fpsStatusBadgeEl.classList.toggle('hidden', !fpsActive);
+      fpsStatusBadgeEl.textContent = isPointerLocked
+        ? 'FPS LOCKED · WASD MOVE · ESC EXIT'
+        : 'VIRTUAL FPS · WASD MOVE · ESC EXIT';
+    }
+    if (pointerLockBtnEl) {
+      pointerLockBtnEl.classList.toggle('bg-emerald-500/20', fpsActive);
+      pointerLockBtnEl.classList.toggle('border-emerald-500/50', fpsActive);
+      pointerLockBtnEl.classList.toggle('text-emerald-200', fpsActive);
+      pointerLockBtnEl.textContent = fpsActive ? 'FPS Active (ESC)' : 'FPS Mode';
+    }
+  }
+
   function fireSingleShot(nowMs) {
+    if (reloadTimer > 0) return;
     const weaponId = state.arena.weaponId || 'ak47';
     const w = getWeaponData(weaponId);
 
-    if (burstIndex >= w.magSize) {
+    if (magAmmo <= 0) {
       isFiring = false;
+      reloadTimer = 0.75;
+      finishBurstSummary();
+      updateMagCounter();
       return;
     }
 
@@ -504,22 +826,27 @@ export function mountSprayArenaPage() {
       recoilPitch += step.bulletDy * RECOIL_RAD_SCALE;
     }
 
-    const spreadRad = w.spreadBase * (1 + burstIndex * 0.04);
+    const isMoving =
+      (keysDown.has('w') || keysDown.has('a') || keysDown.has('s') || keysDown.has('d')) && !keysDown.has('shift');
+    const moveSpreadBonus = isMoving ? 0.022 : 0;
+    const spreadRad = w.spreadBase * (1 + burstIndex * 0.04) + moveSpreadBonus;
     const randYaw = (Math.random() - 0.5) * spreadRad;
     const randPitch = (Math.random() - 0.5) * spreadRad;
 
-    const effectiveYaw = (state.arena.mode === 'wall' ? 0 : aimYaw) + recoilYaw + randYaw;
-    const effectivePitch = (state.arena.mode === 'wall' ? 0 : aimPitch) + recoilPitch + randPitch;
+    const baseYawAim = state.arena.mode === 'wall' ? 0 : aimYaw;
+    const basePitchAim = state.arena.mode === 'wall' ? 0 : aimPitch;
+    const effectiveYaw = baseYawAim + recoilYaw + randYaw;
+    const effectivePitch = basePitchAim + recoilPitch + randPitch;
 
     const shootEuler = new THREE.Euler(effectivePitch, rangeLayout.yaw + effectiveYaw, 0, 'YXZ');
     const shootDir = new THREE.Vector3(0, 0, -1).applyEuler(shootEuler).normalize();
 
-    shotRaycaster.set(camera.position, shootDir);
-    const rayTargets = mapMeshes.length ? [...mapMeshes] : [targetPlane];
+    shotRaycaster.set(worldCamera.position, shootDir);
+    const rayTargets = has3dMap && state.arena.backdropId === '3d-dust2' ? [targetPlane, ...mapMeshes] : [targetPlane];
     const hits = shotRaycaster.intersectObjects(rayTargets, false);
 
     const dist = rangeLayout.actualDistance || Number(state.arena.distanceMeters || 20);
-    let hitPoint = camera.position.clone().addScaledVector(shootDir, dist);
+    let hitPoint = worldCamera.position.clone().addScaledVector(shootDir, dist);
     let hitNormal = rangeLayout.wallNormal.clone();
 
     if (hits.length > 0) {
@@ -532,374 +859,605 @@ export function mountSprayArenaPage() {
       }
     }
 
-    addBulletDecalWorld(hitPoint, hitNormal);
-
-    const muzzleWorld = new THREE.Vector3();
-    muzzleFlash.getWorldPosition(muzzleWorld);
-    spawnTracer(muzzleWorld, hitPoint);
-
     const localImpact = targetWallGroup.worldToLocal(hitPoint.clone());
-    const radialDist = Math.hypot(localImpact.x, localImpact.y);
-    stats.shots += 1;
-    if (radialDist <= 0.44) {
-      stats.hits += 1;
-      if (radialDist <= 0.17) stats.bullseyes += 1;
-    }
+    const tType = state.arena.targetType || 'silhouette';
+    let isHit = false;
+    let isHs = false;
 
-    if (state.arena.mode === 'control') {
-      guideDotMesh.position.set(Math.tan(recoilYaw) * dist, Math.tan(-recoilPitch) * dist, 0.02);
+    if (tType === 'silhouette') {
+      const hsDist = Math.hypot(localImpact.x, localImpact.y - 0.52);
+      if (hsDist <= 0.14) {
+        isHit = true;
+        isHs = true;
+      } else if (Math.abs(localImpact.x) <= 0.34 && localImpact.y >= -0.72 && localImpact.y <= 0.38) {
+        isHit = true;
+      }
     } else {
-      guideDotMesh.position.set(localImpact.x, localImpact.y, 0.02);
+      const radialDist = Math.hypot(localImpact.x, localImpact.y);
+      if (radialDist <= 0.52) {
+        isHit = true;
+        if (radialDist <= 0.15) isHs = true;
+      }
     }
 
-    kickOffset = Math.min(1.0, kickOffset + 0.55);
+    addBulletDecalWorld(hitPoint, hitNormal, isHs);
+    spawnTracer(hitPoint);
+    spawnImpactSparks(hitPoint, hitNormal);
+
+    stats.shots += 1;
+    burstShots += 1;
+    if (isHit) {
+      stats.hits += 1;
+      burstHits += 1;
+      if (isHs) {
+        stats.headshots += 1;
+        burstHs += 1;
+        hitmarkerIsHs = true;
+        hitmarkerTimer = 0.18;
+        audio.playHeadshotDing();
+      } else {
+        hitmarkerIsHs = false;
+        hitmarkerTimer = 0.11;
+      }
+    }
+
+    const yBase = getTargetAimOffsetY();
+    if (state.arena.mode === 'control') {
+      guideDotMesh.position.set(Math.tan(recoilYaw) * dist, yBase + Math.tan(-recoilPitch) * dist, 0.025);
+    } else {
+      guideDotMesh.position.set(localImpact.x, localImpact.y, 0.025);
+    }
+
+    kickOffset = Math.min(1.0, kickOffset + 0.58);
     const limitScale = Math.max(0.2, Math.min(2.2, Number(state.crosshair.dynamicSpreadLimit ?? 227) / 140));
-    dynamicSpreadPx = Math.min(24 * limitScale, dynamicSpreadPx + 4.5);
-    muzzleFlashTimer = 0.045;
+    dynamicSpreadPx = Math.min(24 * limitScale, dynamicSpreadPx + 4.5 + (isMoving ? 6 : 0));
+    muzzleFlashTimer = 0.05;
     audio.playShot(weaponId);
 
+    magAmmo -= 1;
     burstIndex += 1;
     nextShotTime = nowMs + (step.delayMs || w.fireIntervalMs || 100);
     if (!w.auto) isFiring = false;
+    if (magAmmo <= 0) {
+      isFiring = false;
+      reloadTimer = 0.85;
+      finishBurstSummary();
+    }
     updateHudStats();
   }
 
-    stageEl.addEventListener('pointerdown', (e) => {
-      if (e.button !== 0) return;
-      audio.ensureCtx();
-      lastPointer = { x: e.clientX, y: e.clientY };
+  // Pointer & Keyboard Controls (Works cleanly in BOTH Normal and FPS Mode!)
+  stageEl.addEventListener('contextmenu', (e) => e.preventDefault());
 
-      if (!isPointerLocked && state.arena.mode === 'control') {
-        aimYaw = 0;
-        aimPitch = 0;
-        camera.rotation.y = rangeLayout.yaw;
-        camera.rotation.x = 0;
-      }
-      if (burstIndex >= getWeaponData(state.arena.weaponId || 'ak47').magSize) {
-        resetWeaponBurst();
+  stageEl.addEventListener('pointerdown', (e) => {
+    stageEl.focus();
+    audio.ensureCtx();
+    lastPointer = { x: e.clientX, y: e.clientY };
+
+    if (e.button === 2) {
+      isRightOrbiting = true;
+      stageEl.setPointerCapture?.(e.pointerId);
+      return;
+    }
+
+    if (e.button === 0) {
+      if (reloadTimer > 0) return;
+      if (magAmmo <= 0) {
+        resetWeaponBurst(true);
       }
       isFiring = true;
       nextShotTime = performance.now();
-      stageEl.classList.add('is-aiming');
-    });
-
-    window.addEventListener('pointermove', (e) => {
-      if (!isFiring && !isPointerLocked) return;
-      if (state.arena.mode !== 'control') return;
-      const sens = Number(state.autoexecOpts.sensitivity ?? 1.85);
-      const radPerPx = 0.00055 * (sens / 1.85);
-      let dx = 0;
-      let dy = 0;
-      if (isPointerLocked) {
-        dx = e.movementX || 0;
-        dy = e.movementY || 0;
-      } else {
-        dx = e.clientX - lastPointer.x;
-        dy = e.clientY - lastPointer.y;
-        lastPointer = { x: e.clientX, y: e.clientY };
+      if (!isPointerLocked && !virtualFpsActive) {
+        stageEl.setPointerCapture?.(e.pointerId);
       }
-      aimYaw = THREE.MathUtils.clamp(aimYaw - dx * radPerPx, -0.35, 0.35);
-      aimPitch = THREE.MathUtils.clamp(aimPitch - dy * radPerPx, -0.32, 0.32);
-    });
+    }
+  });
 
-    window.addEventListener('pointerup', () => {
+  window.addEventListener('pointermove', (e) => {
+    const fpsActive = isPointerLocked || virtualFpsActive;
+    if (!isFiring && !isRightOrbiting && !fpsActive) return;
+
+    const sens = Number(state.autoexecOpts.sensitivity ?? 1.85);
+    const radPerPx = 0.00058 * (sens / 1.85);
+    let dx = 0;
+    let dy = 0;
+    if (isPointerLocked) {
+      dx = e.movementX || 0;
+      dy = e.movementY || 0;
+    } else if (virtualFpsActive && e.movementX !== undefined && (e.movementX !== 0 || e.movementY !== 0)) {
+      dx = e.movementX;
+      dy = e.movementY;
+    } else {
+      dx = e.clientX - lastPointer.x;
+      dy = e.clientY - lastPointer.y;
+      lastPointer = { x: e.clientX, y: e.clientY };
+    }
+
+    const maxYaw = fpsActive || isRightOrbiting ? 1.35 : 0.65;
+    const maxPitch = fpsActive || isRightOrbiting ? 0.78 : 0.45;
+    aimYaw = THREE.MathUtils.clamp(aimYaw - dx * radPerPx, -maxYaw, maxYaw);
+    aimPitch = THREE.MathUtils.clamp(aimPitch - dy * radPerPx, -maxPitch, maxPitch);
+  });
+
+  window.addEventListener('pointerup', (e) => {
+    if (e.button === 2) {
+      isRightOrbiting = false;
+    }
+    if (e.button === 0) {
       isFiring = false;
-      if (!isPointerLocked) stageEl.classList.remove('is-aiming');
-    });
-
-    document.addEventListener('pointerlockchange', () => {
-      isPointerLocked = document.pointerLockElement === glCanvas;
-      stageEl.classList.toggle('is-aiming', isPointerLocked);
-      if (pointerLockBtnEl) {
-        pointerLockBtnEl.classList.toggle('bg-zinc-800', isPointerLocked);
-        pointerLockBtnEl.classList.toggle('border-amber-500/50', isPointerLocked);
-        pointerLockBtnEl.classList.toggle('text-amber-300', isPointerLocked);
-      }
-    });
-
-    pointerLockBtnEl?.addEventListener('click', () => {
-      if (isPointerLocked) document.exitPointerLock?.();
-      else glCanvas.requestPointerLock?.();
-    });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key.toLowerCase() === 'r' && document.activeElement?.tagName !== 'INPUT') {
-        resetWeaponBurst();
-        aimYaw = 0;
-        aimPitch = 0;
-      }
-    });
-
-    weaponSelectEl?.addEventListener('change', () => {
-      state.arena.weaponId = weaponSelectEl.value;
-      equipWeapon(state.arena.weaponId);
-      persist();
-    });
-
-    function syncArenaControls() {
-      rangeBtns.forEach((btn) => {
-        const active = Number(state.arena.distanceMeters) === Number(btn.dataset.arenaRange);
-        btn.classList.toggle('bg-zinc-800', active);
-        btn.classList.toggle('border-white/25', active);
-        btn.classList.toggle('text-zinc-50', active);
-        btn.classList.toggle('bg-[#09090b]', !active);
-        btn.classList.toggle('border-white/10', !active);
-        btn.classList.toggle('text-zinc-400', !active);
-      });
-      modeBtns.forEach((btn) => {
-        const active = state.arena.mode === btn.dataset.arenaMode;
-        btn.classList.toggle('bg-zinc-800', active);
-        btn.classList.toggle('border-white/25', active);
-        btn.classList.toggle('text-zinc-50', active);
-        btn.classList.toggle('bg-[#09090b]', !active);
-        btn.classList.toggle('border-white/10', !active);
-        btn.classList.toggle('text-zinc-400', !active);
-      });
-      if (ghostToggleEl) ghostToggleEl.checked = Boolean(state.arena.showGhostGuide);
+      finishBurstSummary();
     }
+  });
 
+  document.addEventListener('pointerlockchange', () => {
+    isPointerLocked = document.pointerLockElement === glCanvas;
+    if (isPointerLocked) virtualFpsActive = false;
+    syncFpsUi();
+  });
+
+  document.addEventListener('pointerlockerror', () => {
+    isPointerLocked = false;
+    virtualFpsActive = true;
+    syncFpsUi();
+    notify('info', 'Pointer Lock blocked by browser — Virtual FPS Look enabled (ESC to exit)');
+  });
+
+  pointerLockBtnEl?.addEventListener('click', async () => {
+    stageEl.focus();
+    if (isPointerLocked) {
+      document.exitPointerLock?.();
+      return;
+    }
+    if (virtualFpsActive) {
+      virtualFpsActive = false;
+      syncFpsUi();
+      return;
+    }
+    if (typeof glCanvas.requestPointerLock === 'function') {
+      try {
+        const res = glCanvas.requestPointerLock();
+        if (res && typeof res.catch === 'function') {
+          res.catch(() => {
+            virtualFpsActive = true;
+            syncFpsUi();
+          });
+        }
+      } catch {
+        virtualFpsActive = true;
+        syncFpsUi();
+      }
+    } else {
+      virtualFpsActive = true;
+      syncFpsUi();
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    const activeTag = document.activeElement?.tagName;
+    if (activeTag === 'INPUT' || activeTag === 'SELECT' || activeTag === 'TEXTAREA') return;
+
+    const k = e.key.toLowerCase();
+    if (k === 'escape' && virtualFpsActive) {
+      virtualFpsActive = false;
+      syncFpsUi();
+      return;
+    }
+    if (k === 'r') {
+      resetWeaponBurst(true);
+      recenterAim();
+      return;
+    }
+    if (k === 'v') {
+      state.viewmodel.leftHanded = !state.viewmodel.leftHanded;
+      applyViewmodelTransform();
+      syncArenaControls();
+      persist();
+      return;
+    }
+    if (['w', 'a', 's', 'd', 'shift'].includes(k)) {
+      keysDown.add(k);
+    }
+  });
+
+  window.addEventListener('keyup', (e) => {
+    keysDown.delete(e.key.toLowerCase());
+  });
+
+  weaponSelectEl?.addEventListener('change', () => {
+    state.arena.weaponId = weaponSelectEl.value;
+    equipWeapon(state.arena.weaponId);
+    persist();
+  });
+
+  backdropSelectEl?.addEventListener('change', () => {
+    state.arena.backdropId = backdropSelectEl.value;
+    applyBackdropMode();
+    persist();
+  });
+
+  switchHandsBtnEl?.addEventListener('click', () => {
+    state.viewmodel.leftHanded = !state.viewmodel.leftHanded;
+    applyViewmodelTransform();
+    syncArenaControls();
+    persist();
+  });
+
+  recenterBtnEl?.addEventListener('click', () => {
+    resetWeaponBurst(true);
+    recenterAim();
+  });
+
+  function syncArenaControls() {
     rangeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.arena.distanceMeters = Number(btn.dataset.arenaRange);
-        clearDecals();
-        applyRangePosition();
-        syncArenaControls();
-        persist();
-      });
+      const active = Number(state.arena.distanceMeters) === Number(btn.dataset.arenaRange);
+      btn.classList.toggle('bg-zinc-800', active);
+      btn.classList.toggle('border-white/25', active);
+      btn.classList.toggle('text-zinc-50', active);
+      btn.classList.toggle('bg-[#09090b]', !active);
+      btn.classList.toggle('border-white/10', !active);
+      btn.classList.toggle('text-zinc-400', !active);
     });
-
     modeBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.arena.mode = btn.dataset.arenaMode;
-        aimYaw = 0;
-        aimPitch = 0;
-        resetWeaponBurst();
-        clearDecals();
-        rebuildGhostPattern();
-        syncArenaControls();
-        persist();
-      });
+      const active = state.arena.mode === btn.dataset.arenaMode;
+      btn.classList.toggle('bg-zinc-800', active);
+      btn.classList.toggle('border-white/25', active);
+      btn.classList.toggle('text-zinc-50', active);
+      btn.classList.toggle('bg-[#09090b]', !active);
+      btn.classList.toggle('border-white/10', !active);
+      btn.classList.toggle('text-zinc-400', !active);
     });
+    targetBtns.forEach((btn) => {
+      const active = (state.arena.targetType || 'silhouette') === btn.dataset.arenaTarget;
+      btn.classList.toggle('bg-zinc-800', active);
+      btn.classList.toggle('border-white/25', active);
+      btn.classList.toggle('text-zinc-50', active);
+      btn.classList.toggle('bg-[#09090b]', !active);
+      btn.classList.toggle('border-white/10', !active);
+      btn.classList.toggle('text-zinc-400', !active);
+    });
+    if (ghostToggleEl) ghostToggleEl.checked = Boolean(state.arena.showGhostGuide);
+    if (switchHandsBtnEl) {
+      switchHandsBtnEl.classList.toggle('text-amber-300', Boolean(state.viewmodel.leftHanded));
+      switchHandsBtnEl.classList.toggle('border-amber-500/40', Boolean(state.viewmodel.leftHanded));
+    }
+  }
 
-    ghostToggleEl?.addEventListener('change', () => {
-      state.arena.showGhostGuide = ghostToggleEl.checked;
-      ghostGroup.visible = ghostToggleEl.checked;
+  rangeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.arena.distanceMeters = Number(btn.dataset.arenaRange);
+      clearDecals();
+      applyRangePosition();
+      recenterAim();
+      syncArenaControls();
       persist();
     });
+  });
 
-    soundToggleEl?.addEventListener('click', () => {
-      audio.muted = !audio.muted;
-      soundToggleEl.classList.toggle('text-zinc-500', audio.muted);
-      soundToggleEl.classList.toggle('text-zinc-200', !audio.muted);
-    });
-
-    clearBtnEl?.addEventListener('click', () => {
+  modeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.arena.mode = btn.dataset.arenaMode;
+      recenterAim();
+      resetWeaponBurst(true);
       clearDecals();
-      resetWeaponBurst();
+      rebuildGhostPattern();
+      syncArenaControls();
+      persist();
     });
+  });
 
-    resetStatsBtnEl?.addEventListener('click', () => {
-      stats.shots = 0;
-      stats.hits = 0;
-      stats.bullseyes = 0;
+  targetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setTargetType(btn.dataset.arenaTarget);
       clearDecals();
-      resetWeaponBurst();
-      updateHudStats();
+      syncArenaControls();
+      persist();
     });
+  });
 
-    const hudCtx = hudCanvas.getContext('2d');
-    let stageWidth = 800;
-    let stageHeight = 450;
+  ghostToggleEl?.addEventListener('change', () => {
+    state.arena.showGhostGuide = ghostToggleEl.checked;
+    ghostGroup.visible = ghostToggleEl.checked;
+    persist();
+  });
 
-    function handleResize() {
-      const rect = stageEl.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      stageWidth = rect.width;
-      stageHeight = rect.height;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      if (renderer) {
-        renderer.setSize(stageWidth, stageHeight, false);
-      }
-      camera.aspect = stageWidth / stageHeight;
-      camera.updateProjectionMatrix();
-      hudCanvas.width = Math.round(stageWidth * dpr);
-      hudCanvas.height = Math.round(stageHeight * dpr);
-      hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  soundToggleEl?.addEventListener('click', () => {
+    audio.muted = !audio.muted;
+    soundToggleEl.textContent = audio.muted ? 'SFX Off' : 'SFX On';
+    soundToggleEl.classList.toggle('text-zinc-500', audio.muted);
+    soundToggleEl.classList.toggle('text-zinc-200', !audio.muted);
+  });
+
+  clearBtnEl?.addEventListener('click', () => {
+    clearDecals();
+    resetWeaponBurst(true);
+    burstReportEl?.classList.add('hidden');
+  });
+
+  resetStatsBtnEl?.addEventListener('click', () => {
+    stats.shots = 0;
+    stats.hits = 0;
+    stats.headshots = 0;
+    clearDecals();
+    resetWeaponBurst(true);
+    burstReportEl?.classList.add('hidden');
+    updateHudStats();
+  });
+
+  const hudCtx = hudCanvas.getContext('2d');
+  let stageWidth = 800;
+  let stageHeight = 450;
+
+  function handleResize() {
+    const rect = stageEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    stageWidth = rect.width;
+    stageHeight = rect.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (renderer) {
+      renderer.setSize(stageWidth, stageHeight, false);
     }
+    worldCamera.aspect = stageWidth / stageHeight;
+    worldCamera.updateProjectionMatrix();
+    vmCamera.aspect = stageWidth / stageHeight;
+    vmCamera.updateProjectionMatrix();
+    hudCanvas.width = Math.round(stageWidth * dpr);
+    hudCanvas.height = Math.round(stageHeight * dpr);
+    hudCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
 
-    new ResizeObserver(handleResize).observe(stageEl);
-    handleResize();
+  new ResizeObserver(handleResize).observe(stageEl);
+  handleResize();
 
-    // Crosshair Studio Controls + Shared Esports Pro Database wiring
-    const styleEl = document.getElementById('ch-style');
-    const lengthEl = document.getElementById('ch-length');
-    const thicknessEl = document.getElementById('ch-thickness');
-    const gapEl = document.getElementById('ch-gap');
-    const alphaEl = document.getElementById('ch-alpha');
-    const outlineEl = document.getElementById('ch-outline');
-    const outlineThicknessEl = document.getElementById('ch-outline-thickness');
-    const dotEl = document.getElementById('ch-dot');
-    const tStyleEl = document.getElementById('ch-tstyle');
-    const followRecoilEl = document.getElementById('ch-follow-recoil');
-    const sniperEl = document.getElementById('ch-sniper-width');
-    const colorPickerEl = document.getElementById('ch-color-picker');
-    const colorSwatchesEl = document.getElementById('ch-color-swatches');
+  // Crosshair Studio Controls + Shared Pro Database
+  const styleEl = document.getElementById('ch-style');
+  const lengthEl = document.getElementById('ch-length');
+  const thicknessEl = document.getElementById('ch-thickness');
+  const gapEl = document.getElementById('ch-gap');
+  const alphaEl = document.getElementById('ch-alpha');
+  const outlineEl = document.getElementById('ch-outline');
+  const outlineThicknessEl = document.getElementById('ch-outline-thickness');
+  const dotEl = document.getElementById('ch-dot');
+  const tStyleEl = document.getElementById('ch-tstyle');
+  const followRecoilEl = document.getElementById('ch-follow-recoil');
+  const colorPickerEl = document.getElementById('ch-color-picker');
+  const colorSwatchesEl = document.getElementById('ch-color-swatches');
 
-    const valEls = {
-      length: document.getElementById('val-ch-length'),
-      thickness: document.getElementById('val-ch-thickness'),
-      gap: document.getElementById('val-ch-gap'),
-      alpha: document.getElementById('val-ch-alpha'),
-      outlineThickness: document.getElementById('val-ch-outline-thickness'),
-      sniperWidth: document.getElementById('val-ch-sniper'),
-    };
+  const valEls = {
+    length: document.getElementById('val-ch-length'),
+    thickness: document.getElementById('val-ch-thickness'),
+    gap: document.getElementById('val-ch-gap'),
+    alpha: document.getElementById('val-ch-alpha'),
+    outlineThickness: document.getElementById('val-ch-outline-thickness'),
+  };
 
-    function renderSwatches() {
-      if (!colorSwatchesEl) return;
-      colorSwatchesEl.innerHTML = CROSSHAIR_COLOR_PRESETS.map((preset) => {
-        const active =
-          Math.abs(state.crosshair.red - preset.r) < 8 &&
-          Math.abs(state.crosshair.green - preset.g) < 8 &&
-          Math.abs(state.crosshair.blue - preset.b) < 8;
-        return `<button type="button" data-color-preset="${preset.id}" title="${preset.label}"
+  function renderSwatches() {
+    if (!colorSwatchesEl) return;
+    colorSwatchesEl.innerHTML = CROSSHAIR_COLOR_PRESETS.map((preset) => {
+      const active =
+        Math.abs(state.crosshair.red - preset.r) < 8 &&
+        Math.abs(state.crosshair.green - preset.g) < 8 &&
+        Math.abs(state.crosshair.blue - preset.b) < 8;
+      return `<button type="button" data-color-preset="${preset.id}" title="${preset.label}"
         class="w-7 h-7 rounded-md border transition-transform hover:scale-110 cursor-pointer ${active ? 'border-white ring-2 ring-amber-400/70 scale-105' : 'border-white/15'}"
         style="background-color: rgb(${preset.r}, ${preset.g}, ${preset.b})"></button>`;
-      }).join('');
-    }
-
-    let proDbCtrl = null;
-
-      function syncCrosshairUi() {
-        const ch = state.crosshair;
-        if (styleEl) styleEl.value = String(ch.style);
-        if (lengthEl) lengthEl.value = String(ch.length);
-        if (thicknessEl) thicknessEl.value = String(ch.thickness);
-        if (gapEl) gapEl.value = String(ch.gap);
-        if (alphaEl) alphaEl.value = String(ch.alpha);
-        if (outlineEl) outlineEl.value = String(ch.outlineMode);
-        if (outlineThicknessEl) outlineThicknessEl.value = String(ch.outlineThickness ?? 1);
-        if (dotEl) dotEl.checked = Boolean(ch.centerDotEnabled);
-        if (tStyleEl) tStyleEl.checked = Boolean(ch.tStyleEnabled);
-        if (followRecoilEl) followRecoilEl.checked = Boolean(ch.followRecoil);
-        if (sniperEl) sniperEl.value = String(ch.sniperWidth ?? 1);
-        if (colorPickerEl) colorPickerEl.value = rgbToHex(ch.red, ch.green, ch.blue);
-
-      if (valEls.length) valEls.length.textContent = String(ch.length);
-      if (valEls.thickness) valEls.thickness.textContent = String(ch.thickness);
-      if (valEls.gap) valEls.gap.textContent = String(ch.gap);
-      if (valEls.alpha) valEls.alpha.textContent = String(ch.alpha);
-      if (valEls.outlineThickness) valEls.outlineThickness.textContent = Number(ch.outlineThickness ?? 1).toFixed(1);
-      if (valEls.sniperWidth) valEls.sniperWidth.textContent = String(ch.sniperWidth ?? 1);
-      renderSwatches();
-      proDbCtrl?.sync();
-    }
-
-    function updateCrosshair(patch) {
-      Object.assign(state.crosshair, patch);
-      syncCrosshairUi();
-      persist();
-    }
-
-    proDbCtrl = mountProDatabase({
-      state,
-      onApplyCrosshair: (patch) => updateCrosshair(patch),
-    });
-
-    styleEl?.addEventListener('change', () => updateCrosshair({ style: Number(styleEl.value), activeProId: null }));
-    lengthEl?.addEventListener('input', () => updateCrosshair({ length: Number(lengthEl.value), activeProId: null }));
-    thicknessEl?.addEventListener('input', () => updateCrosshair({ thickness: Number(thicknessEl.value), activeProId: null }));
-    gapEl?.addEventListener('input', () => updateCrosshair({ gap: Number(gapEl.value), activeProId: null }));
-    alphaEl?.addEventListener('input', () => updateCrosshair({ alpha: Number(alphaEl.value), activeProId: null }));
-    outlineEl?.addEventListener('change', () => updateCrosshair({ outlineMode: Number(outlineEl.value), activeProId: null }));
-    outlineThicknessEl?.addEventListener('input', () => updateCrosshair({ outlineThickness: Number(outlineThicknessEl.value), activeProId: null }));
-    dotEl?.addEventListener('change', () => updateCrosshair({ centerDotEnabled: dotEl.checked, activeProId: null }));
-    tStyleEl?.addEventListener('change', () => updateCrosshair({ tStyleEnabled: tStyleEl.checked, activeProId: null }));
-    followRecoilEl?.addEventListener('change', () => updateCrosshair({ followRecoil: followRecoilEl.checked, activeProId: null }));
-    sniperEl?.addEventListener('input', () => updateCrosshair({ sniperWidth: Number(sniperEl.value), activeProId: null }));
-    colorPickerEl?.addEventListener('input', () => {
-      const rgb = hexToRgb(colorPickerEl.value);
-      if (rgb) updateCrosshair({ red: rgb.r, green: rgb.g, blue: rgb.b, activeProId: null });
-    });
-
-    colorSwatchesEl?.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-color-preset]');
-      if (!btn) return;
-      const preset = CROSSHAIR_COLOR_PRESETS.find((p) => p.id === btn.dataset.colorPreset);
-      if (preset) updateCrosshair({ red: preset.r, green: preset.g, blue: preset.b, activeProId: null });
-    });
-
-    let lastFrame = performance.now();
-    function animate(now) {
-      requestAnimationFrame(animate);
-      const dt = Math.min(0.05, (now - lastFrame) / 1000);
-      lastFrame = now;
-
-      if (isFiring && now >= nextShotTime) {
-        fireSingleShot(now);
-      } else if (!isFiring) {
-        const recover = Math.exp(-8.5 * dt);
-        recoilYaw *= recover;
-        recoilPitch *= recover;
-        if (Math.abs(recoilPitch) < 0.0004 && burstIndex > 0) {
-          burstIndex = 0;
-          updateMagCounter();
-        }
-      }
-
-      dynamicSpreadPx *= Math.exp(-10 * dt);
-
-      const camPunchScale = state.arena.mode === 'wall' ? 0.12 : 0.35;
-      camera.rotation.y = rangeLayout.yaw + aimYaw + recoilYaw * camPunchScale;
-      camera.rotation.x = aimPitch + recoilPitch * camPunchScale;
-
-      kickOffset *= Math.exp(-12 * dt);
-      const breathe = Math.sin(now * 0.0018) * 0.0022;
-      weaponContainer.position.set(0, breathe, kickOffset * 0.045);
-      weaponContainer.rotation.x = kickOffset * 0.065;
-
-      if (muzzleFlashTimer > 0) {
-        muzzleFlashTimer -= dt;
-        muzzleFlash.material.opacity = 0.92;
-        muzzleFlash.scale.setScalar(0.8 + Math.random() * 0.6);
-        muzzleLight.intensity = 3.5;
-      } else {
-        muzzleFlash.material.opacity = 0;
-        muzzleLight.intensity = 0;
-      }
-
-      for (let i = tracers.length - 1; i >= 0; i--) {
-        const tr = tracers[i];
-        tr.life -= dt;
-        if (tr.life <= 0) {
-          scene.remove(tr.line);
-          tr.line.geometry.dispose();
-          tr.line.material.dispose();
-          tracers.splice(i, 1);
-        } else {
-          tr.line.material.opacity = tr.life / 0.075;
-        }
-      }
-
-      renderer?.render(scene, camera);
-
-      const pxPerRad = (stageHeight / 2) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
-      const offsetX = -(recoilYaw * (1 - camPunchScale)) * pxPerRad;
-      const offsetY = -(recoilPitch * (1 - camPunchScale)) * pxPerRad;
-
-      drawCrosshairOnCanvas(
-        hudCtx,
-        stageWidth,
-        stageHeight,
-        state.crosshair,
-        dynamicSpreadPx,
-        { x: offsetX, y: offsetY },
-        1.65,
-      );
-    }
-
-    syncArenaControls();
-    syncCrosshairUi();
-    equipWeapon(state.arena.weaponId || 'ak47');
-    updateHudStats();
-    requestAnimationFrame(animate);
+    }).join('');
   }
+
+  let proDbCtrl = null;
+
+  function syncCrosshairUi() {
+    const ch = state.crosshair;
+    if (styleEl) styleEl.value = String(ch.style);
+    if (lengthEl) lengthEl.value = String(ch.length);
+    if (thicknessEl) thicknessEl.value = String(ch.thickness);
+    if (gapEl) gapEl.value = String(ch.gap);
+    if (alphaEl) alphaEl.value = String(ch.alpha);
+    if (outlineEl) outlineEl.value = String(ch.outlineMode);
+    if (outlineThicknessEl) outlineThicknessEl.value = String(ch.outlineThickness ?? 1);
+    if (dotEl) dotEl.checked = Boolean(ch.centerDotEnabled);
+    if (tStyleEl) tStyleEl.checked = Boolean(ch.tStyleEnabled);
+    if (followRecoilEl) followRecoilEl.checked = Boolean(ch.followRecoil);
+    if (colorPickerEl) colorPickerEl.value = rgbToHex(ch.red, ch.green, ch.blue);
+
+    if (valEls.length) valEls.length.textContent = String(ch.length);
+    if (valEls.thickness) valEls.thickness.textContent = String(ch.thickness);
+    if (valEls.gap) valEls.gap.textContent = String(ch.gap);
+    if (valEls.alpha) valEls.alpha.textContent = String(ch.alpha);
+    if (valEls.outlineThickness) valEls.outlineThickness.textContent = Number(ch.outlineThickness ?? 1).toFixed(1);
+    renderSwatches();
+    proDbCtrl?.sync();
+  }
+
+  function updateCrosshair(patch) {
+    Object.assign(state.crosshair, patch);
+    syncCrosshairUi();
+    persist();
+  }
+
+  proDbCtrl = mountProDatabase({
+    state,
+    onApplyCrosshair: (patch) => updateCrosshair(patch),
+  });
+
+  styleEl?.addEventListener('change', () => updateCrosshair({ style: Number(styleEl.value), activeProId: null }));
+  lengthEl?.addEventListener('input', () => updateCrosshair({ length: Number(lengthEl.value), activeProId: null }));
+  thicknessEl?.addEventListener('input', () => updateCrosshair({ thickness: Number(thicknessEl.value), activeProId: null }));
+  gapEl?.addEventListener('input', () => updateCrosshair({ gap: Number(gapEl.value), activeProId: null }));
+  alphaEl?.addEventListener('input', () => updateCrosshair({ alpha: Number(alphaEl.value), activeProId: null }));
+  outlineEl?.addEventListener('change', () => updateCrosshair({ outlineMode: Number(outlineEl.value), activeProId: null }));
+  outlineThicknessEl?.addEventListener('input', () => updateCrosshair({ outlineThickness: Number(outlineThicknessEl.value), activeProId: null }));
+  dotEl?.addEventListener('change', () => updateCrosshair({ centerDotEnabled: dotEl.checked, activeProId: null }));
+  tStyleEl?.addEventListener('change', () => updateCrosshair({ tStyleEnabled: tStyleEl.checked, activeProId: null }));
+  followRecoilEl?.addEventListener('change', () => updateCrosshair({ followRecoil: followRecoilEl.checked, activeProId: null }));
+  colorPickerEl?.addEventListener('input', () => {
+    const rgb = hexToRgb(colorPickerEl.value);
+    if (rgb) updateCrosshair({ red: rgb.r, green: rgb.g, blue: rgb.b, activeProId: null });
+  });
+
+  colorSwatchesEl?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-color-preset]');
+    if (!btn) return;
+    const preset = CROSSHAIR_COLOR_PRESETS.find((p) => p.id === btn.dataset.colorPreset);
+    if (preset) updateCrosshair({ red: preset.r, green: preset.g, blue: preset.b, activeProId: null });
+  });
+
+  let lastFrame = performance.now();
+  let fpsFrames = 0;
+  let fpsLastCheck = performance.now();
+
+  function animate(now) {
+    requestAnimationFrame(animate);
+    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    lastFrame = now;
+
+    // Telemetry FPS counter
+    fpsFrames += 1;
+    if (now - fpsLastCheck >= 500 && telemetryHudEl) {
+      const fps = Math.round((fpsFrames * 1000) / (now - fpsLastCheck));
+      const frameMs = ((now - fpsLastCheck) / Math.max(1, fpsFrames)).toFixed(1);
+      telemetryHudEl.textContent = `${fps} FPS · ${frameMs}ms`;
+      fpsFrames = 0;
+      fpsLastCheck = now;
+    }
+
+    // Handle active reload
+    if (reloadTimer > 0) {
+      reloadTimer -= dt;
+      if (reloadTimer <= 0) {
+        resetWeaponBurst(true);
+      }
+    }
+
+    // WASD FPS Movement inside active Dust2 firing box
+    if (isPointerLocked || virtualFpsActive || document.activeElement === stageEl) {
+      const speed = keysDown.has('shift') ? 1.6 : 3.2;
+      const yawFwd = new THREE.Vector3(-Math.sin(rangeLayout.yaw + aimYaw), 0, -Math.cos(rangeLayout.yaw + aimYaw));
+      const yawRight = new THREE.Vector3(Math.cos(rangeLayout.yaw + aimYaw), 0, -Math.sin(rangeLayout.yaw + aimYaw));
+      let moved = false;
+      if (keysDown.has('w')) { moveOffset.addScaledVector(yawFwd, speed * dt); moved = true; }
+      if (keysDown.has('s')) { moveOffset.addScaledVector(yawFwd, -speed * dt); moved = true; }
+      if (keysDown.has('d')) { moveOffset.addScaledVector(yawRight, speed * dt); moved = true; }
+      if (keysDown.has('a')) { moveOffset.addScaledVector(yawRight, -speed * dt); moved = true; }
+      if (moved) {
+        moveOffset.x = THREE.MathUtils.clamp(moveOffset.x, -3.0, 3.0);
+        moveOffset.z = THREE.MathUtils.clamp(moveOffset.z, -2.5, 2.5);
+        worldCamera.position.copy(rangeLayout.cameraPos).add(moveOffset);
+        if (!keysDown.has('shift')) {
+          dynamicSpreadPx = Math.min(18, dynamicSpreadPx + 1.8);
+        }
+      }
+    }
+
+    if (isFiring && now >= nextShotTime) {
+      fireSingleShot(now);
+    } else if (!isFiring) {
+      const recover = Math.exp(-8.5 * dt);
+      recoilYaw *= recover;
+      recoilPitch *= recover;
+      if (Math.abs(recoilPitch) < 0.0005 && Math.abs(recoilYaw) < 0.0005) {
+        burstIndex = 0;
+      }
+    }
+
+    dynamicSpreadPx *= Math.exp(-10 * dt);
+
+    const camPunchScale = state.arena.mode === 'wall' ? 0.12 : 0.42;
+    worldCamera.rotation.y = rangeLayout.yaw + aimYaw + recoilYaw * camPunchScale;
+    worldCamera.rotation.x = aimPitch + recoilPitch * camPunchScale;
+
+    kickOffset *= Math.exp(-12 * dt);
+    const bobAmp = state.viewmodel.classicBob ? 0.0014 : 0.0032;
+    const breathe = Math.sin(now * 0.002) * bobAmp;
+    weaponContainer.position.set(0, breathe, kickOffset * 0.048);
+    weaponContainer.rotation.x = kickOffset * 0.07;
+
+    if (muzzleFlashTimer > 0) {
+      muzzleFlashTimer -= dt;
+      flashMat.opacity = 0.96;
+      muzzleFlashGroup.scale.setScalar(0.85 + Math.random() * 0.55);
+      muzzleFlashGroup.rotation.z += 0.7;
+      muzzleLight.intensity = 4.2;
+    } else {
+      flashMat.opacity = 0;
+      muzzleLight.intensity = 0;
+    }
+
+    for (let i = tracers.length - 1; i >= 0; i--) {
+      const tr = tracers[i];
+      tr.life -= dt;
+      if (tr.life <= 0) {
+        worldScene.remove(tr.line);
+        tr.line.geometry.dispose();
+        tr.line.material.dispose();
+        tracers.splice(i, 1);
+      } else {
+        tr.line.material.opacity = tr.life / 0.075;
+      }
+    }
+
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const sp = sparks[i];
+      sp.life -= dt;
+      if (sp.life <= 0) {
+        worldScene.remove(sp.mesh);
+        sp.mesh.geometry.dispose();
+        sp.mesh.material.dispose();
+        sparks.splice(i, 1);
+      } else {
+        const r = sp.life / sp.maxLife;
+        if (sp.grow) {
+          sp.mesh.scale.setScalar(1 + (1 - r) * 0.75);
+        } else {
+          sp.mesh.position.addScaledVector(sp.vel, dt);
+          sp.vel.y -= 6.5 * dt;
+        }
+        sp.mesh.material.opacity = r;
+      }
+    }
+
+    if (renderer) {
+      renderer.clear();
+      renderer.render(worldScene, worldCamera);
+      renderer.clearDepth();
+      renderer.render(vmScene, vmCamera);
+    }
+
+    const pxPerRad = (stageHeight / 2) / Math.tan(THREE.MathUtils.degToRad(worldCamera.fov / 2));
+    const offsetX = -(recoilYaw * (1 - camPunchScale)) * pxPerRad;
+    const offsetY = -(recoilPitch * (1 - camPunchScale)) * pxPerRad;
+
+    drawCrosshairOnCanvas(
+      hudCtx,
+      stageWidth,
+      stageHeight,
+      state.crosshair,
+      dynamicSpreadPx,
+      { x: offsetX, y: offsetY },
+      1.65,
+    );
+
+    // Optional clean Hitmarker overlay when striking target/head
+    if (hitmarkerTimer > 0) {
+      hitmarkerTimer -= dt;
+      const cx = stageWidth / 2 + (state.crosshair.followRecoil ? offsetX : 0);
+      const cy = stageHeight / 2 + (state.crosshair.followRecoil ? offsetY : 0);
+      hudCtx.save();
+      hudCtx.strokeStyle = hitmarkerIsHs ? 'rgba(251, 191, 36, 0.95)' : 'rgba(255, 255, 255, 0.75)';
+      hudCtx.lineWidth = hitmarkerIsHs ? 2.5 : 1.7;
+      for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+        hudCtx.beginPath();
+        hudCtx.moveTo(cx + sx * 6, cy + sy * 6);
+        hudCtx.lineTo(cx + sx * 13, cy + sy * 13);
+        hudCtx.stroke();
+      }
+      hudCtx.restore();
+    }
+  }
+
+  syncArenaControls();
+  syncCrosshairUi();
+  syncFpsUi();
+  equipWeapon(state.arena.weaponId || 'ak47');
+  updateHudStats();
+  requestAnimationFrame(animate);
+}

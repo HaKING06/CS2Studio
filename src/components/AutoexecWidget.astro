@@ -88,6 +88,18 @@ const t = (key: string) => translateKey(dict, key);
           <span>{t('autoexec.optMouse')}</span>
           <input id="opt-clean-mouse" type="checkbox" class="accent-amber-500 cursor-pointer" />
         </label>
+        <label data-tooltip="cl_sniper_delay_unscope 0 removes delay after firing AWP/Scout" class="flex items-center justify-between p-2.5 rounded-lg bg-[#09090b] border border-white/[0.08] text-xs text-zinc-200 cursor-pointer">
+          <span>{t('autoexec.optInstantUnscope')}</span>
+          <input id="opt-instant-unscope" type="checkbox" class="accent-amber-500 cursor-pointer" />
+        </label>
+        <label data-tooltip="cl_usenewbob 0 gives calmer, classic CS:GO-like weapon stability" class="flex items-center justify-between p-2.5 rounded-lg bg-[#09090b] border border-white/[0.08] text-xs text-zinc-200 cursor-pointer">
+          <span>{t('autoexec.optClassicBob')}</span>
+          <input id="opt-classic-bob" type="checkbox" class="accent-amber-500 cursor-pointer" />
+        </label>
+        <label data-tooltip="cl_crosshair_friendly_warning 0 hides icon when aiming over teammates" class="flex items-center justify-between p-2.5 rounded-lg bg-[#09090b] border border-white/[0.08] text-xs text-zinc-200 cursor-pointer">
+          <span>{t('autoexec.optHideFriendlyWarn')}</span>
+          <input id="opt-hide-friendly-warn" type="checkbox" class="accent-amber-500 cursor-pointer" />
+        </label>
         <label class="flex items-center justify-between p-2.5 rounded-lg bg-[#09090b] border border-amber-500/25 text-xs text-zinc-200 cursor-pointer">
           <span>{t('autoexec.optJumpThrow')}</span>
           <input id="opt-jump-helpers" type="checkbox" class="accent-amber-500 cursor-pointer" />

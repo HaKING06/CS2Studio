@@ -35,7 +35,8 @@ const t = (key: string) => translateKey(dict, key);
         id="vm-stage"
         class="relative w-full aspect-[16/9] min-h-[320px] rounded-xl overflow-hidden border border-white/[0.08] bg-[#09090b] select-none"
       >
-        <canvas id="vm-webgl" class="w-full h-full block"></canvas>
+        <img id="vm-fallback-bg" src="/assets/maps/de_dust2_site.webp" alt="Counter-Strike 2 Dust2" class="hidden absolute inset-0 w-full h-full object-cover select-none" />
+        <canvas id="vm-webgl" class="relative w-full h-full block"></canvas>
         <canvas id="vm-crosshair" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
 
         <div class="pointer-events-none absolute top-3 left-3 flex items-center gap-2">
@@ -91,6 +92,17 @@ const t = (key: string) => translateKey(dict, key);
           </div>
           <input id="vm-offset-z" type="range" min="-2" max="2" step="0.1" class="w-full cs2-slider" />
         </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+        <label class="flex items-center justify-between p-2.5 rounded-lg bg-[#09090b] border border-white/[0.08] text-xs text-zinc-200 cursor-pointer">
+          <span>{t('viewmodel.leftHandToggle')} (switchhands)</span>
+          <input id="vm-left-handed" type="checkbox" class="accent-amber-500 cursor-pointer" />
+        </label>
+        <label class="flex items-center justify-between p-2.5 rounded-lg bg-[#09090b] border border-white/[0.08] text-xs text-zinc-200 cursor-pointer">
+          <span>{t('viewmodel.classicBobToggle')} (cl_usenewbob 0)</span>
+          <input id="vm-classic-bob" type="checkbox" class="accent-amber-500 cursor-pointer" />
+        </label>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
