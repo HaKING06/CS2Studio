@@ -1,4 +1,8 @@
 import {
+  parseLiquipediaPlayoffs,
+  parseLiquipediaSwissStage,
+} from '../utils/liquipediaParser.js';
+import {
   MAJOR_META,
   PLAYOFFS_OFFICIAL,
   SINGAPORE_TEAMS,
@@ -849,26 +853,70 @@ export function mountSingaporeMajorPage() {
     if (typeof fetch !== 'function') return;
     if (syncLiveBtn) syncLiveBtn.textContent = '↻ Syncing...';
     let payload = null;
+
+    // 1. Direct CORS-enabled Liquipedia API (zero backend proxy needed, live real-time Stage 3 + Playoffs)
     try {
-      const apiUrl = manual ? '/api/singapore-live?fresh=1' : '/api/singapore-live';
-      const r = await fetch(apiUrl);
-      if (r.ok) {
-        const j = await r.json();
-        if (j?.ok && Array.isArray(j.stage3Matches)) payload = j;
+      const cacheKey = 'cs2studio_lq_cache_v1';
+      if (!manual && typeof sessionStorage !== 'undefined') {
+        const cachedRaw = sessionStorage.getItem(cacheKey);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (cached && Date.now() - Number(cached.ts || 0) < 90_000) {
+            payload = cached.data;
+          }
+        }
+      }
+      if (!payload) {
+        const lqBase = 'https://liquipedia.net/counterstrike/api.php?action=parse&prop=wikitext|revid&format=json&origin=*&page=';
+        const [rS3, rPo] = await Promise.all([
+          fetch(`${lqBase}${encodeURIComponent('PGL/2026/Singapore/Stage_3')}`, { headers: { Accept: 'application/json' } }),
+          fetch(`${lqBase}${encodeURIComponent('PGL/2026/Singapore/Playoffs')}`, { headers: { Accept: 'application/json' } }),
+        ]);
+        if (rS3.ok && rPo.ok) {
+          const [jS3, jPo] = await Promise.all([rS3.json(), rPo.json()]);
+          const wtS3 = jS3?.parse?.wikitext?.['*'];
+          const wtPo = jPo?.parse?.wikitext?.['*'];
+          if (wtS3) {
+            const parsedS3 = parseLiquipediaSwissStage(wtS3, 'stage3');
+            if (parsedS3.length > 0) {
+              payload = {
+                ok: true,
+                source: 'liquipedia-live',
+                syncedAt: new Date().toISOString(),
+                stage3Matches: parsedS3,
+                playoffs: wtPo ? parseLiquipediaPlayoffs(wtPo) : undefined,
+              };
+              if (typeof sessionStorage !== 'undefined') {
+                try {
+                  sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: payload }));
+                } catch {}
+              }
+            }
+          }
+        }
       }
     } catch {
-      // Static preview fallback below
+      // Fallback to automated GitHub / static JSON snapshot below
     }
 
+    // 2. Fallback: GitHub Action auto-synced raw JSON (updated every 30 min) or local static JSON
     if (!payload) {
-      try {
-        const r2 = await fetch(`/data/singapore2026.json?t=${Date.now()}`);
-        if (r2.ok) {
-          const j2 = await r2.json();
-          if (j2?.ok && Array.isArray(j2.stage3Matches)) payload = j2;
+      for (const url of [
+        'https://raw.githubusercontent.com/HaKING06/CS2Studio/main/public/data/singapore2026.json',
+        `/data/singapore2026.json?t=${Date.now()}`,
+      ]) {
+        try {
+          const r2 = await fetch(url);
+          if (r2.ok) {
+            const j2 = await r2.json();
+            if (j2?.ok && Array.isArray(j2.stage3Matches)) {
+              payload = j2;
+              break;
+            }
+          }
+        } catch {
+          // continue fallback chain
         }
-      } catch {
-        // Ignore offline fallback
       }
     }
 
