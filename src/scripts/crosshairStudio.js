@@ -172,9 +172,13 @@ export function mountCrosshairPage() {
           weaponRig.rotation.set(...pose.rot);
           weaponRig.visible = showWeapon;
 
-          loadNormalizedWeapon('ak47').then(({ root }) => {
-            if (weaponRig && root) weaponRig.add(root);
-          });
+          loadNormalizedWeapon('/models/ak47.glb')
+            .then((root) => {
+              if (weaponRig && root) weaponRig.add(root);
+            })
+            .catch(() => {
+              // Ignore optional GLB load fallback cleanly
+            });
 
           webglAvailable = true;
           applyViewportMode();
