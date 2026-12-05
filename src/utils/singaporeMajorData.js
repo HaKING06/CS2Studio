@@ -1,8 +1,9 @@
 /**
  * PGL Major Singapore 2026 — Official 32-Team Registry & Verified Swiss Dataset
  * Event Dates: Nov 24 – Dec 13, 2026 (Playoffs: Singapore Indoor Stadium, $1,250,000)
- * Data snapshot synced as of Dec 5, 2026 (End of Stage 3 Round 4, heading into Stage 3 Round 5 Dec 6).
+ * Hydrated directly from Liquipedia snapshot (`public/data/singapore2026.json`) + Live Edge Sync.
  */
+import liveSnapshot from './singaporeSnapshot.js';
 
 export const MAJOR_META = {
   id: 'pgl-singapore-2026',
@@ -10,7 +11,7 @@ export const MAJOR_META = {
   dates: 'Nov 24 – Dec 13, 2026',
   venue: 'Singapore Indoor Stadium',
   prizePool: '$1,250,000',
-  snapshotDate: '2026-12-05',
+  snapshotDate: liveSnapshot.syncedAt || '2026-12-05T15:01:50Z',
   activeStage: 'stage3',
   majorEmblem: '/assets/major/singapore2026_emblem.svg',
   majorLion: '/assets/major/singapore2026_lion.svg',
@@ -80,49 +81,11 @@ export const STAGE_3_TEAMS = [
   { ...SINGAPORE_TEAMS.navi, seed: 16 },
 ];
 
-export const STAGE_3_OFFICIAL_MATCHES = [
-  // Round 1 (Dec 2 — All Bo3)
-  { id: 's3-r1-1', round: 1, pool: '0-0', bo: 3, teamA: 'mouz', teamB: 'fut', winnerId: 'fut', scoreA: 0, scoreB: 2, maps: 'Ancient 5–13, Mirage 9–13', date: 'Dec 2' },
-  { id: 's3-r1-2', round: 1, pool: '0-0', bo: 3, teamA: 'vitality', teamB: 'g2', winnerId: 'g2', scoreA: 1, scoreB: 2, maps: 'Mirage 13–5, Dust2 7–13, Inferno 11–13', date: 'Dec 2' },
-  { id: 's3-r1-3', round: 1, pool: '0-0', bo: 3, teamA: 'aurora', teamB: 'theone', winnerId: 'theone', scoreA: 0, scoreB: 2, maps: '0–2', date: 'Dec 2' },
-  { id: 's3-r1-4', round: 1, pool: '0-0', bo: 3, teamA: 'furia', teamB: 'nip', winnerId: 'furia', scoreA: 2, scoreB: 0, maps: 'Ancient 13–11, Inferno 13–11', date: 'Dec 2' },
-  { id: 's3-r1-5', round: 1, pool: '0-0', bo: 3, teamA: 'spirit', teamB: 'astralis', winnerId: 'spirit', scoreA: 2, scoreB: 0, maps: 'Ancient 13–4, Mirage 13–11', date: 'Dec 2' },
-  { id: 's3-r1-6', round: 1, pool: '0-0', bo: 3, teamA: 'betboom', teamB: 'nemiga', winnerId: 'nemiga', scoreA: 1, scoreB: 2, maps: 'Inferno 13–6, Nuke 5–13, Dust2 8–13', date: 'Dec 2' },
-  { id: 's3-r1-7', round: 1, pool: '0-0', bo: 3, teamA: 'falcons', teamB: '100t', winnerId: 'falcons', scoreA: 2, scoreB: 1, maps: 'Cache 13–4, Mirage 11–13, Nuke 13–6', date: 'Dec 2' },
-  { id: 's3-r1-8', round: 1, pool: '0-0', bo: 3, teamA: 'legacy', teamB: 'navi', winnerId: 'navi', scoreA: 0, scoreB: 2, maps: 'Ancient 13–16, Mirage 2–13', date: 'Dec 2' },
+export const STAGE_3_OFFICIAL_MATCHES = liveSnapshot.stage3Matches || [];
+export const STAGE_2_OFFICIAL_MATCHES = liveSnapshot.stage2Matches || [];
+export const STAGE_1_OFFICIAL_MATCHES = liveSnapshot.stage1Matches || [];
+export const PLAYOFFS_OFFICIAL = liveSnapshot.playoffs || { qf: [], sf: [], gf: null };
 
-  // Round 2 (Dec 3 — 1-0 High & 0-1 Low, All Bo3)
-  { id: 's3-r2-1', round: 2, pool: '1-0', bo: 3, teamA: 'fut', teamB: 'g2', winnerId: 'fut', scoreA: 2, scoreB: 0, maps: 'Dust2 13–4, Mirage 13–6', date: 'Dec 3' },
-  { id: 's3-r2-2', round: 2, pool: '1-0', bo: 3, teamA: 'theone', teamB: 'falcons', winnerId: 'theone', scoreA: 2, scoreB: 0, maps: 'Mirage 13–11, Anubis 16–14', date: 'Dec 3' },
-  { id: 's3-r2-3', round: 2, pool: '1-0', bo: 3, teamA: 'furia', teamB: 'navi', winnerId: 'furia', scoreA: 2, scoreB: 1, maps: 'Ancient 11–13, Inferno 13–10, Mirage 13–2', date: 'Dec 3' },
-  { id: 's3-r2-4', round: 2, pool: '1-0', bo: 3, teamA: 'spirit', teamB: 'nemiga', winnerId: 'spirit', scoreA: 2, scoreB: 0, maps: 'Cache 13–8, Nuke 16–12', date: 'Dec 3' },
-  { id: 's3-r2-5', round: 2, pool: '0-1', bo: 3, teamA: 'vitality', teamB: 'astralis', winnerId: 'vitality', scoreA: 2, scoreB: 0, maps: 'Cache 16–13, Dust2 16–13', date: 'Dec 3' },
-  { id: 's3-r2-6', round: 2, pool: '0-1', bo: 3, teamA: 'mouz', teamB: '100t', winnerId: 'mouz', scoreA: 2, scoreB: 1, maps: '2–1', date: 'Dec 3' },
-  { id: 's3-r2-7', round: 2, pool: '0-1', bo: 3, teamA: 'nip', teamB: 'aurora', winnerId: 'nip', scoreA: 2, scoreB: 1, maps: 'Mirage 13–9, Dust2 7–13, Nuke 13–6', date: 'Dec 3' },
-  { id: 's3-r2-8', round: 2, pool: '0-1', bo: 3, teamA: 'legacy', teamB: 'betboom', winnerId: 'legacy', scoreA: 2, scoreB: 1, maps: 'Cache 13–11, Nuke 9–13, Ancient 13–10', date: 'Dec 3' },
-
-  // Round 3 (Dec 4 — 2-0 Qualifiers, 1-1 Mid, 0-2 Eliminations, All Bo3)
-  { id: 's3-r3-1', round: 3, pool: '2-0', bo: 3, teamA: 'furia', teamB: 'theone', winnerId: 'furia', scoreA: 2, scoreB: 0, maps: 'Cache 13–1, Dust2 13–6', date: 'Dec 4' },
-  { id: 's3-r3-2', round: 3, pool: '2-0', bo: 3, teamA: 'fut', teamB: 'spirit', winnerId: 'fut', scoreA: 2, scoreB: 1, maps: 'Dust2 13–8, Cache 4–13, Anubis 13–9', date: 'Dec 4' },
-  { id: 's3-r3-3', round: 3, pool: '1-1', bo: 3, teamA: 'vitality', teamB: 'navi', winnerId: 'vitality', scoreA: 2, scoreB: 1, maps: 'Inferno 13–10, Anubis 11–13, Cache 16–12', date: 'Dec 4' },
-  { id: 's3-r3-4', round: 3, pool: '1-1', bo: 3, teamA: 'mouz', teamB: 'nemiga', winnerId: 'mouz', scoreA: 2, scoreB: 1, maps: 'Ancient 13–11, Nuke 4–13, Dust2 13–10', date: 'Dec 4' },
-  { id: 's3-r3-5', round: 3, pool: '1-1', bo: 3, teamA: 'g2', teamB: 'legacy', winnerId: 'g2', scoreA: 2, scoreB: 1, maps: 'Mirage 11–13, Inferno 16–13, Dust2 13–7', date: 'Dec 4' },
-  { id: 's3-r3-6', round: 3, pool: '1-1', bo: 3, teamA: 'nip', teamB: 'falcons', winnerId: 'nip', scoreA: 2, scoreB: 0, maps: 'Ancient 13–6, Dust2 13–7', date: 'Dec 4' },
-  { id: 's3-r3-7', round: 3, pool: '0-2', bo: 3, teamA: 'betboom', teamB: 'astralis', winnerId: 'betboom', scoreA: 2, scoreB: 1, maps: 'Mirage 2–13, Cache 13–3, Dust2 13–11', date: 'Dec 4' },
-  { id: 's3-r3-8', round: 3, pool: '0-2', bo: 3, teamA: 'aurora', teamB: '100t', winnerId: 'aurora', scoreA: 2, scoreB: 0, maps: 'Nuke 13–11, Dust2 13–9', date: 'Dec 4' },
-
-  // Round 4 (Dec 5 — LIVE COMPLETED TODAY: 2-1 Qualifiers & 1-2 Eliminations, All Bo3)
-  { id: 's3-r4-1', round: 4, pool: '2-1', bo: 3, teamA: 'vitality', teamB: 'nip', winnerId: 'vitality', scoreA: 2, scoreB: 0, maps: 'Dust2 13–6, Nuke 13–5', date: 'Dec 5' },
-  { id: 's3-r4-2', round: 4, pool: '2-1', bo: 3, teamA: 'theone', teamB: 'mouz', winnerId: 'theone', scoreA: 2, scoreB: 1, maps: '2–1 (Dust2 13–11)', date: 'Dec 5' },
-  { id: 's3-r4-3', round: 4, pool: '2-1', bo: 3, teamA: 'g2', teamB: 'spirit', winnerId: 'g2', scoreA: 2, scoreB: 0, maps: 'Nuke 16–14, Ancient 13–11', date: 'Dec 5' },
-  { id: 's3-r4-4', round: 4, pool: '1-2', bo: 3, teamA: 'navi', teamB: 'betboom', winnerId: 'navi', scoreA: 2, scoreB: 0, maps: 'Mirage 13–11, Ancient 16–12', date: 'Dec 5' },
-  { id: 's3-r4-5', round: 4, pool: '1-2', bo: 3, teamA: 'legacy', teamB: 'nemiga', winnerId: 'legacy', scoreA: 2, scoreB: 0, maps: 'Mirage 13–7, Ancient 13–11', date: 'Dec 5' },
-  { id: 's3-r4-6', round: 4, pool: '1-2', bo: 3, teamA: 'falcons', teamB: 'aurora', winnerId: 'falcons', scoreA: 2, scoreB: 1, maps: '2–1', date: 'Dec 5' },
-];
-
-/**
- * STAGE 2 (Nov 28 – Dec 1, 2026 — Completed Official Standings + Verified Rounds)
- */
 export const STAGE_2_TEAMS = [
   { ...SINGAPORE_TEAMS.fut, seed: 1 },
   { ...SINGAPORE_TEAMS.nemiga, seed: 2 },
@@ -162,34 +125,6 @@ export const STAGE_2_OFFICIAL_RESULTS = [
   { id: 'lynn', finalRecord: '0-3', qualified: false, note: 'Eliminated R3 vs Eternal Fire' },
 ];
 
-export const STAGE_2_OFFICIAL_MATCHES = [
-  // Verified Round 1 (Nov 28 — Bo1)
-  { id: 's2-r1-1', round: 1, pool: '0-0', bo: 1, teamA: 'fut', teamB: 'flyquest', winnerId: 'fut', scoreA: 13, scoreB: 10, maps: 'Cache 13–10', date: 'Nov 28' },
-  { id: 's2-r1-2', round: 1, pool: '0-0', bo: 1, teamA: 'nemiga', teamB: 'nip', winnerId: 'nip', scoreA: 7, scoreB: 13, maps: 'Mirage 7–13', date: 'Nov 28' },
-  { id: 's2-r1-3', round: 1, pool: '0-0', bo: 1, teamA: 'mongolz', teamB: 'lynn', winnerId: 'mongolz', scoreA: 13, scoreB: 9, maps: 'Inferno 13–9', date: 'Nov 28' },
-  { id: 's2-r1-4', round: 1, pool: '0-0', bo: 1, teamA: 'navi', teamB: 'parivision', winnerId: 'navi', scoreA: 13, scoreB: 10, maps: 'Ancient 13–10', date: 'Nov 28' },
-  { id: 's2-r1-5', round: 1, pool: '0-0', bo: 1, teamA: 'g2', teamB: 'liquid', winnerId: 'g2', scoreA: 13, scoreB: 8, maps: 'Mirage 13–8', date: 'Nov 28' },
-  { id: 's2-r1-6', round: 1, pool: '0-0', bo: 1, teamA: 'theone', teamB: 'ef', winnerId: 'theone', scoreA: 13, scoreB: 10, maps: 'Cache 13–10', date: 'Nov 28' },
-  { id: 's2-r1-7', round: 1, pool: '0-0', bo: 1, teamA: 'mibr', teamB: '100t', winnerId: '100t', scoreA: 11, scoreB: 13, maps: 'Cache 11–13', date: 'Nov 28' },
-  { id: 's2-r1-8', round: 1, pool: '0-0', bo: 1, teamA: 'astralis', teamB: 'imperial', winnerId: 'astralis', scoreA: 13, scoreB: 9, maps: 'Inferno 13–9', date: 'Nov 28' },
-  // Verified Key Deciders from Rounds 2–5
-  { id: 's2-r2-1', round: 2, pool: '1-0', bo: 1, teamA: 'fut', teamB: '100t', winnerId: 'fut', scoreA: 13, scoreB: 8, maps: 'Cache 13–8', date: 'Nov 29' },
-  { id: 's2-r2-2', round: 2, pool: '1-0', bo: 1, teamA: 'navi', teamB: 'astralis', winnerId: 'astralis', scoreA: 11, scoreB: 13, maps: '11–13', date: 'Nov 29' },
-  { id: 's2-r2-3', round: 2, pool: '1-0', bo: 1, teamA: 'g2', teamB: 'nip', winnerId: 'g2', scoreA: 13, scoreB: 10, maps: '13–10', date: 'Nov 29' },
-  { id: 's2-r2-4', round: 2, pool: '1-0', bo: 1, teamA: 'theone', teamB: 'mongolz', winnerId: 'theone', scoreA: 13, scoreB: 10, maps: '13–10', date: 'Nov 29' },
-  { id: 's2-r3-1', round: 3, pool: '2-0', bo: 3, teamA: 'g2', teamB: 'astralis', winnerId: 'g2', scoreA: 2, scoreB: 0, maps: 'G2 3–0', date: 'Nov 29' },
-  { id: 's2-r3-2', round: 3, pool: '2-0', bo: 3, teamA: 'fut', teamB: 'theone', winnerId: 'fut', scoreA: 2, scoreB: 0, maps: 'FUT 3–0', date: 'Nov 29' },
-  { id: 's2-r4-1', round: 4, pool: '2-1', bo: 3, teamA: 'theone', teamB: 'mongolz', winnerId: 'theone', scoreA: 2, scoreB: 1, maps: '2–1', date: 'Nov 30' },
-  { id: 's2-r4-2', round: 4, pool: '2-1', bo: 3, teamA: 'nip', teamB: 'navi', winnerId: 'nip', scoreA: 2, scoreB: 1, maps: 'Inferno 2–13, Mirage 13–11, Ancient 13–9', date: 'Nov 30' },
-  { id: 's2-r4-3', round: 4, pool: '1-2', bo: 3, teamA: '100t', teamB: 'parivision', winnerId: '100t', scoreA: 2, scoreB: 0, maps: '2–0', date: 'Nov 30' },
-  { id: 's2-r5-1', round: 5, pool: '2-2', bo: 3, teamA: 'navi', teamB: 'mongolz', winnerId: 'navi', scoreA: 2, scoreB: 1, maps: '2–1 Decider', date: 'Dec 1' },
-  { id: 's2-r5-2', round: 5, pool: '2-2', bo: 3, teamA: 'nemiga', teamB: 'mibr', winnerId: 'nemiga', scoreA: 2, scoreB: 0, maps: '2–0 Decider', date: 'Dec 1' },
-  { id: 's2-r5-3', round: 5, pool: '2-2', bo: 3, teamA: '100t', teamB: 'flyquest', winnerId: '100t', scoreA: 2, scoreB: 1, maps: '2–1 Decider', date: 'Dec 1' },
-];
-
-/**
- * STAGE 1 (Nov 24 – Nov 27, 2026 — Completed)
- */
 export const STAGE_1_TEAMS = [
   { ...SINGAPORE_TEAMS.nip, seed: 1 },
   { ...SINGAPORE_TEAMS.flyquest, seed: 2 },
@@ -226,24 +161,4 @@ export const STAGE_1_OFFICIAL_RESULTS = [
   { id: 'faze', finalRecord: '1-3', qualified: false, note: 'Eliminated R4 vs HEROIC (1-2)' },
   { id: 'gosh', finalRecord: '0-3', qualified: false, note: 'Eliminated R3' },
   { id: 'dendele', finalRecord: '0-3', qualified: false, note: 'Eliminated R3' },
-];
-
-export const STAGE_1_OFFICIAL_MATCHES = [
-  { id: 's1-r1-1', round: 1, pool: '0-0', bo: 1, teamA: 'nip', teamB: 'm80', winnerId: 'nip', scoreA: 13, scoreB: 10, maps: 'Mirage 13–10', date: 'Nov 24' },
-  { id: 's1-r1-2', round: 1, pool: '0-0', bo: 1, teamA: 'faze', teamB: 'wildcard', winnerId: 'wildcard', scoreA: 9, scoreB: 13, maps: 'Nuke 9–13', date: 'Nov 24' },
-  { id: 's1-r1-3', round: 1, pool: '0-0', bo: 1, teamA: 'flyquest', teamB: 'ef', winnerId: 'flyquest', scoreA: 13, scoreB: 7, maps: 'Dust2 13–7', date: 'Nov 24' },
-  { id: 's1-r1-4', round: 1, pool: '0-0', bo: 1, teamA: 'imperial', teamB: 'heroic', winnerId: 'imperial', scoreA: 13, scoreB: 6, maps: 'Mirage 13–6', date: 'Nov 24' },
-  { id: 's1-r2-1', round: 2, pool: '1-0', bo: 1, teamA: 'nip', teamB: 'lynn', winnerId: 'nip', scoreA: 13, scoreB: 10, maps: '13–10', date: 'Nov 25' },
-  { id: 's1-r2-2', round: 2, pool: '1-0', bo: 1, teamA: 'flyquest', teamB: 'parivision', winnerId: 'flyquest', scoreA: 13, scoreB: 9, maps: '13–9', date: 'Nov 25' },
-  { id: 's1-r2-3', round: 2, pool: '0-1', bo: 1, teamA: 'heroic', teamB: 'chinggis', winnerId: 'heroic', scoreA: 13, scoreB: 3, maps: '13–3', date: 'Nov 25' },
-  { id: 's1-r2-4', round: 2, pool: '0-1', bo: 1, teamA: 'm80', teamB: '9z', winnerId: 'm80', scoreA: 13, scoreB: 8, maps: '13–8', date: 'Nov 25' },
-  { id: 's1-r2-5', round: 2, pool: '0-1', bo: 1, teamA: 'faze', teamB: 'gosh', winnerId: 'faze', scoreA: 13, scoreB: 3, maps: '13–3', date: 'Nov 25' },
-  { id: 's1-r2-6', round: 2, pool: '0-1', bo: 1, teamA: 'liquid', teamB: 'wildcard', winnerId: 'liquid', scoreA: 13, scoreB: 8, maps: '13–8', date: 'Nov 25' },
-  { id: 's1-r4-1', round: 4, pool: '2-1', bo: 3, teamA: 'ef', teamB: 'm80', winnerId: 'ef', scoreA: 2, scoreB: 1, maps: '2–1', date: 'Nov 26' },
-  { id: 's1-r4-2', round: 4, pool: '2-1', bo: 3, teamA: 'parivision', teamB: 'lynn', winnerId: 'parivision', scoreA: 2, scoreB: 0, maps: '2–0', date: 'Nov 26' },
-  { id: 's1-r4-3', round: 4, pool: '2-1', bo: 3, teamA: 'liquid', teamB: 'imperial', winnerId: 'liquid', scoreA: 2, scoreB: 1, maps: '2–1', date: 'Nov 26' },
-  { id: 's1-r4-4', round: 4, pool: '1-2', bo: 3, teamA: 'heroic', teamB: 'faze', winnerId: 'heroic', scoreA: 2, scoreB: 1, maps: '2–1 (FaZe out)', date: 'Nov 26' },
-  { id: 's1-r5-1', round: 5, pool: '2-2', bo: 3, teamA: 'lynn', teamB: 'heroic', winnerId: 'lynn', scoreA: 2, scoreB: 0, maps: '2–0 Decider', date: 'Nov 27' },
-  { id: 's1-r5-2', round: 5, pool: '2-2', bo: 3, teamA: 'imperial', teamB: 'wildcard', winnerId: 'imperial', scoreA: 2, scoreB: 1, maps: '2–1 Decider', date: 'Nov 27' },
-  { id: 's1-r5-3', round: 5, pool: '2-2', bo: 3, teamA: '100t', teamB: 'm80', winnerId: '100t', scoreA: 2, scoreB: 1, maps: '2–1 Decider', date: 'Nov 27' },
 ];

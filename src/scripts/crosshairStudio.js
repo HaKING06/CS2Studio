@@ -129,12 +129,12 @@ export function mountCrosshairPage() {
 
         viewBtns.forEach((btn) => {
           const isAct = !isScreenshot && btn.dataset.chView === activeMode;
-          btn.classList.toggle('bg-[#ff9d00]/20', isAct);
-          btn.classList.toggle('border-[#ff9d00]', isAct);
-          btn.classList.toggle('text-[#ff9d00]', isAct);
-          btn.classList.toggle('bg-[#0b0f17]', !isAct);
-          btn.classList.toggle('border-slate-700', !isAct);
-          btn.classList.toggle('text-slate-400', !isAct);
+          btn.classList.toggle('bg-zinc-800', isAct);
+          btn.classList.toggle('border-white/25', isAct);
+          btn.classList.toggle('text-zinc-50', isAct);
+          btn.classList.toggle('bg-[#09090b]', !isAct);
+          btn.classList.toggle('border-white/10', !isAct);
+          btn.classList.toggle('text-zinc-400', !isAct);
         });
       }
 
@@ -248,7 +248,7 @@ export function mountCrosshairPage() {
             Math.abs(state.crosshair.green - preset.g) < 8 &&
             Math.abs(state.crosshair.blue - preset.b) < 8;
           return `<button type="button" data-color-preset="${preset.id}" title="${preset.label}"
-        class="w-7 h-7 rounded-sm border transition-transform hover:scale-110 cursor-pointer ${active ? 'border-white ring-2 ring-[#ff9d00] scale-105' : 'border-slate-700'}"
+        class="w-7 h-7 rounded-md border transition-transform hover:scale-110 cursor-pointer ${active ? 'border-white ring-2 ring-amber-400/70 scale-105' : 'border-white/15'}"
         style="background-color: rgb(${preset.r}, ${preset.g}, ${preset.b})"></button>`;
         }).join('');
       }

@@ -611,9 +611,9 @@ export function mountSprayArenaPage() {
       isPointerLocked = document.pointerLockElement === glCanvas;
       stageEl.classList.toggle('is-aiming', isPointerLocked);
       if (pointerLockBtnEl) {
-        pointerLockBtnEl.classList.toggle('bg-[#ff9d00]/20', isPointerLocked);
-        pointerLockBtnEl.classList.toggle('border-[#ff9d00]', isPointerLocked);
-        pointerLockBtnEl.classList.toggle('text-[#ff9d00]', isPointerLocked);
+        pointerLockBtnEl.classList.toggle('bg-zinc-800', isPointerLocked);
+        pointerLockBtnEl.classList.toggle('border-amber-500/50', isPointerLocked);
+        pointerLockBtnEl.classList.toggle('text-amber-300', isPointerLocked);
       }
     });
 
@@ -639,19 +639,21 @@ export function mountSprayArenaPage() {
     function syncArenaControls() {
       rangeBtns.forEach((btn) => {
         const active = Number(state.arena.distanceMeters) === Number(btn.dataset.arenaRange);
-        btn.classList.toggle('bg-[#ff9d00]/20', active);
-        btn.classList.toggle('border-[#ff9d00]', active);
-        btn.classList.toggle('text-[#ff9d00]', active);
-        btn.classList.toggle('border-slate-700', !active);
-        btn.classList.toggle('text-slate-400', !active);
+        btn.classList.toggle('bg-zinc-800', active);
+        btn.classList.toggle('border-white/25', active);
+        btn.classList.toggle('text-zinc-50', active);
+        btn.classList.toggle('bg-[#09090b]', !active);
+        btn.classList.toggle('border-white/10', !active);
+        btn.classList.toggle('text-zinc-400', !active);
       });
       modeBtns.forEach((btn) => {
         const active = state.arena.mode === btn.dataset.arenaMode;
-        btn.classList.toggle('bg-[#ff9d00]/20', active);
-        btn.classList.toggle('border-[#ff9d00]', active);
-        btn.classList.toggle('text-[#ff9d00]', active);
-        btn.classList.toggle('border-slate-700', !active);
-        btn.classList.toggle('text-slate-400', !active);
+        btn.classList.toggle('bg-zinc-800', active);
+        btn.classList.toggle('border-white/25', active);
+        btn.classList.toggle('text-zinc-50', active);
+        btn.classList.toggle('bg-[#09090b]', !active);
+        btn.classList.toggle('border-white/10', !active);
+        btn.classList.toggle('text-zinc-400', !active);
       });
       if (ghostToggleEl) ghostToggleEl.checked = Boolean(state.arena.showGhostGuide);
     }
@@ -687,8 +689,8 @@ export function mountSprayArenaPage() {
 
     soundToggleEl?.addEventListener('click', () => {
       audio.muted = !audio.muted;
-      soundToggleEl.classList.toggle('text-slate-500', audio.muted);
-      soundToggleEl.classList.toggle('text-[#ff9d00]', !audio.muted);
+      soundToggleEl.classList.toggle('text-zinc-500', audio.muted);
+      soundToggleEl.classList.toggle('text-zinc-200', !audio.muted);
     });
 
     clearBtnEl?.addEventListener('click', () => {
@@ -760,7 +762,7 @@ export function mountSprayArenaPage() {
           Math.abs(state.crosshair.green - preset.g) < 8 &&
           Math.abs(state.crosshair.blue - preset.b) < 8;
         return `<button type="button" data-color-preset="${preset.id}" title="${preset.label}"
-        class="w-7 h-7 rounded-sm border transition-transform hover:scale-110 cursor-pointer ${active ? 'border-white ring-2 ring-[#ff9d00]/80 scale-105' : 'border-slate-700'}"
+        class="w-7 h-7 rounded-md border transition-transform hover:scale-110 cursor-pointer ${active ? 'border-white ring-2 ring-amber-400/70 scale-105' : 'border-white/15'}"
         style="background-color: rgb(${preset.r}, ${preset.g}, ${preset.b})"></button>`;
       }).join('');
     }

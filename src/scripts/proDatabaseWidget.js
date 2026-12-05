@@ -18,22 +18,22 @@ function teamBadgeHtml(pro) {
     .replace(/Team\s+/i, '')
     .slice(0, 2)
     .toUpperCase();
-  const color = pro.teamColor || '#ff9d00';
-  return `<span class="inline-flex items-center justify-center w-5 h-5 rounded-sm text-[9px] font-mono font-black shrink-0 border" style="background:${color}1f;border-color:${color}55;color:${color}">${escapeHtml(monogram)}</span>`;
+  const color = pro.teamColor || '#f59e0b';
+  return `<span class="inline-flex items-center justify-center w-5 h-5 rounded-md text-[9px] font-mono font-semibold shrink-0 border" style="background:${color}1a;border-color:${color}44;color:${color}">${escapeHtml(monogram)}</span>`;
 }
 
 function playerAvatarHtml(pro) {
   const initials = escapeHtml((pro.player || '?').slice(0, 2).toUpperCase());
-  const color = pro.teamColor || '#ff9d00';
+  const color = pro.teamColor || '#f59e0b';
   if (!pro.avatar) {
-    return `<div class="w-9 h-9 rounded-sm flex items-center justify-center font-display font-bold text-sm border shrink-0" style="background:${color}22;border-color:${color}66;color:${color}">${initials}</div>`;
+    return `<div class="w-9 h-9 rounded-lg flex items-center justify-center font-semibold text-xs border shrink-0" style="background:${color}1a;border-color:${color}44;color:${color}">${initials}</div>`;
   }
   return `<div class="relative w-9 h-9 shrink-0">
     <img src="${escapeHtml(pro.avatar)}" alt="${escapeHtml(pro.player)}" width="36" height="36" loading="lazy"
       onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
-      class="w-9 h-9 rounded-sm object-cover border border-slate-700 bg-slate-900" />
-    <div style="display:none;background:${color}22;border-color:${color}66;color:${color}"
-      class="w-9 h-9 rounded-sm items-center justify-center font-display font-bold text-sm border">${initials}</div>
+      class="w-9 h-9 rounded-lg object-cover border border-white/10 bg-zinc-900" />
+    <div style="display:none;background:${color}1a;border-color:${color}44;color:${color}"
+      class="w-9 h-9 rounded-lg items-center justify-center font-semibold text-xs border">${initials}</div>
   </div>`;
 }
 
@@ -81,16 +81,16 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
 
     yearBtns.forEach((btn) => {
       const isAct = btn.dataset.proYear === activeYear;
-      btn.classList.toggle('bg-[#ff9d00]/20', isAct);
-      btn.classList.toggle('border-[#ff9d00]', isAct);
-      btn.classList.toggle('text-[#ff9d00]', isAct);
-      btn.classList.toggle('bg-[#0b0f17]', !isAct);
-      btn.classList.toggle('border-slate-700', !isAct);
-      btn.classList.toggle('text-slate-400', !isAct);
+      btn.classList.toggle('bg-zinc-800', isAct);
+      btn.classList.toggle('border-white/20', isAct);
+      btn.classList.toggle('text-zinc-50', isAct);
+      btn.classList.toggle('bg-transparent', !isAct);
+      btn.classList.toggle('border-transparent', !isAct);
+      btn.classList.toggle('text-zinc-400', !isAct);
     });
 
     if (!slice.length) {
-      tbodyEl.innerHTML = `<tr><td colspan="5" class="py-8 px-4 text-center text-slate-500 font-mono">${escapeHtml(t('arena.noResults') || 'No matching pros found.')}</td></tr>`;
+      tbodyEl.innerHTML = `<tr><td colspan="5" class="py-8 px-4 text-center text-zinc-500 text-xs">${escapeHtml(t('arena.noResults') || 'No matching pros found.')}</td></tr>`;
       return;
     }
 
@@ -109,55 +109,55 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
         const rowHtml = `<tr data-pro-id="${escapeHtml(pro.id)}"
           class="group cursor-pointer transition-colors ${
             isSelected
-              ? 'bg-[#ff9d00]/12 hover:bg-[#ff9d00]/18'
-              : 'hover:bg-slate-900/75'
+              ? 'bg-zinc-900/90 hover:bg-zinc-900'
+              : 'hover:bg-white/[0.025]'
           }">
-          <td class="py-2 px-3">
+          <td class="py-2.5 px-3">
             <div class="flex items-center gap-2.5 min-w-0">
               ${playerAvatarHtml(pro)}
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5">
-                  <span class="font-bold text-sm ${isSelected ? 'text-[#ff9d00]' : 'text-white'} group-hover:text-[#ff9d00] truncate">${escapeHtml(pro.player)}</span>
-                  ${pro.hltvRank ? `<span class="text-[9px] font-mono px-1 py-0.5 rounded-sm bg-[#ff9d00]/15 text-[#ff9d00] border border-[#ff9d00]/30">#${pro.hltvRank}</span>` : ''}
+                  <span class="font-semibold text-sm ${isSelected ? 'text-amber-400' : 'text-zinc-100'} group-hover:text-white truncate">${escapeHtml(pro.player)}</span>
+                  ${pro.hltvRank ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-white/10">#${pro.hltvRank}</span>` : ''}
                 </div>
-                <div class="text-[10px] font-mono text-slate-400 truncate">${escapeHtml(specs)}</div>
+                <div class="text-[11px] font-mono text-zinc-500 truncate">${escapeHtml(specs)}</div>
               </div>
             </div>
           </td>
-          <td class="py-2 px-3">
+          <td class="py-2.5 px-3">
             <div class="flex items-center gap-2">
               ${teamBadgeHtml(pro)}
               <div class="min-w-0">
-                <div class="text-xs text-slate-200 font-medium truncate">${escapeHtml(pro.team)}</div>
+                <div class="text-xs text-zinc-200 font-medium truncate">${escapeHtml(pro.team)}</div>
                 <div class="flex items-center gap-1.5 mt-0.5">
-                  <span class="inline-block text-[10px] font-mono px-1.5 py-0.2 rounded-sm bg-slate-800 border border-slate-700 text-[#ff9d00]">${escapeHtml(pro.year)}</span>
-                  <span class="text-[10px] text-slate-500 truncate hidden lg:inline">${escapeHtml(pro.tag)}</span>
+                  <span class="inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-300">${escapeHtml(pro.year)}</span>
+                  <span class="text-[10px] text-zinc-500 truncate hidden lg:inline">${escapeHtml(pro.tag)}</span>
                 </div>
               </div>
             </div>
           </td>
-          <td class="py-2 px-3 text-center">
+          <td class="py-2.5 px-3 text-center">
             <div class="inline-flex items-center justify-center">
               ${buildCrosshairMiniSvg(pro.settings)}
             </div>
           </td>
-          <td class="py-2 px-3 hidden sm:table-cell">
+          <td class="py-2.5 px-3 hidden sm:table-cell">
             <div class="flex items-center gap-1.5">
-              <code class="font-mono text-[11px] text-slate-300 bg-[#0b0f17] px-1.5 py-0.5 rounded-sm border border-slate-800 max-w-[165px] truncate" title="${escapeHtml(pro.shareCode)}">${escapeHtml(pro.shareCode)}</code>
+              <code class="font-mono text-[11px] text-zinc-300 bg-[#09090b] px-2 py-0.5 rounded-md border border-white/[0.08] max-w-[165px] truncate" title="${escapeHtml(pro.shareCode)}">${escapeHtml(pro.shareCode)}</code>
               <button type="button" data-copy-code="${escapeHtml(pro.id)}" title="Copy Share Code"
-                class="px-1.5 py-0.5 rounded-sm border border-slate-700 bg-[#0b0f17] hover:border-[#ff9d00] text-[10px] font-mono text-slate-300 hover:text-[#ff9d00] cursor-pointer">
+                class="px-2 py-0.5 rounded-md border border-white/10 bg-[#09090b] hover:bg-zinc-900 text-[11px] text-zinc-300 hover:text-zinc-100 cursor-pointer">
                 Copy
               </button>
             </div>
           </td>
-          <td class="py-2 px-3 text-right whitespace-nowrap">
+          <td class="py-2.5 px-3 text-right whitespace-nowrap">
             <div class="inline-flex items-center gap-1.5">
               <button type="button" data-copy-cmds="${escapeHtml(pro.id)}"
-                class="px-2 py-1 rounded-sm border border-slate-700 bg-[#0b0f17] hover:border-[#ff9d00] text-[10px] font-mono text-slate-300 hover:text-[#ff9d00] cursor-pointer">
+                class="px-2 py-1 rounded-md border border-white/10 bg-[#09090b] hover:bg-zinc-900 text-[11px] font-mono text-zinc-300 hover:text-zinc-100 cursor-pointer">
                 ${escapeHtml(t('arena.copyCmds') || 'ConVars')}
               </button>
               <button type="button" data-toggle-cmds="${escapeHtml(pro.id)}" title="View Console Commands"
-                class="px-2 py-1 rounded-sm border ${isExpanded ? 'border-[#ff9d00] text-[#ff9d00]' : 'border-slate-700 text-slate-400'} bg-[#0b0f17] hover:text-white text-[10px] font-mono cursor-pointer">
+                class="px-2 py-1 rounded-md border ${isExpanded ? 'border-white/25 text-zinc-100' : 'border-white/10 text-zinc-400'} bg-[#09090b] hover:text-zinc-100 text-[11px] font-mono cursor-pointer">
                 { }
               </button>
             </div>
@@ -168,13 +168,13 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
 
         return (
           rowHtml +
-          `<tr class="bg-[#05080d]">
-            <td colspan="5" class="p-3 border-t border-slate-800/80">
+          `<tr class="bg-[#09090b]">
+            <td colspan="5" class="p-3 border-t border-white/[0.08]">
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <span class="text-[11px] font-mono uppercase text-[#ff9d00] font-bold">${escapeHtml(pro.player)} (${escapeHtml(pro.year)}) · Console Commands</span>
-                <span class="text-[11px] font-mono text-slate-400">CSGO: <code class="text-slate-200">${escapeHtml(pro.shareCode)}</code></span>
+                <span class="text-xs font-medium text-zinc-200">${escapeHtml(pro.player)} (${escapeHtml(pro.year)}) · Console Commands</span>
+                <span class="text-[11px] font-mono text-zinc-400">CSGO: <code class="text-zinc-200">${escapeHtml(pro.shareCode)}</code></span>
               </div>
-              <pre dir="ltr" class="bg-[#0b0f17] border border-slate-800 rounded-sm p-2.5 text-[11px] font-mono text-amber-200 overflow-x-auto whitespace-pre-wrap">${escapeHtml(pro.commands)}</pre>
+              <pre dir="ltr" class="bg-[#111113] border border-white/[0.08] rounded-lg p-2.5 text-[11px] font-mono text-zinc-300 overflow-x-auto whitespace-pre-wrap">${escapeHtml(pro.commands)}</pre>
             </td>
           </tr>`
         );

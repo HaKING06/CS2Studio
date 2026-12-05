@@ -1,0 +1,31 @@
+name: Sync PGL Major Singapore 2026 Live Data
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Sync Singapore Major snapshot from Liquipedia
+        run: node scripts/sync_major_data.mjs
+      - name: Commit updated tournament JSON if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet public/data/singapore2026.json src/utils/singaporeSnapshot.js; then
+            git add public/data/singapore2026.json src/utils/singaporeSnapshot.js
+            git commit -m "chore(data): auto-sync PGL Major Singapore 2026 live results"
+            git push
+          else
+            echo "No tournament updates found."
+          fi

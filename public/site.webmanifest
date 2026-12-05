@@ -4,8 +4,8 @@
   "description": "Free client-side CS2 Configuration Suite, Late-2026 Crosshair Generator, 3D Spray Arena & PGL Major Singapore 2026 Pick'Em Simulator.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#090b0f",
-  "theme_color": "#090b0f",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
   "icons": [
     {
       "src": "/assets/icon-192.png",

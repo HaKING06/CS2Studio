@@ -11,15 +11,14 @@ const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
 ---
 
-<div class="cs2-panel p-5 space-y-4" data-spotlight>
-  <!-- Header & Share Code Import/Copy -->
+<div class="cs2-panel p-5 space-y-4">
   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
     <div class="flex items-center gap-2.5">
-      <h2 class="font-display text-2xl uppercase tracking-wider font-bold text-white leading-none">
+      <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
         {t('arena.proDatabase')}
       </h2>
-      <span class="px-2 py-0.5 rounded-sm bg-[#ff9d00]/15 border border-[#ff9d00]/40 text-[#ff9d00] text-[11px] font-mono font-bold">
-        {PRO_CROSSHAIRS.length} PROS · 2012–2026
+      <span class="px-2 py-0.5 rounded-md bg-zinc-900 border border-white/10 text-zinc-400 text-xs font-mono">
+        {PRO_CROSSHAIRS.length} pros
       </span>
     </div>
 
@@ -30,49 +29,49 @@ const t = (key: string) => translateKey(dict, key);
         type="text"
         placeholder="CSGO-... / CS..."
         aria-label={t('arena.shareCode')}
-        class="flex-1 lg:w-72 bg-[#080b11] border border-slate-700 rounded-sm px-2.5 py-1.5 text-xs font-mono text-[#ff9d00] focus:border-[#ff9d00] focus:outline-none"
+        class="flex-1 lg:w-72 bg-[#09090b] border border-white/10 rounded-lg px-3 py-1.5 text-xs font-mono text-zinc-100 focus:border-white/30 focus:outline-none"
       />
       <button
         id="btn-import-crosshair"
         type="button"
-        class="px-2.5 py-1.5 rounded-sm bg-[#ff9d00]/15 hover:bg-[#ff9d00]/25 border border-[#ff9d00]/60 text-[#ff9d00] text-xs font-bold uppercase cursor-pointer whitespace-nowrap"
+        class="px-3 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-medium cursor-pointer whitespace-nowrap transition-colors"
       >
         {t('arena.importCode')}
       </button>
       <button
         id="btn-copy-crosshair"
         type="button"
-        class="px-2.5 py-1.5 rounded-sm bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold uppercase cursor-pointer whitespace-nowrap"
+        class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-medium cursor-pointer whitespace-nowrap transition-colors"
       >
         {t('arena.copyCode')}
       </button>
     </div>
   </div>
 
-  <!-- Search + Year/Major Era Tabs + Team Filter -->
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#0b0e14]/95 border border-white/[0.07] rounded-xl p-3">
+  <!-- Search + Filters -->
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#09090b] border border-white/[0.08] rounded-xl p-3">
     <div class="relative flex-1 min-w-[200px]">
       <input
         id="pro-db-search"
         type="search"
-        placeholder={t('arena.searchPlaceholder') || 'Search player, team, year, or CSGO- code...'}
-        class="w-full bg-[#0b0f17] border border-slate-700/90 rounded-sm pl-8 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:border-[#ff9d00] focus:outline-none"
+        placeholder={t('arena.searchPlaceholder') || 'Search player, team, year, or code...'}
+        class="w-full bg-[#111113] border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-white/30 focus:outline-none"
       />
-      <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2 fill-none stroke-current" stroke-width="2">
+      <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 fill-none stroke-current" stroke-width="2">
         <circle cx="11" cy="11" r="7" />
         <path d="M21 21l-4.35-4.35" />
       </svg>
     </div>
 
-    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by Year">
+    <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Filter by Year">
       {PRO_YEAR_FILTERS.map((yf, idx) => (
         <button
           type="button"
           data-pro-year={yf.id}
-          class={`px-2.5 py-1 rounded-sm text-[11px] font-mono font-semibold border transition-colors cursor-pointer ${
+          class={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
             idx === 0
-              ? 'bg-[#ff9d00]/20 border-[#ff9d00] text-[#ff9d00]'
-              : 'bg-[#0b0f17] border-slate-700 text-slate-400 hover:text-white hover:border-slate-500'
+              ? 'bg-zinc-800 border-white/20 text-zinc-50'
+              : 'bg-transparent border-transparent text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
           }`}
         >
           {yf.label || t(yf.labelKey)}
@@ -83,7 +82,7 @@ const t = (key: string) => translateKey(dict, key);
     <select
       id="pro-db-team"
       aria-label={t('arena.filterAllTeams') || 'All Teams'}
-      class="bg-[#0b0f17] border border-slate-700 rounded-sm px-2.5 py-1.5 text-xs text-slate-200 focus:border-[#ff9d00] focus:outline-none cursor-pointer"
+      class="bg-[#111113] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:border-white/30 focus:outline-none cursor-pointer"
     >
       <option value="all">{t('arena.filterAllTeams') || 'All Teams'}</option>
       {PRO_TEAMS.map((team) => (
@@ -92,31 +91,31 @@ const t = (key: string) => translateKey(dict, key);
     </select>
   </div>
 
-  <!-- Sleek Searchable Pro Table -->
-  <div id="pro-crosshair-grid" class="overflow-x-auto border border-white/[0.07] rounded-xl bg-[#0b0e14]/90">
+  <!-- Table -->
+  <div id="pro-crosshair-grid" class="overflow-x-auto border border-white/[0.08] rounded-xl bg-[#09090b]">
     <table class="w-full text-left border-collapse min-w-[660px]">
       <thead>
-        <tr class="border-b border-slate-800 bg-[#0b0f17] text-[10px] font-mono uppercase tracking-wider text-slate-400">
+        <tr class="border-b border-white/[0.08] bg-[#111113] text-xs font-medium text-zinc-400">
           <th class="py-2.5 px-3">{t('arena.colPlayer') || 'Player'}</th>
           <th class="py-2.5 px-3">{t('arena.colTeamEra') || 'Team / Year'}</th>
           <th class="py-2.5 px-3 text-center">{t('arena.colReticle') || 'Reticle'}</th>
           <th class="py-2.5 px-3 hidden sm:table-cell">{t('arena.colCode') || 'Share Code'}</th>
-          <th class="py-2.5 px-3 text-right">{t('arena.colConsole') || 'Commands'}</th>
+          <th class="py-2.5 px-3 text-right">{t('arena.colConsole') || 'Action'}</th>
         </tr>
       </thead>
-      <tbody id="pro-db-tbody" class="divide-y divide-slate-800/70 text-xs"></tbody>
+      <tbody id="pro-db-tbody" class="divide-y divide-white/[0.06] text-xs"></tbody>
     </table>
   </div>
 
-  <!-- Pagination Footer -->
-  <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-400">
-    <span id="pro-db-count">0 / {PRO_CROSSHAIRS.length}</span>
+  <!-- Pagination -->
+  <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+    <span id="pro-db-count" class="font-mono">0 / {PRO_CROSSHAIRS.length}</span>
     <div class="flex items-center gap-1.5">
-      <button id="pro-db-prev" type="button" class="px-2.5 py-1 rounded-sm border border-slate-700 bg-[#0b0f17] hover:border-[#ff9d00] text-slate-300 disabled:opacity-40 cursor-pointer">
+      <button id="pro-db-prev" type="button" class="px-2.5 py-1 rounded-lg border border-white/10 bg-[#09090b] hover:bg-zinc-900 text-zinc-300 disabled:opacity-40 cursor-pointer">
         ← Prev
       </button>
-      <span id="pro-db-page" class="px-2 text-slate-300">1 / 1</span>
-      <button id="pro-db-next" type="button" class="px-2.5 py-1 rounded-sm border border-slate-700 bg-[#0b0f17] hover:border-[#ff9d00] text-slate-300 disabled:opacity-40 cursor-pointer">
+      <span id="pro-db-page" class="px-2 font-mono text-zinc-300">1 / 1</span>
+      <button id="pro-db-next" type="button" class="px-2.5 py-1 rounded-lg border border-white/10 bg-[#09090b] hover:bg-zinc-900 text-zinc-300 disabled:opacity-40 cursor-pointer">
         Next →
       </button>
     </div>

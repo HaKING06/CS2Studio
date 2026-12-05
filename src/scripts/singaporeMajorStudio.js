@@ -1,5 +1,6 @@
 import {
   MAJOR_META,
+  PLAYOFFS_OFFICIAL,
   SINGAPORE_TEAMS,
   STAGE_1_OFFICIAL_MATCHES,
   STAGE_1_OFFICIAL_RESULTS,
@@ -22,7 +23,7 @@ import { notify, t } from './clientBridge.js';
 const MAJOR_STORAGE_KEY = 'cs2studio_singapore2026_v1';
 
 const DEFAULT_USER_MAJOR_STATE = {
-  activeTab: 'stage3', // 'stage1' | 'stage2' | 'stage3' | 'playoffs'
+  activeTab: 'stage3',
   sandboxUnlocked: false,
   pickems: {
     stage1: {
@@ -46,9 +47,9 @@ const DEFAULT_USER_MAJOR_STATE = {
       gf: null,
     },
   },
-  simRound5Winners: {}, // { matchId: teamId }
-  simSandboxOverrides: {}, // { matchId: winnerId } when sandboxUnlocked
-  simPlayoffWinners: {}, // { qf1: 'furia', ... }
+  simRound5Winners: {},
+  simSandboxOverrides: {},
+  simPlayoffWinners: {},
 };
 
 function loadMajorState() {
@@ -84,7 +85,7 @@ function saveMajorState(state) {
   try {
     localStorage.setItem(MAJOR_STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // ignore quota issues
+    // ignore quota errors
   }
 }
 
@@ -126,6 +127,16 @@ function stageResultsToStandings(teams, results) {
     });
 }
 
+function formatSyncTime(isoStr) {
+  try {
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return 'Recent';
+    return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  } catch {
+    return 'Live';
+  }
+}
+
 export function mountSingaporeMajorPage() {
   const rootEl = document.getElementById('singapore-major-root');
   if (!rootEl) return;
@@ -133,12 +144,22 @@ export function mountSingaporeMajorPage() {
   const state = loadMajorState();
   const persist = () => saveMajorState(state);
 
-  let activePickSlot = 'advance'; // 'threeZero' | 'advance' | 'zeroThree'
+  // Live reactive datasets initialized from static Liquipedia snapshot & auto-refreshed from Edge/JSON
+  let liveS1Matches = [...STAGE_1_OFFICIAL_MATCHES];
+  let liveS2Matches = [...STAGE_2_OFFICIAL_MATCHES];
+  let liveS3Matches = [...STAGE_3_OFFICIAL_MATCHES];
+  let livePlayoffs = PLAYOFFS_OFFICIAL || { qf: [], sf: [], gf: null };
+  let liveSyncSource = 'Snapshot';
+  let liveSyncTime = MAJOR_META.snapshotDate;
+
+  let activePickSlot = 'advance';
   let mcCache = null;
 
   const stageTabs = document.querySelectorAll('[data-major-tab]');
   const slotBtns = document.querySelectorAll('[data-pick-slot]');
   const sandboxToggle = document.getElementById('major-sandbox-toggle');
+  const syncLiveBtn = document.getElementById('btn-sync-live');
+  const liveStatusEl = document.getElementById('major-live-status');
   const clearPicksBtn = document.getElementById('btn-clear-picks');
   const resetSimBtn = document.getElementById('btn-reset-sim');
   const autoFillBtn = document.getElementById('btn-autofill-picks');
@@ -157,22 +178,35 @@ export function mountSingaporeMajorPage() {
   const stageHeaderSubEl = document.getElementById('major-stage-subheading');
 
   function getResolvedStage3() {
-    const baseMatches = STAGE_3_OFFICIAL_MATCHES.map((m) => {
+    const rawR1to4 = liveS3Matches.filter((m) => m.round < 5);
+    const baseMatches = rawR1to4.map((m) => {
       if (state.sandboxUnlocked && state.simSandboxOverrides[m.id]) {
         return { ...m, winnerId: state.simSandboxOverrides[m.id], isSandboxOverride: true };
       }
       return m;
     });
 
-    // Determine if all 30 matches of Rounds 1-4 are resolved, then pair Round 5 dynamically via Buchholz
     const r4 = computeStageStandings(STAGE_3_TEAMS, baseMatches);
-    const activePool = r4.standings.filter((t) => t.status === 'active');
-    const r5Pairings = activePool.length > 0 ? generateNextSwissMatches(r4.standings, 5, 3) : [];
+    const officialR5 = liveS3Matches.filter((m) => m.round === 5 && m.teamA && m.teamB);
+
+    let r5Pairings = [];
+    if (!state.sandboxUnlocked && officialR5.length > 0) {
+      r5Pairings = officialR5.map((m) => ({ ...m }));
+    } else {
+      const activePool = r4.standings.filter((tm) => tm.status === 'active');
+      r5Pairings = activePool.length > 0 ? generateNextSwissMatches(r4.standings, 5, 3) : [];
+    }
 
     const r5Resolved = r5Pairings.map((m) => {
-      const w = state.simRound5Winners[m.id];
-      const winnerId = w === m.teamA || w === m.teamB ? w : null;
-      return { ...m, winnerId, date: 'Dec 6 · R5 Decider' };
+      // Official finished winner takes precedence unless user is in sandbox timeline
+      const simW = state.simRound5Winners[m.id];
+      const winnerId =
+        m.winnerId && !state.sandboxUnlocked
+          ? m.winnerId
+          : simW === m.teamA || simW === m.teamB
+            ? simW
+            : m.winnerId || null;
+      return { ...m, winnerId, date: m.date || 'Dec 6 · R5 Decider' };
     });
 
     const allMatches = [...baseMatches, ...r5Resolved.filter((m) => m.winnerId)];
@@ -185,15 +219,29 @@ export function mountSingaporeMajorPage() {
     };
   }
 
+  function getMergedPlayoffWinners() {
+    const merged = { ...state.simPlayoffWinners };
+    if (!state.sandboxUnlocked && livePlayoffs) {
+      ['qf1', 'qf2', 'qf3', 'qf4'].forEach((k, idx) => {
+        if (livePlayoffs.qf?.[idx]?.winnerId) merged[k] = livePlayoffs.qf[idx].winnerId;
+      });
+      ['sf1', 'sf2'].forEach((k, idx) => {
+        if (livePlayoffs.sf?.[idx]?.winnerId) merged[k] = livePlayoffs.sf[idx].winnerId;
+      });
+      if (livePlayoffs.gf?.winnerId) merged.gf = livePlayoffs.gf.winnerId;
+    }
+    return merged;
+  }
+
   function getCurrentStageContext() {
     if (state.activeTab === 'stage1') {
       return {
         key: 'stage1',
         title: t('singapore.stage1Title') || 'Stage 1 — Opening Swiss (Nov 24–27)',
-        subtitle: t('singapore.completedStageHint') || 'Completed official tournament stage. Compare your historical picks against official results.',
+        subtitle: t('singapore.completedStageHint') || 'Completed tournament stage. All 33 official matches synced from Liquipedia.',
         teams: STAGE_1_TEAMS,
         standings: stageResultsToStandings(STAGE_1_TEAMS, STAGE_1_OFFICIAL_RESULTS),
-        matches: STAGE_1_OFFICIAL_MATCHES,
+        matches: liveS1Matches,
         r5Pairings: [],
         isInteractiveSwiss: false,
       };
@@ -202,10 +250,10 @@ export function mountSingaporeMajorPage() {
       return {
         key: 'stage2',
         title: t('singapore.stage2Title') || 'Stage 2 — Elimination Swiss (Nov 28–Dec 1)',
-        subtitle: t('singapore.completedStageHint') || 'Completed official tournament stage. Top 8 advanced to Stage 3 Legends.',
+        subtitle: t('singapore.completedStageHint') || 'Completed tournament stage. All 33 official matches synced from Liquipedia.',
         teams: STAGE_2_TEAMS,
         standings: stageResultsToStandings(STAGE_2_TEAMS, STAGE_2_OFFICIAL_RESULTS),
-        matches: STAGE_2_OFFICIAL_MATCHES,
+        matches: liveS2Matches,
         r5Pairings: [],
         isInteractiveSwiss: false,
       };
@@ -215,10 +263,10 @@ export function mountSingaporeMajorPage() {
       key: state.activeTab === 'playoffs' ? 'playoffs' : 'stage3',
       title: state.activeTab === 'playoffs'
         ? (t('singapore.playoffsTitle') || 'Champions Stage — Singapore Indoor Stadium (Dec 10–13)')
-        : (t('singapore.stage3Title') || 'Stage 3 — Live Elimination Swiss (Dec 2–6)'),
+        : (t('singapore.stage3Title') || 'Stage 3 — Elimination Swiss (Dec 2–6)'),
       subtitle: state.activeTab === 'playoffs'
-        ? (t('singapore.playoffsDesc') || 'Quarterfinals (Bo3), Semifinals (Bo3) & Bo5 Grand Final generated live from Stage 3 Buchholz seeds.')
-        : (t('singapore.stage3Desc') || 'Rounds 1–4 verified (Dec 2–5). Click Round 5 winners below to simulate Quarterfinal matchups & your Pick’Em survival!'),
+        ? (t('singapore.playoffsDesc') || 'Quarterfinals (Bo3), Semifinals (Bo3) & Grand Final (Bo5) seeded from Stage 3 Buchholz.')
+        : (t('singapore.stage3Desc') || 'Official matches auto-synced from Liquipedia. Pick undecided Round 5 winners to preview Quarterfinals.'),
       teams: STAGE_3_TEAMS,
       standings: s3.standings,
       r4Standings: s3.r4Standings,
@@ -235,7 +283,6 @@ export function mountSingaporeMajorPage() {
     const inAdv = picks.advance.includes(teamId);
     const inZeroThree = picks.zeroThree.includes(teamId);
 
-    // If already in active slot, remove it
     if (picks[activePickSlot].includes(teamId)) {
       picks[activePickSlot] = picks[activePickSlot].filter((id) => id !== teamId);
       persist();
@@ -243,7 +290,6 @@ export function mountSingaporeMajorPage() {
       return;
     }
 
-    // Remove from any other slot first
     if (inThreeZero) picks.threeZero = picks.threeZero.filter((x) => x !== teamId);
     if (inAdv) picks.advance = picks.advance.filter((x) => x !== teamId);
     if (inZeroThree) picks.zeroThree = picks.zeroThree.filter((x) => x !== teamId);
@@ -262,7 +308,7 @@ export function mountSingaporeMajorPage() {
     const s1Eval = evaluateSwissPickem(state.pickems.stage1, stageResultsToStandings(STAGE_1_TEAMS, STAGE_1_OFFICIAL_RESULTS));
     const s2Eval = evaluateSwissPickem(state.pickems.stage2, stageResultsToStandings(STAGE_2_TEAMS, STAGE_2_OFFICIAL_RESULTS));
     const s3Eval = evaluateSwissPickem(state.pickems.stage3, s3Standings);
-    const bracket = buildPlayoffsBracket(s3Standings, state.simPlayoffWinners);
+    const bracket = buildPlayoffsBracket(s3Standings, getMergedPlayoffWinners());
     const champPick = state.pickems.playoffs.gf;
     const champHit = bracket.gf.winnerId && champPick === bracket.gf.winnerId;
     const points =
@@ -272,12 +318,12 @@ export function mountSingaporeMajorPage() {
       (champHit ? 1 : 0);
 
     const tierLabel =
-      points >= 4 ? '💎 DIAMOND' : points === 3 ? '🥇 GOLD' : points === 2 ? '🥈 SILVER' : '🥉 BRONZE';
+      points >= 4 ? 'Diamond' : points === 3 ? 'Gold' : points === 2 ? 'Silver' : 'Bronze';
 
     const items = [
-      { label: 'S1 Pick’Em', score: `${s1Eval.hits}/5`, ok: s1Eval.pointEarned },
-      { label: 'S2 Pick’Em', score: `${s2Eval.hits}/5`, ok: s2Eval.pointEarned },
-      { label: 'S3 Live', score: `${s3Eval.hits}/5 (${s3Eval.alive} live)`, ok: s3Eval.pointEarned },
+      { label: 'Stage 1', score: `${s1Eval.hits}/5`, ok: s1Eval.pointEarned },
+      { label: 'Stage 2', score: `${s2Eval.hits}/5`, ok: s2Eval.pointEarned },
+      { label: 'Stage 3', score: `${s3Eval.hits}/5 (${s3Eval.alive} live)`, ok: s3Eval.pointEarned },
       { label: 'Coin Tier', score: tierLabel, ok: points >= 3 },
     ];
 
@@ -287,12 +333,12 @@ export function mountSingaporeMajorPage() {
           'div',
           `px-3.5 py-2.5 rounded-xl border ${
             item.ok
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
-              : 'bg-[#11161f] border-white/[0.07] text-slate-300'
+              ? 'bg-emerald-500/[0.07] border-emerald-500/25 text-emerald-300'
+              : 'bg-[#09090b] border-white/[0.08] text-zinc-300'
           }`,
         );
-        box.appendChild(el('div', 'text-[10px] font-mono uppercase tracking-wider text-slate-400', item.label));
-        box.appendChild(el('div', 'text-sm font-mono font-bold mt-0.5', item.score));
+        box.appendChild(el('div', 'text-[11px] font-medium text-zinc-500', item.label));
+        box.appendChild(el('div', 'text-sm font-mono font-semibold mt-0.5', item.score));
         return box;
       }),
     );
@@ -302,32 +348,32 @@ export function mountSingaporeMajorPage() {
     if (!pickemHudEl || !rosterTrayEl) return;
     if (ctx.key === 'playoffs') {
       rosterTrayEl.replaceChildren(
-        el('div', 'col-span-full text-xs text-slate-400 py-3 px-2', t('singapore.playoffsPickHint') || 'Click teams directly inside the Quarterfinals, Semifinals & Grand Final bracket below to save your Champions Stage Pick’Em & simulate the Singapore trophy path.'),
+        el('div', 'col-span-full text-xs text-zinc-400 py-3 px-2', t('singapore.playoffsPickHint') || 'Click teams inside the Playoffs bracket below to save your Pick’Em predictions.'),
       );
       const userChamp = state.pickems.playoffs.gf ? SINGAPORE_TEAMS[state.pickems.playoffs.gf] : null;
-      const bracket = buildPlayoffsBracket(ctx.standings, state.simPlayoffWinners);
+      const bracket = buildPlayoffsBracket(ctx.standings, getMergedPlayoffWinners());
       const simChamp = bracket.gf.winnerTeam ? SINGAPORE_TEAMS[bracket.gf.winnerTeam.id] : null;
 
       const wrap = el('div', 'space-y-3');
       const row = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-3');
-      const cardYou = el('div', 'p-3.5 rounded-xl bg-[#0d1118] border border-white/[0.07]');
-      cardYou.appendChild(el('div', 'text-[10px] font-mono uppercase text-amber-400 mb-1.5', t('singapore.yourChampPick') || 'Your Champion Pick'));
+      const cardYou = el('div', 'p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08]');
+      cardYou.appendChild(el('div', 'text-xs font-medium text-zinc-400 mb-2', t('singapore.yourChampPick') || 'Your Champion Pick'));
       if (userChamp) {
         const line = el('div', 'flex items-center gap-2');
-        line.append(createTeamLogoImg(userChamp, 'w-6 h-6'), el('span', 'font-bold text-sm text-white', userChamp.name));
+        line.append(createTeamLogoImg(userChamp, 'w-5 h-5'), el('span', 'font-semibold text-sm text-zinc-100', userChamp.name));
         cardYou.appendChild(line);
       } else {
-        cardYou.appendChild(el('span', 'text-xs text-slate-500', 'Not selected yet'));
+        cardYou.appendChild(el('span', 'text-xs text-zinc-500', 'Not selected yet'));
       }
 
-      const cardSim = el('div', 'p-3.5 rounded-xl bg-[#0d1118] border border-white/[0.07]');
-      cardSim.appendChild(el('div', 'text-[10px] font-mono uppercase text-emerald-400 mb-1.5', t('singapore.simChampResult') || 'Projected Bracket Winner'));
+      const cardSim = el('div', 'p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08]');
+      cardSim.appendChild(el('div', 'text-xs font-medium text-zinc-400 mb-2', t('singapore.simChampResult') || 'Projected Champion'));
       if (simChamp) {
         const line = el('div', 'flex items-center gap-2');
-        line.append(createTeamLogoImg(simChamp, 'w-6 h-6'), el('span', 'font-bold text-sm text-white', simChamp.name));
+        line.append(createTeamLogoImg(simChamp, 'w-5 h-5'), el('span', 'font-semibold text-sm text-zinc-100', simChamp.name));
         cardSim.appendChild(line);
       } else {
-        cardSim.appendChild(el('span', 'text-xs text-slate-500', 'Finish R5 + Bracket'));
+        cardSim.appendChild(el('span', 'text-xs text-zinc-500', 'Pending Round 5 / Bracket'));
       }
       row.append(cardYou, cardSim);
       wrap.appendChild(row);
@@ -339,37 +385,35 @@ export function mountSingaporeMajorPage() {
     const picks = state.pickems[stageKey];
     const evalResult = evaluateSwissPickem(picks, ctx.standings);
 
-    // Build comparison summary cards (3-0, Advance 6, 0-3)
     const buckets = [
-      { id: 'threeZero', title: '2× 3–0 (Undefeated)', entries: evalResult.threeZero, max: 2, ring: 'border-amber-400/40' },
-      { id: 'advance', title: '6× Advance (3–1 / 3–2)', entries: evalResult.advance, max: 6, ring: 'border-emerald-400/35' },
-      { id: 'zeroThree', title: '2× 0–3 (Winless Exit)', entries: evalResult.zeroThree, max: 2, ring: 'border-rose-400/35' },
+      { id: 'threeZero', title: '3–0 Undefeated', entries: evalResult.threeZero, max: 2 },
+      { id: 'advance', title: 'Advance (3–1 / 3–2)', entries: evalResult.advance, max: 6 },
+      { id: 'zeroThree', title: '0–3 Eliminated', entries: evalResult.zeroThree, max: 2 },
     ];
 
-    const summaryBar = el('div', 'flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.07]');
-    const leftTitle = el('div', 'flex items-center gap-2');
-    leftTitle.appendChild(el('span', 'text-xs font-semibold text-slate-200', t('singapore.pickemVsReality') || 'Your Pick’Em vs Live Reality'));
-    const pill = el(
-      'span',
-      `px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold ${
-        evalResult.pointEarned
-          ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
-          : 'bg-amber-500/15 text-amber-300 border border-amber-500/35'
-      }`,
-      `${evalResult.hits} / 5 ${evalResult.pointEarned ? '✓ SECURED' : `(${evalResult.alive} ALIVE)`}`,
+    const summaryBar = el('div', 'flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.08]');
+    summaryBar.appendChild(el('span', 'text-sm font-semibold text-zinc-100', t('singapore.pickemVsReality') || 'Your Pick’Em vs Live Reality'));
+    summaryBar.appendChild(
+      el(
+        'span',
+        `px-2.5 py-0.5 rounded-full text-xs font-mono font-medium ${
+          evalResult.pointEarned
+            ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+            : 'bg-zinc-900 text-zinc-300 border border-white/10'
+        }`,
+        `${evalResult.hits}/5 ${evalResult.pointEarned ? 'Secured' : `· ${evalResult.alive} alive`}`,
+      ),
     );
-    leftTitle.appendChild(pill);
-    summaryBar.appendChild(leftTitle);
 
     const nodes = [summaryBar];
     for (const bucket of buckets) {
       const sec = el('div', 'space-y-1.5');
       sec.appendChild(
-        el('div', 'flex items-center justify-between text-[11px] font-mono text-slate-400', `${bucket.title} · ${bucket.entries.length}/${bucket.max}`),
+        el('div', 'flex items-center justify-between text-xs text-zinc-400', `${bucket.title} (${bucket.entries.length}/${bucket.max})`),
       );
       const grid = el('div', 'grid grid-cols-1 sm:grid-cols-2 gap-1.5');
       if (bucket.entries.length === 0) {
-        grid.appendChild(el('div', 'col-span-full text-[11px] text-slate-500 py-1.5 px-2.5 rounded-lg border border-dashed border-white/10', 'Click teams from roster to pick'));
+        grid.appendChild(el('div', 'col-span-full text-xs text-zinc-500 py-2 px-3 rounded-lg border border-dashed border-white/10', 'Select teams from roster'));
       } else {
         for (const item of bucket.entries) {
           const team = SINGAPORE_TEAMS[item.id] || item.team;
@@ -378,16 +422,16 @@ export function mountSingaporeMajorPage() {
           const recordStr = tStanding ? `${tStanding.wins}-${tStanding.losses}` : '—';
           const statusStyle =
             item.state === 'hit'
-              ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-300'
+              ? 'bg-emerald-500/[0.08] border-emerald-500/25 text-emerald-300'
               : item.state === 'miss'
-                ? 'bg-rose-500/10 border-rose-500/30 text-rose-300/90 opacity-80'
-                : 'bg-amber-500/10 border-amber-500/35 text-amber-200';
+                ? 'bg-rose-500/[0.07] border-rose-500/20 text-rose-300/80 opacity-75'
+                : 'bg-[#09090b] border-white/[0.08] text-zinc-200';
           const stateBadge =
-            item.state === 'hit' ? '✓ HIT' : item.state === 'miss' ? '✗ BUST' : '⚡ LIVE';
+            item.state === 'hit' ? 'Hit' : item.state === 'miss' ? 'Miss' : 'Live';
 
-          const chip = el('button', `pickem-chip flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-left cursor-pointer ${statusStyle}`);
+          const chip = el('button', `pickem-chip flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-left cursor-pointer ${statusStyle}`);
           chip.type = 'button';
-          chip.title = 'Click to remove from Pick’Em';
+          chip.title = 'Click to remove';
           chip.addEventListener('click', () => {
             picks[bucket.id] = picks[bucket.id].filter((x) => x !== item.id);
             persist();
@@ -395,10 +439,10 @@ export function mountSingaporeMajorPage() {
           });
 
           const left = el('div', 'flex items-center gap-2 min-w-0');
-          left.append(createTeamLogoImg(team, 'w-5 h-5'), el('span', 'text-xs font-semibold truncate', team.short));
+          left.append(createTeamLogoImg(team, 'w-4 h-4'), el('span', 'text-xs font-medium truncate', team.short));
 
-          const right = el('div', 'flex items-center gap-1.5 shrink-0 font-mono text-[10px]');
-          right.append(el('span', 'text-slate-300', recordStr), el('span', 'font-bold', stateBadge));
+          const right = el('div', 'flex items-center gap-2 shrink-0 font-mono text-[11px]');
+          right.append(el('span', 'text-zinc-400', recordStr), el('span', 'font-medium', stateBadge));
           chip.append(left, right);
           grid.appendChild(chip);
         }
@@ -409,7 +453,6 @@ export function mountSingaporeMajorPage() {
 
     pickemHudEl.replaceChildren(...nodes);
 
-    // Render 16-Team Selection Tray
     rosterTrayEl.replaceChildren(
       ...ctx.standings.map((st) => {
         const team = SINGAPORE_TEAMS[st.id] || st;
@@ -424,9 +467,9 @@ export function mountSingaporeMajorPage() {
           `pickem-chip flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-left cursor-pointer ${
             badge
               ? isCurrentSlot
-                ? 'bg-amber-500/18 border-amber-400/70 text-white'
-                : 'bg-slate-800/70 border-white/15 text-slate-200'
-              : 'bg-[#0d1118] border-white/[0.06] hover:border-amber-400/40 text-slate-300'
+                ? 'bg-zinc-800 border-amber-500/50 text-zinc-50'
+                : 'bg-zinc-900 border-white/15 text-zinc-200'
+              : 'bg-[#09090b] border-white/[0.07] hover:border-white/20 text-zinc-300'
           }`,
         );
         btn.type = 'button';
@@ -438,19 +481,19 @@ export function mountSingaporeMajorPage() {
           el('div', 'min-w-0'),
         );
         left.lastChild.append(
-          el('div', 'text-xs font-semibold truncate text-slate-100', st.short),
-          el('div', 'text-[10px] font-mono text-slate-400', `${st.wins}-${st.losses} · BH ${st.buchholz >= 0 ? `+${st.buchholz}` : st.buchholz}`),
+          el('div', 'text-xs font-medium truncate text-zinc-100', st.short),
+          el('div', 'text-[11px] font-mono text-zinc-500', `${st.wins}-${st.losses} · BH ${st.buchholz >= 0 ? `+${st.buchholz}` : st.buchholz}`),
         );
 
         btn.appendChild(left);
         if (badge) {
           const bColor =
             badge === '3-0'
-              ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+              ? 'bg-amber-500/15 text-amber-300'
               : badge === '0-3'
-                ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
-          btn.appendChild(el('span', `text-[9px] font-mono font-bold px-1.5 py-0.5 rounded border ${bColor}`, badge));
+                ? 'bg-rose-500/15 text-rose-300'
+                : 'bg-emerald-500/15 text-emerald-300';
+          btn.appendChild(el('span', `text-[10px] font-mono font-medium px-1.5 py-0.5 rounded ${bColor}`, badge));
         }
         return btn;
       }),
@@ -465,11 +508,13 @@ export function mountSingaporeMajorPage() {
     }
     impactStripEl.classList.remove('hidden');
 
-    const baseMatches = STAGE_3_OFFICIAL_MATCHES.map((m) =>
-      state.sandboxUnlocked && state.simSandboxOverrides[m.id]
-        ? { ...m, winnerId: state.simSandboxOverrides[m.id] }
-        : m,
-    );
+    const baseMatches = liveS3Matches
+      .filter((m) => m.round < 5)
+      .map((m) =>
+        state.sandboxUnlocked && state.simSandboxOverrides[m.id]
+          ? { ...m, winnerId: state.simSandboxOverrides[m.id] }
+          : m,
+      );
 
     const cards = ctx.r5Pairings.map((m) => {
       const teamA = SINGAPORE_TEAMS[m.teamA];
@@ -482,7 +527,7 @@ export function mountSingaporeMajorPage() {
         }));
         const res = computeStageStandings(STAGE_3_TEAMS, [...baseMatches, ...altR5]);
         const br = buildPlayoffsBracket(res.standings);
-        const wSeed = br.seededTeams.find((t) => t.id === winner.id);
+        const wSeed = br.seededTeams.find((tm) => tm.id === winner.id);
         const qfMatch = br.qf.find((q) => q.teamA?.id === winner.id || q.teamB?.id === winner.id);
         const opp = qfMatch?.teamA?.id === winner.id ? qfMatch?.teamB : qfMatch?.teamA;
         const evalP = evaluateSwissPickem(state.pickems.stage3, res.standings);
@@ -496,17 +541,17 @@ export function mountSingaporeMajorPage() {
       const impA = testOutcome(teamA);
       const impB = testOutcome(teamB);
 
-      const card = el('div', 'p-3.5 rounded-xl bg-[#0d1118] border border-white/[0.07] space-y-2');
-      card.appendChild(el('div', 'text-[10px] font-mono uppercase tracking-wider text-amber-400', `Round 5 Decider · ${teamA.short} vs ${teamB.short}`));
+      const card = el('div', 'p-3.5 rounded-xl bg-[#111113] border border-white/[0.08] space-y-2');
+      card.appendChild(el('div', 'text-xs font-medium text-zinc-400', `${teamA.short} vs ${teamB.short} · Decider`));
 
       for (const [team, imp] of [[teamA, impA], [teamB, impB]]) {
         const isPicked = m.winnerId === team.id;
         const row = el(
           'button',
-          `w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-left cursor-pointer transition-colors ${
+          `w-full flex items-center justify-between gap-2 px-3 py-2 rounded-lg border text-left cursor-pointer transition-colors ${
             isPicked
-              ? 'bg-emerald-500/12 border-emerald-500/45 text-emerald-200'
-              : 'bg-[#141a24] border-white/[0.06] hover:border-amber-400/45 text-slate-300'
+              ? 'bg-emerald-500/10 border-emerald-500/35 text-emerald-200'
+              : 'bg-[#09090b] border-white/[0.07] hover:border-white/20 text-zinc-300'
           }`,
         );
         row.type = 'button';
@@ -519,9 +564,9 @@ export function mountSingaporeMajorPage() {
         const left = el('div', 'flex items-center gap-2 min-w-0');
         left.append(
           createTeamLogoImg(team, 'w-4 h-4'),
-          el('span', 'text-xs font-semibold truncate', `${team.short} wins → QF #${imp.seedNum} vs ${imp.oppShort}`),
+          el('span', 'text-xs font-medium truncate', `${team.short} wins → QF #${imp.seedNum} vs ${imp.oppShort}`),
         );
-        row.append(left, el('span', 'text-[10px] font-mono text-slate-400 shrink-0', `${imp.pickemHits}/5 Pick`));
+        row.append(left, el('span', 'text-[11px] font-mono text-zinc-400 shrink-0', `${imp.pickemHits}/5`));
         card.appendChild(row);
       }
       return card;
@@ -539,21 +584,21 @@ export function mountSingaporeMajorPage() {
     }
 
     const roundCols = Array.from(byRound.entries())
-      .sort((a, b) => b[0] - a[0]) // Latest round first (Round 5 & 4 right at top!)
+      .sort((a, b) => b[0] - a[0])
       .map(([roundNum, matches]) => {
-        const col = el('div', 'space-y-2.5');
+        const col = el('div', 'space-y-3');
         const isLiveR5 = roundNum === 5 && ctx.key === 'stage3';
-        const header = el('div', 'flex items-center justify-between px-1');
+        const header = el('div', 'flex items-center justify-between px-0.5');
         header.append(
-          el('span', 'font-display text-lg uppercase font-bold tracking-wider text-slate-100', `Round ${roundNum}`),
+          el('span', 'text-sm font-semibold text-zinc-100', `Round ${roundNum}`),
           el(
             'span',
-            `text-[10px] font-mono px-2 py-0.5 rounded-full border ${
+            `text-[11px] font-mono px-2 py-0.5 rounded-full border ${
               isLiveR5
-                ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                : 'bg-white/[0.04] border-white/[0.08] text-slate-400'
+                ? 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+                : 'bg-zinc-900 border-white/[0.08] text-zinc-400'
             }`,
-            isLiveR5 ? 'SIMULATE DECIDERS (DEC 6)' : `${matches.length} MATCHES`,
+            isLiveR5 ? 'Deciders (Dec 6)' : `${matches.length} matches`,
           ),
         );
         col.appendChild(header);
@@ -563,20 +608,20 @@ export function mountSingaporeMajorPage() {
           const teamA = SINGAPORE_TEAMS[m.teamA];
           const teamB = SINGAPORE_TEAMS[m.teamB];
           if (!teamA || !teamB) continue;
-          const canClick = isLiveR5 || (ctx.isInteractiveSwiss && state.sandboxUnlocked);
+          const canClick = (isLiveR5 && !m.status?.includes('finished')) || (ctx.isInteractiveSwiss && state.sandboxUnlocked) || (isLiveR5 && !liveS3Matches.find((x) => x.id === m.id && x.winnerId));
 
           const card = el(
             'div',
-            `p-2.5 rounded-xl border transition-colors ${
-              isLiveR5
-                ? 'bg-[#121824] border-amber-500/25'
-                : 'bg-[#0d1118]/95 border-white/[0.06]'
+            `p-3 rounded-xl border transition-colors ${
+              m.status === 'live'
+                ? 'bg-[#141418] border-emerald-500/35'
+                : 'bg-[#09090b] border-white/[0.08]'
             }`,
           );
-          const meta = el('div', 'flex items-center justify-between text-[10px] font-mono text-slate-400 mb-2');
+          const meta = el('div', 'flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500 mb-2');
           meta.append(
-            el('span', 'text-amber-400/90 font-semibold', `Pool ${m.pool} · Bo${m.bo}`),
-            el('span', '', m.maps || m.date || ''),
+            el('span', m.status === 'live' ? 'text-emerald-400 font-medium' : 'text-zinc-400', m.status === 'live' ? `● LIVE · Bo${m.bo}` : `${m.pool ? `${m.pool} · ` : ''}Bo${m.bo}`),
+            el('span', 'truncate', m.maps || m.date || ''),
           );
           card.appendChild(meta);
 
@@ -585,20 +630,20 @@ export function mountSingaporeMajorPage() {
             const isLoss = m.winnerId === otherId;
             const btn = el(
               'button',
-              `w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-left transition-all ${
-                canClick ? 'cursor-pointer hover:border-amber-400/50' : 'cursor-default'
+              `w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-left transition-colors ${
+                canClick ? 'cursor-pointer hover:border-white/25' : 'cursor-default'
               } ${
                 isWin
-                  ? 'bg-emerald-500/10 border-emerald-500/35 text-white'
+                  ? 'bg-emerald-500/10 border-emerald-500/30 text-zinc-50'
                   : isLoss
-                    ? 'bg-[#090b0f]/60 border-transparent text-slate-500'
-                    : 'bg-[#151b26] border-white/[0.07] text-slate-200'
+                    ? 'bg-transparent border-transparent text-zinc-500'
+                    : 'bg-[#111113] border-white/[0.07] text-zinc-200'
               }`,
             );
             btn.type = 'button';
             if (canClick) {
               btn.addEventListener('click', () => {
-                if (isLiveR5) {
+                if (isLiveR5 && !state.sandboxUnlocked) {
                   state.simRound5Winners[m.id] = team.id;
                 } else {
                   state.simSandboxOverrides[m.id] = team.id;
@@ -610,11 +655,11 @@ export function mountSingaporeMajorPage() {
 
             const l = el('div', 'flex items-center gap-2 min-w-0');
             l.append(
-              createTeamLogoImg(team, 'w-5 h-5'),
-              el('span', 'text-xs font-semibold truncate', team.name),
+              createTeamLogoImg(team, 'w-4 h-4'),
+              el('span', 'text-xs font-medium truncate', team.name),
             );
-            const scoreLabel = scoreVal !== undefined ? String(scoreVal) : isWin ? 'WIN' : isLoss ? 'L' : canClick ? 'PICK' : '—';
-            btn.append(l, el('span', `text-[11px] font-mono font-bold ${isWin ? 'text-emerald-300' : 'text-slate-400'}`, scoreLabel));
+            const scoreLabel = scoreVal !== null && scoreVal !== undefined ? String(scoreVal) : isWin ? 'W' : isLoss ? 'L' : canClick ? 'Pick' : '—';
+            btn.append(l, el('span', `text-[11px] font-mono font-semibold ${isWin ? 'text-emerald-400' : 'text-zinc-400'}`, scoreLabel));
             return btn;
           };
 
@@ -636,44 +681,46 @@ export function mountSingaporeMajorPage() {
   function renderStandingsTable(ctx) {
     if (!standingsBodyEl) return;
     if (!mcCache && ctx.key === 'stage3') {
-      const fixed = STAGE_3_OFFICIAL_MATCHES.map((m) =>
-        state.sandboxUnlocked && state.simSandboxOverrides[m.id]
-          ? { ...m, winnerId: state.simSandboxOverrides[m.id] }
-          : m,
-      );
+      const fixed = liveS3Matches
+        .filter((m) => m.round < 5 || m.winnerId)
+        .map((m) =>
+          state.sandboxUnlocked && state.simSandboxOverrides[m.id]
+            ? { ...m, winnerId: state.simSandboxOverrides[m.id] }
+            : m,
+        );
       mcCache = runStageMonteCarlo(STAGE_3_TEAMS, fixed, 1000);
     }
 
     const rows = ctx.standings.map((st, idx) => {
       const team = SINGAPORE_TEAMS[st.id] || st;
-      const tr = el('tr', 'border-b border-white/[0.05] hover:bg-white/[0.025] transition-colors');
+      const tr = el('tr', 'border-b border-white/[0.06] hover:bg-white/[0.02] transition-colors');
       const statusBadge =
         st.status === 'qualified'
-          ? { text: 'PLAYOFFS', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/35' }
+          ? { text: 'Qualified', cls: 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25' }
           : st.status === 'eliminated'
-            ? { text: 'ELIMINATED', cls: 'bg-rose-500/12 text-rose-300 border-rose-500/30' }
-            : { text: 'ROUND 5', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/35' };
+            ? { text: 'Eliminated', cls: 'bg-rose-500/10 text-rose-300 border-rose-500/25' }
+            : { text: 'Round 5', cls: 'bg-amber-500/10 text-amber-300 border-amber-500/25' };
 
-      const cRank = el('td', 'py-2.5 px-3 font-mono text-xs text-slate-400', `#${idx + 1}`);
+      const cRank = el('td', 'py-2.5 px-3 font-mono text-xs text-zinc-500', `#${idx + 1}`);
       const cTeam = el('td', 'py-2.5 px-3');
       const tFlex = el('div', 'flex items-center gap-2.5');
       tFlex.append(
         createTeamLogoImg(team, 'w-5 h-5'),
-        el('span', 'text-xs sm:text-sm font-semibold text-slate-100', team.name),
-        el('span', 'text-[10px] font-mono text-slate-500 hidden sm:inline', `Seed #${st.seed}`),
+        el('span', 'text-xs sm:text-sm font-medium text-zinc-100', team.name),
+        el('span', 'text-[11px] font-mono text-zinc-500 hidden sm:inline', `#${st.seed}`),
       );
       cTeam.appendChild(tFlex);
 
-      const cRec = el('td', 'py-2.5 px-3 font-mono text-xs font-bold text-white', `${st.wins}–${st.losses}`);
+      const cRec = el('td', 'py-2.5 px-3 font-mono text-xs font-semibold text-zinc-100', `${st.wins}–${st.losses}`);
       const cBh = el(
         'td',
-        `py-2.5 px-3 font-mono text-xs ${st.buchholz > 0 ? 'text-emerald-300' : st.buchholz < 0 ? 'text-rose-300' : 'text-slate-400'}`,
+        `py-2.5 px-3 font-mono text-xs ${st.buchholz > 0 ? 'text-emerald-400' : st.buchholz < 0 ? 'text-rose-400' : 'text-zinc-500'}`,
         ctx.isInteractiveSwiss ? (st.buchholz > 0 ? `+${st.buchholz}` : `${st.buchholz}`) : 'Official',
       );
       const mcVal = ctx.key === 'stage3' && mcCache?.[st.id] ? `${mcCache[st.id].qualifyPct}%` : st.status === 'qualified' ? '100%' : '0%';
-      const cMc = el('td', 'py-2.5 px-3 font-mono text-xs text-slate-300', mcVal);
+      const cMc = el('td', 'py-2.5 px-3 font-mono text-xs text-zinc-300', mcVal);
       const cStatus = el('td', 'py-2.5 px-3');
-      cStatus.appendChild(el('span', `inline-block px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border ${statusBadge.cls}`, statusBadge.text));
+      cStatus.appendChild(el('span', `inline-block px-2 py-0.5 rounded-full text-[11px] font-medium border ${statusBadge.cls}`, statusBadge.text));
 
       tr.append(cRank, cTeam, cRec, cBh, cMc, cStatus);
       return tr;
@@ -684,75 +731,68 @@ export function mountSingaporeMajorPage() {
 
   function renderPlayoffsBracket(standings) {
     if (!bracketEl) return;
-    const bracket = buildPlayoffsBracket(standings, state.simPlayoffWinners);
+    const bracket = buildPlayoffsBracket(standings, getMergedPlayoffWinners());
 
     const makeMatchNode = (m, isGrandFinal = false) => {
-      const box = el('div', `p-3 rounded-xl border ${isGrandFinal ? 'bg-amber-500/[0.06] border-amber-500/35' : 'bg-[#0d1118] border-white/[0.07]'} space-y-2`);
-      box.appendChild(el('div', 'flex items-center justify-between text-[10px] font-mono text-slate-400', `${m.round}${m.bo ? ` · Bo${m.bo}` : ''}`));
+      const box = el('div', `p-3.5 rounded-xl border ${isGrandFinal ? 'bg-amber-500/[0.04] border-amber-500/25' : 'bg-[#09090b] border-white/[0.08]'} space-y-2`);
+      box.appendChild(el('div', 'flex items-center justify-between text-[11px] font-mono text-zinc-500', `${m.round}${m.bo ? ` · Bo${m.bo}` : ''}`));
 
-      for (const [slotKey, teamObj, seedLabel] of [
+      for (const [, teamObj, seedLabel] of [
         ['teamA', m.teamA, m.seedA ? `#${m.seedA}` : ''],
         ['teamB', m.teamB, m.seedB ? `#${m.seedB}` : ''],
       ]) {
         if (!teamObj) {
-          box.appendChild(el('div', 'px-2.5 py-2 rounded-lg border border-dashed border-white/10 text-[11px] font-mono text-slate-500', `${seedLabel ? `${seedLabel} ` : ''}TBD (Pick R5 winner)`));
+          box.appendChild(el('div', 'px-2.5 py-2 rounded-lg border border-dashed border-white/10 text-xs font-mono text-zinc-500', `${seedLabel ? `${seedLabel} ` : ''}TBD`));
           continue;
         }
         const team = SINGAPORE_TEAMS[teamObj.id] || teamObj;
         const isWin = m.winnerId === team.id;
         const btn = el(
           'button',
-          `w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-left cursor-pointer transition-all ${
+          `w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-left cursor-pointer transition-colors ${
             isWin
-              ? 'bg-emerald-500/15 border-emerald-500/45 text-white'
-              : 'bg-[#141a24] border-white/[0.06] hover:border-amber-400/45 text-slate-200'
+              ? 'bg-emerald-500/10 border-emerald-500/35 text-zinc-50'
+              : 'bg-[#111113] border-white/[0.08] hover:border-white/25 text-zinc-200'
           }`,
         );
         btn.type = 'button';
         btn.addEventListener('click', () => {
           state.simPlayoffWinners[m.id] = team.id;
-          if (m.id === 'gf') {
-            state.pickems.playoffs.gf = team.id;
-          } else if (m.id.startsWith('qf')) {
-            state.pickems.playoffs.qf[m.id] = team.id;
-          } else if (m.id.startsWith('sf')) {
-            state.pickems.playoffs.sf[m.id] = team.id;
-          }
+          if (m.id === 'gf') state.pickems.playoffs.gf = team.id;
+          else if (m.id.startsWith('qf')) state.pickems.playoffs.qf[m.id] = team.id;
+          else if (m.id.startsWith('sf')) state.pickems.playoffs.sf[m.id] = team.id;
           persist();
           renderAll();
         });
 
         const left = el('div', 'flex items-center gap-2 min-w-0');
-        if (seedLabel) left.appendChild(el('span', 'text-[10px] font-mono text-amber-400 font-bold', seedLabel));
-        left.append(createTeamLogoImg(team, 'w-5 h-5'), el('span', 'text-xs font-semibold truncate', team.name));
-        btn.append(left, el('span', `text-[10px] font-mono font-bold ${isWin ? 'text-emerald-300' : 'text-slate-500'}`, isWin ? 'ADVANCE' : 'PICK'));
+        if (seedLabel) left.appendChild(el('span', 'text-[11px] font-mono text-zinc-400', seedLabel));
+        left.append(createTeamLogoImg(team, 'w-5 h-5'), el('span', 'text-xs font-medium truncate', team.name));
+        btn.append(left, el('span', `text-[11px] font-mono ${isWin ? 'text-emerald-400' : 'text-zinc-500'}`, isWin ? 'Advance' : 'Pick'));
         box.appendChild(btn);
       }
       return box;
     };
 
     const colQF = el('div', 'space-y-3');
-    colQF.appendChild(el('div', 'text-xs font-mono uppercase tracking-wider text-slate-400', 'Quarterfinals (Dec 10–11)'));
+    colQF.appendChild(el('div', 'text-xs font-medium text-zinc-400', 'Quarterfinals · Dec 10–11'));
     bracket.qf.forEach((q) => colQF.appendChild(makeMatchNode(q)));
 
     const colSF = el('div', 'space-y-3 flex flex-col justify-around');
-    colSF.appendChild(el('div', 'text-xs font-mono uppercase tracking-wider text-slate-400', 'Semifinals (Dec 12)'));
+    colSF.appendChild(el('div', 'text-xs font-medium text-zinc-400', 'Semifinals · Dec 12'));
     bracket.sf.forEach((s) => colSF.appendChild(makeMatchNode(s)));
 
     const colGF = el('div', 'space-y-3 flex flex-col justify-center');
-    colGF.appendChild(el('div', 'text-xs font-mono uppercase tracking-wider text-amber-400', 'Grand Final · Bo5 (Dec 13)'));
+    colGF.appendChild(el('div', 'text-xs font-medium text-amber-400', 'Grand Final · Bo5 (Dec 13)'));
     colGF.appendChild(makeMatchNode(bracket.gf, true));
 
     if (bracket.gf.winnerTeam) {
       const chTeam = SINGAPORE_TEAMS[bracket.gf.winnerTeam.id];
-      const banner = el('div', 'p-4 rounded-xl bg-gradient-to-br from-amber-500/15 to-[#11161f] border border-amber-400/40 flex items-center gap-3');
-      banner.append(
-        createTeamLogoImg(chTeam, 'w-9 h-9'),
-        el('div', '', ''),
-      );
+      const banner = el('div', 'p-4 rounded-xl bg-zinc-900 border border-amber-500/30 flex items-center gap-3');
+      banner.append(createTeamLogoImg(chTeam, 'w-8 h-8'), el('div', '', ''));
       banner.lastChild.append(
-        el('div', 'text-[10px] font-mono uppercase text-amber-300', 'Projected Singapore Major Champion'),
-        el('div', 'font-display text-2xl font-bold uppercase text-white leading-none', chTeam.name),
+        el('div', 'text-xs text-amber-400 font-medium', 'Projected Champion'),
+        el('div', 'text-lg font-semibold text-zinc-50 leading-tight', chTeam.name),
       );
       colGF.appendChild(banner);
     }
@@ -763,24 +803,25 @@ export function mountSingaporeMajorPage() {
   function renderAll() {
     const ctx = getCurrentStageContext();
 
+    if (liveStatusEl) {
+      liveStatusEl.textContent = `${liveSyncSource === 'liquipedia-live' ? 'Live · Liquipedia' : 'Synced'} · ${formatSyncTime(liveSyncTime)}`;
+    }
+
     stageTabs.forEach((btn) => {
       const act = btn.dataset.majorTab === state.activeTab;
-      btn.classList.toggle('bg-amber-500/15', act);
-      btn.classList.toggle('border-amber-400/60', act);
-      btn.classList.toggle('text-amber-300', act);
-      btn.classList.toggle('bg-[#11161f]', !act);
-      btn.classList.toggle('border-white/10', !act);
-      btn.classList.toggle('text-slate-400', !act);
+      btn.classList.toggle('bg-zinc-800', act);
+      btn.classList.toggle('text-zinc-50', act);
+      btn.classList.toggle('text-zinc-400', !act);
     });
 
     slotBtns.forEach((btn) => {
       const act = btn.dataset.pickSlot === activePickSlot;
-      btn.classList.toggle('bg-amber-500/20', act);
-      btn.classList.toggle('border-amber-400/60', act);
-      btn.classList.toggle('text-amber-300', act);
-      btn.classList.toggle('bg-[#0d1118]', !act);
-      btn.classList.toggle('border-white/10', !act);
-      btn.classList.toggle('text-slate-400', !act);
+      btn.classList.toggle('bg-zinc-800', act);
+      btn.classList.toggle('border-white/25', act);
+      btn.classList.toggle('text-zinc-50', act);
+      btn.classList.toggle('bg-[#09090b]', !act);
+      btn.classList.toggle('border-white/[0.08]', !act);
+      btn.classList.toggle('text-zinc-400', !act);
     });
 
     if (sandboxToggle) sandboxToggle.checked = state.sandboxUnlocked;
@@ -804,7 +845,50 @@ export function mountSingaporeMajorPage() {
     }
   }
 
-  // Event Listeners
+  async function syncLiveFromApi(manual = false) {
+    if (typeof fetch !== 'function') return;
+    if (syncLiveBtn) syncLiveBtn.textContent = '↻ Syncing...';
+    let payload = null;
+    try {
+      const apiUrl = manual ? '/api/singapore-live?fresh=1' : '/api/singapore-live';
+      const r = await fetch(apiUrl);
+      if (r.ok) {
+        const j = await r.json();
+        if (j?.ok && Array.isArray(j.stage3Matches)) payload = j;
+      }
+    } catch {
+      // Static preview fallback below
+    }
+
+    if (!payload) {
+      try {
+        const r2 = await fetch(`/data/singapore2026.json?t=${Date.now()}`);
+        if (r2.ok) {
+          const j2 = await r2.json();
+          if (j2?.ok && Array.isArray(j2.stage3Matches)) payload = j2;
+        }
+      } catch {
+        // Ignore offline fallback
+      }
+    }
+
+    if (payload) {
+      if (Array.isArray(payload.stage1Matches) && payload.stage1Matches.length > 0) liveS1Matches = payload.stage1Matches;
+      if (Array.isArray(payload.stage2Matches) && payload.stage2Matches.length > 0) liveS2Matches = payload.stage2Matches;
+      if (Array.isArray(payload.stage3Matches) && payload.stage3Matches.length > 0) liveS3Matches = payload.stage3Matches;
+      if (payload.playoffs) livePlayoffs = payload.playoffs;
+      liveSyncSource = payload.source || 'liquipedia-live';
+      liveSyncTime = payload.syncedAt || new Date().toISOString();
+      mcCache = null;
+      renderAll();
+      if (manual) notify('success', 'Synced latest official results from Liquipedia');
+    } else if (manual) {
+      notify('info', 'Using latest built-in official snapshot');
+    }
+
+    if (syncLiveBtn) syncLiveBtn.textContent = '↻ Refresh Live Data';
+  }
+
   stageTabs.forEach((btn) => {
     btn.addEventListener('click', () => {
       state.activeTab = btn.dataset.majorTab;
@@ -827,6 +911,8 @@ export function mountSingaporeMajorPage() {
     renderAll();
   });
 
+  syncLiveBtn?.addEventListener('click', () => syncLiveFromApi(true));
+
   clearPicksBtn?.addEventListener('click', () => {
     if (state.activeTab === 'playoffs') {
       state.pickems.playoffs = { qf: {}, sf: {}, gf: null };
@@ -845,7 +931,7 @@ export function mountSingaporeMajorPage() {
     mcCache = null;
     persist();
     renderAll();
-    notify('info', 'Simulator restored to official Dec 5 reality');
+    notify('info', 'Restored official tournament state');
   });
 
   autoFillBtn?.addEventListener('click', () => {
@@ -863,15 +949,18 @@ export function mountSingaporeMajorPage() {
   });
 
   runMcBtn?.addEventListener('click', () => {
-    const fixed = STAGE_3_OFFICIAL_MATCHES.map((m) =>
-      state.sandboxUnlocked && state.simSandboxOverrides[m.id]
-        ? { ...m, winnerId: state.simSandboxOverrides[m.id] }
-        : m,
-    );
+    const fixed = liveS3Matches
+      .filter((m) => m.round < 5 || m.winnerId)
+      .map((m) =>
+        state.sandboxUnlocked && state.simSandboxOverrides[m.id]
+          ? { ...m, winnerId: state.simSandboxOverrides[m.id] }
+          : m,
+      );
     mcCache = runStageMonteCarlo(STAGE_3_TEAMS, fixed, 2000);
     renderAll();
     notify('success', 'Recalculated 2,000 Swiss Buchholz simulations!');
   });
 
   renderAll();
+  syncLiveFromApi(false);
 }

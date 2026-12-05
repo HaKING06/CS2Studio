@@ -163,11 +163,12 @@ export function mountViewmodelPage() {
 
     presetBtns.forEach((btn) => {
       const isActive = Number(vm.presetpos) === Number(btn.dataset.vmPreset);
-      btn.classList.toggle('border-[#ff9d00]', isActive);
-      btn.classList.toggle('bg-[#ff9d00]/20', isActive);
-      btn.classList.toggle('text-[#ff9d00]', isActive);
-      btn.classList.toggle('border-slate-700', !isActive);
-      btn.classList.toggle('bg-slate-900/70', !isActive);
+      btn.classList.toggle('border-white/25', isActive);
+      btn.classList.toggle('bg-zinc-800', isActive);
+      btn.classList.toggle('text-zinc-50', isActive);
+      btn.classList.toggle('border-white/10', !isActive);
+      btn.classList.toggle('bg-[#09090b]', !isActive);
+      btn.classList.toggle('text-zinc-400', !isActive);
     });
 
     if (previewCodeEl) {

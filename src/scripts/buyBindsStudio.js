@@ -98,10 +98,10 @@ function createPaletteItemNode(item, isSelected) {
   const card = createEl(
     'div',
     [
-      'group flex items-center justify-between gap-2.5 p-2.5 rounded-sm border transition-all duration-150 cursor-grab active:cursor-grabbing select-none',
+      'group flex items-center justify-between gap-2.5 p-2.5 rounded-lg border transition-colors cursor-grab active:cursor-grabbing select-none',
       isSelected
-        ? 'bg-[#ff9d00]/15 border-[#ff9d00] shadow-[0_0_16px_rgba(255,157,0,0.18)]'
-        : 'bg-[#0b0f17] border-slate-800 hover:border-[#ff9d00]/60 hover:bg-slate-900/90',
+        ? 'bg-zinc-800 border-amber-500/45'
+        : 'bg-[#09090b] border-white/[0.08] hover:border-white/20 hover:bg-zinc-900',
     ].join(' '),
   );
   card.dataset.buyItem = item.id;
@@ -111,7 +111,7 @@ function createPaletteItemNode(item, isSelected) {
   const left = createEl('div', 'flex items-center gap-2.5 min-w-0');
   const iconBox = createEl(
     'div',
-    'w-12 h-8 rounded-sm bg-[#080b11] border border-slate-800/90 flex items-center justify-center p-1 shrink-0 group-hover:border-[#ff9d00]/40 transition-colors',
+    'w-12 h-8 rounded-md bg-[#111113] border border-white/[0.08] flex items-center justify-center p-1 shrink-0 transition-colors',
   );
   const img = createEl('img', 'max-w-full max-h-full object-contain pointer-events-none brightness-0 invert opacity-90 group-hover:opacity-100');
   img.src = item.icon;
@@ -120,11 +120,11 @@ function createPaletteItemNode(item, isSelected) {
   iconBox.appendChild(img);
 
   const meta = createEl('div', 'min-w-0');
-  meta.appendChild(createEl('div', 'text-xs font-semibold text-white truncate', item.name));
-  meta.appendChild(createEl('div', 'text-[10px] font-mono text-slate-400', `buy ${item.id}`));
+  meta.appendChild(createEl('div', 'text-xs font-medium text-zinc-100 truncate', item.name));
+  meta.appendChild(createEl('div', 'text-[10px] font-mono text-zinc-500', `buy ${item.id}`));
 
   left.append(iconBox, meta);
-  card.append(left, createEl('span', 'text-[11px] font-mono font-bold text-[#ff9d00] shrink-0', `$${item.price}`));
+  card.append(left, createEl('span', 'text-xs font-mono text-zinc-400 shrink-0', `$${item.price}`));
   return card;
 }
 
@@ -143,7 +143,7 @@ function createKeycapNode(keyDef, assignedIds) {
   if (keyDef.locked) {
     const lockedCap = createEl(
       'div',
-      `mech-keycap is-locked flex flex-col items-center justify-center rounded-sm border border-slate-800 bg-[#080b11] text-slate-600 text-[10px] font-mono select-none p-1.5 ${spanClasses}`,
+      `mech-keycap is-locked flex flex-col items-center justify-center rounded-lg border border-white/[0.06] bg-[#09090b] text-zinc-600 text-[10px] font-mono select-none p-1.5 ${spanClasses}`,
     );
     lockedCap.appendChild(createEl('span', 'tracking-wider', keyDef.label));
     return lockedCap;
@@ -155,7 +155,7 @@ function createKeycapNode(keyDef, assignedIds) {
   const keycap = createEl(
     'div',
     [
-      'mech-keycap group relative flex flex-col justify-between rounded-sm border p-1.5 select-none cursor-pointer transition-all duration-150 overflow-visible',
+      'mech-keycap group relative flex flex-col justify-between rounded-lg border p-1.5 select-none cursor-pointer transition-all duration-150 overflow-visible',
       hasBind ? 'is-bound' : '',
       spanClasses,
     ]
@@ -167,21 +167,19 @@ function createKeycapNode(keyDef, assignedIds) {
     ? `bind "${keyDef.code}" "${assignedIds.map((id) => `buy ${id};`).join(' ')}" • Click/Right-click`
     : `${keyDef.code.toUpperCase()} — Drop or click item to bind`;
 
-  // Top backlit LED accent bar on bound mechanical switches
   const ledBar = createEl(
     'span',
     hasBind
-      ? 'block h-[2px] w-full rounded-full bg-[#ff9d00] shadow-[0_0_8px_rgba(255,157,0,0.85)] mb-1'
-      : 'block h-[2px] w-4 rounded-full bg-slate-700/60 mb-1 group-hover:bg-[#ff9d00]/50 transition-colors',
+      ? 'block h-[2px] w-full rounded-full bg-amber-400 mb-1'
+      : 'block h-[2px] w-4 rounded-full bg-zinc-700 mb-1 group-hover:bg-zinc-500 transition-colors',
   );
   keycap.appendChild(ledBar);
 
-  // Header: Key label + stacked count badge
   const topRow = createEl('div', 'flex items-center justify-between gap-1 w-full');
   topRow.appendChild(
     createEl(
       'span',
-      `text-[10px] font-mono font-bold leading-none ${hasBind ? 'text-[#ff9d00]' : 'text-slate-400 group-hover:text-slate-200'}`,
+      `text-[10px] font-mono font-semibold leading-none ${hasBind ? 'text-amber-400' : 'text-zinc-400 group-hover:text-zinc-200'}`,
       keyDef.label,
     ),
   );
@@ -189,35 +187,33 @@ function createKeycapNode(keyDef, assignedIds) {
     topRow.appendChild(
       createEl(
         'span',
-        'text-[9px] font-mono px-1 py-0.5 leading-none rounded-sm bg-[#ff9d00]/20 text-[#ff9d00] border border-[#ff9d00]/45',
+        'text-[9px] font-mono px-1 py-0.5 leading-none rounded bg-amber-500/15 text-amber-300 border border-amber-500/30',
         `+${assignedIds.length - 1}`,
       ),
     );
   }
   keycap.appendChild(topRow);
 
-  // Center: Weapon SVG icon or '+' switch stem hint
   const center = createEl('div', 'flex-1 flex items-center justify-center my-0.5 overflow-hidden');
   if (primary) {
     const img = createEl(
       'img',
-      'max-h-5 max-w-[90%] object-contain brightness-0 invert drop-shadow-[0_0_6px_rgba(255,157,0,0.65)] pointer-events-none',
+      'max-h-5 max-w-[90%] object-contain brightness-0 invert pointer-events-none',
     );
     img.src = primary.icon;
     img.alt = primary.name;
     center.appendChild(img);
   } else {
     center.appendChild(
-      createEl('span', 'text-[10px] text-slate-600 font-mono opacity-55 group-hover:opacity-100 group-hover:text-[#ff9d00] transition-opacity', '+'),
+      createEl('span', 'text-[10px] text-zinc-600 font-mono opacity-60 group-hover:opacity-100 group-hover:text-zinc-300 transition-opacity', '+'),
     );
   }
   keycap.appendChild(center);
 
-  // Footer: Short weapon name or key code
   keycap.appendChild(
     createEl(
       'div',
-      `text-[9px] font-mono truncate text-center leading-tight ${hasBind ? 'text-slate-100 font-bold' : 'text-slate-600'}`,
+      `text-[9px] font-mono truncate text-center leading-tight ${hasBind ? 'text-zinc-100 font-semibold' : 'text-zinc-600'}`,
       primary ? primary.short : keyDef.code,
     ),
   );
@@ -273,11 +269,12 @@ export function mountBuyBindsPage() {
 
     catTabs.forEach((tab) => {
       const active = tab.dataset.buyCat === activeCategory;
-      tab.classList.toggle('bg-[#ff9d00]/20', active);
-      tab.classList.toggle('border-[#ff9d00]', active);
-      tab.classList.toggle('text-[#ff9d00]', active);
-      tab.classList.toggle('border-slate-700', !active);
-      tab.classList.toggle('text-slate-400', !active);
+      tab.classList.toggle('bg-zinc-800', active);
+      tab.classList.toggle('border-white/25', active);
+      tab.classList.toggle('text-zinc-50', active);
+      tab.classList.toggle('bg-[#09090b]', !active);
+      tab.classList.toggle('border-white/10', !active);
+      tab.classList.toggle('text-zinc-400', !active);
     });
 
     if (paletteSortable) paletteSortable.destroy();
@@ -326,12 +323,12 @@ export function mountBuyBindsPage() {
 
       keyEl.addEventListener('dragover', (e) => {
         e.preventDefault();
-        keyEl.classList.add('ring-2', 'ring-[#ff9d00]');
+        keyEl.classList.add('ring-2', 'ring-amber-500/70');
       });
-      keyEl.addEventListener('dragleave', () => keyEl.classList.remove('ring-2', 'ring-[#ff9d00]'));
+      keyEl.addEventListener('dragleave', () => keyEl.classList.remove('ring-2', 'ring-amber-500/70'));
       keyEl.addEventListener('drop', (e) => {
         e.preventDefault();
-        keyEl.classList.remove('ring-2', 'ring-[#ff9d00]');
+        keyEl.classList.remove('ring-2', 'ring-amber-500/70');
         const itemId = e.dataTransfer?.getData('text/plain');
         if (itemId && ITEM_MAP[itemId]) assignItemToKey(keyCode, itemId);
       });

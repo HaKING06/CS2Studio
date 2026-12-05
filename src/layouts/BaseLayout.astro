@@ -110,7 +110,7 @@ const jsonLd =
         name: 'CS2 Studio',
         applicationCategory: 'GameApplication',
         operatingSystem: 'Web Browser',
-        softwareVersion: '0.2.0',
+        softwareVersion: '0.3.0',
         url: canonicalUrl,
         inLanguage: lang,
         description: pageDescription,
@@ -128,16 +128,17 @@ const jsonLd =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
+    <meta name="app-version" content="0.3.0" />
     <meta
       name="keywords"
       content="CS2 3D crosshair generator, PGL Major Singapore 2026 PickEm, CS2 Buchholz simulator, CS2 spray test online, CS2 visual autoexec maker, pro CS2 crosshairs, CS2 viewmodel FOV, CS2 buy binds generator"
     />
-    <meta name="theme-color" content="#090b0f" />
+    <meta name="theme-color" content="#09090b" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Oswald:wght@500;600;700&family=Teko:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -202,45 +203,32 @@ const jsonLd =
     </script>
   </head>
 
-  <body class="min-h-screen flex flex-col cs2-grid-bg cs2-noise selection:bg-amber-400/25 selection:text-amber-100">
-    <!-- Frosted Eye-Comfortable Navigation Bar -->
-    <header class="sticky top-0 z-40 border-b border-white/[0.07] bg-[#090b0f]/88 backdrop-blur-xl">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-        <!-- Brand Mark (Generated Nano Banana Emblem + Wordmark) -->
-        <a href={getLocalizedPath(lang, 'home', isPrefixed)} class="flex items-center gap-3 shrink-0 group">
-          <div class="w-10 h-10 rounded-xl bg-[#11161f] border border-white/10 group-hover:border-amber-400/45 flex items-center justify-center p-1.5 transition-all">
-            <img
-              src="/assets/logo.png"
-              alt="CS2 Studio Logo"
-              width="36"
-              height="36"
-              class="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
-            />
-          </div>
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="font-display font-bold uppercase tracking-wider text-slate-100 text-2xl leading-none">{t('nav.brand')}</span>
-              <span class="text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded-md bg-amber-400/12 text-amber-300 border border-amber-400/25">
-                {t('nav.version')}
-              </span>
-            </div>
-            <div class="text-[10px] text-slate-400 font-mono hidden sm:block">cs2studio.haking.tr</div>
-          </div>
+  <body class="min-h-screen flex flex-col selection:bg-amber-400/20 selection:text-zinc-50">
+    <!-- Clean Minimalist Mainline Navigation Shell -->
+    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-xl">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+        <a href={getLocalizedPath(lang, 'home', isPrefixed)} class="flex items-center gap-2.5 shrink-0 group">
+          <img
+            src="/assets/logo.png"
+            alt="CS2 Studio Logo"
+            width="24"
+            height="24"
+            class="w-6 h-6 object-contain transition-transform duration-200 group-hover:scale-105"
+          />
+          <span class="font-semibold tracking-tight text-zinc-100 text-[15px]">{t('nav.brand')}</span>
         </a>
 
-        <!-- Multi-Page Navigation Pills -->
-        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-1 text-xs font-semibold">
+        <!-- Quiet Text Links Navigation -->
+        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-1 text-[13px] font-medium">
           {navLinks.map((item) => {
             const active = item.key === pageKey;
             return (
               <a
                 href={item.href}
-                class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all border ${
+                class={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-colors ${
                   active
-                    ? 'bg-amber-400/12 text-amber-300 border-amber-400/35'
-                    : item.isLive
-                      ? 'text-emerald-300 bg-emerald-500/[0.08] border-emerald-500/25 hover:border-emerald-400/50'
-                      : 'text-slate-300 hover:text-white hover:bg-white/[0.04] border-transparent'
+                    ? 'bg-zinc-800 text-zinc-50'
+                    : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
                 }`}
               >
                 {item.isLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
@@ -250,15 +238,15 @@ const jsonLd =
           })}
         </nav>
 
-        <!-- Actions: URL Language Switcher & Buy Me A Coffee -->
-        <div class="flex items-center gap-2.5">
+        <!-- Language + Subtle Support Link -->
+        <div class="flex items-center gap-2">
           <LanguageSwitcher lang={lang} pageKey={pageKey} />
 
           <a
             href="https://www.buymeacoffee.com/haking"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-bold text-xs bg-amber-400 hover:bg-amber-300 text-[#090b0f] transition-all"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors"
           >
             <span aria-hidden="true">☕</span>
             <span class="hidden sm:inline">{t('nav.supportBmc')}</span>
@@ -266,19 +254,17 @@ const jsonLd =
         </div>
       </div>
 
-      <!-- Tablet / Mobile Horizontal Nav -->
-      <nav aria-label="Mobile Navigation" class="xl:hidden border-t border-white/[0.06] px-4 py-2 flex items-center gap-1.5 overflow-x-auto text-[11px] font-semibold">
+      <!-- Compact Mobile Horizontal Navigation -->
+      <nav aria-label="Mobile Navigation" class="xl:hidden border-t border-white/[0.06] px-4 py-2 flex items-center gap-1 overflow-x-auto text-xs font-medium">
         {navLinks.map((item) => {
           const active = item.key === pageKey;
           return (
             <a
               href={item.href}
-              class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg shrink-0 transition-colors border ${
+              class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg shrink-0 transition-colors ${
                 active
-                  ? 'bg-amber-400/15 text-amber-300 border-amber-400/35'
-                  : item.isLive
-                    ? 'text-emerald-300 bg-emerald-500/10 border-emerald-500/25'
-                    : 'text-slate-300 hover:text-white bg-[#11161f] border-white/[0.07]'
+                  ? 'bg-zinc-800 text-zinc-50'
+                  : 'text-zinc-400 hover:text-zinc-100'
               }`}
             >
               {item.isLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
@@ -289,47 +275,49 @@ const jsonLd =
       </nav>
     </header>
 
-    <!-- Page Main Content -->
-    <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+    <!-- Spacious Page Canvas -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10">
       <slot />
     </main>
 
-    <!-- Clean Matte Obsidian Footer -->
-    <footer class="border-t border-white/[0.07] bg-[#07090d] mt-14">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+    <!-- Quiet Clean Mainline Footer -->
+    <footer class="border-t border-white/[0.08] mt-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <img src="/assets/logo.png" alt="CS2 Studio" width="32" height="32" class="w-8 h-8 object-contain" />
-          <div>
-            <div class="font-display text-lg uppercase tracking-wider font-bold text-slate-100 leading-none">CS2 Studio v0.2.0</div>
-            <p class="text-xs text-slate-400 mt-0.5">{t('footer.madeFor')}</p>
+          <img src="/assets/logo.png" alt="CS2 Studio" width="22" height="22" class="w-5.5 h-5.5 object-contain" />
+          <div class="text-xs text-zinc-400">
+            <span class="font-medium text-zinc-200">CS2 Studio</span>
+            <span class="text-zinc-600 mx-1.5">·</span>
+            <span>v0.3.0</span>
+            <span class="text-zinc-600 mx-1.5">·</span>
+            <span>{t('footer.madeFor')}</span>
           </div>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
-          <a href="mailto:cs2studio@haking.tr" class="hover:text-amber-300 transition-colors font-mono">
-            {t('footer.contact')}: cs2studio@haking.tr
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
+          <a href="mailto:cs2studio@haking.tr" class="hover:text-zinc-100 transition-colors">
+            cs2studio@haking.tr
           </a>
-          <span class="text-slate-700">|</span>
+          <span class="text-zinc-700">|</span>
           <a
             href="https://www.buymeacoffee.com/haking"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-semibold"
+            class="hover:text-zinc-100 transition-colors font-medium"
           >
-            <span>☕</span>
-            <span>buymeacoffee.com/haking</span>
+            buymeacoffee.com/haking
           </a>
         </div>
       </div>
 
-      <!-- Localized Crawl Links for SEO Discovery -->
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 pb-6 border-t border-white/[0.05] pt-4">
-        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-slate-500">
+      <!-- Localized SEO Discovery Row -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-6 border-t border-white/[0.05] pt-4">
+        <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-zinc-500">
           {SUPPORTED_LANGUAGES.map((l) => (
             <a
               href={getLocalizedPath(l.code, pageKey, true)}
               data-lang-link={l.code}
-              class={`hover:text-amber-300 transition-colors ${l.code === lang ? 'text-amber-300 font-semibold' : ''}`}
+              class={`hover:text-zinc-200 transition-colors ${l.code === lang ? 'text-zinc-200 font-medium' : ''}`}
             >
               {l.flag} {l.nativeName}
             </a>
@@ -339,7 +327,6 @@ const jsonLd =
     </footer>
 
     <script is:inline define:vars={{ langStorageKey: LANG_STORAGE_KEY }}>
-      // Footer localized link persistence
       document.addEventListener('click', function (e) {
         var link = e.target && e.target.closest ? e.target.closest('[data-lang-link]') : null;
         if (!link) return;
@@ -350,15 +337,6 @@ const jsonLd =
           } catch (err) {}
         }
       });
-
-      // Subtle eye-safe cursor spotlight on interactive panels
-      document.addEventListener('pointermove', function (e) {
-        var card = e.target && e.target.closest ? e.target.closest('[data-spotlight]') : null;
-        if (!card) return;
-        var rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-        card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-      }, { passive: true });
     </script>
   </body>
 </html>

@@ -1,7 +1,7 @@
 {
   "name": "cs2-studio",
-  "version": "0.2.0",
-  "description": "CS2 Studio v0.2.0 - 100% client-side Static MPA suite for PGL Major Singapore 2026 Pick'Em & Buchholz Simulator, Oct 2026 Pixel Crosshair Studio, 3D Spray Arena, Buy Binds, Viewmodel & Autoexec Generator.",
+  "version": "0.3.0",
+  "description": "CS2 Studio v0.3.0 - Clean client-side Static MPA suite with live Liquipedia sync for PGL Major Singapore 2026 Pick'Em & Buchholz Simulator, Oct 2026 Pixel Crosshair Studio, 3D Spray Arena, Buy Binds & Autoexec.",
   "type": "module",
   "private": true,
   "scripts": {
