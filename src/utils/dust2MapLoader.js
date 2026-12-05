@@ -167,48 +167,40 @@ export function computeDust2RangeLayout(mapMeshes, distanceMeters = 20) {
   const dist = Math.max(8, Math.min(42, Number(distanceMeters || 20)));
   const raycaster = new THREE.Raycaster();
 
-  // First probe the exact East Goose sandstone wall surface from x = 5 along +X
-  let wallX = eastWallFallbackX;
+  // Probe the unobstructed East Goose firing lane along Z = -7.2; stop at 14.15m
+  // so the freestanding tactical target stands clear in front of the East barrel (x=15.08).
+  let wallX = 14.15;
   const wallProbeOrigin = new THREE.Vector3(5, 1.62, laneZ);
   const viewDir = new THREE.Vector3(1, 0, 0);
   raycaster.set(wallProbeOrigin, viewDir);
   const wallHits = raycaster.intersectObjects(mapMeshes, false);
   const forwardWall = wallHits.find((h) => h.distance > 2);
   if (forwardWall) {
-    wallX = forwardWall.point.x;
+    wallX = Math.min(forwardWall.point.x - 0.15, 14.15);
   }
 
   const shooterX = wallX - dist;
 
-  // Raycast downward at shooterX, laneZ to stand solidly on Dust2 sand/road floor
+  // Raycast downward at shooterX and wallX to stand solidly on Dust2 sand/road floor
   raycaster.set(new THREE.Vector3(shooterX, 10, laneZ), new THREE.Vector3(0, -1, 0));
-  const floorHits = raycaster.intersectObjects(mapMeshes, false);
-  const floorY = floorHits.length > 0 ? floorHits[0].point.y : 0;
+  const shooterFloorHits = raycaster.intersectObjects(mapMeshes, false);
+  const shooterFloorY = shooterFloorHits.length > 0 ? shooterFloorHits[0].point.y : 0;
 
-  const eyeY = floorY + 1.62;
+  raycaster.set(new THREE.Vector3(wallX, 10, laneZ), new THREE.Vector3(0, -1, 0));
+  const targetFloorHits = raycaster.intersectObjects(mapMeshes, false);
+  const targetFloorY = targetFloorHits.length > 0 ? targetFloorHits[0].point.y : shooterFloorY;
+
+  const eyeY = shooterFloorY + 1.62;
   const cameraPos = new THREE.Vector3(shooterX, eyeY, laneZ);
-
-  // Confirm final raycast target directly from eye position toward +X wall
-  raycaster.set(cameraPos, viewDir);
-  const targetHits = raycaster.intersectObjects(mapMeshes, false);
-  const firstWallHit = targetHits.find((h) => h.distance > 3);
-  const wallPoint = firstWallHit
-    ? firstWallHit.point.clone()
-    : new THREE.Vector3(wallX, eyeY, laneZ);
-
+  const wallPoint = new THREE.Vector3(wallX, targetFloorY + 1.08, laneZ);
   const wallNormal = new THREE.Vector3(-1, 0, 0);
-  if (firstWallHit?.face) {
-    wallNormal
-      .copy(firstWallHit.face.normal)
-      .transformDirection(firstWallHit.object.matrixWorld)
-      .normalize();
-  }
 
   return {
     cameraPos,
+    floorY: targetFloorY,
     wallPoint,
     wallNormal,
-    yaw: -Math.PI / 2, // Facing East (+X) down Long A toward Goose wall
+    yaw: -Math.PI / 2, // Facing East (+X) down Long A toward Goose
     pitch: 0,
     actualDistance: cameraPos.distanceTo(wallPoint),
   };

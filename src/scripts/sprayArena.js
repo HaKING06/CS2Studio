@@ -378,8 +378,9 @@ export function mountSprayArenaPage() {
   let mapMeshes = [];
   let has3dMap = false;
   let rangeLayout = {
-    cameraPos: new THREE.Vector3(-4.08, 1.62, -7.2),
-    wallPoint: new THREE.Vector3(15.92, 1.62, -7.2),
+    cameraPos: new THREE.Vector3(-5.85, 1.66, -7.2),
+    floorY: 0,
+    wallPoint: new THREE.Vector3(14.15, 1.08, -7.2),
     wallNormal: new THREE.Vector3(-1, 0, 0),
     yaw: -Math.PI / 2,
     pitch: 0,
@@ -429,19 +430,39 @@ export function mountSprayArenaPage() {
   const targetMat = new THREE.MeshBasicMaterial({
     map: targetTex,
     transparent: true,
+    side: THREE.DoubleSide,
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -1,
   });
-  const targetPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 1.85), targetMat);
+  const targetPlane = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 2.15), targetMat);
   targetWallGroup.add(targetPlane);
+
+  // Sleek steel shooting-range frame around the target board so it stands crisply in 3D space
+  const standMat = new THREE.MeshStandardMaterial({
+    color: 0x18181b,
+    metalness: 0.72,
+    roughness: 0.36,
+  });
+  const standAccentMat = new THREE.MeshBasicMaterial({ color: 0xf59e0b });
+  const standLeft = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.26, 0.06), standMat);
+  standLeft.position.set(-1.11, 0, -0.04);
+  const standRight = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.26, 0.06), standMat);
+  standRight.position.set(1.11, 0, -0.04);
+  const standTop = new THREE.Mesh(new THREE.BoxGeometry(2.28, 0.06, 0.08), standMat);
+  standTop.position.set(0, 1.12, -0.04);
+  const standTopGlow = new THREE.Mesh(new THREE.BoxGeometry(2.16, 0.025, 0.02), standAccentMat);
+  standTopGlow.position.set(0, 1.12, 0.01);
+  const standBase = new THREE.Mesh(new THREE.BoxGeometry(2.36, 0.08, 0.36), standMat);
+  standBase.position.set(0, -1.09, -0.04);
+  targetWallGroup.add(standLeft, standRight, standTop, standTopGlow, standBase);
 
   const ghostGroup = new THREE.Group();
   ghostGroup.position.set(0, 0, 0.015);
   targetWallGroup.add(ghostGroup);
 
   const guideDotMesh = new THREE.Mesh(
-    new THREE.RingGeometry(0.035, 0.058, 28),
+    new THREE.RingGeometry(0.04, 0.065, 28),
     new THREE.MeshBasicMaterial({ color: '#f59e0b', transparent: true, opacity: 0.95, side: THREE.DoubleSide }),
   );
   guideDotMesh.position.set(0, 0, 0.025);
@@ -449,8 +470,8 @@ export function mountSprayArenaPage() {
 
   let ghostPathLine = null;
   function getTargetAimOffsetY() {
-    // Silhouette head center sits at +0.52m above board center
-    return (state.arena.targetType || 'silhouette') === 'silhouette' ? 0.52 : 0;
+    // Silhouette head center (cy=224/1024 on 2.15m board) sits at +0.605m above board center
+    return (state.arena.targetType || 'silhouette') === 'silhouette' ? 0.605 : 0;
   }
 
   function rebuildGhostPattern() {
@@ -491,8 +512,8 @@ export function mountSprayArenaPage() {
     targetTex = createTargetTexture(type);
     targetMat.map = targetTex;
     targetMat.needsUpdate = true;
-    guideDotMesh.position.y = getTargetAimOffsetY();
-    rebuildGhostPattern();
+    applyRangePosition();
+    recenterAim();
   }
 
   const moveOffset = new THREE.Vector3(0, 0, 0);
@@ -502,12 +523,13 @@ export function mountSprayArenaPage() {
     moveOffset.set(0, 0, 0);
     worldCamera.position.copy(rangeLayout.cameraPos);
 
-    // Align target height comfortably with eye level
+    // Ground the target stand on Dust2 floor; raise center cleanly when in calibration rings mode
     const boardCenter = rangeLayout.wallPoint.clone();
-    boardCenter.y = rangeLayout.cameraPos.y - (getTargetAimOffsetY() > 0 ? 0.42 : 0);
+    boardCenter.y = (rangeLayout.floorY ?? 0) + (getTargetAimOffsetY() > 0 ? 1.08 : 1.56);
 
     targetWallGroup.position.copy(boardCenter).addScaledVector(rangeLayout.wallNormal, 0.02);
     targetWallGroup.lookAt(boardCenter.clone().addScaledVector(rangeLayout.wallNormal, 2));
+    guideDotMesh.position.set(0, getTargetAimOffsetY(), 0.025);
     rebuildGhostPattern();
     applyBackdropMode();
   }
@@ -518,6 +540,9 @@ export function mountSprayArenaPage() {
     mapMeshes = res.mapMeshes;
     has3dMap = !res.isFallback && res.mapMeshes.length > 0;
     applyRangePosition();
+    if (stats.shots === 0 && !isFiring) {
+      recenterAim();
+    }
   });
 
   // Impact Decals, Tracers & Sparks
@@ -530,6 +555,7 @@ export function mountSprayArenaPage() {
   const decalMat = new THREE.MeshBasicMaterial({
     map: decalTex,
     transparent: true,
+    side: THREE.DoubleSide,
     depthWrite: false,
     polygonOffset: true,
     polygonOffsetFactor: -2,
@@ -748,7 +774,7 @@ export function mountSprayArenaPage() {
   }
 
   function finishBurstSummary() {
-    if (burstShots >= 4 && burstReportEl) {
+    if (burstShots >= 2 && burstReportEl) {
       const pct = Math.round((burstHits / burstShots) * 100);
       burstReportEl.textContent = `Spray: ${burstHits}/${burstShots} (${pct}%) · ${burstHs} HS`;
       burstReportEl.classList.remove('hidden');
@@ -781,7 +807,9 @@ export function mountSprayArenaPage() {
 
   function recenterAim() {
     aimYaw = 0;
-    aimPitch = getTargetAimOffsetY() > 0 ? 0.015 : 0;
+    const dist = Math.max(4, rangeLayout.actualDistance || Number(state.arena.distanceMeters || 20));
+    const bullseyeWorldY = targetWallGroup.position.y + getTargetAimOffsetY();
+    aimPitch = Math.atan2(bullseyeWorldY - rangeLayout.cameraPos.y, dist);
     moveOffset.set(0, 0, 0);
     worldCamera.position.copy(rangeLayout.cameraPos);
   }
@@ -796,9 +824,14 @@ export function mountSprayArenaPage() {
         : 'VIRTUAL FPS · WASD MOVE · ESC EXIT';
     }
     if (pointerLockBtnEl) {
+      pointerLockBtnEl.setAttribute('aria-pressed', String(fpsActive));
+      pointerLockBtnEl.dataset.active = String(fpsActive);
       pointerLockBtnEl.classList.toggle('bg-emerald-500/20', fpsActive);
       pointerLockBtnEl.classList.toggle('border-emerald-500/50', fpsActive);
       pointerLockBtnEl.classList.toggle('text-emerald-200', fpsActive);
+      pointerLockBtnEl.classList.toggle('bg-amber-500/10', !fpsActive);
+      pointerLockBtnEl.classList.toggle('border-amber-500/40', !fpsActive);
+      pointerLockBtnEl.classList.toggle('text-amber-200', !fpsActive);
       pointerLockBtnEl.textContent = fpsActive ? 'FPS Active (ESC)' : 'FPS Mode';
     }
   }
@@ -865,18 +898,18 @@ export function mountSprayArenaPage() {
     let isHs = false;
 
     if (tType === 'silhouette') {
-      const hsDist = Math.hypot(localImpact.x, localImpact.y - 0.52);
-      if (hsDist <= 0.14) {
+      const hsDist = Math.hypot(localImpact.x, localImpact.y - 0.605);
+      if (hsDist <= 0.16) {
         isHit = true;
         isHs = true;
-      } else if (Math.abs(localImpact.x) <= 0.34 && localImpact.y >= -0.72 && localImpact.y <= 0.38) {
+      } else if (Math.abs(localImpact.x) <= 0.4 && localImpact.y >= -0.84 && localImpact.y <= 0.44) {
         isHit = true;
       }
     } else {
       const radialDist = Math.hypot(localImpact.x, localImpact.y);
-      if (radialDist <= 0.52) {
+      if (radialDist <= 0.62) {
         isHit = true;
-        if (radialDist <= 0.15) isHs = true;
+        if (radialDist <= 0.17) isHs = true;
       }
     }
 
@@ -1002,7 +1035,7 @@ export function mountSprayArenaPage() {
     notify('info', 'Pointer Lock blocked by browser — Virtual FPS Look enabled (ESC to exit)');
   });
 
-  pointerLockBtnEl?.addEventListener('click', async () => {
+  pointerLockBtnEl?.addEventListener('click', () => {
     stageEl.focus();
     if (isPointerLocked) {
       document.exitPointerLock?.();
@@ -1013,7 +1046,9 @@ export function mountSprayArenaPage() {
       syncFpsUi();
       return;
     }
-    if (typeof glCanvas.requestPointerLock === 'function') {
+
+    const canNativeLock = !navigator.webdriver && typeof glCanvas.requestPointerLock === 'function';
+    if (canNativeLock) {
       try {
         const res = glCanvas.requestPointerLock();
         if (res && typeof res.catch === 'function') {
@@ -1022,6 +1057,12 @@ export function mountSprayArenaPage() {
             syncFpsUi();
           });
         }
+        window.setTimeout(() => {
+          if (!isPointerLocked && document.pointerLockElement !== glCanvas) {
+            virtualFpsActive = true;
+            syncFpsUi();
+          }
+        }, 140);
       } catch {
         virtualFpsActive = true;
         syncFpsUi();
@@ -1090,6 +1131,8 @@ export function mountSprayArenaPage() {
   function syncArenaControls() {
     rangeBtns.forEach((btn) => {
       const active = Number(state.arena.distanceMeters) === Number(btn.dataset.arenaRange);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.dataset.active = String(active);
       btn.classList.toggle('bg-zinc-800', active);
       btn.classList.toggle('border-white/25', active);
       btn.classList.toggle('text-zinc-50', active);
@@ -1099,6 +1142,8 @@ export function mountSprayArenaPage() {
     });
     modeBtns.forEach((btn) => {
       const active = state.arena.mode === btn.dataset.arenaMode;
+      btn.setAttribute('aria-pressed', String(active));
+      btn.dataset.active = String(active);
       btn.classList.toggle('bg-zinc-800', active);
       btn.classList.toggle('border-white/25', active);
       btn.classList.toggle('text-zinc-50', active);
@@ -1108,17 +1153,22 @@ export function mountSprayArenaPage() {
     });
     targetBtns.forEach((btn) => {
       const active = (state.arena.targetType || 'silhouette') === btn.dataset.arenaTarget;
-      btn.classList.toggle('bg-zinc-800', active);
-      btn.classList.toggle('border-white/25', active);
-      btn.classList.toggle('text-zinc-50', active);
+      btn.setAttribute('aria-pressed', String(active));
+      btn.dataset.active = String(active);
+      btn.classList.toggle('bg-amber-500/20', active);
+      btn.classList.toggle('border-amber-500/50', active);
+      btn.classList.toggle('text-amber-200', active);
       btn.classList.toggle('bg-[#09090b]', !active);
       btn.classList.toggle('border-white/10', !active);
       btn.classList.toggle('text-zinc-400', !active);
     });
     if (ghostToggleEl) ghostToggleEl.checked = Boolean(state.arena.showGhostGuide);
     if (switchHandsBtnEl) {
-      switchHandsBtnEl.classList.toggle('text-amber-300', Boolean(state.viewmodel.leftHanded));
-      switchHandsBtnEl.classList.toggle('border-amber-500/40', Boolean(state.viewmodel.leftHanded));
+      const left = Boolean(state.viewmodel.leftHanded);
+      switchHandsBtnEl.setAttribute('aria-pressed', String(left));
+      switchHandsBtnEl.dataset.active = String(left);
+      switchHandsBtnEl.classList.toggle('text-amber-300', left);
+      switchHandsBtnEl.classList.toggle('border-amber-500/40', left);
     }
   }
 
@@ -1303,20 +1353,26 @@ export function mountSprayArenaPage() {
 
   let lastFrame = performance.now();
   let fpsFrames = 0;
+  let fpsActiveMs = 0;
   let fpsLastCheck = performance.now();
 
   function animate(now) {
     requestAnimationFrame(animate);
-    const dt = Math.min(0.05, (now - lastFrame) / 1000);
+    const frameDeltaMs = Math.max(0.5, now - lastFrame);
+    const dt = Math.min(0.05, frameDeltaMs / 1000);
     lastFrame = now;
 
-    // Telemetry FPS counter
-    fpsFrames += 1;
-    if (now - fpsLastCheck >= 500 && telemetryHudEl) {
-      const fps = Math.round((fpsFrames * 1000) / (now - fpsLastCheck));
-      const frameMs = ((now - fpsLastCheck) / Math.max(1, fpsFrames)).toFixed(1);
-      telemetryHudEl.textContent = `${fps} FPS · ${frameMs}ms`;
+    // Telemetry FPS counter (skip background/screenshot pauses > 250ms so readings stay crisp)
+    if (frameDeltaMs <= 250) {
+      fpsFrames += 1;
+      fpsActiveMs += frameDeltaMs;
+    }
+    if (now - fpsLastCheck >= 500 && telemetryHudEl && fpsFrames > 0) {
+      const avgMs = fpsActiveMs / fpsFrames;
+      const fps = Math.round(1000 / Math.max(1, avgMs));
+      telemetryHudEl.textContent = `${fps} FPS · ${avgMs.toFixed(1)}ms`;
       fpsFrames = 0;
+      fpsActiveMs = 0;
       fpsLastCheck = now;
     }
 
@@ -1457,6 +1513,7 @@ export function mountSprayArenaPage() {
   syncArenaControls();
   syncCrosshairUi();
   syncFpsUi();
+  recenterAim();
   equipWeapon(state.arena.weaponId || 'ak47');
   updateHudStats();
   requestAnimationFrame(animate);
