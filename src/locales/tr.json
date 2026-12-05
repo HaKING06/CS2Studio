@@ -90,7 +90,7 @@
     "switchHandsBtn": "Sol / Sağ El",
     "recenterBtn": "Ortala",
     "fpsLockTooltip": "1:1 FPS fare bakışı ve WASD hareketini açar (tarayıcı kilidi engellerse Sanal FPS Modu otomatik açılır)",
-    "fireHintExtended": "Sol Tık: Sprey • Sağ Sürükle: Bakış • WASD: Yürü • R: Şarjör & Ortala • V: El"
+    "fireHintExtended": "Sol Tık: Ateş • Sağ Sürükle: Bakış • WASD: Yürü • R: Şarjör • F: İncele • V: El"
   },
   "buyBinds": {
     "title": "Görsel Satın Alma Tuşları Stüdyosu",

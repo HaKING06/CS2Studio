@@ -113,14 +113,14 @@ export function normalizeWeaponScene(rawScene, modelKey = 'ak47') {
   const finalSize = new THREE.Vector3();
   finalBox.getSize(finalSize);
 
-  // Attach synthetic Muzzle anchor at front tip (-Z) and upper receiver height (+Y)
+  // Store exact muzzle offset relative to normalizedGroup / weaponContainer space (-Z downrange)
+  const muzzleOffset = new THREE.Vector3(0, finalSize.y * 0.14, -finalSize.z * 0.48);
   const muzzle = new THREE.Object3D();
   muzzle.name = 'Muzzle';
-  muzzle.position.set(0, finalSize.y * 0.14, -finalSize.z * 0.49);
-  normalizedGroup.add(muzzle);
-
+  muzzle.position.copy(muzzleOffset);
   normalizedGroup.userData.modelKey = modelKey;
   normalizedGroup.userData.size = finalSize;
+  normalizedGroup.userData.muzzleOffset = muzzleOffset;
   return normalizedGroup;
 }
 

@@ -37,17 +37,17 @@ function createTargetTexture(type = 'silhouette') {
   ctx.clearRect(0, 0, 1024, 1024);
 
   if (type === 'silhouette') {
-    // Crisp high-res CS2 bot/agent silhouette board
-    ctx.fillStyle = 'rgba(9, 9, 11, 0.72)';
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    // Authentic matte CS2 tactical shooting-range paper target
+    ctx.fillStyle = 'rgba(20, 22, 27, 0.88)';
+    ctx.strokeStyle = 'rgba(161, 161, 170, 0.25)';
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.roundRect(140, 64, 744, 896, 36);
+    ctx.roundRect(140, 64, 744, 896, 20);
     ctx.fill();
     ctx.stroke();
 
-    // Faint tactical grid
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+    // Subtle range calibration grid
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
     ctx.lineWidth = 2;
     for (let g = 200; g <= 840; g += 80) {
       ctx.beginPath();
@@ -60,10 +60,10 @@ function createTargetTexture(type = 'silhouette') {
       ctx.stroke();
     }
 
-    // Torso / Chest armor silhouette
-    ctx.fillStyle = 'rgba(39, 39, 46, 0.92)';
-    ctx.strokeStyle = 'rgba(245, 158, 11, 0.55)';
-    ctx.lineWidth = 4;
+    // Tactical CT/Bot torso silhouette (clean muted slate, zero neon arcade glow)
+    ctx.fillStyle = '#323640';
+    ctx.strokeStyle = 'rgba(212, 212, 216, 0.42)';
+    ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(310, 920);
     ctx.lineTo(328, 520);
@@ -75,54 +75,57 @@ function createTargetTexture(type = 'silhouette') {
     ctx.fill();
     ctx.stroke();
 
-    // Inner chest lethal zone
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
-    ctx.lineWidth = 3;
+    // Subtle torso & center-mass scoring zones
+    ctx.strokeStyle = 'rgba(228, 228, 231, 0.22)';
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.ellipse(512, 540, 110, 145, 0, 0, Math.PI * 2);
     ctx.stroke();
 
-    // Neck + Head hitbox (centered at ~y=220 in 1024px -> +0.52m on 1.85m board)
-    ctx.fillStyle = 'rgba(63, 63, 70, 0.95)';
+    // Neck + Headshot paper zone (centered at cy=224 -> +0.605m on 2.15m board)
+    ctx.fillStyle = '#3b3f49';
     ctx.fillRect(472, 285, 80, 70);
 
-    ctx.fillStyle = 'rgba(239, 68, 68, 0.26)';
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 5;
+    ctx.fillStyle = '#3f4450';
+    ctx.strokeStyle = 'rgba(244, 244, 245, 0.5)';
+    ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.arc(512, 224, 72, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    // Head inner bullseye
-    ctx.fillStyle = '#fbbf24';
+    // Subtle inner A-zone paper aim dot
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.72)';
+    ctx.lineWidth = 2.5;
     ctx.beginPath();
-    ctx.arc(512, 224, 14, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Crosshair alignment guides
-    ctx.strokeStyle = 'rgba(245, 158, 11, 0.35)';
-    ctx.setLineDash([10, 10]);
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(512, 85);
-    ctx.lineTo(512, 935);
-    ctx.moveTo(160, 224);
-    ctx.lineTo(864, 224);
+    ctx.arc(512, 224, 18, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.setLineDash([]);
+
+    // Minimal range alignment ticks
+    ctx.strokeStyle = 'rgba(161, 161, 170, 0.2)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(512, 110);
+    ctx.lineTo(512, 142);
+    ctx.moveTo(512, 860);
+    ctx.lineTo(512, 910);
+    ctx.moveTo(190, 224);
+    ctx.lineTo(250, 224);
+    ctx.moveTo(774, 224);
+    ctx.lineTo(834, 224);
+    ctx.stroke();
   } else {
-    // Classic high-res CS2 pro calibration rings (1024x1024)
-    ctx.fillStyle = 'rgba(9, 12, 18, 0.68)';
+    // Classic IPSC / precision paper calibration rings
+    ctx.fillStyle = 'rgba(24, 24, 27, 0.88)';
     ctx.beginPath();
     ctx.arc(512, 512, 460, 0, Math.PI * 2);
     ctx.fill();
 
     const rings = [
-      { r: 440, stroke: 'rgba(245, 158, 11, 0.55)', fill: 'rgba(15, 23, 42, 0.25)', lw: 5 },
-      { r: 300, stroke: 'rgba(255, 255, 255, 0.38)', fill: 'rgba(15, 23, 42, 0.16)', lw: 3 },
-      { r: 160, stroke: '#f59e0b', fill: 'rgba(245, 158, 11, 0.15)', lw: 5 },
-      { r: 58, stroke: '#ef4444', fill: 'rgba(239, 68, 68, 0.5)', lw: 6 },
+      { r: 440, stroke: 'rgba(212, 212, 216, 0.45)', fill: 'rgba(39, 39, 42, 0.45)', lw: 4 },
+      { r: 300, stroke: 'rgba(228, 228, 231, 0.48)', fill: 'rgba(24, 24, 27, 0.35)', lw: 3 },
+      { r: 160, stroke: 'rgba(244, 244, 245, 0.65)', fill: 'rgba(39, 39, 42, 0.5)', lw: 4 },
+      { r: 54, stroke: 'rgba(245, 158, 11, 0.8)', fill: 'rgba(180, 83, 9, 0.25)', lw: 4 },
     ];
     rings.forEach((ring) => {
       ctx.beginPath();
@@ -134,8 +137,8 @@ function createTargetTexture(type = 'silhouette') {
       ctx.stroke();
     });
 
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
-    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
+    ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(512, 56);
     ctx.lineTo(512, 968);
@@ -273,17 +276,45 @@ class SynthAudio {
     const ctx = this.ensureCtx();
     if (!ctx) return;
     const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
+    // Subtle authentic CS2 helmet dink metallic transient
+    for (const [freq, vol] of [[2480, 0.11], [3720, 0.06]]) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      osc.frequency.exponentialRampToValueAtTime(freq * 0.82, now + 0.085);
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.095);
+    }
+  }
+
+  playMechanicalClick(pitch = 680, duration = 0.045, vol = 0.08) {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const bufSize = Math.floor(ctx.sampleRate * duration);
+    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.18));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(pitch, now);
+    filter.Q.setValueAtTime(3.2, now);
     const gain = ctx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(1480, now);
-    osc.frequency.exponentialRampToValueAtTime(2200, now + 0.06);
-    gain.gain.setValueAtTime(0.14, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-    osc.connect(gain);
+    gain.gain.setValueAtTime(vol, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    noise.connect(filter);
+    filter.connect(gain);
     gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.13);
+    noise.start(now);
   }
 }
 
@@ -304,6 +335,7 @@ export function mountSprayArenaPage() {
   const targetBtns = document.querySelectorAll('[data-arena-target]');
   const ghostToggleEl = document.getElementById('arena-ghost-toggle');
   const switchHandsBtnEl = document.getElementById('btn-switch-hands');
+  const inspectBtnEl = document.getElementById('btn-inspect-weapon');
   const recenterBtnEl = document.getElementById('btn-recenter-aim');
   const clearBtnEl = document.getElementById('btn-clear-decals');
   const resetStatsBtnEl = document.getElementById('btn-reset-stats');
@@ -562,7 +594,7 @@ export function mountSprayArenaPage() {
   });
   const decalGeom = new THREE.PlaneGeometry(0.105, 0.105);
 
-  function addBulletDecalWorld(worldPt, worldNormal, isHs = false) {
+  function addBulletDecalWorld(worldPt, worldNormal) {
     const mesh = new THREE.Mesh(decalGeom, decalMat);
     mesh.position.copy(worldPt).addScaledVector(worldNormal, 0.014 + (decalPool.length % 40) * 0.00025);
     mesh.lookAt(worldPt.clone().add(worldNormal));
@@ -571,17 +603,6 @@ export function mountSprayArenaPage() {
     decalPool.push(mesh);
     if (decalPool.length > MAX_DECALS) {
       decalsWorldGroup.remove(decalPool.shift());
-    }
-    if (isHs) {
-      // Headshot golden marker spark ring
-      const hsMesh = new THREE.Mesh(
-        new THREE.RingGeometry(0.035, 0.055, 20),
-        new THREE.MeshBasicMaterial({ color: '#fbbf24', transparent: true, opacity: 0.95, side: THREE.DoubleSide }),
-      );
-      hsMesh.position.copy(worldPt).addScaledVector(worldNormal, 0.025);
-      hsMesh.lookAt(worldPt.clone().add(worldNormal));
-      worldScene.add(hsMesh);
-      sparks.push({ mesh: hsMesh, vel: new THREE.Vector3(), life: 0.25, maxLife: 0.25, grow: true });
     }
   }
 
@@ -598,30 +619,32 @@ export function mountSprayArenaPage() {
     const fwdVec = new THREE.Vector3(0, 0, -1).applyEuler(worldCamera.rotation);
     const startWorld = worldCamera.position
       .clone()
-      .addScaledVector(rightVec, 0.16 * handSign)
-      .addScaledVector(upVec, -0.14)
-      .addScaledVector(fwdVec, 0.45);
+      .addScaledVector(rightVec, 0.14 * handSign)
+      .addScaledVector(upVec, -0.11)
+      .addScaledVector(fwdVec, 0.42);
 
     const geom = new THREE.BufferGeometry().setFromPoints([startWorld, endWorld]);
-    const mat = new THREE.LineBasicMaterial({ color: '#fef08a', transparent: true, opacity: 0.9 });
+    const mat = new THREE.LineBasicMaterial({ color: '#fef3c7', transparent: true, opacity: 0.65 });
     const line = new THREE.Line(geom, mat);
     worldScene.add(line);
-    tracers.push({ line, life: 0.075 });
+    tracers.push({ line, life: 0.06 });
   }
 
-  function spawnImpactSparks(point, normal) {
-    for (let i = 0; i < 4; i++) {
+  function spawnImpactSparks(point, normal, isWoodOrConcrete = true) {
+    const count = isWoodOrConcrete ? 5 : 4;
+    for (let i = 0; i < count; i++) {
+      const tone = i === 0 ? '#a8a29e' : '#cfc5b4';
       const m = new THREE.Mesh(
-        new THREE.BoxGeometry(0.018, 0.018, 0.018),
-        new THREE.MeshBasicMaterial({ color: '#fde047', transparent: true, opacity: 0.95 }),
+        new THREE.BoxGeometry(0.011, 0.011, 0.011),
+        new THREE.MeshBasicMaterial({ color: tone, transparent: true, opacity: 0.72 }),
       );
-      m.position.copy(point).addScaledVector(normal, 0.03);
+      m.position.copy(point).addScaledVector(normal, 0.025);
       const vel = normal
         .clone()
-        .multiplyScalar(1.4 + Math.random() * 1.8)
-        .add(new THREE.Vector3((Math.random() - 0.5) * 2.2, Math.random() * 1.6, (Math.random() - 0.5) * 2.2));
+        .multiplyScalar(0.9 + Math.random() * 1.3)
+        .add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0.3 + Math.random() * 1.0, (Math.random() - 0.5) * 1.4));
       worldScene.add(m);
-      sparks.push({ mesh: m, vel, life: 0.2, maxLife: 0.2, grow: false });
+      sparks.push({ mesh: m, vel, life: 0.15, maxLife: 0.15, grow: false });
     }
   }
 
@@ -697,10 +720,10 @@ export function mountSprayArenaPage() {
     weaponContainer.add(currentWeaponMesh);
     activeModelKey = normalizedGroup.userData?.modelKey || 'ak47';
 
-    const muzzleObj = currentWeaponMesh.getObjectByName('Muzzle');
-    if (muzzleObj) {
-      muzzleFlashGroup.position.copy(muzzleObj.position);
-      muzzleLight.position.copy(muzzleObj.position);
+    const muzzleOffset = normalizedGroup.userData?.muzzleOffset;
+    if (muzzleOffset) {
+      muzzleFlashGroup.position.copy(muzzleOffset);
+      muzzleLight.position.copy(muzzleOffset);
     } else {
       muzzleFlashGroup.position.set(0, 0.05, -0.45);
       muzzleLight.position.set(0, 0.05, -0.45);
@@ -709,6 +732,7 @@ export function mountSprayArenaPage() {
     if (weaponBadgeEl && labelText) {
       weaponBadgeEl.textContent = labelText;
     }
+    triggerDrawAnim();
     applyViewmodelTransform();
   }
 
@@ -754,17 +778,71 @@ export function mountSprayArenaPage() {
   let burstHits = 0;
   let burstHs = 0;
   let reloadTimer = 0;
+  let reloadDuration = 1.25;
+  let reloadMagOutPlayed = false;
+  let reloadMagInPlayed = false;
+  let reloadRackPlayed = false;
   let nextShotTime = 0;
   let recoilYaw = 0;
   let recoilPitch = 0;
   let aimYaw = 0;
   let aimPitch = 0;
-  let kickOffset = 0;
   let dynamicSpreadPx = 0;
   let muzzleFlashTimer = 0;
-  let hitmarkerTimer = 0;
-  let hitmarkerIsHs = false;
   let lastPointer = { x: 0, y: 0 };
+  let pointerInitialized = false;
+
+  // Source 2 Procedural Weapon Animation State (Draw, Spring Recoil, Reload, Inspect, Bolt Cycle, Strafe Bob & Look Sway)
+  let drawTimer = 0;
+  const drawDuration = 0.42;
+  let inspectTimer = 0;
+  const inspectDuration = 2.4;
+  let boltCycleTimer = 0;
+  const boltCycleDuration = 0.85;
+  let handSwitchTimer = 0;
+  const handSwitchDuration = 0.22;
+  let walkBobPhase = 0;
+  let walkBobWeight = 0;
+  let swayTargetYaw = 0;
+  let swayTargetPitch = 0;
+  let swayYaw = 0;
+  let swayPitch = 0;
+
+  const vmSpring = {
+    z: 0, vz: 0,
+    y: 0, vy: 0,
+    pitch: 0, vPitch: 0,
+    roll: 0, vRoll: 0,
+    yaw: 0, vYaw: 0,
+  };
+
+  function triggerDrawAnim() {
+    inspectTimer = 0;
+    reloadTimer = 0;
+    boltCycleTimer = 0;
+    drawTimer = drawDuration;
+    audio.playMechanicalClick(920, 0.04, 0.07);
+  }
+
+  function startReload() {
+    const w = getWeaponData(state.arena.weaponId || 'ak47');
+    if (reloadTimer > 0 || magAmmo >= w.magSize) return;
+    isFiring = false;
+    inspectTimer = 0;
+    boltCycleTimer = 0;
+    reloadDuration = w.id === 'awp' ? 1.48 : w.category === 'Pistol' ? 1.05 : 1.28;
+    reloadTimer = reloadDuration;
+    reloadMagOutPlayed = false;
+    reloadMagInPlayed = false;
+    reloadRackPlayed = false;
+    burstIndex = 0;
+    updateMagCounter();
+  }
+
+  function triggerInspect() {
+    if (reloadTimer > 0 || isFiring) return;
+    inspectTimer = inspectTimer > 0.25 ? 0 : inspectDuration;
+  }
 
   function updateMagCounter() {
     const w = getWeaponData(state.arena.weaponId || 'ak47');
@@ -838,14 +916,13 @@ export function mountSprayArenaPage() {
 
   function fireSingleShot(nowMs) {
     if (reloadTimer > 0) return;
+    inspectTimer = 0;
     const weaponId = state.arena.weaponId || 'ak47';
     const w = getWeaponData(weaponId);
 
     if (magAmmo <= 0) {
-      isFiring = false;
-      reloadTimer = 0.75;
       finishBurstSummary();
-      updateMagCounter();
+      startReload();
       return;
     }
 
@@ -866,10 +943,9 @@ export function mountSprayArenaPage() {
     const randYaw = (Math.random() - 0.5) * spreadRad;
     const randPitch = (Math.random() - 0.5) * spreadRad;
 
-    const baseYawAim = state.arena.mode === 'wall' ? 0 : aimYaw;
-    const basePitchAim = state.arena.mode === 'wall' ? 0 : aimPitch;
-    const effectiveYaw = baseYawAim + recoilYaw + randYaw;
-    const effectivePitch = basePitchAim + recoilPitch + randPitch;
+    // ALWAYS shoot directly along where the player is looking (in both Control & Pattern Wall modes)
+    const effectiveYaw = aimYaw + recoilYaw + randYaw;
+    const effectivePitch = aimPitch + recoilPitch + randPitch;
 
     const shootEuler = new THREE.Euler(effectivePitch, rangeLayout.yaw + effectiveYaw, 0, 'YXZ');
     const shootDir = new THREE.Vector3(0, 0, -1).applyEuler(shootEuler).normalize();
@@ -878,44 +954,60 @@ export function mountSprayArenaPage() {
     const rayTargets = has3dMap && state.arena.backdropId === '3d-dust2' ? [targetPlane, ...mapMeshes] : [targetPlane];
     const hits = shotRaycaster.intersectObjects(rayTargets, false);
 
-    const dist = rangeLayout.actualDistance || Number(state.arena.distanceMeters || 20);
-    let hitPoint = worldCamera.position.clone().addScaledVector(shootDir, dist);
-    let hitNormal = rangeLayout.wallNormal.clone();
+    let isHit = false;
+    let isHs = false;
+    let tracerEnd = worldCamera.position.clone().addScaledVector(shootDir, 85);
 
     if (hits.length > 0) {
-      hitPoint = hits[0].point.clone();
+      const hitObj = hits[0].object;
+      const hitPoint = hits[0].point.clone();
+      tracerEnd = hitPoint;
+      const hitNormal = rangeLayout.wallNormal.clone();
       if (hits[0].face) {
         hitNormal
           .copy(hits[0].face.normal)
-          .transformDirection(hits[0].object.matrixWorld)
+          .transformDirection(hitObj.matrixWorld)
           .normalize();
       }
+      // Ensure decal always faces toward shooter side even on double-sided map faces
+      if (hitNormal.dot(shootDir) > 0) {
+        hitNormal.negate();
+      }
+
+      addBulletDecalWorld(hitPoint, hitNormal);
+      spawnImpactSparks(hitPoint, hitNormal, hitObj !== targetPlane);
+
+      if (hitObj === targetPlane) {
+        const localImpact = targetWallGroup.worldToLocal(hitPoint.clone());
+        const tType = state.arena.targetType || 'silhouette';
+        if (tType === 'silhouette') {
+          const hsDist = Math.hypot(localImpact.x, localImpact.y - 0.605);
+          if (hsDist <= 0.16) {
+            isHit = true;
+            isHs = true;
+          } else if (Math.abs(localImpact.x) <= 0.4 && localImpact.y >= -0.84 && localImpact.y <= 0.44) {
+            isHit = true;
+          }
+        } else {
+          const radialDist = Math.hypot(localImpact.x, localImpact.y);
+          if (radialDist <= 0.62) {
+            isHit = true;
+            if (radialDist <= 0.17) isHs = true;
+          }
+        }
+      }
+
+      const yBase = getTargetAimOffsetY();
+      const dist = rangeLayout.actualDistance || Number(state.arena.distanceMeters || 20);
+      if (state.arena.mode === 'control') {
+        guideDotMesh.position.set(Math.tan(recoilYaw) * dist, yBase + Math.tan(-recoilPitch) * dist, 0.025);
+      } else if (hitObj === targetPlane) {
+        const localImpact = targetWallGroup.worldToLocal(hitPoint.clone());
+        guideDotMesh.position.set(localImpact.x, localImpact.y, 0.025);
+      }
     }
 
-    const localImpact = targetWallGroup.worldToLocal(hitPoint.clone());
-    const tType = state.arena.targetType || 'silhouette';
-    let isHit = false;
-    let isHs = false;
-
-    if (tType === 'silhouette') {
-      const hsDist = Math.hypot(localImpact.x, localImpact.y - 0.605);
-      if (hsDist <= 0.16) {
-        isHit = true;
-        isHs = true;
-      } else if (Math.abs(localImpact.x) <= 0.4 && localImpact.y >= -0.84 && localImpact.y <= 0.44) {
-        isHit = true;
-      }
-    } else {
-      const radialDist = Math.hypot(localImpact.x, localImpact.y);
-      if (radialDist <= 0.62) {
-        isHit = true;
-        if (radialDist <= 0.17) isHs = true;
-      }
-    }
-
-    addBulletDecalWorld(hitPoint, hitNormal, isHs);
-    spawnTracer(hitPoint);
-    spawnImpactSparks(hitPoint, hitNormal);
+    spawnTracer(tracerEnd);
 
     stats.shots += 1;
     burstShots += 1;
@@ -925,26 +1017,40 @@ export function mountSprayArenaPage() {
       if (isHs) {
         stats.headshots += 1;
         burstHs += 1;
-        hitmarkerIsHs = true;
-        hitmarkerTimer = 0.18;
         audio.playHeadshotDing();
-      } else {
-        hitmarkerIsHs = false;
-        hitmarkerTimer = 0.11;
       }
     }
 
-    const yBase = getTargetAimOffsetY();
-    if (state.arena.mode === 'control') {
-      guideDotMesh.position.set(Math.tan(recoilYaw) * dist, yBase + Math.tan(-recoilPitch) * dist, 0.025);
+    // Authentic CS2 weapon-tuned recoil spring impulse
+    const handSign = state.viewmodel.leftHanded ? -1 : 1;
+    const dxImpulse = (step.bulletDx || 0) * 0.0025;
+    if (weaponId === 'awp') {
+      vmSpring.vz += 1.45;
+      vmSpring.vy += 0.35;
+      vmSpring.vPitch += 2.35;
+      vmSpring.vRoll += -0.45 * handSign;
+      boltCycleTimer = boltCycleDuration;
+    } else if (weaponId === 'deagle') {
+      vmSpring.vz += 0.95;
+      vmSpring.vy += 0.32;
+      vmSpring.vPitch += 3.15;
+      vmSpring.vRoll += (Math.random() - 0.5) * 0.4;
+    } else if (w.category === 'Pistol') {
+      vmSpring.vz += 0.62;
+      vmSpring.vy += 0.14;
+      vmSpring.vPitch += 1.25;
     } else {
-      guideDotMesh.position.set(localImpact.x, localImpact.y, 0.025);
+      const kickMul = weaponId === 'ak47' || weaponId === 'galil' ? 1.15 : weaponId === 'm4a1s' ? 0.72 : 0.85;
+      vmSpring.vz += 0.88 * kickMul;
+      vmSpring.vy += 0.16 * kickMul;
+      vmSpring.vPitch += 1.05 * kickMul;
+      vmSpring.vRoll += (-dxImpulse * 6.5 + (Math.random() - 0.5) * 0.42) * handSign;
+      vmSpring.vYaw += (Math.random() - 0.5) * 0.28;
     }
 
-    kickOffset = Math.min(1.0, kickOffset + 0.58);
     const limitScale = Math.max(0.2, Math.min(2.2, Number(state.crosshair.dynamicSpreadLimit ?? 227) / 140));
     dynamicSpreadPx = Math.min(24 * limitScale, dynamicSpreadPx + 4.5 + (isMoving ? 6 : 0));
-    muzzleFlashTimer = 0.05;
+    muzzleFlashTimer = 0.042;
     audio.playShot(weaponId);
 
     magAmmo -= 1;
@@ -953,8 +1059,8 @@ export function mountSprayArenaPage() {
     if (!w.auto) isFiring = false;
     if (magAmmo <= 0) {
       isFiring = false;
-      reloadTimer = 0.85;
       finishBurstSummary();
+      startReload();
     }
     updateHudStats();
   }
@@ -962,12 +1068,18 @@ export function mountSprayArenaPage() {
   // Pointer & Keyboard Controls (Works cleanly in BOTH Normal and FPS Mode!)
   stageEl.addEventListener('contextmenu', (e) => e.preventDefault());
 
+  stageEl.addEventListener('pointerenter', (e) => {
+    lastPointer = { x: e.clientX, y: e.clientY };
+    pointerInitialized = true;
+  });
+
   stageEl.addEventListener('pointerdown', (e) => {
     stageEl.focus();
     audio.ensureCtx();
     lastPointer = { x: e.clientX, y: e.clientY };
+    pointerInitialized = true;
 
-    if (e.button === 2) {
+    if (e.button === 2 || e.button === 1) {
       isRightOrbiting = true;
       stageEl.setPointerCapture?.(e.pointerId);
       return;
@@ -976,7 +1088,8 @@ export function mountSprayArenaPage() {
     if (e.button === 0) {
       if (reloadTimer > 0) return;
       if (magAmmo <= 0) {
-        resetWeaponBurst(true);
+        startReload();
+        return;
       }
       isFiring = true;
       nextShotTime = performance.now();
@@ -991,7 +1104,7 @@ export function mountSprayArenaPage() {
     if (!isFiring && !isRightOrbiting && !fpsActive) return;
 
     const sens = Number(state.autoexecOpts.sensitivity ?? 1.85);
-    const radPerPx = 0.00058 * (sens / 1.85);
+    const radPerPx = 0.00072 * (sens / 1.85);
     let dx = 0;
     let dy = 0;
     if (isPointerLocked) {
@@ -1000,16 +1113,27 @@ export function mountSprayArenaPage() {
     } else if (virtualFpsActive && e.movementX !== undefined && (e.movementX !== 0 || e.movementY !== 0)) {
       dx = e.movementX;
       dy = e.movementY;
+      lastPointer = { x: e.clientX, y: e.clientY };
     } else {
+      if (!pointerInitialized) {
+        lastPointer = { x: e.clientX, y: e.clientY };
+        pointerInitialized = true;
+        return;
+      }
       dx = e.clientX - lastPointer.x;
       dy = e.clientY - lastPointer.y;
       lastPointer = { x: e.clientX, y: e.clientY };
     }
 
-    const maxYaw = fpsActive || isRightOrbiting ? 1.35 : 0.65;
-    const maxPitch = fpsActive || isRightOrbiting ? 0.78 : 0.45;
-    aimYaw = THREE.MathUtils.clamp(aimYaw - dx * radPerPx, -maxYaw, maxYaw);
-    aimPitch = THREE.MathUtils.clamp(aimPitch - dy * radPerPx, -maxPitch, maxPitch);
+    // Clamp accidental huge entry delta if unfocused
+    dx = THREE.MathUtils.clamp(dx, -160, 160);
+    dy = THREE.MathUtils.clamp(dy, -160, 160);
+
+    // Unlimited 360° yaw rotation + smooth full vertical look
+    aimYaw -= dx * radPerPx;
+    aimPitch = THREE.MathUtils.clamp(aimPitch - dy * radPerPx, -1.42, 1.42);
+    swayTargetYaw = THREE.MathUtils.clamp(swayTargetYaw - dx * 0.00055, -0.04, 0.04);
+    swayTargetPitch = THREE.MathUtils.clamp(swayTargetPitch - dy * 0.00055, -0.04, 0.04);
   });
 
   window.addEventListener('pointerup', (e) => {
@@ -1084,12 +1208,16 @@ export function mountSprayArenaPage() {
       return;
     }
     if (k === 'r') {
-      resetWeaponBurst(true);
-      recenterAim();
+      startReload();
+      return;
+    }
+    if (k === 'f') {
+      triggerInspect();
       return;
     }
     if (k === 'v') {
       state.viewmodel.leftHanded = !state.viewmodel.leftHanded;
+      handSwitchTimer = handSwitchDuration;
       applyViewmodelTransform();
       syncArenaControls();
       persist();
@@ -1118,9 +1246,14 @@ export function mountSprayArenaPage() {
 
   switchHandsBtnEl?.addEventListener('click', () => {
     state.viewmodel.leftHanded = !state.viewmodel.leftHanded;
+    handSwitchTimer = handSwitchDuration;
     applyViewmodelTransform();
     syncArenaControls();
     persist();
+  });
+
+  inspectBtnEl?.addEventListener('click', () => {
+    triggerInspect();
   });
 
   recenterBtnEl?.addEventListener('click', () => {
@@ -1376,17 +1509,105 @@ export function mountSprayArenaPage() {
       fpsLastCheck = now;
     }
 
-    // Handle active reload
+    // Multi-phase CS2 Reload Animation & Audio Cues
+    let animX = 0;
+    let animY = 0;
+    let animZ = 0;
+    let animPitch = 0;
+    let animYaw = 0;
+    let animRoll = 0;
+
     if (reloadTimer > 0) {
       reloadTimer -= dt;
+      const p = THREE.MathUtils.clamp(1 - reloadTimer / Math.max(0.1, reloadDuration), 0, 1);
+      if (p > 0.14 && !reloadMagOutPlayed) {
+        reloadMagOutPlayed = true;
+        audio.playMechanicalClick(540, 0.04, 0.06);
+      }
+      if (p > 0.5 && !reloadMagInPlayed) {
+        reloadMagInPlayed = true;
+        audio.playMechanicalClick(410, 0.05, 0.09);
+      }
+      if (p > 0.72 && !reloadRackPlayed) {
+        reloadRackPlayed = true;
+        audio.playMechanicalClick(1180, 0.045, 0.08);
+      }
+
+      const dip = p < 0.25 ? p / 0.25 : p > 0.8 ? (1 - p) / 0.2 : 1;
+      const smoothDip = dip * dip * (3 - 2 * dip);
+      animRoll += 0.38 * smoothDip;
+      animPitch -= 0.26 * smoothDip;
+      animY -= 0.068 * smoothDip;
+      animX -= 0.024 * smoothDip;
+
+      // Slap / Mag-in bump at p ~ 0.52 and bolt rack pullback at p ~ 0.72
+      if (p > 0.46 && p < 0.62) {
+        const bump = Math.sin(((p - 0.46) / 0.16) * Math.PI);
+        animY += 0.018 * bump;
+        animPitch += 0.06 * bump;
+      }
+      if (p > 0.68 && p < 0.88) {
+        const rack = Math.sin(((p - 0.68) / 0.2) * Math.PI);
+        animZ += 0.032 * rack;
+        animRoll += 0.14 * rack;
+      }
+
       if (reloadTimer <= 0) {
         resetWeaponBurst(true);
       }
     }
 
-    // WASD FPS Movement inside active Dust2 firing box
+    // Equip / Draw Sweep Animation
+    if (drawTimer > 0) {
+      drawTimer = Math.max(0, drawTimer - dt);
+      const t = drawTimer / drawDuration;
+      const e = t * t;
+      animY -= 0.13 * e;
+      animPitch -= 0.36 * e;
+      animRoll += 0.24 * e;
+    }
+
+    // Switchhands quick dip
+    if (handSwitchTimer > 0) {
+      handSwitchTimer = Math.max(0, handSwitchTimer - dt);
+      const u = Math.sin((handSwitchTimer / handSwitchDuration) * Math.PI);
+      animY -= 0.08 * u;
+      animPitch -= 0.18 * u;
+    }
+
+    // AWP Bolt-Action Cycle Animation post-shot
+    if (boltCycleTimer > 0) {
+      boltCycleTimer = Math.max(0, boltCycleTimer - dt);
+      const bp = 1 - boltCycleTimer / boltCycleDuration;
+      if (bp > 0.18 && bp < 0.88) {
+        const w = Math.sin(((bp - 0.18) / 0.7) * Math.PI);
+        animRoll -= 0.22 * w;
+        animPitch += 0.08 * w;
+        const pull = bp > 0.35 && bp < 0.72 ? Math.sin(((bp - 0.35) / 0.37) * Math.PI) : 0;
+        animZ += 0.036 * pull;
+        animX += 0.015 * pull;
+      }
+    }
+
+    // CS2 Inspect Weapon Pose (F key)
+    if (inspectTimer > 0) {
+      inspectTimer = Math.max(0, inspectTimer - dt);
+      const ip = 1 - inspectTimer / inspectDuration;
+      const env = ip < 0.18 ? ip / 0.18 : ip > 0.82 ? (1 - ip) / 0.18 : 1;
+      const sEnv = env * env * (3 - 2 * env);
+      const twist = Math.sin(ip * Math.PI * 1.15) * 0.14;
+      animYaw += (0.58 + twist) * sEnv;
+      animRoll -= 0.36 * sEnv;
+      animPitch += 0.16 * sEnv;
+      animX -= 0.042 * sEnv;
+      animZ += 0.035 * sEnv;
+    }
+
+    // WASD FPS Movement inside active Dust2 firing box + Authentic Walk Strafe Bob
+    let moveIntensity = 0;
     if (isPointerLocked || virtualFpsActive || document.activeElement === stageEl) {
-      const speed = keysDown.has('shift') ? 1.6 : 3.2;
+      const isSlow = keysDown.has('shift');
+      const speed = isSlow ? 1.6 : 3.2;
       const yawFwd = new THREE.Vector3(-Math.sin(rangeLayout.yaw + aimYaw), 0, -Math.cos(rangeLayout.yaw + aimYaw));
       const yawRight = new THREE.Vector3(Math.cos(rangeLayout.yaw + aimYaw), 0, -Math.sin(rangeLayout.yaw + aimYaw));
       let moved = false;
@@ -1395,14 +1616,28 @@ export function mountSprayArenaPage() {
       if (keysDown.has('d')) { moveOffset.addScaledVector(yawRight, speed * dt); moved = true; }
       if (keysDown.has('a')) { moveOffset.addScaledVector(yawRight, -speed * dt); moved = true; }
       if (moved) {
-        moveOffset.x = THREE.MathUtils.clamp(moveOffset.x, -3.0, 3.0);
-        moveOffset.z = THREE.MathUtils.clamp(moveOffset.z, -2.5, 2.5);
+        moveOffset.x = THREE.MathUtils.clamp(moveOffset.x, -4.5, 4.5);
+        moveOffset.z = THREE.MathUtils.clamp(moveOffset.z, -4.5, 4.5);
         worldCamera.position.copy(rangeLayout.cameraPos).add(moveOffset);
-        if (!keysDown.has('shift')) {
+        moveIntensity = isSlow ? 0.45 : 1.0;
+        if (!isSlow) {
           dynamicSpreadPx = Math.min(18, dynamicSpreadPx + 1.8);
         }
       }
     }
+
+    walkBobWeight += (moveIntensity - walkBobWeight) * Math.min(1, dt * 10);
+    walkBobPhase += dt * (keysDown.has('shift') ? 6.2 : 9.6);
+    const bobScale = state.viewmodel.classicBob ? 0.55 : 1.0;
+    const strideX = Math.sin(walkBobPhase) * 0.009 * walkBobWeight * bobScale;
+    const strideY = -Math.abs(Math.cos(walkBobPhase)) * 0.008 * walkBobWeight * bobScale;
+    const strideZ = Math.cos(walkBobPhase * 2) * (state.viewmodel.classicBob ? 0.007 : 0.003) * walkBobWeight;
+
+    // Damped Mouse-Look Sway Inertia
+    swayTargetYaw *= Math.exp(-14 * dt);
+    swayTargetPitch *= Math.exp(-14 * dt);
+    swayYaw += (swayTargetYaw - swayYaw) * Math.min(1, dt * 16);
+    swayPitch += (swayTargetPitch - swayPitch) * Math.min(1, dt * 16);
 
     if (isFiring && now >= nextShotTime) {
       fireSingleShot(now);
@@ -1417,15 +1652,30 @@ export function mountSprayArenaPage() {
 
     dynamicSpreadPx *= Math.exp(-10 * dt);
 
-    const camPunchScale = state.arena.mode === 'wall' ? 0.12 : 0.42;
+    const camPunchScale = state.arena.mode === 'wall' ? 0.14 : 0.42;
     worldCamera.rotation.y = rangeLayout.yaw + aimYaw + recoilYaw * camPunchScale;
     worldCamera.rotation.x = aimPitch + recoilPitch * camPunchScale;
 
-    kickOffset *= Math.exp(-12 * dt);
-    const bobAmp = state.viewmodel.classicBob ? 0.0014 : 0.0032;
-    const breathe = Math.sin(now * 0.002) * bobAmp;
-    weaponContainer.position.set(0, breathe, kickOffset * 0.048);
-    weaponContainer.rotation.x = kickOffset * 0.07;
+    // Update second-order Recoil Spring-Damper
+    const k = 300;
+    const d = 23;
+    for (const [valKey, velKey] of [['z', 'vz'], ['y', 'vy'], ['pitch', 'vPitch'], ['roll', 'vRoll'], ['yaw', 'vYaw']]) {
+      const accel = -k * vmSpring[valKey] - d * vmSpring[velKey];
+      vmSpring[velKey] += accel * dt;
+      vmSpring[valKey] += vmSpring[velKey] * dt;
+    }
+
+    const idleBobY = Math.sin(now * 0.0022) * (state.viewmodel.classicBob ? 0.0012 : 0.0024);
+    weaponContainer.position.set(
+      animX + strideX,
+      animY + idleBobY + strideY + vmSpring.y,
+      animZ + strideZ + vmSpring.z,
+    );
+    weaponContainer.rotation.set(
+      animPitch + vmSpring.pitch + swayPitch,
+      animYaw + vmSpring.yaw + swayYaw,
+      animRoll + vmSpring.roll - swayYaw * 0.6,
+    );
 
     if (muzzleFlashTimer > 0) {
       muzzleFlashTimer -= dt;
@@ -1478,9 +1728,13 @@ export function mountSprayArenaPage() {
       renderer.render(vmScene, vmCamera);
     }
 
-    const pxPerRad = (stageHeight / 2) / Math.tan(THREE.MathUtils.degToRad(worldCamera.fov / 2));
-    const offsetX = -(recoilYaw * (1 - camPunchScale)) * pxPerRad;
-    const offsetY = -(recoilPitch * (1 - camPunchScale)) * pxPerRad;
+    // Pixel-accurate Source 2 follow-recoil projection (no arcade hitmarkers around crosshair)
+    worldCamera.updateMatrixWorld();
+    const recoilAimEuler = new THREE.Euler(aimPitch + recoilPitch, rangeLayout.yaw + aimYaw + recoilYaw, 0, 'YXZ');
+    const recoilAimDir = new THREE.Vector3(0, 0, -1).applyEuler(recoilAimEuler);
+    const projectedRecoil = worldCamera.position.clone().addScaledVector(recoilAimDir, 15).project(worldCamera);
+    const offsetX = projectedRecoil.x * (stageWidth / 2);
+    const offsetY = -projectedRecoil.y * (stageHeight / 2);
 
     drawCrosshairOnCanvas(
       hudCtx,
@@ -1491,23 +1745,6 @@ export function mountSprayArenaPage() {
       { x: offsetX, y: offsetY },
       1.65,
     );
-
-    // Optional clean Hitmarker overlay when striking target/head
-    if (hitmarkerTimer > 0) {
-      hitmarkerTimer -= dt;
-      const cx = stageWidth / 2 + (state.crosshair.followRecoil ? offsetX : 0);
-      const cy = stageHeight / 2 + (state.crosshair.followRecoil ? offsetY : 0);
-      hudCtx.save();
-      hudCtx.strokeStyle = hitmarkerIsHs ? 'rgba(251, 191, 36, 0.95)' : 'rgba(255, 255, 255, 0.75)';
-      hudCtx.lineWidth = hitmarkerIsHs ? 2.5 : 1.7;
-      for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
-        hudCtx.beginPath();
-        hudCtx.moveTo(cx + sx * 6, cy + sy * 6);
-        hudCtx.lineTo(cx + sx * 13, cy + sy * 13);
-        hudCtx.stroke();
-      }
-      hudCtx.restore();
-    }
   }
 
   syncArenaControls();

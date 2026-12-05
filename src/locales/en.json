@@ -90,7 +90,7 @@
     "switchHandsBtn": "Left / Right",
     "recenterBtn": "Recenter",
     "fpsLockTooltip": "Enables 1:1 FPS mouse look & WASD movement (with auto Virtual FPS fallback if browser blocks lock)",
-    "fireHintExtended": "Left Click: Spray • Right Drag: Look • WASD: Move • R: Reload & Center • V: Hands"
+    "fireHintExtended": "Left Click: Fire • Right Drag: Look • WASD: Move • R: Reload • F: Inspect • V: Hands"
   },
   "buyBinds": {
     "title": "Visual Buy Binds Studio",

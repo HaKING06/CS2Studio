@@ -101,6 +101,10 @@ const t = (key: string) => translateKey(dict, key);
         {t('arena.switchHandsBtn')} (V)
       </button>
 
+      <button id="btn-inspect-weapon" type="button" title="Inspect Weapon (F)" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
+        Inspect (F)
+      </button>
+
       <button id="btn-sound-toggle" type="button" title="Audio SFX" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
         SFX On
       </button>
@@ -109,8 +113,8 @@ const t = (key: string) => translateKey(dict, key);
         FPS Mode
       </button>
 
-      <button id="btn-recenter-aim" type="button" title="Recenter & Reload (R)" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-300 hover:text-white cursor-pointer whitespace-nowrap">
-        {t('arena.recenterBtn')} (R)
+      <button id="btn-recenter-aim" type="button" title="Recenter Aim" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-300 hover:text-white cursor-pointer whitespace-nowrap">
+        {t('arena.recenterBtn')}
       </button>
 
       <button id="btn-clear-decals" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
