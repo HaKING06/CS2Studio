@@ -167,6 +167,7 @@ export function mountSingaporeMajorPage() {
   const clearPicksBtn = document.getElementById('btn-clear-picks');
   const resetSimBtn = document.getElementById('btn-reset-sim');
   const autoFillBtn = document.getElementById('btn-autofill-picks');
+  const sharePickemBtn = document.getElementById('btn-share-pickem');
   const runMcBtn = document.getElementById('btn-run-mc');
 
   const coinSummaryEl = document.getElementById('major-coin-summary');
@@ -1208,6 +1209,27 @@ export function mountSingaporeMajorPage() {
     persist();
     renderAll();
     notify('success', 'Filled Pick’Em with VRS Top Seed projection');
+  });
+
+  sharePickemBtn?.addEventListener('click', async () => {
+    const s3 = getResolvedStage3();
+    const picks = state.pickems[state.activeTab === 'playoffs' ? 'stage3' : state.activeTab];
+    const nameList = (ids) => (ids || []).map((id) => SINGAPORE_TEAMS[id]?.short || id.toUpperCase()).join(', ') || '—';
+    const bracket = buildPlayoffsBracket(s3.standings, getMergedPlayoffWinners());
+    const champ = state.pickems.playoffs.gf ? SINGAPORE_TEAMS[state.pickems.playoffs.gf]?.name : bracket.gf.winnerTeam?.name || 'TBD';
+    const summaryText = [
+      `🏆 PGL Major Singapore 2026 Pick'Em (${state.activeTab.toUpperCase()}) — cs2studio.haking.tr/singapore-major`,
+      `✅ 3-0: ${nameList(picks.threeZero)}`,
+      `📈 Advance (3-1/3-2): ${nameList(picks.advance)}`,
+      `❌ 0-3: ${nameList(picks.zeroThree)}`,
+      `🥇 Champion Pick: ${champ}`,
+    ].join('\n');
+    try {
+      await navigator.clipboard.writeText(summaryText);
+      notify('success', t('singapore.sharePickemCopied') || 'Pick’Em summary copied to clipboard!');
+    } catch {
+      notify('info', summaryText);
+    }
   });
 
   runMcBtn?.addEventListener('click', () => {

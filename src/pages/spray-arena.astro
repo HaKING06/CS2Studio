@@ -5,8 +5,21 @@ import { getDictionary, translateKey } from '../utils/i18n.js';
 
 const dict = getDictionary('en');
 const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('seoGuide.arena.q1'), a: t('seoGuide.arena.a1') },
+  { q: t('seoGuide.arena.q2'), a: t('seoGuide.arena.a2') },
+  { q: t('seoGuide.arena.q3'), a: t('seoGuide.arena.a3') },
+];
 ---
 
-<BaseLayout lang="en" pageKey="spray-arena" isPrefixed={false} title={t('pages.arenaTitle')} description={t('pages.arenaDesc')}>
+<BaseLayout
+  lang="en"
+  pageKey="spray-arena"
+  isPrefixed={false}
+  title={t('pages.arenaTitle')}
+  description={t('pages.arenaDesc')}
+  keywords={t('pages.arenaKeywords')}
+  faqs={faqs}
+>
   <SprayArenaWidget lang="en" />
 </BaseLayout>

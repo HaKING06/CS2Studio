@@ -40,7 +40,7 @@ const pageTitle = title || t('meta.title');
 const pageDescription = description || t('meta.description');
 const pageKeywords =
   keywords ||
-  'CS2 3D crosshair generator, PGL Major Singapore 2026 PickEm, CS2 Buchholz simulator, CS2 console commands, CS2 1v1 wallhack command, ent_skeleton PLAYER, CS2 spray test online, CS2 visual autoexec maker, pro CS2 crosshairs, CS2 buy binds';
+  'CS2 Studio, CS2 Stüdyo, CS2 crosshair generator, PGL Major Singapore 2026 PickEm, Singapur Major 2026 tahmin, CS2 Buchholz simulator, CS2 console commands, CS2 konsol komutları, CS2 1v1 wallhack command, ent_skeleton PLAYER, CS2 spray test, CS2 autoexec generator';
 
 const siteOrigin = 'https://cs2studio.haking.tr';
 const canonicalPath = getLocalizedPath(lang, pageKey, isPrefixed);
@@ -149,11 +149,53 @@ const graphNodes: any[] = [
   {
     '@type': 'WebSite',
     name: 'CS2 Studio',
+    alternateName: ['CS2 Stüdyo', 'cs2 stüdyo', 'cs2 studio', 'cs2studio.haking.tr'],
     url: siteOrigin,
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: `${siteOrigin}${getLocalizedPath(lang, 'commands', isPrefixed)}?q={search_term_string}`,
+      'query-input': 'required name=search_term_string',
+    },
+  },
+  {
+    '@type': 'Organization',
+    name: 'CS2 Studio',
+    alternateName: ['CS2 Stüdyo', 'cs2studio'],
+    url: siteOrigin,
+    email: 'cs2studio@haking.tr',
+    logo: `${siteOrigin}/assets/logo.png`,
   },
   primarySchema,
   breadcrumbSchema,
 ];
+
+if (pageKey === 'commands') {
+  graphNodes.push({
+    '@type': 'HowTo',
+    name: t('commands.modalTitle') || 'How to Enable CS2 Developer Console & Run 1v1 Commands',
+    description: pageDescription,
+    step: [
+      {
+        '@type': 'HowToStep',
+        position: 1,
+        name: t('commands.acConsoleTitle') || 'Enable CS2 Developer Console',
+        text: t('commands.acConsoleBody') || 'Open Settings -> Game -> Enable Developer Console: Yes, then press ~ or " to open console.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 2,
+        name: t('commands.acScopeTitle') || 'Understand Screen-Only vs Server-Wide Commands',
+        text: t('commands.acScopeBody') || 'Visual cheats like ent_skeleton PLAYER appear only on your screen while server commands affect everyone in private lobbies.',
+      },
+      {
+        '@type': 'HowToStep',
+        position: 3,
+        name: t('commands.acVacTitle') || 'Practice or Private Lobby Execution',
+        text: t('commands.acVacBody') || 'Commands requiring sv_cheats 1 work only in offline or friend lobbies and never cause VAC bans.',
+      },
+    ],
+  });
+}
 
 if (Array.isArray(faqs) && faqs.length > 0) {
   graphNodes.push({
@@ -182,6 +224,8 @@ const jsonLd = {
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="keywords" content={pageKeywords} />
+    <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
+    <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="app-version" content="0.4.0" />
     <meta name="theme-color" content="#09090b" />
@@ -335,9 +379,9 @@ const jsonLd = {
     <footer class="border-t border-white/[0.08] mt-16">
       <div class="max-w-[1400px] mx-auto px-4 sm:px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
-          <img src="/assets/logo.png" alt="CS2 Studio" width="22" height="22" class="w-5.5 h-5.5 object-contain" />
+          <img src="/assets/logo.png" alt="CS2 Studio (CS2 Stüdyo)" width="22" height="22" class="w-5.5 h-5.5 object-contain" />
           <div class="text-xs text-zinc-400">
-            <span class="font-medium text-zinc-200">CS2 Studio</span>
+            <span class="font-medium text-zinc-200">CS2 Studio (CS2 Stüdyo)</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>v0.4.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
@@ -346,8 +390,16 @@ const jsonLd = {
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
+          <a href={getLocalizedPath(lang, 'singapore-major', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {t('nav.singaporeMajor')}
+          </a>
+          <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'commands', isPrefixed)} class="hover:text-zinc-100 transition-colors">
             {t('nav.commands')}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'crosshair', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {t('nav.crosshair')}
           </a>
           <span class="text-zinc-700">|</span>
           <a href="mailto:cs2studio@haking.tr" class="hover:text-zinc-100 transition-colors">

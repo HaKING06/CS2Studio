@@ -5,8 +5,21 @@ import { getDictionary, translateKey } from '../utils/i18n.js';
 
 const dict = getDictionary('en');
 const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('seoGuide.buyBinds.q1'), a: t('seoGuide.buyBinds.a1') },
+  { q: t('seoGuide.buyBinds.q2'), a: t('seoGuide.buyBinds.a2') },
+  { q: t('seoGuide.buyBinds.q3'), a: t('seoGuide.buyBinds.a3') },
+];
 ---
 
-<BaseLayout lang="en" pageKey="buy-binds" isPrefixed={false} title={t('pages.buyBindsTitle')} description={t('pages.buyBindsDesc')}>
+<BaseLayout
+  lang="en"
+  pageKey="buy-binds"
+  isPrefixed={false}
+  title={t('pages.buyBindsTitle')}
+  description={t('pages.buyBindsDesc')}
+  keywords={t('pages.buyBindsKeywords')}
+  faqs={faqs}
+>
   <BuyBindsWidget lang="en" />
 </BaseLayout>

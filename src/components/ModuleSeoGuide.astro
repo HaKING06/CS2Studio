@@ -1,0 +1,65 @@
+---
+import { getDictionary, translateKey } from '../utils/i18n.js';
+
+interface Props {
+  lang: string;
+  moduleKey: 'home' | 'singapore' | 'crosshair' | 'arena' | 'viewmodel' | 'buyBinds' | 'autoexec';
+}
+
+const { lang, moduleKey } = Astro.props;
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+const prefix = `seoGuide.${moduleKey}`;
+---
+
+<div class="pt-4 space-y-6">
+  <div class="dashed-divider-h"></div>
+
+  <article class="cs2-panel p-5 sm:p-6 space-y-5">
+    <div class="space-y-2">
+      <div class="text-xs font-medium text-amber-400">{t(`${prefix}.kicker`)}</div>
+      <h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">{t(`${prefix}.title`)}</h2>
+      <p class="text-sm text-zinc-300 leading-relaxed max-w-4xl">{t(`${prefix}.lead`)}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+      <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 space-y-1.5">
+        <h3 class="text-sm font-semibold text-zinc-100">{t(`${prefix}.col1Title`)}</h3>
+        <p class="text-zinc-400 leading-relaxed">{t(`${prefix}.col1Body`)}</p>
+      </div>
+      <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 space-y-1.5">
+        <h3 class="text-sm font-semibold text-zinc-100">{t(`${prefix}.col2Title`)}</h3>
+        <p class="text-zinc-400 leading-relaxed">{t(`${prefix}.col2Body`)}</p>
+      </div>
+    </div>
+
+    <div class="space-y-2 pt-2 border-t border-white/[0.08]">
+      <h3 class="text-sm font-semibold text-zinc-200">{t('home.faqHeading')}</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+        <details class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 group" open>
+          <summary class="font-semibold text-zinc-100 cursor-pointer flex items-center justify-between gap-2">
+            <span>{t(`${prefix}.q1`)}</span>
+            <span class="text-zinc-500 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <p class="text-zinc-400 leading-relaxed mt-2">{t(`${prefix}.a1`)}</p>
+        </details>
+
+        <details class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 group">
+          <summary class="font-semibold text-zinc-100 cursor-pointer flex items-center justify-between gap-2">
+            <span>{t(`${prefix}.q2`)}</span>
+            <span class="text-zinc-500 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <p class="text-zinc-400 leading-relaxed mt-2">{t(`${prefix}.a2`)}</p>
+        </details>
+
+        <details class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 group md:col-span-2">
+          <summary class="font-semibold text-zinc-100 cursor-pointer flex items-center justify-between gap-2">
+            <span>{t(`${prefix}.q3`)}</span>
+            <span class="text-zinc-500 group-open:rotate-180 transition-transform">▾</span>
+          </summary>
+          <p class="text-zinc-400 leading-relaxed mt-2">{t(`${prefix}.a3`)}</p>
+        </details>
+      </div>
+    </div>
+  </article>
+</div>

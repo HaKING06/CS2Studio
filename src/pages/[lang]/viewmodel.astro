@@ -8,8 +8,21 @@ export const getStaticPaths = getStaticLangPaths;
 const { lang } = Astro.params;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('seoGuide.viewmodel.q1'), a: t('seoGuide.viewmodel.a1') },
+  { q: t('seoGuide.viewmodel.q2'), a: t('seoGuide.viewmodel.a2') },
+  { q: t('seoGuide.viewmodel.q3'), a: t('seoGuide.viewmodel.a3') },
+];
 ---
 
-<BaseLayout lang={lang} pageKey="viewmodel" isPrefixed={true} title={t('pages.viewmodelTitle')} description={t('pages.viewmodelDesc')}>
+<BaseLayout
+  lang={lang}
+  pageKey="viewmodel"
+  isPrefixed={true}
+  title={t('pages.viewmodelTitle')}
+  description={t('pages.viewmodelDesc')}
+  keywords={t('pages.viewmodelKeywords')}
+  faqs={faqs}
+>
   <ViewmodelWidget lang={lang} />
 </BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
   lang: string;
@@ -108,6 +109,8 @@ const t = (key: string) => translateKey(dict, key);
       <pre id="autoexec-output" dir="ltr" class="p-4 rounded-xl bg-[#09090b] border border-white/[0.08] font-mono text-xs text-zinc-300 h-[440px] overflow-auto whitespace-pre leading-relaxed text-left"></pre>
     </div>
   </div>
+
+  <ModuleSeoGuide lang={lang} moduleKey="autoexec" />
 </section>
 
 <script>

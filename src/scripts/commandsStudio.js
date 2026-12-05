@@ -62,6 +62,7 @@ export function mountCommandsStudio() {
   const searchInput = document.getElementById('cmd-search-input');
   const categoryBar = document.getElementById('cmd-category-bar');
   const safetyButtons = document.querySelectorAll('[data-safety-filter]');
+  const scopeButtons = document.querySelectorAll('[data-scope-filter]');
   const packsGrid = document.getElementById('cmd-packs-grid');
   const cardsGrid = document.getElementById('cmd-cards-grid');
   const countEl = document.getElementById('cmd-results-count');
@@ -74,11 +75,46 @@ export function mountCommandsStudio() {
   const btnDownloadQueue = document.getElementById('cmd-download-queue');
   const btnClearQueue = document.getElementById('cmd-clear-queue');
 
+  const modal = document.getElementById('cmd-guide-modal');
+  const openModalBtn = document.getElementById('btn-open-cmd-guide');
+  const closeModalBtns = document.querySelectorAll('[data-close-cmd-guide]');
+
   let activeCategory = 'all';
   let activeSafety = 'all'; // 'all' | 'safe' | 'cheats'
+  let activeScope = 'all'; // 'all' | 'local' | 'server'
   let searchQuery = '';
+
+  if (typeof window !== 'undefined' && window.location?.search) {
+    try {
+      const qParam = new URLSearchParams(window.location.search).get('q');
+      if (qParam) {
+        searchQuery = qParam;
+        if (searchInput) searchInput.value = qParam;
+      }
+    } catch {
+      // ignore invalid query params
+    }
+  }
+
   let queue = readQueue();
   const selectedVariantMap = new Map();
+
+  function toggleGuideModal(show) {
+    if (!modal) return;
+    modal.classList.toggle('hidden', !show);
+    modal.classList.toggle('flex', show);
+  }
+
+  openModalBtn?.addEventListener('click', () => toggleGuideModal(true));
+  closeModalBtns.forEach((btn) => {
+    btn.addEventListener('click', () => toggleGuideModal(false));
+  });
+  modal?.addEventListener('click', (e) => {
+    if (e.target === modal) toggleGuideModal(false);
+  });
+  document.addEventListener?.('keydown', (e) => {
+    if (e.key === 'Escape') toggleGuideModal(false);
+  });
 
   function renderQueue() {
     if (!queueOutput || !queueCountEl || !queueBox) return;
@@ -209,6 +245,7 @@ export function mountCommandsStudio() {
       if (activeCategory !== 'all' && item.category !== activeCategory) return false;
       if (activeSafety === 'safe' && item.cheats) return false;
       if (activeSafety === 'cheats' && !item.cheats) return false;
+      if (activeScope !== 'all' && item.scope !== activeScope) return false;
       if (!q) return true;
       const hay = [
         item.cmd,
@@ -217,6 +254,8 @@ export function mountCommandsStudio() {
         item.titleTr,
         item.descEn,
         item.descTr,
+        item.noteEn || '',
+        item.noteTr || '',
         item.keywords,
         item.category,
         (item.variants || []).join(' '),
@@ -241,34 +280,53 @@ export function mountCommandsStudio() {
       card.className = 'cs2-panel p-4 flex flex-col justify-between gap-3';
 
       const topRow = document.createElement('div');
-      topRow.className = 'flex items-start justify-between gap-2';
+      topRow.className = 'space-y-1.5';
 
-      const metaLeft = document.createElement('div');
-      metaLeft.className = 'min-w-0';
+      const badgeRow = document.createElement('div');
+      badgeRow.className = 'flex flex-wrap items-center justify-between gap-1.5';
+
+      const catTag = document.createElement('span');
+      catTag.className = 'text-[11px] font-medium text-zinc-500';
+      catTag.textContent = getCatLabel(item.category);
+
+      const badgesWrap = document.createElement('div');
+      badgesWrap.className = 'flex flex-wrap items-center gap-1';
+
+      const scopeBadge = document.createElement('span');
+      const isLocal = item.scope !== 'server';
+      scopeBadge.className = isLocal
+        ? 'px-1.5 py-0.5 rounded text-[10px] font-medium bg-sky-500/10 text-sky-300 border border-sky-500/25 whitespace-nowrap'
+        : 'px-1.5 py-0.5 rounded text-[10px] font-medium bg-purple-500/10 text-purple-300 border border-purple-500/25 whitespace-nowrap';
+      scopeBadge.textContent = isLocal ? t('commands.scopeLocalBadge') : t('commands.scopeServerBadge');
+
+      const badge = document.createElement('span');
+      badge.className = item.cheats
+        ? 'px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap'
+        : 'px-1.5 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap';
+      badge.textContent = item.cheats ? t('commands.cheatBadgeShort') : t('commands.mmSafeBadge');
+
+      badgesWrap.appendChild(scopeBadge);
+      badgesWrap.appendChild(badge);
+      badgeRow.appendChild(catTag);
+      badgeRow.appendChild(badgesWrap);
 
       const title = document.createElement('h3');
       title.className = 'text-sm font-semibold text-zinc-100 leading-snug';
       title.textContent = useTr ? item.titleTr : item.titleEn;
 
-      const catTag = document.createElement('div');
-      catTag.className = 'text-[11px] text-zinc-500 mt-0.5';
-      catTag.textContent = getCatLabel(item.category);
-
-      metaLeft.appendChild(title);
-      metaLeft.appendChild(catTag);
-
-      const badge = document.createElement('span');
-      badge.className = item.cheats
-        ? 'shrink-0 px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 whitespace-nowrap'
-        : 'shrink-0 px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 whitespace-nowrap';
-      badge.textContent = item.cheats ? 'sv_cheats 1' : t('commands.mmSafeBadge');
-
-      topRow.appendChild(metaLeft);
-      topRow.appendChild(badge);
+      topRow.appendChild(badgeRow);
+      topRow.appendChild(title);
 
       const desc = document.createElement('p');
-      desc.className = 'text-xs text-zinc-400 leading-relaxed';
+      desc.className = 'text-xs text-zinc-300 leading-relaxed';
       desc.textContent = useTr ? item.descTr : item.descEn;
+
+      const noteBox = document.createElement('div');
+      const noteText = useTr ? (item.noteTr || item.noteEn) : (item.noteEn || '');
+      if (noteText) {
+        noteBox.className = 'text-[11px] leading-relaxed px-2.5 py-1.5 rounded-lg bg-[#0c0c0f] border border-white/[0.06] text-zinc-400';
+        noteBox.textContent = noteText;
+      }
 
       const cmdBar = document.createElement('div');
       cmdBar.className =
@@ -282,6 +340,7 @@ export function mountCommandsStudio() {
 
       card.appendChild(topRow);
       card.appendChild(desc);
+      if (noteText) card.appendChild(noteBox);
       card.appendChild(cmdBar);
 
       if (Array.isArray(item.variants) && item.variants.length > 1) {
@@ -376,6 +435,22 @@ export function mountCommandsStudio() {
     });
   });
 
+  scopeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeScope = btn.getAttribute('data-scope-filter') || 'all';
+      scopeButtons.forEach((b) => {
+        const active = b.getAttribute('data-scope-filter') === activeScope;
+        b.className = [
+          'px-2.5 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition-colors whitespace-nowrap',
+          active
+            ? 'bg-sky-500/15 text-sky-300 border-sky-500/40'
+            : 'bg-[#09090b] text-zinc-400 border-white/[0.08] hover:text-zinc-200',
+        ].join(' ');
+      });
+      renderCards();
+    });
+  });
+
   btnCopyQueue?.addEventListener('click', () => {
     if (queue.length === 0) return;
     copyTextToClipboard(queue.join('; '), t('commands.queueCopied'));
@@ -384,7 +459,7 @@ export function mountCommandsStudio() {
   btnDownloadQueue?.addEventListener('click', () => {
     if (queue.length === 0) return;
     const content = [
-      '// CS2 Studio — Custom 1v1 / Practice Console Pack',
+      '// CS2 Studio (CS2 Stüdyo) — Custom 1v1 / Practice Console Pack',
       '// Place inside csgo/cfg/cs2studio_pack.cfg and type: exec cs2studio_pack',
       ...queue,
       '',

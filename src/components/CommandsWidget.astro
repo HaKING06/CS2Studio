@@ -11,8 +11,8 @@ const t = (key: string) => translateKey(dict, key);
 ---
 
 <section id="commands-studio" class="space-y-6 studio-reveal">
-  <!-- Header -->
-  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+  <!-- Header + Beginner Popup Trigger -->
+  <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
     <div>
       <div class="inline-flex items-center gap-2 text-xs font-medium text-amber-400">
         <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
@@ -22,20 +22,19 @@ const t = (key: string) => translateKey(dict, key);
       <p class="text-sm text-zinc-400 mt-1 max-w-3xl">{t('commands.subtitle')}</p>
     </div>
 
-    <div class="flex items-center gap-2 text-xs">
-      <button type="button" data-safety-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-amber-500/15 text-amber-300 border-amber-500/40 cursor-pointer whitespace-nowrap">
-        {t('commands.filterAll')}
-      </button>
-      <button type="button" data-safety-filter="safe" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-[#09090b] text-zinc-400 border-white/[0.08] hover:text-zinc-200 cursor-pointer whitespace-nowrap">
-        {t('commands.filterSafe')}
-      </button>
-      <button type="button" data-safety-filter="cheats" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-[#09090b] text-zinc-400 border-white/[0.08] hover:text-zinc-200 cursor-pointer whitespace-nowrap">
-        sv_cheats 1
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <button
+        id="btn-open-cmd-guide"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-medium cursor-pointer transition-colors whitespace-nowrap"
+      >
+        <span aria-hidden="true">📖</span>
+        <span>{t('commands.openGuideModal')}</span>
       </button>
     </div>
   </div>
 
-  <!-- Search + Quick Chips -->
+  <!-- Search + Safety & Scope Filters -->
   <div class="cs2-panel p-4 space-y-3">
     <div class="flex flex-col sm:flex-row gap-3">
       <div class="relative flex-1">
@@ -57,9 +56,36 @@ const t = (key: string) => translateKey(dict, key);
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+    <!-- Dual Filter Bar: Server Safety + Screen Scope + Quick Search -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button type="button" data-safety-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-amber-500/15 text-amber-300 border-amber-500/40 cursor-pointer whitespace-nowrap">
+          {t('commands.filterAll')}
+        </button>
+        <button type="button" data-safety-filter="safe" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-[#09090b] text-zinc-400 border-white/[0.08] hover:text-zinc-200 cursor-pointer whitespace-nowrap">
+          {t('commands.filterSafe')}
+        </button>
+        <button type="button" data-safety-filter="cheats" class="px-3 py-1.5 rounded-lg text-xs font-medium border bg-[#09090b] text-zinc-400 border-white/[0.08] hover:text-zinc-200 cursor-pointer whitespace-nowrap">
+          sv_cheats 1 ({t('commands.privateLobbyOnly')})
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button type="button" data-scope-filter="all" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-sky-500/15 text-sky-300 border-sky-500/40 cursor-pointer whitespace-nowrap">
+          {t('commands.scopeAll')}
+        </button>
+        <button type="button" data-scope-filter="local" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-[#09090b] text-zinc-400 border-white/[0.08] hover:text-zinc-200 cursor-pointer whitespace-nowrap">
+          {t('commands.scopeLocalBadge')}
+        </button>
+        <button type="button" data-scope-filter="server" class="px-2.5 py-1.5 rounded-lg text-xs font-medium border bg-[#09090b] text-zinc-400 border-white/[0.08] hover:text-zinc-200 cursor-pointer whitespace-nowrap">
+          {t('commands.scopeServerBadge')}
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 text-[11px] pt-1 border-t border-white/[0.06]">
       <span class="text-zinc-500 mr-1">{t('commands.popularSearches')}</span>
-      {['wallhack', 'ent_skeleton', 'smoke', '1v1', 'fps', 'radar', 'noclip', 'rethrow'].map((q) => (
+      {['wallhack', 'ent_skeleton', 'cl_ent_bbox', 'sv_gravity', 'switchhands', 'smoke', 'bunny', 'chicken', 'fps', 'radar', 'noclip'].map((q) => (
         <button
           type="button"
           data-quick-query={q}
@@ -71,13 +97,54 @@ const t = (key: string) => translateKey(dict, key);
     </div>
   </div>
 
+  <!-- Collapsible Beginner Academy (Always Indexed by Search Engines + Clean Accordion UX) -->
+  <div class="cs2-panel p-4 sm:p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-base font-semibold text-zinc-100">{t('commands.academyTitle')}</h2>
+      <span class="text-xs text-zinc-400">{t('commands.academySubtitle')}</span>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+      <details class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 group" open>
+        <summary class="font-semibold text-zinc-100 cursor-pointer flex items-center justify-between gap-2">
+          <span>{t('commands.acConsoleTitle')}</span>
+          <span class="text-zinc-500 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="text-zinc-400 leading-relaxed mt-2">{t('commands.acConsoleBody')}</p>
+      </details>
+
+      <details class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 group" open>
+        <summary class="font-semibold text-zinc-100 cursor-pointer flex items-center justify-between gap-2">
+          <span>{t('commands.acScopeTitle')}</span>
+          <span class="text-zinc-500 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="text-zinc-400 leading-relaxed mt-2">{t('commands.acScopeBody')}</p>
+      </details>
+
+      <details class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 group">
+        <summary class="font-semibold text-zinc-100 cursor-pointer flex items-center justify-between gap-2">
+          <span>{t('commands.acVacTitle')}</span>
+          <span class="text-zinc-500 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="text-zinc-400 leading-relaxed mt-2">{t('commands.acVacBody')}</p>
+      </details>
+
+      <details class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 group">
+        <summary class="font-semibold text-zinc-100 cursor-pointer flex items-center justify-between gap-2">
+          <span>{t('commands.acCs2DiffTitle')}</span>
+          <span class="text-zinc-500 group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="text-zinc-400 leading-relaxed mt-2">{t('commands.acCs2DiffBody')}</p>
+      </details>
+    </div>
+  </div>
+
   <!-- 1-Click Curated Packs -->
   <div class="space-y-3">
     <div class="flex items-center justify-between gap-2">
       <h2 class="text-base font-semibold text-zinc-100">{t('commands.packsTitle')}</h2>
       <span class="text-xs text-zinc-500">{t('commands.packsHint')}</span>
     </div>
-    <div id="cmd-packs-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4"></div>
+    <div id="cmd-packs-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
   </div>
 
   <!-- Custom One-Line Console Combiner -->
@@ -114,7 +181,7 @@ const t = (key: string) => translateKey(dict, key);
     {t('commands.noResults')}
   </div>
 
-  <!-- Quick Guide + FAQ for Users & Search Engines -->
+  <!-- Rich SEO & FAQ Guide -->
   <div class="cs2-panel p-5 space-y-4">
     <h2 class="text-base font-semibold text-zinc-100">{t('commands.faqHeading')}</h2>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
@@ -126,9 +193,71 @@ const t = (key: string) => translateKey(dict, key);
         <h3 class="font-semibold text-zinc-100">{t('faq.commandsQ2')}</h3>
         <p class="text-zinc-400 leading-relaxed">{t('faq.commandsA2')}</p>
       </div>
+      <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 space-y-1">
+        <h3 class="font-semibold text-zinc-100">{t('faq.commandsQ3')}</h3>
+        <p class="text-zinc-400 leading-relaxed">{t('faq.commandsA3')}</p>
+      </div>
+      <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 space-y-1">
+        <h3 class="font-semibold text-zinc-100">{t('faq.commandsQ4')}</h3>
+        <p class="text-zinc-400 leading-relaxed">{t('faq.commandsA4')}</p>
+      </div>
     </div>
   </div>
 </section>
+
+<!-- Interactive Beginner Walkthrough Popup Modal -->
+<div
+  id="cmd-guide-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cmd-guide-modal-title"
+  class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm p-4 items-center justify-center"
+>
+  <div class="max-w-2xl w-full rounded-2xl bg-[#111113] border border-white/15 p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+    <div class="flex items-start justify-between gap-3 border-b border-white/[0.08] pb-3">
+      <div>
+        <div class="text-xs font-medium text-amber-400">{t('commands.modalKicker')}</div>
+        <h2 id="cmd-guide-modal-title" class="text-lg font-semibold text-zinc-50 mt-0.5">{t('commands.modalTitle')}</h2>
+      </div>
+      <button
+        type="button"
+        data-close-cmd-guide
+        class="px-2.5 py-1 rounded-lg bg-[#09090b] border border-white/10 text-xs text-zinc-300 hover:text-white cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="space-y-3 text-xs">
+      <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08] space-y-1">
+        <h3 class="font-semibold text-zinc-100">1. {t('commands.acConsoleTitle')}</h3>
+        <p class="text-zinc-400 leading-relaxed">{t('commands.acConsoleBody')}</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-sky-500/[0.06] border border-sky-500/25 space-y-1">
+        <h3 class="font-semibold text-sky-200">2. {t('commands.acScopeTitle')}</h3>
+        <p class="text-zinc-300 leading-relaxed">{t('commands.acScopeBody')}</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-amber-500/[0.06] border border-amber-500/25 space-y-1">
+        <h3 class="font-semibold text-amber-200">3. {t('commands.acVacTitle')}</h3>
+        <p class="text-zinc-300 leading-relaxed">{t('commands.acVacBody')}</p>
+      </div>
+      <div class="p-3.5 rounded-xl bg-[#09090b] border border-white/[0.08] space-y-1">
+        <h3 class="font-semibold text-zinc-100">4. {t('commands.acCs2DiffTitle')}</h3>
+        <p class="text-zinc-400 leading-relaxed">{t('commands.acCs2DiffBody')}</p>
+      </div>
+    </div>
+
+    <div class="flex justify-end pt-2 border-t border-white/[0.08]">
+      <button
+        type="button"
+        data-close-cmd-guide
+        class="px-4 py-2 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-semibold cursor-pointer"
+      >
+        {t('commands.modalCloseBtn')}
+      </button>
+    </div>
+  </div>
+</div>
 
 <script>
   import { mountCommandsStudio } from '../scripts/commandsStudio.js';

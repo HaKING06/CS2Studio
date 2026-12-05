@@ -1,6 +1,7 @@
 ---
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
 import { MAJOR_META, STAGE_3_OFFICIAL_MATCHES } from '../utils/singaporeMajorData.js';
+import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
   lang: string;
@@ -204,20 +205,8 @@ const modules = [
     ))}
   </div>
 
-  <!-- Home FAQ -->
-  <div class="cs2-panel p-5 space-y-4">
-    <h2 class="text-base font-semibold text-zinc-100">{t('home.faqHeading')}</h2>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-      <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 space-y-1">
-        <h3 class="font-semibold text-zinc-100">{t('faq.homeQ1')}</h3>
-        <p class="text-zinc-400 leading-relaxed">{t('faq.homeA1')}</p>
-      </div>
-      <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 space-y-1">
-        <h3 class="font-semibold text-zinc-100">{t('faq.homeQ2')}</h3>
-        <p class="text-zinc-400 leading-relaxed">{t('faq.homeA2')}</p>
-      </div>
-    </div>
-  </div>
+  <!-- Comprehensive About & SEO Guide -->
+  <ModuleSeoGuide lang={lang} moduleKey="home" />
 </section>
 
 <script>

@@ -5,8 +5,21 @@ import { getDictionary, translateKey } from '../utils/i18n.js';
 
 const dict = getDictionary('en');
 const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('seoGuide.autoexec.q1'), a: t('seoGuide.autoexec.a1') },
+  { q: t('seoGuide.autoexec.q2'), a: t('seoGuide.autoexec.a2') },
+  { q: t('seoGuide.autoexec.q3'), a: t('seoGuide.autoexec.a3') },
+];
 ---
 
-<BaseLayout lang="en" pageKey="autoexec" isPrefixed={false} title={t('pages.autoexecTitle')} description={t('pages.autoexecDesc')}>
+<BaseLayout
+  lang="en"
+  pageKey="autoexec"
+  isPrefixed={false}
+  title={t('pages.autoexecTitle')}
+  description={t('pages.autoexecDesc')}
+  keywords={t('pages.autoexecKeywords')}
+  faqs={faqs}
+>
   <AutoexecWidget lang="en" isPrefixed={false} />
 </BaseLayout>

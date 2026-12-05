@@ -5,8 +5,21 @@ import { getDictionary, translateKey } from '../utils/i18n.js';
 
 const dict = getDictionary('en');
 const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('seoGuide.crosshair.q1'), a: t('seoGuide.crosshair.a1') },
+  { q: t('seoGuide.crosshair.q2'), a: t('seoGuide.crosshair.a2') },
+  { q: t('seoGuide.crosshair.q3'), a: t('seoGuide.crosshair.a3') },
+];
 ---
 
-<BaseLayout lang="en" pageKey="crosshair" isPrefixed={false} title={t('pages.crosshairTitle')} description={t('pages.crosshairDesc')}>
+<BaseLayout
+  lang="en"
+  pageKey="crosshair"
+  isPrefixed={false}
+  title={t('pages.crosshairTitle')}
+  description={t('pages.crosshairDesc')}
+  keywords={t('pages.crosshairKeywords')}
+  faqs={faqs}
+>
   <CrosshairStudioWidget lang="en" />
 </BaseLayout>

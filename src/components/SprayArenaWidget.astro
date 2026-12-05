@@ -1,6 +1,7 @@
 ---
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
 import ProDatabaseSection from './ProDatabaseSection.astro';
+import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
   lang: string;
@@ -233,6 +234,8 @@ const t = (key: string) => translateKey(dict, key);
       </div>
     </div>
   </div>
+
+  <ModuleSeoGuide lang={lang} moduleKey="arena" />
 </section>
 
 <script>

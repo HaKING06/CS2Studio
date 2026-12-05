@@ -1,6 +1,7 @@
 ---
 import { MAJOR_META } from '../utils/singaporeMajorData.js';
 import { getDictionary, translateKey } from '../utils/i18n.js';
+import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
   lang: string;
@@ -123,6 +124,9 @@ const t = (key: string) => translateKey(dict, key);
           {t('singapore.pickBuilder')}
         </h3>
         <div class="flex items-center gap-1.5 text-xs">
+          <button id="btn-share-pickem" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 hover:bg-amber-500/25 text-amber-200 font-medium cursor-pointer whitespace-nowrap">
+            {t('singapore.sharePickemBtn')}
+          </button>
           <button id="btn-autofill-picks" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:bg-zinc-800 text-zinc-200 font-medium cursor-pointer">
             {t('singapore.autoFill')}
           </button>
@@ -193,19 +197,8 @@ const t = (key: string) => translateKey(dict, key);
     <div id="major-playoffs-bracket" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch"></div>
   </div>
 
-  <!-- Major FAQ -->
-  <div class="cs2-panel p-5 space-y-4">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-      <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 space-y-1">
-        <h3 class="font-semibold text-zinc-100">{t('faq.majorQ1')}</h3>
-        <p class="text-zinc-400 leading-relaxed">{t('faq.majorA1')}</p>
-      </div>
-      <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3.5 space-y-1">
-        <h3 class="font-semibold text-zinc-100">{t('faq.majorQ2')}</h3>
-        <p class="text-zinc-400 leading-relaxed">{t('faq.majorA2')}</p>
-      </div>
-    </div>
-  </div>
+  <!-- Comprehensive Singapore Major & Pick'Em SEO Guide -->
+  <ModuleSeoGuide lang={lang} moduleKey="singapore" />
 </section>
 
 <script>

@@ -8,8 +8,21 @@ export const getStaticPaths = getStaticLangPaths;
 const { lang } = Astro.params;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('seoGuide.buyBinds.q1'), a: t('seoGuide.buyBinds.a1') },
+  { q: t('seoGuide.buyBinds.q2'), a: t('seoGuide.buyBinds.a2') },
+  { q: t('seoGuide.buyBinds.q3'), a: t('seoGuide.buyBinds.a3') },
+];
 ---
 
-<BaseLayout lang={lang} pageKey="buy-binds" isPrefixed={true} title={t('pages.buyBindsTitle')} description={t('pages.buyBindsDesc')}>
+<BaseLayout
+  lang={lang}
+  pageKey="buy-binds"
+  isPrefixed={true}
+  title={t('pages.buyBindsTitle')}
+  description={t('pages.buyBindsDesc')}
+  keywords={t('pages.buyBindsKeywords')}
+  faqs={faqs}
+>
   <BuyBindsWidget lang={lang} />
 </BaseLayout>

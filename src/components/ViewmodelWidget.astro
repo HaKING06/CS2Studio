@@ -1,5 +1,6 @@
 ---
 import { getDictionary, translateKey } from '../utils/i18n.js';
+import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
   lang: string;
@@ -116,6 +117,8 @@ const t = (key: string) => translateKey(dict, key);
       </div>
     </div>
   </div>
+
+  <ModuleSeoGuide lang={lang} moduleKey="viewmodel" />
 </section>
 
 <script>
