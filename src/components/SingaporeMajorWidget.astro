@@ -44,7 +44,7 @@ const t = (key: string) => translateKey(dict, key);
       </div>
 
       <!-- Coin & Progress Summary -->
-      <div id="major-coin-summary" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 shrink-0"></div>
+      <div id="major-coin-summary" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-3 gap-2 shrink-0"></div>
     </div>
 
     <!-- Segmented Stage Tabs + Live Controls -->
@@ -104,8 +104,8 @@ const t = (key: string) => translateKey(dict, key);
       <div id="major-rounds-board"></div>
     </div>
 
-    <!-- What-If Insights Strip -->
-    <div class="space-y-2.5">
+    <!-- What-If Insights Strip (shown when Round 5 or Sandbox is active) -->
+    <div id="major-whatif-wrap" class="space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2 px-1">
         <h3 class="text-lg font-semibold tracking-tight text-zinc-100">
           {t('singapore.whatIfTitle')}
@@ -120,23 +120,29 @@ const t = (key: string) => translateKey(dict, key);
   <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
     <div class="xl:col-span-5 cs2-panel p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-base font-semibold tracking-tight text-zinc-100">
-          {t('singapore.pickBuilder')}
-        </h3>
-        <div class="flex items-center gap-1.5 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <h3 class="text-base font-semibold tracking-tight text-zinc-100">
+            {t('singapore.pickBuilder')}
+          </h3>
+          <span id="major-save-stamp" class="text-[11px] font-mono text-emerald-400/90"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button id="btn-save-picks" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/45 hover:bg-emerald-500/30 text-emerald-200 font-semibold cursor-pointer whitespace-nowrap">
+            ✓ {t('singapore.savePickemBtn')}
+          </button>
           <button id="btn-share-pickem" type="button" class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/35 hover:bg-amber-500/25 text-amber-200 font-medium cursor-pointer whitespace-nowrap">
             {t('singapore.sharePickemBtn')}
           </button>
-          <button id="btn-autofill-picks" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:bg-zinc-800 text-zinc-200 font-medium cursor-pointer">
+          <button id="btn-autofill-picks" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:bg-zinc-800 text-zinc-200 font-medium cursor-pointer whitespace-nowrap">
             {t('singapore.autoFill')}
           </button>
-          <button id="btn-clear-picks" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:border-rose-500/40 text-rose-400 font-medium cursor-pointer">
+          <button id="btn-clear-picks" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 border border-white/10 hover:border-rose-500/40 text-rose-400 font-medium cursor-pointer whitespace-nowrap">
             {t('common.reset')}
           </button>
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-1.5 text-xs">
+      <div id="major-swiss-slots" class="grid grid-cols-3 gap-1.5 text-xs">
         <button type="button" data-pick-slot="threeZero" class="px-2 py-2 rounded-lg border font-medium cursor-pointer transition-colors whitespace-nowrap">
           {t('singapore.slotThreeZero')}
         </button>
@@ -145,6 +151,18 @@ const t = (key: string) => translateKey(dict, key);
         </button>
         <button type="button" data-pick-slot="zeroThree" class="px-2 py-2 rounded-lg border font-medium cursor-pointer transition-colors whitespace-nowrap">
           {t('singapore.slotZeroThree')}
+        </button>
+      </div>
+
+      <div id="major-playoff-slots" class="hidden grid grid-cols-3 gap-1.5 text-xs">
+        <button type="button" data-po-slot="qf" class="px-2 py-2 rounded-lg border font-medium cursor-pointer transition-colors whitespace-nowrap">
+          {t('singapore.poSlotQf')}
+        </button>
+        <button type="button" data-po-slot="sf" class="px-2 py-2 rounded-lg border font-medium cursor-pointer transition-colors whitespace-nowrap">
+          {t('singapore.poSlotSf')}
+        </button>
+        <button type="button" data-po-slot="gf" class="px-2 py-2 rounded-lg border font-medium cursor-pointer transition-colors whitespace-nowrap">
+          {t('singapore.poSlotGf')}
         </button>
       </div>
 
@@ -190,9 +208,14 @@ const t = (key: string) => translateKey(dict, key);
         </h3>
         <p class="text-xs text-zinc-400 mt-0.5">{t('singapore.playoffsDesc')}</p>
       </div>
-      <span class="text-xs px-2.5 py-1 rounded-full bg-zinc-900 border border-white/10 text-zinc-300">
-        Singapore Indoor Stadium
-      </span>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-apply-po-sim" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap">
+          {t('singapore.applySimToPickem')}
+        </button>
+        <span class="text-xs px-2.5 py-1 rounded-full bg-zinc-900 border border-white/10 text-zinc-300">
+          Singapore Indoor Stadium
+        </span>
+      </div>
     </div>
     <div id="major-playoffs-bracket" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch"></div>
   </div>

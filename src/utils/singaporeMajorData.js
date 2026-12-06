@@ -11,8 +11,8 @@ export const MAJOR_META = {
   dates: 'Nov 24 – Dec 13, 2026',
   venue: 'Singapore Indoor Stadium',
   prizePool: '$1,250,000',
-  snapshotDate: liveSnapshot.syncedAt || '2026-12-05T15:01:50Z',
-  activeStage: 'stage3',
+  snapshotDate: liveSnapshot.syncedAt || '2026-12-06T17:05:00Z',
+  activeStage: 'playoffs',
   majorEmblem: '/assets/major/singapore2026_emblem.svg',
   majorLion: '/assets/major/singapore2026_lion.svg',
 };
@@ -31,7 +31,7 @@ export const SINGAPORE_TEAMS = {
   // Stage 2 Direct Invites
   fut: { id: 'fut', name: 'FUT Esports', short: 'FUT', region: 'EU', entry: 'Stage 2', seed: 9, color: '#f97316', logo: '/assets/teams/fut.svg' },
   g2: { id: 'g2', name: 'G2 Esports', short: 'G2', region: 'EU', entry: 'Stage 2', seed: 10, color: '#e11d48', logo: '/assets/teams/g2.svg' },
-  theone: { id: 'theone', name: 'The One', short: 'ONE', region: 'EU', entry: 'Stage 2', seed: 11, color: '#a855f7', logo: '/assets/teams/theone.svg' },
+  theone: { id: 'theone', name: '1win (The One)', short: '1W', region: 'EU', entry: 'Stage 2', seed: 11, color: '#a855f7', logo: '/assets/teams/theone.svg' },
   nip: { id: 'nip', name: 'Ninjas in Pyjamas', short: 'NIP', region: 'EU', entry: 'Stage 1', seed: 12, color: '#d4e157', logo: '/assets/teams/nip.svg' },
   astralis: { id: 'astralis', name: 'Astralis', short: 'AST', region: 'EU', entry: 'Stage 2', seed: 13, color: '#ef4444', logo: '/assets/teams/astralis.svg' },
   nemiga: { id: 'nemiga', name: 'Nemiga Gaming', short: 'NEM', region: 'EU', entry: 'Stage 2', seed: 14, color: '#f43f5e', logo: '/assets/teams/nemiga.svg' },

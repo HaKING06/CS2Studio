@@ -192,9 +192,10 @@ export function generateNextSwissMatches(standings, roundNumber, bestOf = 3) {
 
 /**
  * Ranks the 8 qualified Stage 3 teams into Valve Champions Stage #1-#8 seeds
- * and constructs Quarterfinals (#1v#8, #4v#5, #2v#7, #3v#6), Semifinals & Final.
+ * and constructs Quarterfinals, Semifinals, 3rd-Place Decider & Bo5 Grand Final.
+ * Uses official Liquipedia Playoff fixtures/dates/scores when available unless sandbox overrides are active.
  */
-export function buildPlayoffsBracket(standings, customWinners = {}) {
+export function buildPlayoffsBracket(standings, customWinners = {}, officialPlayoffs = null) {
   const qualified = standings
     .filter((t) => t.status === 'qualified')
     .sort((a, b) => {
@@ -205,30 +206,83 @@ export function buildPlayoffsBracket(standings, customWinners = {}) {
     .slice(0, 8)
     .map((t, i) => ({ ...t, playoffSeed: i + 1 }));
 
+  const seedOf = (id) => qualified.find((t) => t.id === id)?.playoffSeed || null;
+  const teamObjOf = (id) => qualified.find((t) => t.id === id) || standings.find((t) => t.id === id) || null;
   const s = (idx) => qualified[idx] || null;
-  const qf = [
-    { id: 'qf1', round: 'Quarterfinal 1', bo: 3, seedA: 1, seedB: 8, teamA: s(0), teamB: s(7) },
-    { id: 'qf2', round: 'Quarterfinal 2', bo: 3, seedA: 4, seedB: 5, teamA: s(3), teamB: s(4) },
-    { id: 'qf3', round: 'Quarterfinal 3', bo: 3, seedA: 2, seedB: 7, teamA: s(1), teamB: s(6) },
-    { id: 'qf4', round: 'Quarterfinal 4', bo: 3, seedA: 3, seedB: 6, teamA: s(2), teamB: s(5) },
-  ].map((m) => {
-    const w = customWinners[m.id];
+
+  const hasOfficialQf =
+    officialPlayoffs?.qf?.length === 4 &&
+    officialPlayoffs.qf.every((m) => m && m.teamA && m.teamB);
+
+  const qfDefs = hasOfficialQf
+    ? officialPlayoffs.qf.map((om, idx) => ({
+        id: `qf${idx + 1}`,
+        round: `Quarterfinal ${idx + 1}`,
+        bo: om.bo || 3,
+        seedA: seedOf(om.teamA),
+        seedB: seedOf(om.teamB),
+        teamA: teamObjOf(om.teamA) || { id: om.teamA },
+        teamB: teamObjOf(om.teamB) || { id: om.teamB },
+        date: om.date || '',
+        scoreA: om.scoreA,
+        scoreB: om.scoreB,
+        maps: om.maps || '',
+        status: om.status || 'scheduled',
+        hltv: om.hltv || null,
+        officialWinnerId: om.winnerId || null,
+      }))
+    : [
+        { id: 'qf1', round: 'Quarterfinal 1', bo: 3, seedA: 1, seedB: 8, teamA: s(0), teamB: s(7), date: 'Dec 11 - 20:00 SGT' },
+        { id: 'qf2', round: 'Quarterfinal 2', bo: 3, seedA: 4, seedB: 5, teamA: s(3), teamB: s(4), date: 'Dec 11 - 17:00 SGT' },
+        { id: 'qf3', round: 'Quarterfinal 3', bo: 3, seedA: 3, seedB: 6, teamA: s(2), teamB: s(5), date: 'Dec 10 - 17:00 SGT' },
+        { id: 'qf4', round: 'Quarterfinal 4', bo: 3, seedA: 2, seedB: 7, teamA: s(1), teamB: s(6), date: 'Dec 10 - 20:00 SGT' },
+      ];
+
+  const qf = qfDefs.map((m) => {
+    const w = customWinners[m.id] ?? m.officialWinnerId ?? null;
     const valid = w && (m.teamA?.id === w || m.teamB?.id === w) ? w : null;
     const winnerTeam = valid === m.teamA?.id ? m.teamA : valid === m.teamB?.id ? m.teamB : null;
     return { ...m, winnerId: valid, winnerTeam };
   });
 
-  const sf = [
-    { id: 'sf1', round: 'Semifinal 1', bo: 3, teamA: qf[0].winnerTeam, teamB: qf[1].winnerTeam },
-    { id: 'sf2', round: 'Semifinal 2', bo: 3, teamA: qf[2].winnerTeam, teamB: qf[3].winnerTeam },
-  ].map((m) => {
-    const w = customWinners[m.id];
+  const sfDefs = [
+    {
+      id: 'sf1',
+      round: 'Semifinal 1',
+      bo: 3,
+      teamA: qf[0].winnerTeam,
+      teamB: qf[1].winnerTeam,
+      date: officialPlayoffs?.sf?.[0]?.date || 'Dec 12 - 20:00 SGT',
+      scoreA: officialPlayoffs?.sf?.[0]?.scoreA ?? null,
+      scoreB: officialPlayoffs?.sf?.[0]?.scoreB ?? null,
+      maps: officialPlayoffs?.sf?.[0]?.maps || '',
+      hltv: officialPlayoffs?.sf?.[0]?.hltv || null,
+      officialWinnerId: officialPlayoffs?.sf?.[0]?.winnerId || null,
+    },
+    {
+      id: 'sf2',
+      round: 'Semifinal 2',
+      bo: 3,
+      teamA: qf[2].winnerTeam,
+      teamB: qf[3].winnerTeam,
+      date: officialPlayoffs?.sf?.[1]?.date || 'Dec 12 - 17:00 SGT',
+      scoreA: officialPlayoffs?.sf?.[1]?.scoreA ?? null,
+      scoreB: officialPlayoffs?.sf?.[1]?.scoreB ?? null,
+      maps: officialPlayoffs?.sf?.[1]?.maps || '',
+      hltv: officialPlayoffs?.sf?.[1]?.hltv || null,
+      officialWinnerId: officialPlayoffs?.sf?.[1]?.winnerId || null,
+    },
+  ];
+
+  const sf = sfDefs.map((m) => {
+    const w = customWinners[m.id] ?? m.officialWinnerId ?? null;
     const valid = w && (m.teamA?.id === w || m.teamB?.id === w) ? w : null;
     const winnerTeam = valid === m.teamA?.id ? m.teamA : valid === m.teamB?.id ? m.teamB : null;
-    return { ...m, winnerId: valid, winnerTeam };
+    const loserTeam = valid === m.teamA?.id ? m.teamB : valid === m.teamB?.id ? m.teamA : null;
+    return { ...m, winnerId: valid, winnerTeam, loserTeam };
   });
 
-  const gfW = customWinners.gf;
+  const gfW = customWinners.gf ?? officialPlayoffs?.gf?.winnerId ?? null;
   const gfValid = gfW && (sf[0].winnerTeam?.id === gfW || sf[1].winnerTeam?.id === gfW) ? gfW : null;
   const gf = {
     id: 'gf',
@@ -236,11 +290,105 @@ export function buildPlayoffsBracket(standings, customWinners = {}) {
     bo: 5,
     teamA: sf[0].winnerTeam,
     teamB: sf[1].winnerTeam,
+    date: officialPlayoffs?.gf?.date || 'Dec 13 - 18:00 SGT',
+    scoreA: officialPlayoffs?.gf?.scoreA ?? null,
+    scoreB: officialPlayoffs?.gf?.scoreB ?? null,
+    maps: officialPlayoffs?.gf?.maps || '',
+    hltv: officialPlayoffs?.gf?.hltv || null,
     winnerId: gfValid,
     winnerTeam: gfValid === sf[0].winnerTeam?.id ? sf[0].winnerTeam : gfValid === sf[1].winnerTeam?.id ? sf[1].winnerTeam : null,
   };
 
-  return { seededTeams: qualified, qf, sf, gf };
+  const tpW = customWinners.thirdPlace ?? officialPlayoffs?.thirdPlace?.winnerId ?? null;
+  const tpA = sf[0].loserTeam;
+  const tpB = sf[1].loserTeam;
+  const tpValid = tpW && (tpA?.id === tpW || tpB?.id === tpW) ? tpW : null;
+  const thirdPlace = {
+    id: 'thirdPlace',
+    round: '3rd Place Decider',
+    bo: 3,
+    teamA: tpA,
+    teamB: tpB,
+    date: officialPlayoffs?.thirdPlace?.date || 'Dec 13 - 14:30 SGT',
+    scoreA: officialPlayoffs?.thirdPlace?.scoreA ?? null,
+    scoreB: officialPlayoffs?.thirdPlace?.scoreB ?? null,
+    maps: officialPlayoffs?.thirdPlace?.maps || '',
+    winnerId: tpValid,
+    winnerTeam: tpValid === tpA?.id ? tpA : tpValid === tpB?.id ? tpB : null,
+  };
+
+  return { seededTeams: qualified, qf, sf, gf, thirdPlace };
+}
+
+/**
+ * Evaluates User's Playoff Pick'Em predictions against the official Playoffs bracket:
+ * CS2 Major format awards points for 2+ Quarterfinal winners, 1+ Semifinal winner, and the Grand Final Champion.
+ */
+export function evaluatePlayoffsPickem(picks, officialBracket) {
+  const qfPicks = ['qf1', 'qf2', 'qf3', 'qf4'].map((id) => {
+    const pickedId = picks?.qf?.[id] || null;
+    const match = officialBracket?.qf?.find((m) => m.id === id);
+    let state = pickedId ? 'pending' : 'empty';
+    if (pickedId && match?.winnerId) {
+      state = match.winnerId === pickedId ? 'hit' : 'miss';
+    }
+    return { id, pickedId, match, state };
+  });
+
+  const sfPicks = ['sf1', 'sf2'].map((id) => {
+    const pickedId = picks?.sf?.[id] || null;
+    const match = officialBracket?.sf?.find((m) => m.id === id);
+    let state = pickedId ? 'pending' : 'empty';
+    if (pickedId && match?.winnerId) {
+      state = match.winnerId === pickedId ? 'hit' : 'miss';
+    } else if (pickedId && officialBracket?.qf) {
+      // Check if picked finalist was already eliminated in QF
+      const qfPair = id === 'sf1' ? [officialBracket.qf[0], officialBracket.qf[1]] : [officialBracket.qf[2], officialBracket.qf[3]];
+      const elim = qfPair.some((qm) => qm?.winnerId && (qm.teamA?.id === pickedId || qm.teamB?.id === pickedId) && qm.winnerId !== pickedId);
+      if (elim) state = 'miss';
+    }
+    return { id, pickedId, match, state };
+  });
+
+  const gfPickedId = picks?.gf || null;
+  let gfState = gfPickedId ? 'pending' : 'empty';
+  if (gfPickedId && officialBracket?.gf?.winnerId) {
+    gfState = officialBracket.gf.winnerId === gfPickedId ? 'hit' : 'miss';
+  } else if (gfPickedId && officialBracket) {
+    const anyElim = [...(officialBracket.qf || []), ...(officialBracket.sf || [])].some(
+      (m) => m?.winnerId && (m.teamA?.id === gfPickedId || m.teamB?.id === gfPickedId) && m.winnerId !== gfPickedId,
+    );
+    if (anyElim) gfState = 'miss';
+  }
+
+  const qfHits = qfPicks.filter((p) => p.state === 'hit').length;
+  const sfHits = sfPicks.filter((p) => p.state === 'hit').length;
+  const gfHits = gfState === 'hit' ? 1 : 0;
+
+  const qfPoint = qfHits >= 2;
+  const sfPoint = sfHits >= 1;
+  const gfPoint = gfHits >= 1;
+  const pointsEarned = (qfPoint ? 1 : 0) + (sfPoint ? 1 : 0) + (gfPoint ? 1 : 0);
+
+  const filledCount =
+    qfPicks.filter((p) => p.pickedId).length +
+    sfPicks.filter((p) => p.pickedId).length +
+    (gfPickedId ? 1 : 0);
+
+  return {
+    qfPicks,
+    sfPicks,
+    gfPick: { id: 'gf', pickedId: gfPickedId, match: officialBracket?.gf, state: gfState },
+    qfHits,
+    sfHits,
+    gfHits,
+    qfPoint,
+    sfPoint,
+    gfPoint,
+    pointsEarned,
+    filledCount,
+    totalRequired: 7,
+  };
 }
 
 /**

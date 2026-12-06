@@ -76,10 +76,15 @@ export function resolveTeamAlias(raw) {
   return LIQUIPEDIA_TEAM_ALIASES[cleaned] || null;
 }
 
+function cleanWikitext(str) {
+  return String(str || '').replace(/<!--[\s\S]*?-->/g, '');
+}
+
 /**
  * Extracts balanced `{{...}}` template blocks matching prefix (e.g. `{{Match` or `{{Matchlist`).
  */
-export function extractTemplateBlocks(text, templatePrefix) {
+export function extractTemplateBlocks(rawText, templatePrefix) {
+  const text = cleanWikitext(rawText);
   const blocks = [];
   let cursor = 0;
   const lower = text.toLowerCase();
@@ -309,11 +314,12 @@ export function parseLiquipediaSwissStage(wikitext, stageKey = 'stage3') {
 }
 
 /**
- * Parses `PGL/2026/Singapore/Playoffs` bracket wikitext into `{ qf, sf, gf }`.
+ * Parses `PGL/2026/Singapore/Playoffs` bracket wikitext into `{ qf, sf, gf, thirdPlace }`.
  */
-export function parseLiquipediaPlayoffs(wikitext) {
+export function parseLiquipediaPlayoffs(rawWikitext) {
+  const wikitext = cleanWikitext(rawWikitext);
   const bracketBlocks = extractTemplateBlocks(wikitext, 'Bracket');
-  if (!bracketBlocks.length) return { qf: [], sf: [], gf: null };
+  if (!bracketBlocks.length) return { qf: [], sf: [], gf: null, thirdPlace: null };
 
   const params = parseTopLevelParams(bracketBlocks[0].raw);
   const parseSlot = (key, bo) => {
@@ -326,5 +332,6 @@ export function parseLiquipediaPlayoffs(wikitext) {
     qf: [parseSlot('r1m1', 3), parseSlot('r1m2', 3), parseSlot('r1m3', 3), parseSlot('r1m4', 3)],
     sf: [parseSlot('r2m1', 3), parseSlot('r2m2', 3)],
     gf: parseSlot('r3m1', 5),
+    thirdPlace: parseSlot('rxmtp', 3),
   };
 }
