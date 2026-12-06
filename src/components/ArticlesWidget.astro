@@ -80,13 +80,13 @@ function readTimeText(raw: string) {
     </div>
 
     <!-- Category & Search Filter Controls -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
+    <div class="relative z-10 scroll-mt-28 flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
       <div class="flex flex-wrap items-center gap-1.5">
         {ARTICLE_CATEGORIES.map((cat) => (
           <button
             type="button"
             data-article-cat={cat.id}
-            class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition-colors"
+            class="scroll-mt-28 px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition-colors"
           >
             {t(cat.key)}
           </button>
