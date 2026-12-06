@@ -3,12 +3,12 @@ export default {
   "ok": true,
   "tournament": "PGL Major Singapore 2026",
   "source": "liquipedia-snapshot",
-  "syncedAt": "2026-12-05T22:25:04.877Z",
+  "syncedAt": "2026-12-06T12:18:38.303Z",
   "revisions": {
     "stage1": 3476157,
     "stage2": 3477634,
-    "stage3": 3478791,
-    "playoffs": 3473943
+    "stage3": 3478964,
+    "playoffs": 3478960
   },
   "stage1Matches": [
     {
@@ -1462,12 +1462,12 @@ export default {
       "bo": 3,
       "teamA": "nip",
       "teamB": "legacy",
-      "winnerId": null,
-      "scoreA": null,
-      "scoreB": null,
-      "maps": "",
+      "winnerId": "nip",
+      "scoreA": 2,
+      "scoreB": 1,
+      "maps": "Inferno 5–13, Ancient 13–10, Mirage 22–18",
       "date": "Dec 6 - 14:00 SGT",
-      "status": "scheduled",
+      "status": "finished",
       "hltv": "2400786"
     },
     {
@@ -1477,12 +1477,12 @@ export default {
       "bo": 3,
       "teamA": "navi",
       "teamB": "aurora",
-      "winnerId": null,
-      "scoreA": null,
-      "scoreB": null,
-      "maps": "",
-      "date": "Dec 6 - 16:30 SGT",
-      "status": "scheduled",
+      "winnerId": "navi",
+      "scoreA": 2,
+      "scoreB": 0,
+      "maps": "Dust II 13–5, Mirage 13–9",
+      "date": "Dec 6 - 18:00 SGT",
+      "status": "finished",
       "hltv": "2400787"
     },
     {
@@ -1496,17 +1496,59 @@ export default {
       "scoreA": null,
       "scoreB": null,
       "maps": "",
-      "date": "Dec 6 - 19:00 SGT",
-      "status": "scheduled",
+      "date": "Dec 6 - 20:30 SGT",
+      "status": "live",
       "hltv": "2400788"
     }
   ],
   "playoffs": {
     "qf": [
       null,
-      null,
-      null,
-      null
+      {
+        "id": "po-r1m2",
+        "round": 1,
+        "pool": "R1M2",
+        "bo": 3,
+        "teamA": "vitality",
+        "teamB": "theone",
+        "winnerId": null,
+        "scoreA": null,
+        "scoreB": null,
+        "maps": "",
+        "date": "",
+        "status": "scheduled",
+        "hltv": null
+      },
+      {
+        "id": "po-r1m3",
+        "round": 1,
+        "pool": "R1M3",
+        "bo": 3,
+        "teamA": "g2",
+        "teamB": "nip",
+        "winnerId": null,
+        "scoreA": null,
+        "scoreB": null,
+        "maps": "",
+        "date": "",
+        "status": "scheduled",
+        "hltv": null
+      },
+      {
+        "id": "po-r1m4",
+        "round": 1,
+        "pool": "R1M4",
+        "bo": 3,
+        "teamA": "navi",
+        "teamB": "fut",
+        "winnerId": null,
+        "scoreA": null,
+        "scoreB": null,
+        "maps": "",
+        "date": "",
+        "status": "scheduled",
+        "hltv": "}}\n\n<!-- Semifinals -"
+      }
     ],
     "sf": [
       null,
