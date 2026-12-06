@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArticlesWidget from '../components/ArticlesWidget.astro';
+import { getDictionary, translateKey } from '../utils/i18n.js';
+
+const dict = getDictionary('en');
+const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('faq.articlesQ1'), a: t('faq.articlesA1') },
+  { q: t('faq.articlesQ2'), a: t('faq.articlesA2') },
+];
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="articles"
+  isPrefixed={false}
+  title={t('pages.articlesTitle')}
+  description={t('pages.articlesDesc')}
+  keywords={t('pages.articlesKeywords')}
+  faqs={faqs}
+>
+  <ArticlesWidget lang="en" isPrefixed={false} />
+</BaseLayout>

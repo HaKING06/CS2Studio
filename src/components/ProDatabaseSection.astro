@@ -1,6 +1,13 @@
 ---
 import { getDictionary, translateKey } from '../utils/i18n.js';
-import { PRO_CROSSHAIRS, PRO_YEAR_FILTERS, PRO_TEAMS } from '../utils/proCrosshairs.js';
+import {
+  PRO_CROSSHAIRS,
+  PRO_YEAR_FILTERS,
+  PRO_EXACT_YEARS,
+  PRO_TEAMS,
+  PRO_PLAYERS,
+  PRO_STAR_CHIPS,
+} from '../utils/proCrosshairs.js';
 
 interface Props {
   lang: string;
@@ -13,12 +20,12 @@ const t = (key: string) => translateKey(dict, key);
 
 <div class="cs2-panel p-5 space-y-4">
   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-    <div class="flex items-center gap-2.5">
+    <div class="flex flex-wrap items-center gap-2.5">
       <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
         {t('arena.proDatabase')}
       </h2>
-      <span class="px-2 py-0.5 rounded-md bg-zinc-900 border border-white/10 text-zinc-400 text-xs font-mono">
-        {PRO_CROSSHAIRS.length} pros
+      <span class="px-2 py-0.5 rounded-md bg-zinc-900 border border-white/10 text-zinc-300 text-xs font-mono">
+        {PRO_CROSSHAIRS.length} configs · {PRO_PLAYERS.length} pros
       </span>
     </div>
 
@@ -48,52 +55,145 @@ const t = (key: string) => translateKey(dict, key);
     </div>
   </div>
 
-  <!-- Search + Filters -->
-  <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#09090b] border border-white/[0.08] rounded-xl p-3">
-    <div class="relative flex-1 min-w-[200px]">
-      <input
-        id="pro-db-search"
-        type="search"
-        placeholder={t('arena.searchPlaceholder') || 'Search player, team, year, or code...'}
-        class="w-full bg-[#111113] border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-white/30 focus:outline-none"
-      />
-      <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 fill-none stroke-current" stroke-width="2">
-        <circle cx="11" cy="11" r="7" />
-        <path d="M21 21l-4.35-4.35" />
-      </svg>
+  <!-- Modern Multi-Dimensional Pro Filter Matrix -->
+  <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3.5 space-y-3">
+    <!-- Row 1: Search + Player Select + Exact Year + Team + Style + Color + Reset -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+      <div class="relative lg:col-span-4">
+        <input
+          id="pro-db-search"
+          type="search"
+          placeholder={t('arena.searchPlaceholder') || 'Search player, team, year, or code...'}
+          class="w-full bg-[#111113] border border-white/10 rounded-lg pl-8 pr-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-amber-400/50 focus:outline-none"
+        />
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="w-3.5 h-3.5 text-zinc-500 absolute left-2.5 top-1/2 -translate-y-1/2 fill-none stroke-current" stroke-width="2">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+      </div>
+
+      <select
+        id="pro-db-player"
+        aria-label={t('arena.filterPlayer') || 'Select Pro Player'}
+        class="lg:col-span-2 bg-[#111113] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+      >
+        <option value="all">{t('arena.filterAllPlayers') || 'All Players'}</option>
+        {PRO_PLAYERS.map((p) => (
+          <option value={p.slug}>
+            {p.eraCount > 1 ? `${p.player} (${p.eraCount})` : p.player}
+          </option>
+        ))}
+      </select>
+
+      <select
+        id="pro-db-exact-year"
+        aria-label={t('arena.filterExactYear') || 'Exact Year'}
+        class="lg:col-span-2 bg-[#111113] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+      >
+        <option value="all">{t('arena.filterAllYears') || 'All Years'}</option>
+        {PRO_EXACT_YEARS.map((y) => (
+          <option value={y}>{y}</option>
+        ))}
+      </select>
+
+      <select
+        id="pro-db-team"
+        aria-label={t('arena.filterAllTeams') || 'All Teams'}
+        class="lg:col-span-2 bg-[#111113] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+      >
+        <option value="all">{t('arena.filterAllTeams') || 'All Teams'}</option>
+        {PRO_TEAMS.map((team) => (
+          <option value={team}>{team}</option>
+        ))}
+      </select>
+
+      <div class="lg:col-span-2 flex items-center gap-1.5">
+        <select
+          id="pro-db-color"
+          aria-label={t('arena.color') || 'Color'}
+          class="flex-1 bg-[#111113] border border-white/10 rounded-lg px-2 py-1.5 text-xs text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+        >
+          <option value="all">{t('arena.filterAllColors') || 'All Colors'}</option>
+          <option value="green">Green</option>
+          <option value="cyan">Cyan</option>
+          <option value="yellow">Yellow</option>
+          <option value="white">White</option>
+          <option value="red">Red / Pink</option>
+        </select>
+        <button
+          id="pro-db-reset"
+          type="button"
+          class="px-2.5 py-1.5 rounded-lg border border-white/10 bg-[#111113] hover:bg-zinc-800 text-[11px] font-medium text-zinc-400 hover:text-zinc-100 cursor-pointer whitespace-nowrap transition-colors"
+        >
+          {t('common.reset') || 'Reset'}
+        </button>
+      </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Filter by Year">
-      {PRO_YEAR_FILTERS.map((yf, idx) => (
+    <!-- Row 2: Era Buckets + Style Filter + Multi-Era Toggle -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 pt-2 border-t border-white/[0.06]">
+      <div class="flex flex-wrap items-center gap-1" role="group" aria-label="Filter by Era">
+        {PRO_YEAR_FILTERS.map((yf, idx) => (
+          <button
+            type="button"
+            data-pro-year={yf.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
+              idx === 0
+                ? 'bg-zinc-800 border-white/20 text-zinc-50'
+                : 'bg-transparent border-transparent text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
+            }`}
+          >
+            {yf.label || t(yf.labelKey)}
+          </button>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select
+          id="pro-db-style"
+          aria-label={t('arena.style') || 'Crosshair Style'}
+          class="bg-[#111113] border border-white/10 rounded-lg px-2.5 py-1 text-[11px] text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+        >
+          <option value="all">{t('arena.filterAllStyles') || 'All Styles'}</option>
+          <option value="static">Classic Static (4)</option>
+          <option value="dynamic">Dynamic (0/1/2/3/5)</option>
+          <option value="dot">Center Dot</option>
+          <option value="tstyle">T-Style</option>
+          <option value="outline">Outlined</option>
+        </select>
+
+        <label class="inline-flex items-center gap-1.5 text-[11px] text-zinc-300 cursor-pointer select-none px-2.5 py-1 rounded-lg bg-[#111113] border border-white/10 hover:border-white/20">
+          <input id="pro-db-multiera" type="checkbox" class="accent-amber-500 rounded cursor-pointer" />
+          <span>{t('arena.multiEraToggle') || 'Multi-Era History'}</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Row 3: Quick Star Player History Chips -->
+    <div class="flex items-center gap-1.5 overflow-x-auto pt-2 border-t border-white/[0.06] pb-0.5">
+      <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 shrink-0 mr-1">
+        {t('arena.quickStars') || 'Stars:'}
+      </span>
+      {PRO_STAR_CHIPS.map((star) => (
         <button
           type="button"
-          data-pro-year={yf.id}
-          class={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-            idx === 0
-              ? 'bg-zinc-800 border-white/20 text-zinc-50'
-              : 'bg-transparent border-transparent text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
-          }`}
+          data-pro-star={star.slug}
+          aria-pressed="false"
+          class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border border-white/10 bg-[#111113] text-zinc-300 hover:text-white hover:border-amber-400/40 cursor-pointer whitespace-nowrap transition-colors shrink-0"
         >
-          {yf.label || t(yf.labelKey)}
+          <span>{star.player}</span>
+          {star.eraCount > 1 && (
+            <span class="text-[9px] font-mono text-amber-400/90">{star.eraCount}</span>
+          )}
         </button>
       ))}
     </div>
-
-    <select
-      id="pro-db-team"
-      aria-label={t('arena.filterAllTeams') || 'All Teams'}
-      class="bg-[#111113] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-200 focus:border-white/30 focus:outline-none cursor-pointer"
-    >
-      <option value="all">{t('arena.filterAllTeams') || 'All Teams'}</option>
-      {PRO_TEAMS.map((team) => (
-        <option value={team}>{team}</option>
-      ))}
-    </select>
   </div>
 
   <!-- Table -->
   <div id="pro-crosshair-grid" class="overflow-x-auto border border-white/[0.08] rounded-xl bg-[#09090b]">
-    <table class="w-full text-left border-collapse min-w-[660px]">
+    <table class="w-full text-left border-collapse min-w-[680px]">
       <thead>
         <tr class="border-b border-white/[0.08] bg-[#111113] text-xs font-medium text-zinc-400">
           <th class="py-2.5 px-3">{t('arena.colPlayer') || 'Player'}</th>

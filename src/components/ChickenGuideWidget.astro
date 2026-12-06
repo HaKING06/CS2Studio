@@ -1,0 +1,333 @@
+---
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+import ModuleSeoGuide from './ModuleSeoGuide.astro';
+import {
+  CHICKEN_LIFECYCLE,
+  CHICKEN_VARIANTS,
+  CHICKEN_CONSOLE_CODES,
+  CHICKEN_PATCH_NOTES,
+} from '../utils/chickensData.js';
+
+interface Props {
+  lang: string;
+  isPrefixed?: boolean;
+}
+
+const { lang, isPrefixed = true } = Astro.props;
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+const isTr = lang === 'tr';
+
+const commandsUrl = `${getLocalizedPath(lang, 'commands', isPrefixed)}?q=chicken`;
+const articlesUrl = getLocalizedPath(lang, 'articles', isPrefixed);
+const crosshairUrl = getLocalizedPath(lang, 'crosshair', isPrefixed);
+const autoexecUrl = getLocalizedPath(lang, 'autoexec', isPrefixed);
+
+const TIER_META = {
+  S: { label: 'S-Tier · Catalana', badge: 'bg-amber-500/20 text-amber-300 border-amber-500/40' },
+  A: { label: 'A-Tier · Polish', badge: 'bg-sky-500/20 text-sky-300 border-sky-500/40' },
+  B: { label: 'B-Tier · Silkie', badge: 'bg-purple-500/20 text-purple-300 border-purple-500/40' },
+};
+---
+
+<section id="chicken-guide-page" class="space-y-8">
+  <!-- Hero Header with Official Valve Renders -->
+  <div class="cs2-panel p-6 sm:p-8 space-y-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 space-y-3">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-[11px] font-mono text-amber-300">
+          <span>Rush Hour Update · DefIndex 4948 &amp; 4949</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-50">
+          {t('chickens.heroTitle')}
+        </h1>
+        <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+          {t('chickens.heroSubtitle')}
+        </p>
+
+        <!-- Key Facts Badges -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+          <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3">
+            <div class="text-[11px] text-zinc-500">{t('chickens.statDropCostLabel')}</div>
+            <div class="text-sm font-mono font-bold text-amber-300 mt-0.5">{t('chickens.statDropCostVal')}</div>
+          </div>
+          <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3">
+            <div class="text-[11px] text-zinc-500">{t('chickens.statVariantsLabel')}</div>
+            <div class="text-sm font-mono font-bold text-zinc-100 mt-0.5">34 · 3 {t('chickens.breedsWord')}</div>
+          </div>
+          <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3">
+            <div class="text-[11px] text-zinc-500">{t('chickens.statMarketLabel')}</div>
+            <div class="text-sm font-mono font-bold text-rose-300 mt-0.5">{t('chickens.statMarketVal')}</div>
+          </div>
+          <div class="bg-[#09090b] border border-white/[0.08] rounded-lg p-3">
+            <div class="text-[11px] text-zinc-500">{t('chickens.statHatchLabel')}</div>
+            <div class="text-sm font-mono font-bold text-emerald-300 mt-0.5">~7d · ~140d</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual Specimen Showcase (Official Valve 3D Renders) -->
+      <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+        <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="/assets/chickens/pet-1.png" alt="CS2 Chicken Egg (Def 4948)" width="128" height="128" class="w-24 h-24 object-contain" />
+          <span class="text-xs font-semibold text-zinc-100 mt-1">Chicken Egg</span>
+          <span class="text-[10px] font-mono text-amber-400">2 Weekly Drop Slots</span>
+        </div>
+        <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="/assets/chickens/chicken_feed.png" alt="CS2 Chicken Feed (Def 4949)" width="128" height="128" class="w-24 h-24 object-contain" />
+          <span class="text-xs font-semibold text-zinc-100 mt-1">Chicken Feed</span>
+          <span class="text-[10px] font-mono text-amber-400">2 Weekly Drop Slots</span>
+        </div>
+        <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="/assets/chickens/pet-2.png" alt="CS2 Pet Chick" width="128" height="128" class="w-24 h-24 object-contain" />
+          <span class="text-xs font-semibold text-zinc-100 mt-1">Pet Chick</span>
+          <span class="text-[10px] font-mono text-emerald-400">Menu + Free Name Tag</span>
+        </div>
+        <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3 flex flex-col items-center text-center">
+          <img src="/assets/chickens/pet-3_11.png" alt="CS2 Pet Chicken Catalana Yellow Red Gradient" width="128" height="128" class="w-24 h-24 object-contain" />
+          <span class="text-xs font-semibold text-zinc-100 mt-1">Adult Hen (Catalana)</span>
+          <span class="text-[10px] font-mono text-sky-400">HatchBook Showcase</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lifecycle + How to Obtain & Weekly Drop 2-Slot Rule -->
+  <div class="space-y-4">
+    <div>
+      <h2 class="text-xl font-bold text-zinc-100">{t('chickens.lifecycleTitle')}</h2>
+      <p class="text-xs sm:text-sm text-zinc-400 mt-1">{t('chickens.lifecycleSubtitle')}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+      {CHICKEN_LIFECYCLE.map((st) => (
+        <div class="cs2-panel p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src={st.image} alt={isTr ? st.titleTr : st.titleEn} width="64" height="64" loading="lazy" class="w-16 h-16 object-contain rounded-lg bg-[#09090b] border border-white/[0.08] p-1 shrink-0" />
+            <h3 class="text-sm font-semibold text-zinc-100 leading-snug">{isTr ? st.titleTr : st.titleEn}</h3>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">{isTr ? st.descTr : st.descEn}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- What Do Chickens Do in CS2? + Food Expiration Terminal Command -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Left: Role in CS2 + Drop Rules -->
+    <div class="lg:col-span-5 cs2-panel p-5 space-y-4">
+      <h2 class="text-lg font-bold text-zinc-100">{t('chickens.roleTitle')}</h2>
+      <div class="space-y-3 text-xs text-zinc-300 leading-relaxed">
+        <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-amber-300">{t('chickens.rolePetTitle')}</div>
+          <p class="text-zinc-400">{t('chickens.rolePetBody')}</p>
+        </div>
+        <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-emerald-300">{t('chickens.roleMapTitle')}</div>
+          <p class="text-zinc-400">{t('chickens.roleMapBody')}</p>
+        </div>
+        <div class="bg-[#09090b] border border-rose-500/20 rounded-xl p-3.5 space-y-1.5">
+          <div class="font-semibold text-rose-300">{t('chickens.dropWarningTitle')}</div>
+          <p class="text-zinc-400">{t('chickens.dropWarningBody')}</p>
+        </div>
+      </div>
+
+      <!-- Recent 2026 Patch Timeline -->
+      <div class="pt-2 border-t border-white/[0.08] space-y-2">
+        <div class="text-xs font-semibold text-zinc-200">{t('chickens.patchTimelineTitle')}</div>
+        <div class="space-y-2">
+          {CHICKEN_PATCH_NOTES.map((pn) => (
+            <div class="text-[11px] bg-[#09090b] border border-white/[0.06] rounded-lg p-2.5">
+              <span class="font-mono text-amber-400 mr-1.5">{pn.date}</span>
+              <span class="font-semibold text-zinc-200">{isTr ? pn.titleTr : pn.titleEn}</span>
+              <p class="text-zinc-400 mt-0.5 leading-relaxed">{isTr ? pn.bodyTr : pn.bodyEn}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Console Commands & Food Expiration Tutorial -->
+    <div class="lg:col-span-7 cs2-panel p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-zinc-100">{t('chickens.consoleSectionTitle')}</h2>
+          <p class="text-xs text-zinc-400 mt-0.5">{t('chickens.consoleSectionSubtitle')}</p>
+        </div>
+        <a
+          href={commandsUrl}
+          class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 text-xs font-semibold transition-colors whitespace-nowrap"
+        >
+          {t('chickens.openCommandsLibrary')} →
+        </a>
+      </div>
+
+      <div class="space-y-3">
+        {CHICKEN_CONSOLE_CODES.map((c) => (
+          <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3.5 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-zinc-100">{isTr ? c.badgeTr : c.badgeEn}</span>
+              <button
+                type="button"
+                data-copy-chicken-cmd={c.cmd}
+                class="px-2.5 py-1 rounded-md bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-[11px] font-semibold cursor-pointer transition-colors"
+              >
+                {t('common.copy')}
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <code dir="ltr" class="px-2.5 py-1 rounded bg-[#111113] border border-white/10 font-mono text-xs text-amber-300 select-all">
+                {c.cmd}
+              </code>
+              {c.altCmd && (
+                <button
+                  type="button"
+                  data-copy-chicken-cmd={c.altCmd}
+                  title="Copy alternative command"
+                  class="px-2 py-1 rounded bg-[#111113] border border-white/10 font-mono text-[11px] text-zinc-400 hover:text-zinc-100 cursor-pointer"
+                >
+                  {c.altCmd}
+                </button>
+              )}
+            </div>
+            <p class="text-xs text-zinc-400 leading-relaxed">{isTr ? c.descTr : c.descEn}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Community Tier List & Complete 34 Official Variant Gallery -->
+  <div class="cs2-panel p-5 sm:p-6 space-y-5">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-xl font-bold text-zinc-100">{t('chickens.tierListTitle')}</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">{t('chickens.tierListSubtitle')}</p>
+      </div>
+      <span id="chicken-visible-count" class="text-xs font-mono px-2.5 py-1 rounded-md bg-[#09090b] border border-white/10 text-zinc-300 self-start">
+        {CHICKEN_VARIANTS.length} / {CHICKEN_VARIANTS.length}
+      </span>
+    </div>
+
+    <!-- Tier Explanation Strip -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+      <div class="bg-[#09090b] border border-amber-500/30 rounded-xl p-3.5">
+        <div class="font-semibold text-amber-300">S-Tier · Catalana (13)</div>
+        <p class="text-zinc-400 mt-1 leading-relaxed">{t('chickens.tierSDesc')}</p>
+      </div>
+      <div class="bg-[#09090b] border border-sky-500/30 rounded-xl p-3.5">
+        <div class="font-semibold text-sky-300">A-Tier · Polish (12)</div>
+        <p class="text-zinc-400 mt-1 leading-relaxed">{t('chickens.tierADesc')}</p>
+      </div>
+      <div class="bg-[#09090b] border border-purple-500/30 rounded-xl p-3.5">
+        <div class="font-semibold text-purple-300">B-Tier · Silkie (9)</div>
+        <p class="text-zinc-400 mt-1 leading-relaxed">{t('chickens.tierBDesc')}</p>
+      </div>
+    </div>
+
+    <!-- Filter Toolbar -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 bg-[#09090b] border border-white/[0.08] rounded-xl p-3">
+      <input
+        id="chicken-search-input"
+        type="search"
+        placeholder={t('chickens.searchPlaceholder')}
+        class="flex-1 bg-[#111113] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-amber-400/50 focus:outline-none"
+      />
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-chicken-breed="all" class="px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer">
+          {t('chickens.filterAll')} (34)
+        </button>
+        <button type="button" data-chicken-breed="Catalana" class="px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer">
+          Catalana (13)
+        </button>
+        <button type="button" data-chicken-breed="Polish" class="px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer">
+          Polish (12)
+        </button>
+        <button type="button" data-chicken-breed="Silkie" class="px-2.5 py-1 rounded-lg text-xs font-medium border cursor-pointer">
+          Silkie (9)
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" data-chicken-tier="all" class="px-2.5 py-1 rounded-lg text-xs font-mono border cursor-pointer">
+          All Tiers
+        </button>
+        <button type="button" data-chicken-tier="S" class="px-2.5 py-1 rounded-lg text-xs font-mono border cursor-pointer">
+          S
+        </button>
+        <button type="button" data-chicken-tier="A" class="px-2.5 py-1 rounded-lg text-xs font-mono border cursor-pointer">
+          A
+        </button>
+        <button type="button" data-chicken-tier="B" class="px-2.5 py-1 rounded-lg text-xs font-mono border cursor-pointer">
+          B
+        </button>
+      </div>
+    </div>
+
+    <!-- All 34 Official Variants Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+      {CHICKEN_VARIANTS.map((v) => {
+        const tm = TIER_META[v.tier];
+        return (
+          <article
+            data-chicken-card
+            data-breed={v.breed}
+            data-tier={v.tier}
+            data-search={`${v.breed} ${v.variant} ${v.tier} ${v.tag}`}
+            class="bg-[#09090b] border border-white/[0.08] hover:border-amber-400/40 rounded-xl p-3 flex flex-col justify-between gap-2 transition-colors"
+          >
+            <div class="flex items-center justify-between gap-1">
+              <span class={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border ${tm.badge}`}>
+                {v.tier}-Tier
+              </span>
+              <span class="text-[10px] font-mono text-zinc-500">{v.breed}</span>
+            </div>
+            <div class="flex items-center justify-center py-1">
+              <img
+                src={v.image}
+                alt={`CS2 Pet Chicken | ${v.breed} (${v.variant})`}
+                width="120"
+                height="120"
+                loading="lazy"
+                class="w-24 h-24 object-contain"
+              />
+            </div>
+            <div class="space-y-0.5 text-center">
+              <h3 class="text-xs font-semibold text-zinc-100 leading-tight">{v.variant}</h3>
+              <div class="text-[10px] text-zinc-500">{v.tag}</div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Contextual CTAs linking into CS2 Studio interactive tools -->
+    <div class="pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs text-zinc-400">
+        {t('chickens.ctaHint')}
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href={commandsUrl} class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-100 font-medium transition-colors">
+          {t('nav.commands')} →
+        </a>
+        <a href={articlesUrl} class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-100 font-medium transition-colors">
+          {t('nav.articles')} →
+        </a>
+        <a href={crosshairUrl} class="px-3 py-1.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-200 font-medium transition-colors">
+          {t('nav.crosshair')} →
+        </a>
+        <a href={autoexecUrl} class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-100 font-medium transition-colors">
+          {t('nav.autoexec')} →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <ModuleSeoGuide lang={lang} moduleKey="chickens" />
+</section>
+
+<script>
+  import { mountChickenGuidePage } from '../scripts/chickenTierWidget.js';
+  mountChickenGuidePage();
+</script>

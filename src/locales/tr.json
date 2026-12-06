@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.4.2",
+    "version": "v0.5.0",
     "arena": "Sprey 3D",
     "buyBinds": "Buy Bind",
     "viewmodel": "Viewmodel",
@@ -15,7 +15,9 @@
     "home": "Ana Sayfa",
     "crosshair": "Crosshair",
     "singaporeMajor": "Singapur 2026",
-    "commands": "Komutlar"
+    "commands": "Komutlar",
+    "chickens": "Tavuklar",
+    "articles": "Makaleler"
   },
   "hero": {
     "badge": "%100 İstemci Taraflı • Kayıt Gerektirmez • Anında Autoexec",
@@ -90,7 +92,13 @@
     "switchHandsBtn": "Sol / Sağ El",
     "recenterBtn": "Ortala",
     "fpsLockTooltip": "1:1 FPS fare bakışı ve WASD hareketini açar (tarayıcı kilidi engellerse Sanal FPS Modu otomatik açılır)",
-    "fireHintExtended": "Sol Tık: Ateş • Sağ Sürükle: Bakış • WASD: Yürü • R: Şarjör • F: İncele • V: El"
+    "fireHintExtended": "Sol Tık: Ateş • Sağ Sürükle: Bakış • WASD: Yürü • R: Şarjör • F: İncele • V: El",
+    "filterAllPlayers": "Tüm Oyuncular",
+    "filterExactYear": "Tam Yıl",
+    "filterAllColors": "Tüm Renkler",
+    "filterAllStyles": "Tüm Stiller",
+    "multiEraToggle": "Çoklu Yıl Arşivi",
+    "quickStars": "Yıldızlar:"
   },
   "buyBinds": {
     "title": "Görsel Satın Alma Tuşları Stüdyosu",
@@ -189,7 +197,11 @@
     "commandsStatus": "1v1 Wallhack · Smoke · FPS",
     "clientExport": "Tarayıcıda CFG üretimi",
     "syncedText": "Senkron",
-    "faqHeading": "Sık Sorulan Sorular"
+    "faqHeading": "Sık Sorulan Sorular",
+    "badgeArticles": "2026 Rehber & Haberler",
+    "articlesStatus": "6 Kapsamlı Makale · Doğrudan Ayar Linki",
+    "badgeChickens": "Rush Hour Tavuk Yaması",
+    "chickensStatus": "34 Tavuk Görseli, Tier List & Yem Kodu"
   },
   "pages": {
     "arenaTitle": "CS2 3D Crosshair Oluşturucu ve Sprey Test Arenası — CS2 Studio",
@@ -213,7 +225,13 @@
     "arenaKeywords": "CS2 3D sprey arenası, AK-47 sprey çalışma, CS2 recoil testi online, CS2 Stüdyo",
     "viewmodelKeywords": "CS2 viewmodel ayarları, viewmodel_fov 68, silah konumu ayarlama, CS2 sol el kodu, CS2 Stüdyo",
     "buyBindsKeywords": "CS2 buy bind oluşturucu, CS2 hızlı silah alma tuşları, numpad buy bind, CS2 Stüdyo",
-    "autoexecKeywords": "CS2 autoexec oluşturucu, CS2 autoexec.cfg indir, CS2 fps arttırma config, +exec autoexec.cfg, CS2 Stüdyo"
+    "autoexecKeywords": "CS2 autoexec oluşturucu, CS2 autoexec.cfg indir, CS2 fps arttırma config, +exec autoexec.cfg, CS2 Stüdyo",
+    "chickensTitle": "CS2 Tavuk Güncellemesi: Yumurta, Civciv, Yem (2 Drop Slotu), Tier List & Kod — CS2 Stüdyo",
+    "chickensDesc": "CS2 Pet Tavuk rehberi: Haftalık droptan 2 alan kaplayan Tavuk Yumurtası & Yemi nasıl alınır, civciv nasıl çıkar, 34 orijinal Catalana/Polish/Silkie görseli, Tier List ve konsolda Food Expiration yem süresi öğrenme kodu.",
+    "chickensKeywords": "CS2 tavuk güncellemesi, CS2 yumurta civciv, CS2 tavuk yemi 2 alan, CS2 tavuk tier list, Catalana Polish Silkie CS2, CS2 tavuk yem kodu Food Expiration, CS2 Stüdyo",
+    "articlesTitle": "CS2 Makaleler, Güncel Haberler & Ayar Rehberleri — CS2 Stüdyo",
+    "articlesDesc": "CS2 2026 makaleleri: Tavuk güncellemesi, tüm esporcuların eski ve yeni crosshair ayarları, Singapur Major 2026 Pick’Em rehberi, 1v1 wallhack kodları ve autoexec kurulumu.",
+    "articlesKeywords": "CS2 makaleler, CS2 haberler 2026, CS2 tavuk rehberi, CS2 crosshair rehberi, Singapur Major PickEm rehberi, CS2 Stüdyo"
   },
   "singapore": {
     "heroTitle": "PGL Major Singapur 2026 · Pick’Em & Canlı Simülatör",
@@ -334,7 +352,8 @@
     "acCs2DiffBody": "CS2 Source 2 motoruna geçtiği için eski r_drawothermodels 2 yerine artık \"ent_skeleton PLAYER\" ve \"cl_ent_bbox\", net_graph 1 yerine \"cl_hud_telemetry_frametime_show 2\", cl_righthand 0 yerine de \"bind v switchhands\" kullanılır. Bu sayfadaki tüm komutlar 2026 CS2 için doğrulanmıştır.",
     "modalKicker": "CS2 Stüdyo Başlangıç Rehberi",
     "modalTitle": "Adım Adım: CS2 Konsol Nasıl Açılır, 1v1 Wallhack Nasıl Kullanılır?",
-    "modalCloseBtn": "Anladım, Rehberi Kapat"
+    "modalCloseBtn": "Anladım, Rehberi Kapat",
+    "catChickens": "Tavuk & Pet"
   },
   "faq": {
     "homeQ1": "CS2 Studio ayarlarım sunucuya mı yoksa tarayıcıma mı kaydediliyor?",
@@ -352,7 +371,17 @@
     "commandsQ3": "Arkadaşımla 1v1 atarken wallhack (ent_skeleton PLAYER) açarsam arkadaşım da beni duvar arkasından görür mü?",
     "commandsA3": "Hayır! ent_skeleton PLAYER ve cl_ent_bbox sadece komutu konsoluna yazan kişinin ekranında çizim yapar. Ancak özel odada sv_cheats 1 açık olduğu için arkadaşın da aynı komutu kendi konsoluna yazarsa o da görebilir. Sadece senin açık tutmanı istersen şakalaştıktan sonra ent_clear_debug_overlays yazarak kapatabilirsin.",
     "commandsQ4": "CS2 konsola r_drawothermodels 2 yazınca neden hata veriyor / çalışmıyor?",
-    "commandsA4": "Valve Source 2 güncellemesiyle r_drawothermodels komutunu kaldırdı. Güncel CS2’de arkadaşlarınla 1v1 odasında duvar arkası görmek için önce \"sv_cheats 1\", ardından \"ent_skeleton PLAYER\" veya \"cl_ent_bbox\" yazmalısın."
+    "commandsA4": "Valve Source 2 güncellemesiyle r_drawothermodels komutunu kaldırdı. Güncel CS2’de arkadaşlarınla 1v1 odasında duvar arkası görmek için önce \"sv_cheats 1\", ardından \"ent_skeleton PLAYER\" veya \"cl_ent_bbox\" yazmalısın.",
+    "chickensQ1": "Tavuk Yumurtası veya Tavuk Yemi almak neden haftalık droptan 2 alan kaplar?",
+    "chickensA1": "Prime Haftalık Drop seçiminde hem Chicken Egg (4948) hem Chicken Feed (4949) tek başına 2 ödül hakkı tüketir; seçtiğinde o haftaki kasa/skin slotlarından vazgeçmiş olursun ve eşyalar takaslanamaz.",
+    "chickensQ2": "Terminale (konsola) ne yazarak tavuğumun yem bilgisini görebilirim?",
+    "chickensA2": "Geliştirici konsolunu (~) açıp connect 79.72.25.221:27015 (veya eggserver.beepisla.com) komutuyla doğrulama sunucusuna gir, ardından tekrar konsolu (~) açıp yukarı kaydırarak \"Food Expiration\" satırındaki yem bitiş zamanını gör.",
+    "chickensQ3": "CS2 tavuklarında resmî bir Tier List veya pazar fiyatı var mı?",
+    "chickensA3": "Tüm yumurta, yem ve tavuklar takaslanamaz (High Grade) olduğu için Steam pazar fiyatı yoktur. Topluluk Tier Listesinde S-Tier Catalana, A-Tier Polish ve B-Tier Silkie şeklinde sıralanır.",
+    "articlesQ1": "Makalelerin içinden doğrudan ayar yapabilir miyim?",
+    "articlesA1": "Evet. Her makalede ilgili CS2 Stüdyo aracına (Crosshair, 3D Sprey Arenası, Komutlar, Tavuk Rehberi, Viewmodel ve Autoexec) tek tıkla giden doğrudan ayar bağlantıları bulunur.",
+    "articlesQ2": "Buradaki rehberler en güncel 2026 CS2 yamalarını kapsıyor mu?",
+    "articlesA2": "Evet; Eylül 2026 Rush Hour tavuk yaması, Ekim 2026 nişangah shader kodları ve PGL Major Singapur 2026 verileri düzenli güncellenir."
   },
   "seoGuide": {
     "home": {
@@ -459,6 +488,80 @@
       "a2": "Evet; CS2 Studio motorla uyumlu cl_hud_telemetry_* ve engine_low_latency_sleep_after_client_tick komutlarını kullanır.",
       "q3": "Komutlar sayfasındaki özel 1v1 kodlarını bu dosyaya ekleyebilir miyim?",
       "a3": "Evet, indirdiğin cfg dosyasını Not Defteri ile açıp altına istediğin ekstra satırı ekleyebilirsin."
+    },
+    "chickens": {
+      "kicker": "CS2 Rush Hour · Tavuklar & Evcil Pet Ansiklopedisi",
+      "title": "CS2 Tavuk, Yumurta, Civciv ve Yem Sistemi Hakkında Her Şey",
+      "lead": "Inferno harita tavuklarından Rush Hour Pet Tavuk sistemine kadar yumurta düşürme, 2 haftalık drop slotu maliyeti, Food Expiration konsol sorgusu ve 34 resmî tavuk model görseli tek sayfada.",
+      "col1Title": "Haftalık Drop & Yem Yönetimi",
+      "col1Body": "Yumurta ~7 günde çatlar; aç kalırsa kaybolur. Haftalık droptan yem alırken 2 slot harcadığını hesaba katıp Food Expiration kontrolünü ihmal etme.",
+      "col2Title": "3 Irkta 34 Resmî Varyant",
+      "col2Body": "Catalana (13), Polish (12) ve Silkie (9) modellerinin tamamını orijinal oyun renderları ve topluluk tier listesiyle incele.",
+      "q1": "Nadir tavuk çıkarsa Steam Pazar’da satabilir miyim?",
+      "a1": "Hayır; tüm yumurta, yem ve yetişkin tavuklar yalnızca hesabına bağlıdır, satılamaz ve takas edilemez.",
+      "q2": "Tavuğun yemi biterse ne olur?",
+      "a2": "Yem biterse yumurta hiç çatlamaz (\"Never loved. Never hatched.\") veya yetişkin tavuk hesabından ayrılır.",
+      "q3": "cl_ent_scale komutu ban sebebi midir?",
+      "a3": "Hayır, sadece kendi ana menü/istemci görünümünü ölçekler."
+    },
+    "articles": {
+      "kicker": "CS2 Stüdyo Bilgi Merkezi & Haberler",
+      "title": "CS2 Güncelleme Makaleleri, Pro Ayar Analizleri ve Rehberler",
+      "lead": "Oyuna gelen son güncellemeleri, 2012–2026 esporcu crosshair arşivlerini, 1v1 konsol komutlarını ve tavuk güncellemesinin tüm püf noktalarını okuyup anında sitede uygula.",
+      "col1Title": "Makaleden Doğrudan Stüdyo Araçlarına Geçiş",
+      "col1Body": "Her rehberde okuduğun ayarı doğrudan Crosshair, Viewmodel, Sprey Arenası veya Autoexec sayfalarında tek tıkla deneyebilirsin.",
+      "col2Title": "20 Dilde Tam İndekslenmiş SEO İçeriği",
+      "col2Body": "Tüm makale sayfaları canonical, hreflang ve Article/TechArticle JSON-LD şemalarıyla desteklenir.",
+      "q1": "Makalelerdeki pro crosshair kodları oyunda kesin çalışır mı?",
+      "a1": "Evet, tüm kodlar hem klasik CSGO-... hem yeni Ekim 2026 CS... formatında otomatik doğrulanır.",
+      "q2": "Yeni başlayanlar için konsol komutları güvenli mi?",
+      "a2": "Tüm komutlarda Resmî Maç Güvenli ile sv_cheats 1 özel oda ayrımı açıkça belirtilir.",
+      "q3": "Tavuk yem kodu oyunda nerede görünür?",
+      "a3": "Komutlar veya Tavuklar sayfasındaki doğrulama sunucusuna bağlanıp (~) konsolu açınca Food Expiration satırında görünür."
     }
+  },
+  "chickens": {
+    "navBtn": "Tavuk Güncellemesi & Tier List",
+    "heroTitle": "CS2 Tavuk Güncellemesi: Yumurta, Civciv, Haftalık 2 Slot Yem & Irk Tier Listesi",
+    "heroSubtitle": "Counter-Strike 2 Rush Hour güncellemesiyle gelen evcil tavuk (Pet Chicken) sistemi, Prime haftalık drop üzerinden Yumurta ve Tavuk Yemi alma kuralları, 34 orijinal Catalana / Polish / Silkie görseli ve terminalden yem süresi öğrenme rehberi.",
+    "statDropCostLabel": "Haftalık Drop Bedeli",
+    "statDropCostVal": "2 Alan (Yumurta / Yem)",
+    "statVariantsLabel": "Orijinal Varyant",
+    "breedsWord": "Irk",
+    "statMarketLabel": "Takas & Steam Pazar",
+    "statMarketVal": "Takaslanamaz · Satılamaz",
+    "statHatchLabel": "Çıkış & Ömür",
+    "lifecycleTitle": "Yumurtadan Yetişkin Tavuğa: 4 Aşamalı CS2 Pet Döngüsü",
+    "lifecycleSubtitle": "Prime Haftalık Drop’tan aldığın Tavuk Yemi ile petini düzenli besleyerek gelişimini tamamla.",
+    "roleTitle": "Oyundaki Tavuk Ne İşe Yarar? (Pet Sistemi + Harita Mekaniği)",
+    "rolePetTitle": "1. Ana Menü & Lobi Evcil Dostu (Rush Hour)",
+    "rolePetBody": "Ana menü ve lobide ajanının yanında durur, civcivken ücretsiz İsim Etiketi açar, freeze time içinde ping attığında hareketler yapar ve HatchBook koleksiyonunda tüm tüy varyantlarını biriktirmeni sağlar.",
+    "roleMapTitle": "2. Harita Tavukları (Inferno, Italy & Özel Odalar)",
+    "roleMapBody": "Klasik haritalarda ayak/silah sesinden ürkerler, E tuşuna basınca seni takip ederler, el bombasıyla patlarlar ve 22 Eylül 2026 güncellemesinden beri Zeus x27 ile doğrudan vurulabilirler.",
+    "dropWarningTitle": "Kritik Uyarı: Yem & Yumurta Almak Haftalık Droptan 2 Alan Kaplar",
+    "dropWarningBody": "Prime seviye atladığında açılan Haftalık Drop paketinde Tavuk Yumurtası (4948) veya Tavuk Yemi (4949) seçersen, haftalık 4 seçenekten TEK BAŞINA 2 ÖDÜL HAKKI harcarsın (kasa/skin hakkından feragat edilir). İkisi de pazarda satılamaz.",
+    "patchTimelineTitle": "2026 Resmî Valve Tavuk Güncelleme Geçmişi",
+    "consoleSectionTitle": "Tavuk Yemi Öğrenme & Terminal Konsol Kodları",
+    "consoleSectionSubtitle": "Yem bitiş tarihini (Food Expiration) gör, menü tavuğunu büyüt veya haritada tavuk oluştur.",
+    "openCommandsLibrary": "Tüm Konsol Komutlarına Git",
+    "tierListTitle": "CS2 Tavuk Irkları Tier Listesi & 34 Orijinal Oyun Görseli",
+    "tierListSubtitle": "Not: Valve tüm tavukları High Grade olarak işaretler ve resmî düşme oranı veya sıralama açıklamaz. Aşağıdaki S / A / B Tier Listesi topluluk beğeni ve HatchBook prestij sıralamasına dayanır.",
+    "tierSDesc": "Klasik ikonik CS tavuk silüeti (13 renk: Tan, Yellow Red Gradient, Light Blue & Red dahil topluluk favorisi).",
+    "tierADesc": "Başında belirgin kabarık punk tüy sorgucu bulunan 12 renkli özel ırk.",
+    "tierBDesc": "Pamuk topu gibi yumuşak tüylü 9 renkli niş ırk (Aqua, Purple, Leopard ve Snowball White).",
+    "searchPlaceholder": "Irk, renk veya Tier (S / A / B) ara...",
+    "filterAll": "Tümü",
+    "ctaHint": "Tavuk rehberinin ardından rekabetçi ayarlarını da hemen optimize et:"
+  },
+  "articles": {
+    "heroTitle": "CS2 Makaleler, Güncelleme Haberleri & İnteraktif Kurulum Rehberleri",
+    "heroSubtitle": "CS2 Rush Hour tavuk yaması, Ekim 2026 nişangah sistemi, Singapur Major Pick’Em stratejileri ve 1v1 konsol komutları hakkında detaylı rehberler — her makalenin içinden tek tıkla doğrudan ilgili araca geçip ayarlayabilirsin.",
+    "catAll": "Tümü",
+    "catUpdates": "Güncelleme & Tavuk",
+    "catCrosshair": "Nişangah & Aim",
+    "catEsports": "Espor & Major",
+    "catCommands": "Komut & Ekonomi",
+    "searchPlaceholder": "Makale, konu veya ConVar ara...",
+    "configureDirectly": "Buradan Doğrudan Ayarla"
   }
 }

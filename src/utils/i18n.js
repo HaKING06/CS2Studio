@@ -33,6 +33,8 @@ export const PAGE_SLUGS = {
   'buy-binds': 'buy-binds',
   commands: 'commands',
   autoexec: 'autoexec',
+  chickens: 'chickens',
+  articles: 'articles',
 };
 
 const localeModules = import.meta.glob('../locales/*.json', { eager: true });

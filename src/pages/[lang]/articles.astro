@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticlesWidget from '../../components/ArticlesWidget.astro';
+import { getDictionary, getStaticLangPaths, translateKey } from '../../utils/i18n.js';
+
+export const getStaticPaths = getStaticLangPaths;
+
+const { lang } = Astro.params;
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('faq.articlesQ1'), a: t('faq.articlesA1') },
+  { q: t('faq.articlesQ2'), a: t('faq.articlesA2') },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="articles"
+  isPrefixed={true}
+  title={t('pages.articlesTitle')}
+  description={t('pages.articlesDesc')}
+  keywords={t('pages.articlesKeywords')}
+  faqs={faqs}
+>
+  <ArticlesWidget lang={lang} isPrefixed={true} />
+</BaseLayout>

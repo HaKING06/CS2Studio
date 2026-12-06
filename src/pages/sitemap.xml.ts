@@ -6,7 +6,7 @@ import {
 
 const SITE = 'https://cs2studio.haking.tr';
 const PAGE_KEYS = Object.keys(PAGE_SLUGS);
-const TOP_KEYS = new Set(['home', 'singapore-major', 'commands', 'crosshair']);
+const TOP_KEYS = new Set(['home', 'singapore-major', 'commands', 'crosshair', 'chickens', 'articles']);
 
 function buildAlternateLinks(pageKey: string): string {
   const xDefault = `${SITE}${getLocalizedPath('en', pageKey, false)}`;

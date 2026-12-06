@@ -70,6 +70,22 @@ const modules = [
     statusId: null,
     statusText: t('home.clientExport'),
   },
+  {
+    key: 'articles' as const,
+    meta: t('home.badgeArticles'),
+    title: t('nav.articles'),
+    desc: t('pages.articlesDesc'),
+    statusId: null,
+    statusText: t('home.articlesStatus'),
+  },
+  {
+    key: 'chickens' as const,
+    meta: t('home.badgeChickens'),
+    title: t('nav.chickens'),
+    desc: t('pages.chickensDesc'),
+    statusId: null,
+    statusText: t('home.chickensStatus'),
+  },
 ];
 ---
 
@@ -106,9 +122,21 @@ const modules = [
         </a>
         <a
           href={getLocalizedPath(lang, 'crosshair', isPrefixed)}
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-zinc-100 bg-zinc-900/60 border border-white/10 transition-colors"
         >
           {t('nav.crosshair')}
+        </a>
+        <a
+          href={getLocalizedPath(lang, 'chickens', isPrefixed)}
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-amber-300 hover:text-amber-200 bg-amber-500/10 border border-amber-500/30 transition-colors"
+        >
+          {t('nav.chickens')}
+        </a>
+        <a
+          href={getLocalizedPath(lang, 'articles', isPrefixed)}
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors"
+        >
+          {t('nav.articles')}
         </a>
       </div>
     </div>

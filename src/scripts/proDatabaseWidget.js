@@ -1,5 +1,9 @@
 import { buildCrosshairMiniSvg } from '../utils/crosshairCanvas.js';
-import { filterProCrosshairs, getProCrosshairById } from '../utils/proCrosshairs.js';
+import {
+  filterProCrosshairs,
+  getProCrosshairById,
+  getPlayerCrosshairEras,
+} from '../utils/proCrosshairs.js';
 import { decodeAnyShareCode, encodeCrosshairCode, encodeOct2026ShareCode } from '../utils/shareCode.js';
 import { notify, t } from './clientBridge.js';
 
@@ -12,6 +16,28 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+async function copyTextSafe(text) {
+  if (!text) return false;
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch {
+      return false;
+    }
+  }
 }
 
 function teamBadgeHtml(pro) {
@@ -44,8 +70,16 @@ function playerAvatarHtml(pro) {
 export function mountProDatabase({ state, onApplyCrosshair }) {
   const tbodyEl = document.getElementById('pro-db-tbody');
   const searchEl = document.getElementById('pro-db-search');
-  const yearBtns = document.querySelectorAll('[data-pro-year]');
+  const playerSelectEl = document.getElementById('pro-db-player');
+  const exactYearSelectEl = document.getElementById('pro-db-exact-year');
   const teamSelectEl = document.getElementById('pro-db-team');
+  const colorSelectEl = document.getElementById('pro-db-color');
+  const styleSelectEl = document.getElementById('pro-db-style');
+  const multiEraToggleEl = document.getElementById('pro-db-multiera');
+  const resetBtnEl = document.getElementById('pro-db-reset');
+
+  const yearBtns = document.querySelectorAll('[data-pro-year]');
+  const starBtns = document.querySelectorAll('[data-pro-star]');
   const countEl = document.getElementById('pro-db-count');
   const prevBtnEl = document.getElementById('pro-db-prev');
   const nextBtnEl = document.getElementById('pro-db-next');
@@ -56,14 +90,78 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
   const copyCodeBtnEl = document.getElementById('btn-copy-crosshair');
 
   let activeYear = 'all';
-  let searchQuery = '';
+  let activeExactYear = 'all';
+  let activePlayer = 'all';
   let activeTeam = 'all';
+  let activeColor = 'all';
+  let activeStyle = 'all';
+  let multiEraOnly = false;
+  let searchQuery = '';
   let page = 1;
   let expandedId = null;
 
+  function syncFilterControls() {
+    yearBtns.forEach((btn) => {
+      const isAct = btn.dataset.proYear === activeYear;
+      btn.setAttribute('aria-pressed', String(isAct));
+      btn.classList.toggle('bg-zinc-800', isAct);
+      btn.classList.toggle('border-white/20', isAct);
+      btn.classList.toggle('text-zinc-50', isAct);
+      btn.classList.toggle('bg-transparent', !isAct);
+      btn.classList.toggle('border-transparent', !isAct);
+      btn.classList.toggle('text-zinc-400', !isAct);
+    });
+
+    starBtns.forEach((btn) => {
+      const isAct = (btn.dataset.proStar || '').toLowerCase() === activePlayer.toLowerCase();
+      btn.setAttribute('aria-pressed', String(isAct));
+      btn.classList.toggle('border-amber-400/60', isAct);
+      btn.classList.toggle('bg-amber-500/15', isAct);
+      btn.classList.toggle('text-amber-200', isAct);
+      btn.classList.toggle('border-white/10', !isAct);
+      btn.classList.toggle('bg-[#111113]', !isAct);
+      btn.classList.toggle('text-zinc-300', !isAct);
+    });
+
+    if (playerSelectEl) playerSelectEl.value = activePlayer;
+    if (exactYearSelectEl) exactYearSelectEl.value = activeExactYear;
+    if (teamSelectEl) teamSelectEl.value = activeTeam;
+    if (colorSelectEl) colorSelectEl.value = activeColor;
+    if (styleSelectEl) styleSelectEl.value = activeStyle;
+    if (multiEraToggleEl) multiEraToggleEl.checked = multiEraOnly;
+
+    const hasFilters =
+      activeYear !== 'all' ||
+      activeExactYear !== 'all' ||
+      activePlayer !== 'all' ||
+      activeTeam !== 'all' ||
+      activeColor !== 'all' ||
+      activeStyle !== 'all' ||
+      multiEraOnly ||
+      Boolean(searchQuery.trim());
+
+    if (resetBtnEl) {
+      resetBtnEl.classList.toggle('border-amber-400/40', hasFilters);
+      resetBtnEl.classList.toggle('text-amber-200', hasFilters);
+      resetBtnEl.classList.toggle('border-white/10', !hasFilters);
+      resetBtnEl.classList.toggle('text-zinc-400', !hasFilters);
+    }
+  }
+
   function renderTable() {
     if (!tbodyEl) return;
-    const filtered = filterProCrosshairs({ search: searchQuery, year: activeYear, team: activeTeam });
+    syncFilterControls();
+
+    const filtered = filterProCrosshairs({
+      search: searchQuery,
+      year: activeYear,
+      exactYear: activeExactYear,
+      team: activeTeam,
+      player: activePlayer,
+      style: activeStyle,
+      color: activeColor,
+      multiEraOnly,
+    });
     const total = filtered.length;
     const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
     if (page > totalPages) page = totalPages;
@@ -79,16 +177,6 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
     if (pageEl) pageEl.textContent = `${page} / ${totalPages}`;
     if (prevBtnEl) prevBtnEl.disabled = page <= 1;
     if (nextBtnEl) nextBtnEl.disabled = page >= totalPages;
-
-    yearBtns.forEach((btn) => {
-      const isAct = btn.dataset.proYear === activeYear;
-      btn.classList.toggle('bg-zinc-800', isAct);
-      btn.classList.toggle('border-white/20', isAct);
-      btn.classList.toggle('text-zinc-50', isAct);
-      btn.classList.toggle('bg-transparent', !isAct);
-      btn.classList.toggle('border-transparent', !isAct);
-      btn.classList.toggle('text-zinc-400', !isAct);
-    });
 
     if (!slice.length) {
       tbodyEl.innerHTML = `<tr><td colspan="5" class="py-8 px-4 text-center text-zinc-500 text-xs">${escapeHtml(t('arena.noResults') || 'No matching pros found.')}</td></tr>`;
@@ -117,9 +205,10 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
             <div class="flex items-center gap-2.5 min-w-0">
               ${playerAvatarHtml(pro)}
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="font-semibold text-sm ${isSelected ? 'text-amber-400' : 'text-zinc-100'} group-hover:text-white truncate">${escapeHtml(pro.player)}</span>
                   ${pro.hltvRank ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-white/10">#${pro.hltvRank}</span>` : ''}
+                  ${Number(pro.eraCount || 1) > 1 ? `<button type="button" data-filter-slug="${escapeHtml(pro.slug)}" title="Show all eras for ${escapeHtml(pro.player)}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 cursor-pointer">${pro.eraCount} eras</button>` : ''}
                 </div>
                 <div class="text-[11px] font-mono text-zinc-500 truncate">${escapeHtml(specs)}</div>
               </div>
@@ -157,7 +246,7 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
                 class="px-2 py-1 rounded-md border border-white/10 bg-[#09090b] hover:bg-zinc-900 text-[11px] font-mono text-zinc-300 hover:text-zinc-100 cursor-pointer">
                 ${escapeHtml(t('arena.copyCmds') || 'ConVars')}
               </button>
-              <button type="button" data-toggle-cmds="${escapeHtml(pro.id)}" title="View Console Commands"
+              <button type="button" data-toggle-cmds="${escapeHtml(pro.id)}" title="View Console Commands & Eras"
                 class="px-2 py-1 rounded-md border ${isExpanded ? 'border-white/25 text-zinc-100' : 'border-white/10 text-zinc-400'} bg-[#09090b] hover:text-zinc-100 text-[11px] font-mono cursor-pointer">
                 { }
               </button>
@@ -167,13 +256,35 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
 
         if (!isExpanded) return rowHtml;
 
+        const allEras = getPlayerCrosshairEras(pro.slug);
+        const eraSwitcherHtml =
+          allEras.length > 1
+            ? `<div class="flex flex-wrap items-center gap-1.5 mb-2.5 pb-2 border-b border-white/[0.06]">
+                <span class="text-[11px] text-zinc-400 font-medium mr-1">Timeline:</span>
+                ${allEras
+                  .map(
+                    (era) => `<button type="button" data-apply-pro-id="${escapeHtml(era.id)}"
+                      class="px-2 py-0.5 rounded-md text-[11px] font-mono border cursor-pointer transition-colors ${
+                        era.id === pro.id
+                          ? 'border-amber-400/60 bg-amber-500/15 text-amber-200'
+                          : 'border-white/10 bg-[#111113] text-zinc-300 hover:text-white'
+                      }">${escapeHtml(era.year)} · ${escapeHtml(era.team)}</button>`,
+                  )
+                  .join('')}
+              </div>`
+            : '';
+
         return (
           rowHtml +
           `<tr class="bg-[#09090b]">
             <td colspan="5" class="p-3 border-t border-white/[0.08]">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
+              ${eraSwitcherHtml}
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                 <span class="text-xs font-medium text-zinc-200">${escapeHtml(pro.player)} (${escapeHtml(pro.year)}) · Console Commands</span>
-                <span class="text-[11px] font-mono text-zinc-400">CSGO: <code class="text-zinc-200">${escapeHtml(pro.shareCode)}</code></span>
+                <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-zinc-400">
+                  <span>Legacy: <code class="text-zinc-200">${escapeHtml(pro.shareCode)}</code></span>
+                  ${pro.cs2Code ? `<span>Oct-2026: <code class="text-amber-300">${escapeHtml(pro.cs2Code)}</code></span>` : ''}
+                </div>
               </div>
               <pre dir="ltr" class="bg-[#111113] border border-white/[0.08] rounded-lg p-2.5 text-[11px] font-mono text-zinc-300 overflow-x-auto whitespace-pre-wrap">${escapeHtml(pro.commands)}</pre>
             </td>
@@ -200,9 +311,32 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
     }, 80);
   });
 
+  playerSelectEl?.addEventListener('change', () => {
+    activePlayer = playerSelectEl.value || 'all';
+    page = 1;
+    renderTable();
+  });
+
+  exactYearSelectEl?.addEventListener('change', () => {
+    activeExactYear = exactYearSelectEl.value || 'all';
+    if (activeExactYear !== 'all') activeYear = 'all';
+    page = 1;
+    renderTable();
+  });
+
   yearBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeYear = btn.dataset.proYear || 'all';
+      activeExactYear = 'all';
+      page = 1;
+      renderTable();
+    });
+  });
+
+  starBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const slug = (btn.dataset.proStar || '').toLowerCase();
+      activePlayer = activePlayer.toLowerCase() === slug ? 'all' : slug;
       page = 1;
       renderTable();
     });
@@ -211,6 +345,39 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
   teamSelectEl?.addEventListener('change', () => {
     activeTeam = teamSelectEl.value || 'all';
     page = 1;
+    renderTable();
+  });
+
+  colorSelectEl?.addEventListener('change', () => {
+    activeColor = colorSelectEl.value || 'all';
+    page = 1;
+    renderTable();
+  });
+
+  styleSelectEl?.addEventListener('change', () => {
+    activeStyle = styleSelectEl.value || 'all';
+    page = 1;
+    renderTable();
+  });
+
+  multiEraToggleEl?.addEventListener('change', () => {
+    multiEraOnly = Boolean(multiEraToggleEl.checked);
+    page = 1;
+    renderTable();
+  });
+
+  resetBtnEl?.addEventListener('click', () => {
+    activeYear = 'all';
+    activeExactYear = 'all';
+    activePlayer = 'all';
+    activeTeam = 'all';
+    activeColor = 'all';
+    activeStyle = 'all';
+    multiEraOnly = false;
+    searchQuery = '';
+    if (searchEl) searchEl.value = '';
+    page = 1;
+    expandedId = null;
     renderTable();
   });
 
@@ -227,17 +394,36 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
   });
 
   tbodyEl?.addEventListener('click', async (e) => {
+    const filterSlugBtn = e.target.closest('[data-filter-slug]');
+    if (filterSlugBtn) {
+      e.stopPropagation();
+      activePlayer = (filterSlugBtn.dataset.filterSlug || 'all').toLowerCase();
+      activeYear = 'all';
+      activeExactYear = 'all';
+      page = 1;
+      renderTable();
+      return;
+    }
+
+    const applyEraBtn = e.target.closest('[data-apply-pro-id]');
+    if (applyEraBtn) {
+      e.stopPropagation();
+      const pro = getProCrosshairById(applyEraBtn.dataset.applyProId);
+      if (pro) {
+        expandedId = pro.id;
+        onApplyCrosshair({ ...pro.settings, activeProId: pro.id });
+        if (shareInputEl) shareInputEl.value = encodeOct2026ShareCode(pro.settings) || pro.shareCode;
+        notify('success', t('arena.proApplied', { player: `${pro.player} (${pro.year})` }));
+      }
+      return;
+    }
+
     const copyCodeBtn = e.target.closest('[data-copy-code]');
     if (copyCodeBtn) {
       e.stopPropagation();
       const pro = getProCrosshairById(copyCodeBtn.dataset.copyCode);
-      if (pro) {
-        try {
-          await navigator.clipboard.writeText(pro.shareCode);
-          notify('success', t('arena.codeCopied'));
-        } catch {
-          // ignore
-        }
+      if (pro && (await copyTextSafe(pro.shareCode))) {
+        notify('success', t('arena.codeCopied'));
       }
       return;
     }
@@ -246,13 +432,8 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
     if (copyCmdsBtn) {
       e.stopPropagation();
       const pro = getProCrosshairById(copyCmdsBtn.dataset.copyCmds);
-      if (pro?.commands) {
-        try {
-          await navigator.clipboard.writeText(pro.commands);
-          notify('success', t('arena.cmdsCopied') || 'Console commands copied!');
-        } catch {
-          // ignore
-        }
+      if (pro?.commands && (await copyTextSafe(pro.commands))) {
+        notify('success', t('arena.cmdsCopied') || 'Console commands copied!');
       }
       return;
     }
@@ -290,10 +471,9 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
   copyCodeBtnEl?.addEventListener('click', async () => {
     const code = shareInputEl?.value?.trim() || encodeCrosshairCode(state.crosshair);
     if (!code) return;
-    try {
-      await navigator.clipboard.writeText(code);
+    if (await copyTextSafe(code)) {
       notify('success', t('arena.codeCopied'));
-    } catch {
+    } else {
       shareInputEl?.select();
     }
   });

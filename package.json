@@ -1,6 +1,6 @@
 {
   "name": "cs2-studio",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "CS2 Studio v0.4.0 - Clean client-side Static MPA suite with live Liquipedia sync, PGL 6-column Swiss tree for PGL Major Singapore 2026, searchable CS2 Console Commands & 1v1 Wallhack Library, Oct 2026 Crosshair Studio, 3D Spray Arena, Buy Binds & Autoexec across 20 languages.",
   "type": "module",
   "private": true,

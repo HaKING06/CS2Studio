@@ -45,6 +45,7 @@ function getCatLabel(catId) {
     '1v1-server': 'commands.catLobby',
     'practice-grenades': 'commands.catNades',
     'bots-aim': 'commands.catBots',
+    'chickens-pets': 'commands.catChickens',
     'fps-telemetry': 'commands.catFps',
     'hud-radar': 'commands.catHud',
     'demo-binds': 'commands.catDemo',

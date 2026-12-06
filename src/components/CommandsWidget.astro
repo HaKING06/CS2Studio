@@ -1,13 +1,15 @@
 ---
-import { getDictionary, translateKey } from '../utils/i18n.js';
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
 
 interface Props {
   lang: string;
+  isPrefixed?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, isPrefixed = lang !== 'en' } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
+const chickensGuideHref = getLocalizedPath(lang, 'chickens', isPrefixed);
 ---
 
 <section id="commands-studio" class="space-y-6 studio-reveal">
@@ -23,6 +25,12 @@ const t = (key: string) => translateKey(dict, key);
     </div>
 
     <div class="flex flex-wrap items-center gap-2 text-xs">
+      <a
+        href={chickensGuideHref}
+        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#09090b] hover:bg-zinc-900 border border-white/10 text-zinc-200 font-medium transition-colors whitespace-nowrap"
+      >
+        <span>{t('chickens.navBtn')} →</span>
+      </a>
       <button
         id="btn-open-cmd-guide"
         type="button"

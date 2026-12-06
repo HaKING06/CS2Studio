@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ChickenGuideWidget from '../components/ChickenGuideWidget.astro';
+import { getDictionary, translateKey } from '../utils/i18n.js';
+
+const dict = getDictionary('en');
+const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('faq.chickensQ1'), a: t('faq.chickensA1') },
+  { q: t('faq.chickensQ2'), a: t('faq.chickensA2') },
+  { q: t('faq.chickensQ3'), a: t('faq.chickensA3') },
+];
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="chickens"
+  isPrefixed={false}
+  title={t('pages.chickensTitle')}
+  description={t('pages.chickensDesc')}
+  keywords={t('pages.chickensKeywords')}
+  faqs={faqs}
+>
+  <ChickenGuideWidget lang="en" isPrefixed={false} />
+</BaseLayout>

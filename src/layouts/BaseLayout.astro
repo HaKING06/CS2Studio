@@ -14,7 +14,17 @@ import {
 
 interface Props {
   lang?: string;
-  pageKey?: 'home' | 'singapore-major' | 'crosshair' | 'spray-arena' | 'viewmodel' | 'buy-binds' | 'commands' | 'autoexec';
+  pageKey?:
+    | 'home'
+    | 'singapore-major'
+    | 'crosshair'
+    | 'spray-arena'
+    | 'viewmodel'
+    | 'buy-binds'
+    | 'commands'
+    | 'autoexec'
+    | 'chickens'
+    | 'articles';
   title?: string;
   description?: string;
   keywords?: string;
@@ -84,6 +94,8 @@ const navLinks = [
   { key: 'viewmodel' as const, label: t('nav.viewmodel'), href: getLocalizedPath(lang, 'viewmodel', isPrefixed), isLive: false },
   { key: 'buy-binds' as const, label: t('nav.buyBinds'), href: getLocalizedPath(lang, 'buy-binds', isPrefixed), isLive: false },
   { key: 'commands' as const, label: t('nav.commands') || 'Commands', href: getLocalizedPath(lang, 'commands', isPrefixed), isLive: false },
+  { key: 'chickens' as const, label: t('nav.chickens') || 'Chickens', href: getLocalizedPath(lang, 'chickens', isPrefixed), isLive: false },
+  { key: 'articles' as const, label: t('nav.articles') || 'Articles', href: getLocalizedPath(lang, 'articles', isPrefixed), isLive: false },
   { key: 'autoexec' as const, label: t('nav.autoexec'), href: getLocalizedPath(lang, 'autoexec', isPrefixed), isLive: false },
 ];
 
@@ -105,7 +117,7 @@ const primarySchema =
         url: canonicalUrl,
         description: pageDescription,
       }
-    : pageKey === 'commands'
+    : pageKey === 'commands' || pageKey === 'articles' || pageKey === 'chickens'
       ? {
           '@type': 'TechArticle',
           headline: pageTitle,
@@ -125,7 +137,7 @@ const primarySchema =
           name: 'CS2 Studio',
           applicationCategory: 'GameApplication',
           operatingSystem: 'Web Browser',
-          softwareVersion: '0.4.2',
+          softwareVersion: '0.5.0',
           url: canonicalUrl,
           inLanguage: lang,
           description: pageDescription,
@@ -227,7 +239,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="app-version" content="0.4.2" />
+    <meta name="app-version" content="0.5.0" />
     <meta name="theme-color" content="#09090b" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -314,13 +326,13 @@ const jsonLd = {
         </a>
 
         <!-- Desktop Single-Row Links Navigation -->
-        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0.5 text-[12.5px] font-medium min-w-0">
+        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0.5 text-[12px] font-medium min-w-0">
           {navLinks.map((item) => {
             const active = item.key === pageKey;
             return (
               <a
                 href={item.href}
-                class={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
+                class={`inline-flex items-center gap-1 px-2 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                   active
                     ? 'bg-zinc-800 text-zinc-50'
                     : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
@@ -383,7 +395,7 @@ const jsonLd = {
           <div class="text-xs text-zinc-400">
             <span class="font-medium text-zinc-200">CS2 Studio (CS2 Stüdyo)</span>
             <span class="text-zinc-600 mx-1.5">·</span>
-            <span>v0.4.2</span>
+            <span>v0.5.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>{t('footer.madeFor')}</span>
           </div>
@@ -392,6 +404,14 @@ const jsonLd = {
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
           <a href={getLocalizedPath(lang, 'singapore-major', isPrefixed)} class="hover:text-zinc-100 transition-colors">
             {t('nav.singaporeMajor')}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'articles', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {t('nav.articles')}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'chickens', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {t('nav.chickens')}
           </a>
           <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'commands', isPrefixed)} class="hover:text-zinc-100 transition-colors">

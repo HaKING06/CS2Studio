@@ -1,0 +1,191 @@
+---
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+import ModuleSeoGuide from './ModuleSeoGuide.astro';
+import {
+  ARTICLE_CATEGORIES,
+  CS2_NEWS_FEED,
+  CS2_ARTICLES,
+} from '../utils/articlesData.js';
+
+interface Props {
+  lang: string;
+  isPrefixed?: boolean;
+}
+
+const { lang, isPrefixed = true } = Astro.props;
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+const isTr = lang === 'tr';
+
+function ctaHref(pageKey: string, query = '') {
+  return `${getLocalizedPath(lang, pageKey, isPrefixed)}${query}`;
+}
+---
+
+<section id="articles-hub-page" class="space-y-8">
+  <!-- Editorial Newsroom Header + Search/Filter -->
+  <div class="cs2-panel p-6 sm:p-8 space-y-5">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div class="space-y-2 max-w-3xl">
+        <div class="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>CS2 Studio Newsroom · 2026 Guides &amp; Patch Analysis</span>
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-50">
+          {t('articles.heroTitle')}
+        </h1>
+        <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+          {t('articles.heroSubtitle')}
+        </p>
+      </div>
+
+      <span id="articles-visible-count" class="text-xs font-mono px-2.5 py-1 rounded-md bg-[#09090b] border border-white/10 text-zinc-300 self-start">
+        {CS2_ARTICLES.length} / {CS2_ARTICLES.length}
+      </span>
+    </div>
+
+    <!-- Live CS2 Updates & Headlines Ticker Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+      {CS2_NEWS_FEED.map((item) => (
+        <a
+          href={ctaHref(item.targetPage)}
+          class="bg-[#09090b] border border-white/[0.08] hover:border-amber-400/40 rounded-xl p-3.5 transition-colors flex flex-col justify-between gap-2 group"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class={`text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded border ${item.badgeClass}`}>
+              {item.badge}
+            </span>
+            <span class="text-[10px] font-mono text-zinc-500">{item.date}</span>
+          </div>
+          <div class="text-xs font-medium text-zinc-200 group-hover:text-white leading-snug">
+            {isTr ? item.titleTr : item.titleEn}
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Filter Controls -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
+      <div class="flex flex-wrap items-center gap-1.5">
+        {ARTICLE_CATEGORIES.map((cat) => (
+          <button
+            type="button"
+            data-article-cat={cat.id}
+            class="px-3 py-1.5 rounded-lg text-xs font-medium border cursor-pointer transition-colors"
+          >
+            {t(cat.key)}
+          </button>
+        ))}
+      </div>
+
+      <input
+        id="articles-search-input"
+        type="search"
+        placeholder={t('articles.searchPlaceholder')}
+        class="w-full md:w-72 bg-[#09090b] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-amber-400/50 focus:outline-none"
+      />
+    </div>
+  </div>
+
+  <!-- Full Search-Indexed Articles with Direct Tool Setup Links -->
+  <div class="space-y-6">
+    {CS2_ARTICLES.map((art, idx) => {
+      const title = isTr ? art.titleTr : art.titleEn;
+      const summary = isTr ? art.summaryTr : art.summaryEn;
+      const paragraphs = isTr ? art.paragraphsTr : art.paragraphsEn;
+
+      return (
+        <article
+          id={art.id}
+          data-article-card
+          data-category={art.category}
+          data-search={`${art.titleEn} ${art.titleTr} ${art.summaryEn} ${art.summaryTr} ${art.codeSnippet}`}
+          class="cs2-panel p-5 sm:p-6 space-y-5"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Visual Thumbnail / Trio for Chicken Update -->
+            <div class="lg:col-span-4 space-y-3">
+              {art.secondaryImage ? (
+                <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 grid grid-cols-3 gap-2 items-center">
+                  <img src={art.secondaryImage} alt="CS2 Chicken Egg" width="96" height="96" loading="lazy" class="w-full h-24 object-contain" />
+                  <img src={art.image} alt="CS2 Catalana Pet Chicken" width="96" height="96" loading="lazy" class="w-full h-24 object-contain" />
+                  <img src={art.feedImage} alt="CS2 Chicken Feed" width="96" height="96" loading="lazy" class="w-full h-24 object-contain" />
+                </div>
+              ) : (
+                <div class="bg-[#09090b] border border-white/[0.08] rounded-xl overflow-hidden aspect-[16/9]">
+                  <img
+                    src={art.image}
+                    alt={title}
+                    width="640"
+                    height="360"
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    class="w-full h-full object-cover opacity-90"
+                  />
+                </div>
+              )}
+
+              <!-- Quick Setup Callout right inside the article card -->
+              <div class="bg-[#09090b] border border-amber-500/25 rounded-xl p-3.5 space-y-2.5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-amber-300">
+                  {t('articles.configureDirectly')}
+                </div>
+                <div class="flex flex-col gap-2">
+                  {art.ctas.map((cta) => (
+                    <a
+                      href={ctaHref(cta.targetPage, cta.query)}
+                      class={`inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
+                        cta.primary
+                          ? 'bg-zinc-50 hover:bg-zinc-200 text-zinc-950'
+                          : 'bg-[#111113] hover:bg-zinc-800 border border-white/10 text-zinc-100'
+                      }`}
+                    >
+                      <span>{isTr ? cta.labelTr : cta.labelEn}</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <!-- Article Content -->
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-zinc-400">
+                <span class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-200 uppercase">
+                  {art.category}
+                </span>
+                <span>{art.date}</span>
+                <span>·</span>
+                <span>{art.readTime}</span>
+              </div>
+
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-50 leading-snug">
+                {title}
+              </h2>
+
+              <p class="text-sm font-medium text-zinc-200 leading-relaxed">
+                {summary}
+              </p>
+
+              <div class="space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                {paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+              </div>
+
+              {art.codeSnippet && (
+                <pre dir="ltr" class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3 text-xs font-mono text-amber-300 overflow-x-auto whitespace-pre-wrap">{art.codeSnippet}</pre>
+              )}
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <ModuleSeoGuide lang={lang} moduleKey="articles" />
+</section>
+
+<script>
+  import { mountArticlesHub } from '../scripts/articlesWidget.js';
+  mountArticlesHub();
+</script>
