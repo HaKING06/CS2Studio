@@ -1,0 +1,575 @@
+{
+  "articles": {
+    "cs2-1v1-wallhack-console-commands": {
+      "title": "Como Ativar Wallhack no 1v1 do CS2 pelo Console (ent_skeleton PLAYER) — Guia Completo",
+      "metaTitle": "Como Ativar Wallhack 1v1 no CS2 (ent_skeleton PLAYER e Lobby Privado) — CS2 Studio",
+      "metaDesc": "Passo a passo para ativar wallhack em x1 privado com sv_cheats 1 e ent_skeleton PLAYER. Entenda tela local vs servidor e segurança VAC.",
+      "keywords": [
+        "CS2 wallhack 1v1",
+        "ent_skeleton PLAYER CS2",
+        "cl_ent_bbox",
+        "substituto r_drawothermodels 2"
+      ],
+      "tags": [
+        "Wallhack 1v1",
+        "ent_skeleton PLAYER",
+        "sv_cheats 1",
+        "Lobby Privado",
+        "Sem Ban VAC"
+      ],
+      "summary": "A Valve removeu r_drawothermodels 2 no CS2. Aprenda os comandos funcionais de 2026 (ent_skeleton PLAYER e cl_ent_bbox) apenas na sua tela durante duelos 1v1.",
+      "ctaLabels": [
+        "Ver e copiar códigos Wallhack 1v1",
+        "Adicionar binds ao Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. Por que r_drawothermodels 2 parou de funcionar no CS2",
+          "body": "Na migração para Source 2, a Valve removeu CVars antigos como r_drawothermodels 2. Agora o CS2 usa contornos de esqueleto e hitbox via ent_skeleton PLAYER ou cl_ent_bbox após sv_cheats 1."
+        },
+        {
+          "heading": "2. Só na sua tela vs lobby inteiro: quem enxerga?",
+          "body": "Apenas o host ativa sv_cheats 1 no servidor, porém ent_skeleton PLAYER e cl_ent_bbox aparecem SOMENTE na tela de quem digitar o código no próprio console."
+        },
+        {
+          "heading": "3. Kit completo de 1v1 e garantia zero VAC Ban",
+          "body": "Combine com mp_teammates_are_enemies 1, mp_freezetime 0 e mp_respawn_on_death_ct 1. Premier e FACEIT bloqueiam sv_cheats 1, garantindo risco zero de VAC."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Usar ent_skeleton PLAYER dá VAC ban no CS2?",
+          "a": "Não. O console de desenvolvedor é oficial e sv_cheats 1 é bloqueado em servidores Valve e FACEIT."
+        },
+        {
+          "q": "Meu amigo vê o wallhack quando eu ativo no 1v1?",
+          "a": "Não, as linhas de esqueleto só aparecem no seu monitor se ele não digitar o comando lá."
+        }
+      ]
+    },
+    "cs2-cheats-console-guide": {
+      "title": "Códigos de Cheats CS2 (sv_cheats 1): Voar (noclip), Munição Infinita e Radar",
+      "metaTitle": "Comandos de Cheat CS2 (sv_cheats 1): Noclip, Munição Infinita e God Mode — CS2 Studio",
+      "metaDesc": "Todos os comandos de trapaça para servidores privados: noclip, sv_infinite_ammo 1, regeneração (sv_regeneration_force_on 1), gravidade e radar total.",
+      "keywords": [
+        "códigos cheats CS2",
+        "ativar cheats CS2",
+        "CS2 noclip",
+        "CS2 god mode"
+      ],
+      "tags": [
+        "sv_cheats 1",
+        "Voar Noclip",
+        "Munição Infinita",
+        "Sandbox"
+      ],
+      "summary": "Tudo para se divertir em servidores privados com amigos: voar pelas paredes, balas infinitas, gravidade baixa, radar global e vida regenerativa.",
+      "ctaLabels": [
+        "Explorar 88+ comandos CS2",
+        "Aquecer na Arena Spray 3D"
+      ],
+      "sections": [
+        {
+          "heading": "1. Liberando cheats em salas privadas",
+          "body": "Inicie uma partida privada com amigos ou treino offline, abra o console (~) e digite sv_cheats 1. Use sv_cheats 0 para bloquear novamente."
+        },
+        {
+          "heading": "2. Principais cheats de mobilidade e diversão",
+          "body": "Use noclip (ou bind \"v\" \"noclip\") para atravessar paredes. O antigo god foi trocado por sv_regeneration_force_on 1, e mp_radar_showall 1 revela todo o mapa."
+        },
+        {
+          "heading": "3. Juntar comandos em uma linha única",
+          "body": "Clique em Fila (+) na Biblioteca de Comandos do CS2 Studio para gerar uma linha única separada por ponto e vírgula."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Por que \"god\" não funciona no CS2?",
+          "a": "Use sv_regeneration_force_on 1 ou buddha 1 junto com sv_cheats 1."
+        },
+        {
+          "q": "Onde copio pacotes prontos de 1v1 ou FFA?",
+          "a": "Na Biblioteca do CS2 Studio clicando em Fun 1v1 Sandbox ou Headshot-Only FFA."
+        }
+      ]
+    },
+    "cs2-chicken-update-egg-feed-tier-list": {
+      "title": "Atualização Galinhas CS2: Ovo, Pintinho, Ração (2 slots), Tier List e Console",
+      "metaTitle": "Guia Galinhas CS2: Ovo, Ração (2 Drop Slots), Tier List e Console — CS2 Studio",
+      "metaDesc": "Guia completo das galinhas de estimação (Rush Hour): Ovo (4948) e Ração (4949) ocupam 2 slots do drop semanal, ~7 dias para chocar, 34 variantes e Food Expiration.",
+      "keywords": [
+        "atualização galinhas CS2",
+        "ração galinha CS2 2 slots",
+        "tier list galinhas CS2",
+        "Food Expiration console"
+      ],
+      "tags": [
+        "Rush Hour",
+        "Ovo de Galinha",
+        "Ração Galinha",
+        "2 Drop Slots",
+        "Tier List",
+        "Food Expiration"
+      ],
+      "summary": "A atualização Rush Hour trouxe galinhas de estimação. Entenda por que Ovo e Ração usam 2 espaços do drop semanal, o ranking das 34 raças e o código no console.",
+      "ctaLabels": [
+        "Ver 34 galinhas oficiais e Tier List",
+        "Copiar códigos de console"
+      ],
+      "sections": [
+        {
+          "heading": "1. Drop semanal: Ovo e Ração consomem 2 espaços de prêmio",
+          "body": "Com Prime ativo, o Pacote Semanal pode oferecer Chicken Egg (Def 4948) ou Chicken Feed (Def 4949): escolher qualquer um gasta 2 espaços em vez de 1 e ambos não são negociáveis (High Grade)."
+        },
+        {
+          "heading": "2. Ciclo de vida, fome e papel no jogo",
+          "body": "Elas aparecem nos mapas (Inferno/Italy, seguem com E e levam dano de Zeus desde 22/09/2026) e no lobby principal. Levam ~7 dias para chocar (~140 dias de vida). Sem ração, morrem (\"Never loved. Never hatched.\")."
+        },
+        {
+          "heading": "3. Consultar Food Expiration no console e Tier List de 34 raças",
+          "body": "Rode connect 79.72.25.221:27015 (ou eggserver.beepisla.com) no console ~ e leia \"Food Expiration\". Aumente o pet com cl_ent_scale 2 chicken. Ranking: Catalana (13, S-Tier), Polish (12, A-Tier) e Silkie (9, B-Tier)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Por que a Ração de Galinha ocupa 2 slots no drop semanal?",
+          "a": "A Valve balanceou Ovo (4948) e Ração (4949) para custarem duas seleções no Pacote Semanal Prime."
+        },
+        {
+          "q": "Como checar a validade da comida pelo console do CS2?",
+          "a": "Conecte via ~ em 79.72.25.221:27015 ou eggserver.beepisla.com e leia a linha \"Food Expiration\"."
+        }
+      ]
+    },
+    "cs2-oct-2026-crosshair-shader-codes": {
+      "title": "Guia Crosshair CS2 Outubro 2026: Códigos Pixel CS... e Follow Recoil",
+      "metaTitle": "Guia Crosshair CS2 Out 2026: Códigos CS..., Half-Outline e Follow Recoil — CS2 Studio",
+      "metaDesc": "Domine os códigos modernos de 46 caracteres CS... (estilos 7–9, meio-contorno RGBA) e configure o Follow Recoil em tempo real.",
+      "keywords": [
+        "gerador mira CS2",
+        "código crosshair Out 2026",
+        "cl_crosshair_recoil CS2",
+        "half outline CS2"
+      ],
+      "tags": [
+        "Estúdio Crosshair",
+        "Shader Out 2026",
+        "Follow Recoil",
+        "Half Outline"
+      ],
+      "summary": "Códigos antigos de CS:GO mudavam entre 4:3 e 16:9. Entenda o formato exato de pixel CS... de 46 caracteres, estilos 0–9 e Follow Recoil.",
+      "ctaLabels": [
+        "Abrir Estúdio Crosshair ao vivo",
+        "Testar mira na Arena Spray 3D"
+      ],
+      "sections": [
+        {
+          "heading": "1. Por que códigos CS... (46 car.) substituíram os CSGO-...",
+          "body": "O shader de fim de 2026 armazena escala exata de tela e bordas RGBA para renderizar igual em 1280x960 esticado e Full HD."
+        },
+        {
+          "heading": "2. Follow Recoil e dispersão dinâmica",
+          "body": "Ativar cl_crosshair_recoil 1 move sua mira com o spray das armas — ótimo para aprender — enquanto o Estilo 4 fixo continua ideal para one-taps."
+        },
+        {
+          "heading": "3. Editar visualmente e exportar para o Autoexec",
+          "body": "Ajuste sliders ao vivo sobre a Dust2, decodifique qualquer código CSGO-... ou CS... e exporte os comandos em um clique."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "O CS2 ainda aceita códigos CSGO-... antigos?",
+          "a": "Sim, mas apenas códigos CS... de 46 caracteres mantêm o meio-contorno exato de 2026."
+        },
+        {
+          "q": "Vale a pena usar Follow Recoil no competitivo?",
+          "a": "Excelente para treinar controle de recuo; muitos profissionais preferem manter o Estilo 4 estático."
+        }
+      ]
+    },
+    "cs2-pro-players-crosshair-archive-2012-2026": {
+      "title": "Todas as Miras de Jogadores Pro (2012–2026): FalleN, donk, s1mple, ZywOo, NiKo",
+      "metaTitle": "Miras Pro CS2 2012–2026: Códigos Atuais e Clássicos (donk, s1mple, ZywOo, NiKo) — CS2 Studio",
+      "metaDesc": "Filtre 689+ miras verificadas de CS2 e CS:GO por jogador, ano exato (2012–2026), time, estilo e cor com histórico multi-era.",
+      "keywords": [
+        "miras pro CS2",
+        "crosshair donk 2026",
+        "mira s1mple histórico",
+        "código NiKo Falcons"
+      ],
+      "tags": [
+        "689+ Configs Pro",
+        "Histórico Multi-Era",
+        "donk & m0NESY",
+        "s1mple & NiKo"
+      ],
+      "summary": "Explore configurações de 2026 e clássicos de Majors (2012–2025) de 641 pros, incluindo s1mple, NiKo, donk, ZywOo, m0NESY e XANTARES.",
+      "ctaLabels": [
+        "Filtrar 689+ miras Pro agora",
+        "Testar mira pro na Arena 3D"
+      ],
+      "sections": [
+        {
+          "heading": "1. Compare configs de 2026 com eras de Major anteriores",
+          "body": "Craques adaptam espessura e gap conforme o jogo evolui. Clique em selos como s1mple (5 eras) ou ZywOo para comparar 2019–2021 com 2026."
+        },
+        {
+          "heading": "2. Filtre por Jogador, Ano exato, Time, Estilo e Cor",
+          "body": "Encontre qualquer configuração entre 689+ entradas em segundos usando busca por jogador ou filtro por ano 2012–2026."
+        },
+        {
+          "heading": "3. Copie códigos de mira e blocos completos de console",
+          "body": "Um clique aplica na prévia 3D; expanda { } para alternar eras e copiar CS... e CSGO-... completos."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "As miras antigas de CS:GO são convertidas com precisão para CS2?",
+          "a": "Sim, todo código passa pelo decodificador oficial exibindo valores CSGO-... e CS... 2026."
+        },
+        {
+          "q": "Como testo a mira do NiKo ou donk sem abrir o jogo?",
+          "a": "Clique no jogador na Base Pro e abra nossa Arena Spray 3D na Dust2."
+        }
+      ]
+    },
+    "cs2-ak47-m4a1s-spray-control-guide": {
+      "title": "Guia Controle de Spray AK-47 e M4A1-S no CS2: Primeiras 12 Balas e Recuo",
+      "metaTitle": "Guia Controle de Spray AK-47 e M4A1-S CS2 + Simulador 3D — CS2 Studio",
+      "metaDesc": "Domine o spray de AK-47 e M4A1-S: descida vertical das primeiras 10 balas, transição em T a 10m/20m/35m e treino FPS 3D.",
+      "keywords": [
+        "controle de spray CS2",
+        "spray pattern AK-47",
+        "recuo M4A1-S",
+        "treinar spray online"
+      ],
+      "tags": [
+        "Padrão AK-47",
+        "Recuo M4A1-S",
+        "Arena Spray 3D",
+        "Memória Muscular"
+      ],
+      "summary": "Desenvolva memória muscular sólida no Source 2. Entenda a subida da AK-47, o feixe preciso da M4A1-S e treine a 10m, 20m e 35m em 3D.",
+      "ctaLabels": [
+        "Treinar na Arena Spray 3D",
+        "Ajustar Mira e Follow Recoil"
+      ],
+      "sections": [
+        {
+          "heading": "1. Balas 1–10: Puxada vertical contínua para baixo",
+          "body": "Quase todo rifle no CS2 sobe reto nos primeiros 8–10 tiros. Puxe o mouse para baixo em velocidade constante antes do desvio horizontal."
+        },
+        {
+          "heading": "2. Balas 11–30: Dominando a curva horizontal em T",
+          "body": "A AK-47 balança direita-esquerda-direita. Use o Modo Parede com Guia Fantasma a 20m na Arena 3D para memorizar o tempo exato."
+        },
+        {
+          "heading": "3. Counter-Strafing e penalidade de movimento",
+          "body": "Atirar andando abre muito o spread no CS2. Pratique paradas limpas com WASD + Shift direto na Arena 3D."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "A sensibilidade muda o aprendizado do spray?",
+          "a": "Mantenha um eDPI fixo (pros ficam geralmente entre 600 e 1000) para memorizar a mesma distância física."
+        },
+        {
+          "q": "A Arena 3D segue o FOV e o recuo reais do CS2?",
+          "a": "Sim, usa renderização dupla com FOV vertical de 74° e curvas reais do Source 2."
+        }
+      ]
+    },
+    "pgl-major-singapore-2026-pickem-buchholz": {
+      "title": "Guia Pick’Em PGL Major Singapura 2026 e Buchholz ao vivo: 3-0, 3-1/3-2 e Playoffs",
+      "metaTitle": "Simulador Pick’Em PGL Major Singapura 2026 e Calculadora Buchholz — CS2 Studio",
+      "metaDesc": "Simule todas as fases Swiss Stage 1–3 e Playoffs em Singapura com cálculo Buchholz oficial e 2.000 simulações Monte Carlo.",
+      "keywords": [
+        "PickEm PGL Major Singapura 2026",
+        "simulador Swiss CS2",
+        "calculadora Buchholz 2026"
+      ],
+      "tags": [
+        "Singapura Major 2026",
+        "Estratégia PickEm",
+        "Critério Buchholz",
+        "Chave Swiss"
+      ],
+      "summary": "Pare de chutar seu 3-0 e 0-3. Veja como a pontuação Buchholz decide os confrontos da Rodada 4 e 5 e simule todo o Major de Singapura 2026.",
+      "ctaLabels": [
+        "Abrir Simulador Pick’Em Singapura",
+        "Ver mais guias do Major"
+      ],
+      "sections": [
+        {
+          "heading": "1. Por que favoritos costumam ser melhores no 3-1 / 3-2",
+          "body": "O 3-0 só pontua se invicto. Colocar favoritos no bloco de classificação protege sua Moeda de Diamante contra zebras em MD1."
+        },
+        {
+          "heading": "2. Entendendo mudanças de seed pelo Buchholz",
+          "body": "O score Buchholz soma o saldo de vitórias de cada adversário enfrentado. Cada clique recalcula os confrontos seguintes na hora."
+        },
+        {
+          "heading": "3. Salvamento local e chances Monte Carlo",
+          "body": "Suas escolhas ficam salvas automaticamente no navegador junto aos placares ao vivo da Liquipedia."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Os placares do Major de Singapura atualizam sozinhos?",
+          "a": "Sim, via API Edge integrada com fallback local imediato."
+        },
+        {
+          "q": "Minhas escolhas do Pick’Em continuam salvas ao atualizar a página?",
+          "a": "Sim, tudo é armazenado localmente no seu navegador sem precisar de login."
+        }
+      ]
+    },
+    "cs2-best-viewmodel-switchhands-settings-2026": {
+      "title": "Melhores Configs Viewmodel CS2 2026: FOV 68, switchhands e cl_usenewbob 0",
+      "metaTitle": "Melhores Configs Viewmodel CS2 2026: FOV 68, switchhands e cl_usenewbob 0 — CS2 Studio",
+      "metaDesc": "Libere visão em ângulos apertados com viewmodel_fov 68, troca rápida na tecla V (switchhands) e menos balanço com cl_usenewbob 0.",
+      "keywords": [
+        "melhor viewmodel CS2 2026",
+        "switchhands CS2 bind",
+        "cl_usenewbob 0",
+        "viewmodel_fov 68"
+      ],
+      "tags": [
+        "Viewmodel FOV 68",
+        "switchhands",
+        "cl_usenewbob 0",
+        "Visibilidade"
+      ],
+      "summary": "Não deixe o rifle tampar cantos decisivos. Configure FOV 68, offset_x 2.5, cl_usenewbob 0 e atalho switchhands ao vivo em 3D.",
+      "ctaLabels": [
+        "Configurar Viewmodel no Estúdio 3D",
+        "Gerar Autoexec completo"
+      ],
+      "sections": [
+        {
+          "heading": "1. Deslocamento Pro ideal (FOV 68 · X 2.5 · Y 0 · Z -1.5)",
+          "body": "Ajustar FOV em 68 e Z em -1.5 encaixa a arma discretamente no canto da tela sem esconder inimigos."
+        },
+        {
+          "heading": "2. Troca de mão na hora com bind \"v\" \"switchhands\"",
+          "body": "O CS2 substituiu cl_righthand 0 por switchhands, permitindo alternar de lado antes de abrir cantos à esquerda."
+        },
+        {
+          "heading": "3. Movimento discreto com cl_usenewbob 0",
+          "body": "Ative cl_usenewbob 0 para diminuir a oscilação da arma ao andar de lado."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Por que cl_righthand 0 parou de funcionar no CS2?",
+          "a": "Foi substituído por cl_prefer_lefthanded e pelo comando animado switchhands."
+        },
+        {
+          "q": "O viewmodel muda o trajeto das balas?",
+          "a": "Nunca — as balas sempre partem do centro exato da tela."
+        }
+      ]
+    },
+    "cs2-fps-boost-low-latency-autoexec-2026": {
+      "title": "Aumentar FPS no CS2, Baixa Latência e Autoexec.cfg Pro 2026 (Onde colocar + Opções)",
+      "metaTitle": "Guia Autoexec.cfg CS2 2026: Comandos FPS, Unscope e Low Latency — CS2 Studio",
+      "metaDesc": "Monte um autoexec.cfg limpo para Source 2 com engine_low_latency 1, cl_sniper_delay_unscope 0, telemetria HUD e caminho correto em game/csgo/cfg.",
+      "keywords": [
+        "gerador autoexec CS2 2026",
+        "onde colocar autoexec CS2",
+        "+exec autoexec.cfg",
+        "cl_sniper_delay_unscope 0"
+      ],
+      "tags": [
+        "Autoexec 2026",
+        "Baixa Latencia",
+        "Unscope Rápido",
+        "Telemetria FPS"
+      ],
+      "summary": "Gere um autoexec.cfg sem erros para CS2 com deszoom instantâneo de AWP, modo baixa latência, radar limpo e instalação na pasta certa.",
+      "ctaLabels": [
+        "Montar e baixar autoexec.cfg",
+        "Ver comandos FPS e Telemetria"
+      ],
+      "sections": [
+        {
+          "heading": "1. Pasta exata do Autoexec em 2026 (não a pasta antiga do CS:GO)",
+          "body": "Salve o arquivo exatamente em Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg e adicione +exec autoexec.cfg na Steam."
+        },
+        {
+          "heading": "2. ConVars competitivos essenciais de 2026",
+          "body": "Inclua cl_sniper_delay_unscope \"0\", engine_low_latency \"1\", sleep_after_client_tick \"true\" e cl_teamid_overhead_mode \"2\"."
+        },
+        {
+          "heading": "3. Trocando net_graph pela telemetria oficial",
+          "body": "Ligue cl_hud_telemetry_frametime_show \"2\" e cl_hud_telemetry_ping_show \"2\" para monitorar FPS e ping nativamente."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Por que meu autoexec não executa sozinho?",
+          "a": "Confirme se está dentro de /game/csgo/cfg/, termina com host_writeconfig e possui +exec autoexec.cfg na Steam."
+        },
+        {
+          "q": "Deszoom instantâneo de AWP é permitido em servidores Valve?",
+          "a": "Sim, cl_sniper_delay_unscope \"0\" é uma configuração oficial do próprio jogo."
+        }
+      ]
+    },
+    "cs2-buy-binds-numpad-fkeys-setup": {
+      "title": "Guia Buy Binds CS2: Comprar com Numpad (kp_1..9) e Teclas F1–F8",
+      "metaTitle": "Configurar Buy Binds CS2: Teclas kp_ e Granadas em 1 Clique — CS2 Studio",
+      "metaDesc": "Conheça os novos nomes kp_ do teclado numérico no Source 2 e configure AK-47/M4, colete+capacete e granadas em um clique.",
+      "keywords": [
+        "gerador buy binds CS2",
+        "teclas numpad kp_7",
+        "buy m4a1_silencer ak47"
+      ],
+      "tags": [
+        "Buy Binds",
+        "Numpad kp_",
+        "Economia",
+        "Teclado Visual"
+      ],
+      "summary": "Pare de clicar devagar no menu de compra. Aprenda kp_1–kp_9 do Source 2 e crie binds duplos de rifle CT/T visualmente.",
+      "ctaLabels": [
+        "Abrir Teclado Mecânico Visual",
+        "Enviar para Autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2 mudou os nomes antigos do teclado numérico",
+          "body": "Nomes antigos como kp_end e kp_home não funcionam. Use kp_1 até kp_9, kp_0, kp_del, kp_plus e kp_enter."
+        },
+        {
+          "heading": "2. Um botão só para M4 de CT e AK-47 de TR",
+          "body": "Combinar buy ak47; buy m4a1; buy m4a1_silencer; no kp_7 compra seu rifle principal automaticamente dos dois lados."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Scripts de compra rápida são permitidos na FACEIT e Gamers Club?",
+          "a": "Sim, comandos simples de compra por tecla sempre foram liberados."
+        },
+        {
+          "q": "Onde salvo os binds gerados?",
+          "a": "O CS2 Studio injeta seus atalhos automaticamente na página de Autoexec."
+        }
+      ]
+    },
+    "cs2-smoke-practice-nadecam-commands": {
+      "title": "Comandos Treino de Smoke CS2: Câmera de Impacto (pipreview) e Rethrow",
+      "metaTitle": "Comandos Treino de Smoke CS2: Nadecam pipreview e Clear — CS2 Studio",
+      "metaDesc": "Treine granadas duas vezes mais rápido usando sv_grenade_trajectory_prac_pipreview 1, tecla N para repetir e H para limpar fumaças.",
+      "keywords": [
+        "comandos smoke CS2",
+        "sv_grenade_trajectory_prac_pipreview 1",
+        "nadecam CS2",
+        "sv_rethrow_last_grenade"
+      ],
+      "tags": [
+        "Câmera Smoke",
+        "Granadas",
+        "Rethrow Bind",
+        "Pixels"
+      ],
+      "summary": "Ajuste smokes, flashes e molotovs com perfeição usando a câmera integrada de aterrissagem do CS2, repetição instantânea e limpeza com uma tecla.",
+      "ctaLabels": [
+        "Copiar Pacote Treino de Smoke",
+        "Ativar Mira de Granada"
+      ],
+      "sections": [
+        {
+          "heading": "1. Câmera Picture-in-Picture onde a smoke cai",
+          "body": "Ative sv_cheats 1 e sv_grenade_trajectory_prac_pipreview 1 para ver o ponto exato da queda ao puxar o pino."
+        },
+        {
+          "heading": "2. Repetir última granada e apagar fumaças na hora",
+          "body": "Coloque N em sv_rethrow_last_grenade e H para limpar smokegrenade_projectile e molotov_projectile instantaneamente."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Como ativo a mira gigante para alinhar granadas?",
+          "a": "Ative Mira de Granada no Estúdio Crosshair ou ajuste cl_grenadecrosshair_* no jogo."
+        },
+        {
+          "q": "ammo_grenade_limit_total 5 libera todas as granadas juntas?",
+          "a": "Sim, permite carregar smoke, flash, HE, molotov e decoy juntas no treino."
+        }
+      ]
+    },
+    "cs2-how-to-open-developer-console-guide": {
+      "title": "Como Abrir o Console no CS2 (~ / -console) e Novos Comandos Source 2",
+      "metaTitle": "Abrir Console do Desenvolvedor CS2 (~ / -console) e Novos CVars — CS2 Studio",
+      "metaDesc": "Resolva o console que não abre no teclado ABNT2 usando -console e veja os substitutos 2026 de net_graph, r_drawothermodels e cl_righthand.",
+      "keywords": [
+        "como abrir console CS2",
+        "console CS2 teclado ABNT2",
+        "-console CS2",
+        "comandos substituídos CS2"
+      ],
+      "tags": [
+        "Abrir Console",
+        "Guia Iniciante",
+        "Source 2",
+        "ConVars"
+      ],
+      "summary": "Novo no Counter-Strike 2? Ative o console em 30 segundos no teclado ABNT2 via Steam e conheça os novos comandos Source 2.",
+      "ctaLabels": [
+        "Pesquisar entre 88+ comandos CS2",
+        "Ver comando de comida de galinha"
+      ],
+      "sections": [
+        {
+          "heading": "1. Ativar console e corrigir atalho no teclado ABNT2",
+          "body": "Abra Configurações → Jogo → Ativar Console (~) = SIM. Se aspas (\") falhar, coloque -console na Steam e mude toggleconsole para F1."
+        },
+        {
+          "heading": "2. Antigo CS:GO vs Novo CS2 2026",
+          "body": "Troque net_graph 1 por cl_hud_telemetry_frametime_show 2, r_drawothermodels 2 por ent_skeleton PLAYER e cl_righthand 0 por switchhands."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "E se a tecla aspas (~) continuar sem abrir o console?",
+          "a": "Adicione -console nas Opções de Inicialização da Steam e vincule toggleconsole a outra tecla."
+        },
+        {
+          "q": "Onde vejo o tempo de comida da galinha pelo console?",
+          "a": "Acesse nosso guia de Galinhas CS2 ou busque \"chicken\" na Biblioteca de Comandos."
+        }
+      ]
+    }
+  },
+  "newsFeed": [
+    {
+      "date": "Dec 2026",
+      "badge": "MAJOR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "PGL Major Singapura 2026 Pick’Em e Tabela Buchholz ao vivo",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
+    },
+    {
+      "date": "Oct 2026",
+      "badge": "CROSSHAIR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Atualização Crosshair Out 2026 (Códigos CS... 46 car. e Pros)",
+      "slug": "cs2-oct-2026-crosshair-shader-codes"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "badge": "RUSH HOUR",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "Atualização Galinhas CS2: Ovos, Ração (2 slots), Tier List e Console",
+      "slug": "cs2-chicken-update-egg-feed-tier-list"
+    },
+    {
+      "date": "2026",
+      "badge": "1V1 / CONSOLE",
+      "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
+      "title": "Como ativar Wallhack 1v1 no CS2 (ent_skeleton PLAYER)",
+      "slug": "cs2-1v1-wallhack-console-commands"
+    }
+  ]
+}

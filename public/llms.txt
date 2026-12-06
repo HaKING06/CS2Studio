@@ -4,7 +4,7 @@
 
 Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdyo, cs2 studio, cs2 stüdyo, cs2studio.haking.tr. Zero login required; all configurations save automatically in LocalStorage across 20 languages (`/en/`, `/tr/`, `/ru/`, `/de/`, `/fr/`, `/es/`, `/pt/`, `/pl/`, `/uk/`, `/zh/`, `/ko/`, `/ja/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/cs/`, `/ro/`, `/ar/`).
 
-## Flagship Features
+## Flagship Tools & Hubs
 
 - **PGL Major Singapore 2026 Pick'Em & Live Buchholz Simulator**: https://cs2studio.haking.tr/singapore-major (TR: https://cs2studio.haking.tr/tr/singapore-major)
   Official 6-column PGL Swiss progression tree (Stages 1–3), live Liquipedia sync, Bronze/Silver/Gold/Diamond Coin Pick'Em tracker vs live reality, "If X Wins -> Plays Y" Valve Buchholz Quarterfinals predictor, 2,000-run Monte Carlo probabilities, and Indoor Stadium Playoffs brackets.
@@ -14,14 +14,26 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
   Oct 2026 pixel-accurate crosshair generator (`cl_crosshair_recoil`), CS2 share code encode/decode, and 689+ verified current & historical pro crosshairs (`donk`, `m0NESY`, `ZywOo`, `NiKo`, `s1mple`, `ropz`, `XANTARES`) with Player, Year/Era, Team, Style & Color filters.
 - **CS2 Chicken Update Guide & Breed Tier List**: https://cs2studio.haking.tr/chickens (TR: https://cs2studio.haking.tr/tr/chickens)
   Complete Rush Hour Pet Chicken & Egg guide: Prime Weekly Care Package 2-slot rules for Chicken Egg (4948) & Chicken Feed (4949), ~7d hatch & ~140d lifecycle, console Food Expiration check, and all 34 official Valve 3D renders across Catalana (S-Tier), Polish (A-Tier), and Silkie (B-Tier).
-- **CS2 Articles, Patch News & Interactive Setup Guides**: https://cs2studio.haking.tr/articles (TR: https://cs2studio.haking.tr/tr/articles)
-  Searchable editorial articles on CS2 updates with direct one-click shortcuts to customize settings live in CS2 Studio tools.
+- **CS2 Articles, Patch News & Dedicated Standalone Guides (20 Languages)**: https://cs2studio.haking.tr/articles (TR: https://cs2studio.haking.tr/tr/articles)
+  Searchable editorial hub linking to 12 dedicated standalone guide pages (each translated across all 20 languages, with direct interactive studio tool links):
+  - `/articles/cs2-1v1-wallhack-console-commands`
+  - `/articles/cs2-cheats-console-guide`
+  - `/articles/cs2-chicken-update-egg-feed-tier-list`
+  - `/articles/cs2-oct-2026-crosshair-shader-codes`
+  - `/articles/cs2-pro-players-crosshair-archive-2012-2026`
+  - `/articles/cs2-ak47-m4a1s-spray-control-guide`
+  - `/articles/pgl-major-singapore-2026-pickem-buchholz`
+  - `/articles/cs2-best-viewmodel-switchhands-settings-2026`
+  - `/articles/cs2-fps-boost-low-latency-autoexec-2026`
+  - `/articles/cs2-buy-binds-numpad-fkeys-setup`
+  - `/articles/cs2-smoke-practice-nadecam-commands`
+  - `/articles/cs2-how-to-open-developer-console-guide`
 - **3D WebGL Crosshair Spray Arena**: https://cs2studio.haking.tr/spray-arena
 - **Live Viewmodel Simulator**: https://cs2studio.haking.tr/viewmodel
 - **Visual Buy Binds Mechanical Keyboard**: https://cs2studio.haking.tr/buy-binds
 - **Autoexec.cfg Generator & Exporter**: https://cs2studio.haking.tr/autoexec
 
 ## Sitemaps & Data
-- XML Sitemap (210 URLs, hreflang across 20 languages): https://cs2studio.haking.tr/sitemap.xml
+- XML Sitemap (462 URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
 - Robots Policy: https://cs2studio.haking.tr/robots.txt
 - Tournament JSON Snapshot: https://cs2studio.haking.tr/data/singapore2026.json

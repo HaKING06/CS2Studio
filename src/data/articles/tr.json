@@ -1,0 +1,572 @@
+{
+  "articles": {
+    "cs2-1v1-wallhack-console-commands": {
+      "title": "CS2 1v1’de Hile Nasıl Açılır? Konsoldan Wallhack (ent_skeleton PLAYER) & Arkadaşla VS Kodları",
+      "metaTitle": "CS2 1v1 Hile Açma & Wallhack Kodu (ent_skeleton PLAYER) — CS2 Stüdyo",
+      "metaDesc": "Arkadaşla özel 1v1 lobisinde konsoldan wallhack (ent_skeleton PLAYER / cl_ent_bbox) nasıl açılır? Sadece senin ekranında mı çalışır, VAC ban atar mı? Eksiksiz rehber.",
+      "keywords": [
+        "CS2 1v1 hile açma",
+        "CS2 wallhack kodu",
+        "ent_skeleton PLAYER",
+        "r_drawothermodels 2 CS2",
+        "CS2 arkadaşla vs hile kodları",
+        "CS2 sv_cheats 1"
+      ],
+      "tags": [
+        "1v1 Wallhack",
+        "ent_skeleton PLAYER",
+        "Hile Açma",
+        "Sadece Kendi Ekranın",
+        "VAC Güvenli"
+      ],
+      "summary": "Eski CS:GO kodu r_drawothermodels 2 artık CS2’de çalışmıyor. Arkadaşınla kurduğun özel 1v1 lobisinde yalnızca kendi ekranında duvar arkası görme (ent_skeleton PLAYER), VAC güvenliği ve tüm VS kodlarını hemen kopyala.",
+      "ctaLabels": [
+        "1v1 Wallhack Kodlarını İncele & Kopyala",
+        "Autoexec Dosyana Hızlı Ekle"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2’de Eski r_drawothermodels 2 Neden Kalktı? Yerine Ne Geldi?",
+          "body": "Source 2 motoruna geçişle birlikte eski CS:GO wallhack kodu r_drawothermodels 2 tamamen kaldırıldı. CS2’de duvar arkasından rakipleri iskelet veya kutu şeklinde görmek için oda kurucusu sv_cheats 1 yazdıktan sonra ent_skeleton PLAYER ya da cl_ent_bbox komutunu kullanmalısın."
+        },
+        {
+          "heading": "2. Bu Kodu Yazınca Arkadaşın da Görür Mü? (Yalnızca Senin Ekranın)",
+          "body": "En çok merak edilen detay: ent_skeleton PLAYER, cl_ent_bbox ve thirdperson gibi görsel komutlar YALNIZCA kodu kendi konsoluna yazan kişinin ekranında çalışır. Oda kurucusu sv_cheats 1 açınca tüm oda için hile izni aktif olur ama arkadaşın kendi konsoluna duvar arkası kodunu yazmazsa senin gibi göremez."
+        },
+        {
+          "heading": "3. Resmî Maçta Çalışır Mı? VAC Ban Atar Mı?",
+          "body": "Hayır, kesinlikle VAC ban riski yoktur. Valve Premier, Rekabetçi ve FACEIT sunucularında sv_cheats 1 komutu sunucu tarafından kilitlidir. Yalnızca arkadaşlarınla kurduğun özel 1v1 lobilerinde ve bot pratiklerinde çalışır."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "CS2 1v1 wallhack kodu (ent_skeleton PLAYER) ban sebebi mi?",
+          "a": "Hayır. sv_cheats 1 gerektiren bu resmî geliştirici komutları Valve’ın dereceli sunucularında zaten çalışmaz ve VAC ban riski sıfırdır."
+        },
+        {
+          "q": "Wallhack kodunu kapatmak için ne yazmalıyım?",
+          "a": "Konsola ent_clear_debug_overlays veya sv_cheats 0 yazdığında duvar arkası çizimleri anında kapanır."
+        }
+      ]
+    },
+    "cs2-cheats-console-guide": {
+      "title": "CS2 Hile Açma Kodları (sv_cheats 1): Uçma (noclip), Ölümsüzlük, Sınırsız Mermi & Radar",
+      "metaTitle": "CS2 Hile Kodları 2026 (sv_cheats 1): Noclip, Ölümsüzlük & Sınırsız Mermi — CS2 Stüdyo",
+      "metaDesc": "CS2 konsolda hile nasıl açılır? noclip duvarlardan geçme, sv_infinite_ammo 1, CS2 ölümsüzlük (sv_regeneration_force_on 1), düşük yerçekimi ve radar wallhack kodları.",
+      "keywords": [
+        "CS2 hile kodları",
+        "CS2 hile açma",
+        "CS2 uçma kodu noclip",
+        "CS2 ölümsüzlük kodu",
+        "CS2 sınırsız mermi kodu",
+        "mp_radar_showall 1"
+      ],
+      "tags": [
+        "Hile Kodları",
+        "sv_cheats 1",
+        "Noclip Uçma",
+        "Sınırsız Mermi"
+      ],
+      "summary": "Özel odada eğlence, troll ve antrenman için çalışan tüm CS2 hile komutları: uçma (noclip), duvarlardan geçme, ölümsüzlük yerine geçen hızlı yenilenme, düşük yerçekimi ve radarda herkesi görme.",
+      "ctaLabels": [
+        "88+ Konsol & Hile Kodunun Tümüne Bak",
+        "3D Sprey Arenasında Isın"
+      ],
+      "sections": [
+        {
+          "heading": "1. Ana Şalter: sv_cheats 1 Nasıl Aktif Edilir?",
+          "body": "Özel oyun veya pratik haritası başlatıp geliştirici konsolunu (~ veya \") aç ve sv_cheats 1 yaz. Ardından tüm hile ve fizik kodları açılır; kapatmak için sv_cheats 0 yazabilirsin."
+        },
+        {
+          "heading": "2. En Popüler CS2 Eğlence & Hile Kodları",
+          "body": "Haritada duvarların içinden uçmak için noclip (ya da bind \"v\" \"noclip\"), bitmeyen mermi için sv_infinite_ammo 1, ay yerçekimi için sv_gravity 260, radarda düşmanları görmek için mp_radar_showall 1 ve ölümsüzlük hissi için sv_regeneration_force_on 1 kullan."
+        },
+        {
+          "heading": "3. Tek Tıkla Komut Zinciri Oluştur",
+          "body": "Komutlar Kütüphanesi sayfasında istediğin kodların yanındaki + Ekle butonuna basarak tek satırlık noktalı virgüllü toplu kopyalama ya da hazır .cfg dosyası çıkarabilirsin."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "CS2’de god yazınca neden ölümsüzlük olmuyor?",
+          "a": "CS2’de sv_regeneration_force_on 1 veya buddha 1 komutları ölümsüzlük / hasar yenilenmesi işlevi görür."
+        },
+        {
+          "q": "Arkadaşlarla eğlenceli troll ayarları hazır paket halinde var mı?",
+          "a": "Evet, Komutlar sayfasında \"Eğlence 1v1 & Troll Paketi\"ne tıklayıp tek satırda kopyalayabilirsin."
+        }
+      ]
+    },
+    "cs2-chicken-update-egg-feed-tier-list": {
+      "title": "CS2 Tavuk Güncellemesi (Rush Hour): Yumurta, Civciv, 2 Drop Slotu Yem, Tier List & Yem Kodu",
+      "metaTitle": "CS2 Tavuk Güncellemesi: Yumurta, Civciv, Haftalık 2 Alan Yem, Tier List & Yem Kodu — CS2 Stüdyo",
+      "metaDesc": "CS2 Rush Hour Tavuk güncellemesi tam rehberi: Yumurta ve Tavuk Yemi nasıl alınır, neden haftalık dropta 2 alan kaplar, 34 orijinal tavuk görseli Tier Listesi ve terminalden Food Expiration yem süresi kodu.",
+      "keywords": [
+        "CS2 tavuk güncellemesi",
+        "CS2 yumurta civciv",
+        "CS2 tavuk yemi 2 alan",
+        "CS2 tavuk tier list",
+        "CS2 tavuk yem kodu",
+        "Food Expiration CS2",
+        "cl_ent_scale chicken"
+      ],
+      "tags": [
+        "Tavuk Güncellemesi",
+        "Yumurta & Civciv",
+        "2 Drop Slotu",
+        "Tier List",
+        "Food Expiration"
+      ],
+      "summary": "CS2 Rush Hour güncellemesiyle gelen evcil tavuk (Pet Chicken) sistemi: Prime haftalık droptan 2 alan harcayarak Yumurta & Tavuk Yemi alma, ~7 günde civciv çıkarma, Catalana/Polish/Silkie 34 görselli Tier List ve konsoldan yem süresi öğrenme.",
+      "ctaLabels": [
+        "34 Orijinal Tavuk Görseli & Tier Listi İncele",
+        "Tavuk Yemi & Boyut Komutlarını Kopyala"
+      ],
+      "sections": [
+        {
+          "heading": "1. Yumurta & Yem Nasıl Kazanılır? (Haftalık Dropta 2 Alan Kuralı)",
+          "body": "Prime hesabınla seviye atladığında açılan Haftalık Drop (Weekly Care Package) havuzundan Chicken Egg (Def 4948) veya Chicken Feed (Def 4949) çıkabilir. Çok önemli nokta: Yumurta veya Yem seçmek haftalık 4 ödülden TEK BAŞINA 2 ALAN KAPLAR; yani normal kasa veya skin hakkından vazgeçersin. Yumurta, yem ve tavuklar Steam pazarında satılamaz ve takaslanamaz (High Grade)."
+        },
+        {
+          "heading": "2. Oyundaki Tavuk Ne İşe Yarar? (Kuluçka, Ömür & Harita Tavukları)",
+          "body": "Tavukların 2 rolü vardır: (1) Inferno/Italy haritalarında adım sesinden korkan, E tuşuyla seni takip eden ve 22 Eylül 2026 güncellemesinden beri Zeus x27 ile vurulabilen harita tavukları; (2) Ana menüde ajanının yanında duran Pet Chicken. Yumurta ~7 günde çatlayıp Civciv olur (ücretsiz İsim Etiketi verir) → Genç Piliç → Yetişkin Tavuk (~140 gün yaşar). Yemi biterse yumurta çatlamaz (\"Never loved. Never hatched.\") veya petin seni terk eder."
+        },
+        {
+          "heading": "3. Terminale Yem Kodu & 34 Tavuk Varyantı Tier Listesi",
+          "body": "Konsola (~) connect 79.72.25.221:27015 (veya eggserver.beepisla.com) yazıp kısa süre bağlandıktan sonra (~) loglarını yukarı kaydırarak \"Food Expiration\" satırından yeminin bitiş süresini öğrenebilirsin. Ayrıca cl_ent_scale 2 chicken ile menüdeki tavuğu büyütebilirsin. Topluluk Tier Listesinde S-Tier Catalana (13 renk), A-Tier tepeli Polish (12 renk), B-Tier kabarık Silkie (9 renk) şeklinde sıralanır."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Tavuk Yemi almak neden haftalık dropta 2 slot harcıyor?",
+          "a": "Valve, Yumurta (4948) ve Tavuk Yemi (4949) eşyalarını haftalık ödülde 2 seçim hakkı bedeliyle dengelemiştir."
+        },
+        {
+          "q": "Konsoldan tavuk yeminin kalan süresini görebilir miyim?",
+          "a": "Evet; connect 79.72.25.221:27015 veya eggserver.beepisla.com yazıp bağlandıktan sonra ~ konsolundaki \"Food Expiration\" satırına bakabilirsin."
+        }
+      ]
+    },
+    "cs2-oct-2026-crosshair-shader-codes": {
+      "title": "CS2 Ekim 2026 Crosshair Nasıl Ayarlanır? Piksel Nişangah Kodları (CS...) & Follow Recoil",
+      "metaTitle": "CS2 Crosshair Ayarlama Rehberi (Ekim 2026 CS... Kodları & Follow Recoil) — CS2 Stüdyo",
+      "metaDesc": "CS2 Ekim 2026 piksel tabanlı crosshair sistemi, 46 haneli CS... paylaşım kodları, Half-Outline (yarım dış çizgi) ve Follow Recoil (cl_crosshair_recoil) ayarlama rehberi.",
+      "keywords": [
+        "CS2 crosshair ayarlama",
+        "CS2 Ekim 2026 crosshair kodu",
+        "CS2 Follow Recoil",
+        "cl_crosshair_recoil",
+        "CS2 yarım dış çizgi"
+      ],
+      "tags": [
+        "Crosshair Ayarlama",
+        "Ekim 2026 Shader",
+        "Follow Recoil",
+        "Paylaşım Kodu"
+      ],
+      "summary": "Yeni 46 haneli CS... paylaşım kodlarıyla 4:3 ve 16:9 monitörlerde bozulmayan piksel nişangah oluştur, Style 7–9 ile yarım dış çizgileri dene ve Follow Recoil özelliğini canlı test et.",
+      "ctaLabels": [
+        "Buradan Crosshair Oluştur & Ayarla",
+        "3D Sprey Arenasında Dene"
+      ],
+      "sections": [
+        {
+          "heading": "1. CSGO-... Yerine Yeni 46 Karakterlik CS... Kodları Nedir?",
+          "body": "Ekim 2026 güncellemesiyle Valve, çözünürlükten bağımsız piksel şemasına geçerek cl_crosshair_screen_height, RGBA dış çizgi ve Style 7–9 stillerini destekleyen 46 karakterli CS... formatını getirdi. Eski 1280x960 ile 1920x1080 arası kalınlık kaymaları ortadan kalktı."
+        },
+        {
+          "heading": "2. Follow Recoil (Geri Tepmeyi Takip Et) & Yarım Dış Çizgi",
+          "body": "cl_crosshair_recoil 1 (Follow Recoil) sprey atarken nişangahını mermilerin gerçek gideceği noktaya kaydırır. Half-Outline ise sadece sol ve üst kenara gölge ekleyerek açık renk Dust2 zeminlerinde maksimum netlik sağlar."
+        },
+        {
+          "heading": "3. Canlı Önizlemede Kur & Oyuna Aktar",
+          "body": "Crosshair Stüdyosu’nda tüm ayarları gerçek Dust2 üzerinde canlı görerek değiştirebilir, ürettiğin kodu tek tıkla CS2’ye veya 3D Sprey Arenasına aktarabilirsin."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Ürettiğim crosshair kodunu CS2’ye nasıl girerim?",
+          "a": "Oyun içi Ayarlar → Oyun → Nişangah → Paylaş veya İçe Aktar kısmına kopyaladığın CS... ya da CSGO-... kodunu yapıştırman yeterli."
+        },
+        {
+          "q": "Follow Recoil açmak profesyonellerde yaygın mı?",
+          "a": "Sprey alışkanlığı kazananlar için çok yararlıdır; ancak donk, NiKo ve s1mple gibi birçok rifle oyuncusu klasik sabit Style 4 tercih eder."
+        }
+      ]
+    },
+    "cs2-pro-players-crosshair-archive-2012-2026": {
+      "title": "Tüm Esporcuların Eski & Güncel Crosshair Kodları (donk, s1mple, ZywOo, NiKo, m0NESY, XANTARES)",
+      "metaTitle": "CS2 Pro Oyuncu Crosshair Ayarları Arşivi 2012-2026 (Eski ve Yeni Kodlar) — CS2 Stüdyo",
+      "metaDesc": "donk, s1mple, NiKo, ZywOo, m0NESY, XANTARES ve 641 esporcunun hem güncel 2026 hem eski 2012-2025 Major crosshair ayarlarını oyuncu, yıl, renk ve stile göre filtrele.",
+      "keywords": [
+        "esporcu crosshair ayarları",
+        "donk crosshair 2026",
+        "s1mple eski crosshair",
+        "XANTARES crosshair kodu",
+        "NiKo Falcons crosshair",
+        "ZywOo crosshair"
+      ],
+      "tags": [
+        "689+ Pro Ayar",
+        "Eski & Yeni Yıllar",
+        "s1mple & donk",
+        "XANTARES & NiKo"
+      ],
+      "summary": "Esporcuların yıllar içindeki tüm nişangah evrimini incele: s1mple’ın 2019 sarı/2021 Stockholm ayarından 2026 güncel ayarlarına, donk, m0NESY, ZywOo, NiKo ve XANTARES’in tüm kodları modern filtrelerle burada.",
+      "ctaLabels": [
+        "Tüm Pro Crosshair Filtrelerini İncele",
+        "Pro Ayarıyla 3D Sprey Dene"
+      ],
+      "sections": [
+        {
+          "heading": "1. Hem Güncel 2026 Hem Eski Major Dönemleri Tek Tabloda",
+          "body": "689 doğrulanmış konfigürasyon arasından yıldız oyuncu çiplerine tıklayarak s1mple (5 dönem), device (4 dönem), ropz (3 dönem) veya donk/m0NESY/ZywOo’nun yıllara göre nişangah değişimini karşılaştırabilirsin."
+        },
+        {
+          "heading": "2. Oyuncu, Yıl, Takım, Renk & Stil Filtreleme",
+          "body": "Modern filtre panelimizde Oyuncu seçici, Tam Yıl seçici (2012–2026), Takım, Crosshair Stili (Klasik Sabit 4, Dinamik, Orta Nokta, T-Tarzı, Dış Çizgili) ve Renk filtrelerini kombinleyebilirsin."
+        },
+        {
+          "heading": "3. Timeline Karşılaştırma & Tek Tıkla 3D Test",
+          "body": "Herhangi bir satırdaki { } ikonuna tıkladığında o oyuncunun geçmiş yıllardaki ayarlarını karşılaştıran zaman çizelgesi açılır; satıra tıkladığın anda 3D sahnede deneyebilirsin."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "XANTARES ve NiKo’nun en güncel 2026 kodları var mı?",
+          "a": "Evet; NiKo (Team Falcons 2026), XANTARES, Wicadia, donk, ZywOo ve m0NESY güncel ayarları eski dönemleriyle birlikte arşivde yer alır."
+        },
+        {
+          "q": "Eski 2014 kennyS veya ScreaM ayarları oyunda çalışır mı?",
+          "a": "Tüm eski ayarlar CS2 Studio tarafından doğrulanmış güncel Ekim 2026 formatına ve konsol komutlarına dönüştürülerek sunulur."
+        }
+      ]
+    },
+    "cs2-ak47-m4a1s-spray-control-guide": {
+      "title": "CS2 AK-47 ve M4A1-S Sprey Kontrolü: Geri Tepme Deseni Nasıl Ezberlenir?",
+      "metaTitle": "CS2 AK-47 & M4A1-S Sprey Kontrolü ve 3D Antrenman Rehberi — CS2 Stüdyo",
+      "metaDesc": "CS2 AK-47 ve M4A1-S sprey desenini (ilk 10 mermi ve T harfi geçişi) 10m, 20m, 35m mesafelerde gerçekçi Source 2 3D Dust2 arenada çalış.",
+      "keywords": [
+        "CS2 sprey kontrolü",
+        "AK-47 sprey deseni",
+        "M4A1-S geri tepme",
+        "CS2 spray antrenmanı",
+        "sprey nasıl geliştirilir"
+      ],
+      "tags": [
+        "AK-47 Sprey",
+        "M4A1-S Kontrol",
+        "3D Dust2 Arena",
+        "Geri Tepme"
+      ],
+      "summary": "Tarayıcıdan çıkmadan gerçekçi Source 2 yaylı silah animasyonları, mermi delikleri ve Ham Sprey Duvarı / Etkileşimli Kontrol modlarıyla AK-47 ve M4A1-S kas hafızanı hızla geliştir.",
+      "ctaLabels": [
+        "3D Sprey Arenasında Hemen Dene",
+        "Nişangahını İnce Ayarla"
+      ],
+      "sections": [
+        {
+          "heading": "1. İlk 10 Mermi: Kesintisiz Aşağı Çekiş",
+          "body": "AK-47 ve M4 ailelerinde ilk 8–10 mermi neredeyse düz yukarı seker. Yatay salınım başlamadan önce fareyi sabit hızla aşağı çekmek 10m–20m düelloların çoğunu anında kazandırır."
+        },
+        {
+          "heading": "2. 11–30. Mermiler: T Harfi Yatay Geçişi & Counter-Strafe",
+          "body": "10. mermiden sonra namlu sağa ve sola savrulur. 3D Arenamızda \"Ham Sprey Deseni Duvarı\" ve \"Geri Tepme Rehberi\"ni açarak eğriyi ezberleyebilir, WASD ile hareket cezalarını bizzat görebilirsin."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "3D Sprey Arenası’nda baktığım yere mi ateş ediyor?",
+          "a": "Evet; hem Kontrol hem Duvar modunda 360° sağ-sürükle veya FPS Modu ile istediğin duvara/kutuya dönüp ateş edebilirsin."
+        },
+        {
+          "q": "Silah inceleme (F) ve gerçek şarjör değiştirme (R) var mı?",
+          "a": "Evet, F ile silah inceleyebilir, R ile kameran bozulmadan çok aşamalı şarjör animasyonunu izleyebilirsin."
+        }
+      ]
+    },
+    "pgl-major-singapore-2026-pickem-buchholz": {
+      "title": "PGL Major Singapur 2026 Pick’Em & Buchholz Rehberi: 3-0 / 0-3 ve Playoff Eşleşmeleri",
+      "metaTitle": "Singapur Major 2026 Pick’Em & Canlı Buchholz Simülatörü — CS2 Stüdyo",
+      "metaDesc": "PGL Major Singapur 2026 Stage 1, Stage 2, Stage 3 Swiss maçları ve Playoff ağacı: \"Şu kazanırsa kimle oynar?\" Buchholz hesaplayıcı ve Pick’Em tahmin simülasyonu.",
+      "keywords": [
+        "Singapur Major 2026 PickEm",
+        "PGL Major Singapore 2026 tahmin",
+        "CS2 Buchholz hesaplama",
+        "Singapur Major maç takvimi"
+      ],
+      "tags": [
+        "Singapur Major",
+        "Pick’Em Tahmin",
+        "Buchholz",
+        "6 Sütun Swiss"
+      ],
+      "summary": "Stage 1–3 Swiss tur eşleşmelerinin ve Playoff çeyrek finallerinin Valve Buchholz puanlarıyla nasıl şekillendiğini canlı simüle et; \"şu kazanırsa bu gelir\" senaryolarını tarayıcıda kaydet.",
+      "ctaLabels": [
+        "Singapur 2026 Pick’Em Simülatörünü Dene",
+        "Diğer Makalelere Bak"
+      ],
+      "sections": [
+        {
+          "heading": "1. 3-0 Tuzağına Düşmeme Stratejisi",
+          "body": "Major Pick’Em’de net favori bir takımı 3-0’a koymak tek bir BO1 sürprizinde 0 puan riski taşır; bunun yerine favorileri güvenli 3-1/3-2 havuzuna alıp sürpriz potansiyelli ekipleri 3-0 seçmek Elmas Jeton ihtimalini artırır."
+        },
+        {
+          "heading": "2. Canlı Buchholz & 2.000 Koşulu Monte Carlo Simülasyonu",
+          "body": "Simülatörümüz Liquipedia’dan canlı skorları çeker, kalan turlarda farklı kazananlara tıkladığında oluşan gerçek Çeyrek Final eşleşmelerini anında gösterir."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Pick’Em tahminlerim sayfayı yenileyince kaybolur mu?",
+          "a": "Hayır, Stage 1, 2, 3 ve Playoff tahminlerin otomatik olarak tarayıcı hafızana kaydedilir."
+        },
+        {
+          "q": "Maç skorları güncel mi?",
+          "a": "Evet, arka planda otomatik Liquipedia veri senkronizasyonu ile güncellenir."
+        }
+      ]
+    },
+    "cs2-best-viewmodel-switchhands-settings-2026": {
+      "title": "2026 En İyi CS2 Viewmodel Ayarları, Sol/Sağ El (switchhands) & Sabit Silah (cl_usenewbob 0)",
+      "metaTitle": "2026 En İyi CS2 Viewmodel Ayarları, Sol El Kodu & cl_usenewbob 0 — CS2 Stüdyo",
+      "metaDesc": "Görüş alanını daraltmayan viewmodel_fov 68 ayarları, V tuşuyla anlık sağ/sol el geçişi (switchhands) ve klasik minimal silah salınımı (cl_usenewbob 0).",
+      "keywords": [
+        "CS2 viewmodel ayarları 2026",
+        "CS2 sol el kodu switchhands",
+        "cl_usenewbob 0",
+        "viewmodel_fov 68"
+      ],
+      "tags": [
+        "Viewmodel FOV 68",
+        "switchhands",
+        "Sol El Kodu",
+        "cl_usenewbob 0"
+      ],
+      "summary": "Silahın ekranın ortasını kapatmasın: 3D Viewmodel Stüdyosu üzerinden FOV 68, X/Y/Z kaydırma değerlerini ve sol/sağ el değişimini canlı deneyip autoexec kodunu al.",
+      "ctaLabels": [
+        "3D Viewmodel Stüdyosunda Dene",
+        "Autoexec İçine Aktar"
+      ],
+      "sections": [
+        {
+          "heading": "1. Pro Görüş Açısı: viewmodel_fov 68 ve X 2.5 / Y 0 / Z -1.5",
+          "body": "Silahı köşeye çekerek rakip kafalarının kapanmasını önleyen en yaygın profesyonel ayar viewmodel_fov 68, offset_x 2.5 ve offset_z -1.5 değerleridir."
+        },
+        {
+          "heading": "2. CS2 Sol El Nasıl Açılır? (bind \"v\" \"switchhands\")",
+          "body": "Eski cl_righthand 0 komutu CS2’de yerini cl_prefer_lefthanded ve anlık switchhands komutuna bıraktı. V tuşuna atayarak köşe dönüşlerinde tek tuşla sağ-sol el değiştirebilirsin."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Viewmodel değiştirmek mermi gidişini değiştirir mi?",
+          "a": "Hayır, mermiler her zaman ortadaki nişangah hizasından çıkar."
+        },
+        {
+          "q": "cl_usenewbob 0 ne işe yarar?",
+          "a": "Yürürken silahın ekrandaki salınımını azaltarak eski CS:GO benzeri daha stabil görünüm verir."
+        }
+      ]
+    },
+    "cs2-fps-boost-low-latency-autoexec-2026": {
+      "title": "CS2 FPS Arttırma, Düşük Gecikme (engine_low_latency) & 2026 Pro Autoexec.cfg Kurulumu",
+      "metaTitle": "CS2 2026 Autoexec.cfg Kurulumu, FPS Komutları & Başlatma Seçenekleri — CS2 Stüdyo",
+      "metaDesc": "CS2 2026 autoexec.cfg dosyası nereye atılır (game/csgo/cfg)? Instant sniper unscope (cl_sniper_delay_unscope 0), engine_low_latency 1 ve canlı FPS telemetri rehberi.",
+      "keywords": [
+        "CS2 autoexec nereye atılır",
+        "CS2 FPS arttırma kodları 2026",
+        "+exec autoexec.cfg",
+        "cl_sniper_delay_unscope 0",
+        "engine_low_latency 1"
+      ],
+      "tags": [
+        "Autoexec.cfg",
+        "FPS Arttırma",
+        "Düşük Gecikme",
+        "Instant Unscope"
+      ],
+      "summary": "Ayarlarının her güncellemede sıfırlanmasını engelle: doğru game/csgo/cfg klasörünü öğren, AWP hızlı zoom çıkış (cl_sniper_delay_unscope 0) ve düşük gecikme ayarlarıyla kendi autoexec.cfg dosyanı indir.",
+      "ctaLabels": [
+        "Autoexec Dosyanı Buradan Oluştur",
+        "FPS & Telemetri Kodlarına Bak"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2 Autoexec.cfg Klasörü Değişti (Doğru Yol)",
+          "body": "İndirdiğin autoexec.cfg dosyasını eski csgo klasörüne değil mutlaka şu dizine at: Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg ve Steam Başlatma Seçeneklerine +exec autoexec.cfg yaz."
+        },
+        {
+          "heading": "2. 2026 Rekabetçi Performans & Telemetri Komutları",
+          "body": "cl_sniper_delay_unscope \"0\", engine_low_latency \"1\", cl_hud_telemetry_frametime_show \"2\" ve cl_teamid_overhead_mode \"2\" komutları rekabetçi maçlarda maksimum tepki hızı ve bilgi akışı sağlar."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Dosyayı attım ama oyun açınca çalışmadı?",
+          "a": "Dosya uzantısının .cfg.txt olmadığından ve Steam başlatma seçeneklerinde +exec autoexec.cfg yazdığından emin ol."
+        },
+        {
+          "q": "Autoexec ban sebebi midir?",
+          "a": "Kesinlikle hayır; tüm profesyonel oyuncuların standart kullandığı resmî ayar dosyasıdır."
+        }
+      ]
+    },
+    "cs2-buy-binds-numpad-fkeys-setup": {
+      "title": "CS2 Tek Tuşla Silah Alma Kodları (Buy Binds): Numpad (kp_1..9) & F1–F8 Ekonomi Rehberi",
+      "metaTitle": "CS2 Hızlı Satın Alma Tuşları (Buy Binds) & Görsel Klavye Oluşturucu — CS2 Stüdyo",
+      "metaDesc": "CS2 Numpad tuş isimleri (kp_7, kp_8, kp_del) neden değişti? Tek tuşla AK-47/M4A1-S, Kevlar+Kask ve bomba paketi alan görsel Buy Binds kurulumu.",
+      "keywords": [
+        "CS2 buy bind kodları",
+        "CS2 hızlı satın alma tuşları",
+        "kp_7 buy ak47",
+        "CS2 numpad kodları"
+      ],
+      "tags": [
+        "Buy Binds",
+        "Numpad Tuşları",
+        "Hızlı Satın Alma",
+        "Ekonomi"
+      ],
+      "summary": "El başı satın alma çarkıyla saniye kaybetme. Source 2’de güncellenen Numpad kodlarını gör ve mekanik klavye simülatöründen tuşlarını atayıp doğrudan autoexec içine kaydet.",
+      "ctaLabels": [
+        "Görsel Klavyeden Buy Bind Ata",
+        "Autoexec İle Birleştir"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2’de Eski kp_home / kp_end İsimleri Değişti",
+          "body": "CS2 Numpad tuşlarını artık kp_1..kp_9, kp_0 ve kp_del olarak adlandırır. Çift yönlü buy ak47; buy m4a1_silencer; komutu sayesinde CT veya T tarafında aynı tuşla ana tüfeğini çekersin."
+        },
+        {
+          "heading": "2. Hazır Pro Numpad veya F1–F8 Düzeni",
+          "body": "Buy Binds sayfasında \"Pro Numpad Standardı\" veya \"F1–F8 Ekipman\" şablonlarını tek tıkla yükleyip düzenleyebilirsin."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hazırladığım tuşlar Autoexec’e otomatik geçiyor mu?",
+          "a": "Evet, Autoexec Aktarıcı sekmesine geçince tüm satın alma bindlerin otomatik dahil olur."
+        },
+        {
+          "q": "Tek tuşla zırh + kask kodu nedir?",
+          "a": "bind \"kp_8\" \"buy vesthelm; buy vest;\" yazarak paran yettiğinde kasklı, yetmediğinde sade çelik yelek alırsın."
+        }
+      ]
+    },
+    "cs2-smoke-practice-nadecam-commands": {
+      "title": "CS2 Smoke Pratik Kodları: İkinci Pencere Kamera (pipreview), Tekrar Atma & Temizleme",
+      "metaTitle": "CS2 Smoke & Bomba Pratik Kodları: Nadecam pipreview & Rethrow — CS2 Stüdyo",
+      "metaDesc": "sv_grenade_trajectory_prac_pipreview 1 ile smoke düşüş kamerasını aç, N tuşuyla son bombanı tekrarla ve tek tuşla dumanları/molotofları temizle.",
+      "keywords": [
+        "CS2 smoke pratik kodları",
+        "CS2 bomba kamera kodu",
+        "sv_grenade_trajectory_prac_pipreview",
+        "sv_rethrow_last_grenade"
+      ],
+      "tags": [
+        "Smoke Kamerası",
+        "Bomba Antrenmanı",
+        "Rethrow",
+        "Lineup"
+      ],
+      "summary": "Yeni smoke lineup’ları öğrenirken haritanın diğer ucuna noclip ile uçma: CS2’nin canlı düşüş kamerasını aç ve tek tuşla dumanları temizleyerek iki kat hızlı çalış.",
+      "ctaLabels": [
+        "Smoke & Bomba Kodlarını İncele",
+        "Nişangah Lineup Reticle’ını Aç"
+      ],
+      "sections": [
+        {
+          "heading": "1. Canlı Bomba Düşüş Kamerası (pipreview 1)",
+          "body": "sv_cheats 1 ve sv_grenade_trajectory_prac_pipreview 1 aktif edildiğinde elinde pimi çektiğin bombanın tam olarak nereye düşeceğini ekranın köşesindeki pencerede canlı gösterir."
+        },
+        {
+          "heading": "2. N Tuşuyla Tekrarla, H Tuşuyla Smoke Temizle",
+          "body": "bind \"n\" \"sv_rethrow_last_grenade\" pop-flash testi için idealdir; Komutlar sayfamızdaki hazır Smoke Pratik Paketi tüm bu bindleri tek satırda verir."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Bomba atarken ekranda çıkan büyük lineup nişangahı nasıl açılır?",
+          "a": "Crosshair Stüdyosu içinde \"Bomba Lineup Nişangahı\" seçeneğini veya oyun içi Bomba Nişangahı Gecikmesini ayarlayabilirsin."
+        },
+        {
+          "q": "Sınırsız bomba taşımak için hangi kod gerekir?",
+          "a": "ammo_grenade_limit_total 5 ve sv_infinite_ammo 1 komutlarını kullan."
+        }
+      ]
+    },
+    "cs2-how-to-open-developer-console-guide": {
+      "title": "CS2 Konsol Nasıl Açılır? (~ / \" / -console) & Eski CS:GO Komutlarının Yeni CS2 Karşılıkları",
+      "metaTitle": "CS2 Konsol Nasıl Açılır? (Tuş Sorunu Çözümü & Yeni CS2 Komutları) — CS2 Stüdyo",
+      "metaDesc": "CS2’de konsol açılmıyorsa ne yapılır? Türkçe klavyede é / \" tuş ayarı, Steam -console başlatma komutu ve Source 2’de değişen tüm CS:GO komutları.",
+      "keywords": [
+        "CS2 konsol nasıl açılır",
+        "CS2 konsol açılmıyor",
+        "-console CS2",
+        "CS2 yeni konsol komutları"
+      ],
+      "tags": [
+        "Konsol Açma",
+        "Başlangıç Rehberi",
+        "Türkçe Klavye",
+        "Source 2"
+      ],
+      "summary": "Hiç bilmeyenler için sıfırdan CS2 geliştirici konsolunu açma adımları, Türkçe Q klavyede konsol açılmama sorununun kesin çözümü ve CS:GO’dan değişen tüm temel komutlar.",
+      "ctaLabels": [
+        "88+ Konsol Komutunun Tümüne Bak",
+        "Tavuk Yemi Konsol Kodunu Gör"
+      ],
+      "sections": [
+        {
+          "heading": "1. Adım Adım Geliştirici Konsolunu Aktifleştirme",
+          "body": "Oyun içi Ayarlar (Çark Simgesi) → Oyun → \"Geliştirici Konsolunu Etkinleştir (~)\" seçeneğini EVET yap. Türkçe klavyede Esc altındaki \" (é) tuşu çalışmazsa Steam → CS2 → Özellikler → Başlatma Seçeneklerine \"-console\" ekle ve konsol açılınca bind \"f1\" \"toggleconsole\" yaz."
+        },
+        {
+          "heading": "2. CS:GO’dan CS2’ye Geçerken Değişen Komutlar Tablosu",
+          "body": "net_graph 1 yerine cl_hud_telemetry_frametime_show 2; r_drawothermodels 2 yerine ent_skeleton PLAYER; cl_righthand 0 yerine switchhands; cl_bobamt_lat yerine cl_usenewbob 0 kullanılır."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Konsolu yanlışlıkla kapattım, tekrar hangi tuşla açarım?",
+          "a": "Ayarlar → Klavye/Fare sekmesinden \"Konsolu Aç/Kapa\" kısayolunu F1, Delete veya \" olarak atayabilirsin."
+        },
+        {
+          "q": "Hangi komutların ban riski yok?",
+          "a": "Komutlar sayfamızda her komut \"Resmî Maç Güvenli\" veya \"sv_cheats 1 · Özel Oda\" rozetiyle açıkça işaretlenmiştir."
+        }
+      ]
+    }
+  },
+  "newsFeed": [
+    {
+      "date": "Ara 2026",
+      "badge": "MAJOR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "PGL Major Singapur 2026 Pick’Em & Canlı Buchholz Eşleşmeleri",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
+    },
+    {
+      "date": "Eki 2026",
+      "badge": "CROSSHAIR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Ekim 2026 Crosshair Güncellemesi & Eski/Yeni Pro Ayarları",
+      "slug": "cs2-oct-2026-crosshair-shader-codes"
+    },
+    {
+      "date": "22 Eyl 2026",
+      "badge": "TAVUK YAMASI",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "CS2 Tavuk Güncellemesi: Yumurta, 2 Slot Yem, Tier List & Yem Kodu",
+      "slug": "cs2-chicken-update-egg-feed-tier-list"
+    },
+    {
+      "date": "2026",
+      "badge": "1V1 HİLE",
+      "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
+      "title": "CS2 1v1’de Wallhack Nasıl Açılır? (ent_skeleton PLAYER)",
+      "slug": "cs2-1v1-wallhack-console-commands"
+    }
+  ]
+}

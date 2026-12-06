@@ -1,0 +1,573 @@
+{
+  "articles": {
+    "cs2-1v1-wallhack-console-commands": {
+      "title": "CS2 1v1 コンソールでウォールハックを有効にする方法 (ent_skeleton PLAYER)",
+      "metaTitle": "CS2 1v1 ウォールハック手順 (ent_skeleton PLAYER & プライベート部屋) — CS2 Studio",
+      "metaDesc": "フレンドとのプライベート1v1で sv_cheats 1 と ent_skeleton PLAYER を使ってウォールハックを出す完全ガイド。自分画面のみ vs 全体表示とVAC安全性。",
+      "keywords": [
+        "CS2 1v1 ウォールハック コマンド",
+        "ent_skeleton PLAYER CS2",
+        "cl_ent_bbox",
+        "r_drawothermodels 2 代替"
+      ],
+      "tags": [
+        "1v1 ウォールハック",
+        "ent_skeleton PLAYER",
+        "sv_cheats 1",
+        "プライベートロビー",
+        "VAC安全"
+      ],
+      "summary": "CS2では従来の r_drawothermodels 2 が廃止されました。2026年最新の ent_skeleton PLAYER と cl_ent_bbox を使い、プライベート1v1で自分の画面にだけ透視枠を表示する方法を解説します。",
+      "ctaLabels": [
+        "1v1 ウォールハックコマンドを確認・コピー",
+        "Autoexec に練習バインドを追加"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2で r_drawothermodels 2 が使えなくなった理由",
+          "body": "Source 2 への移行時に r_drawothermodels 2 などの古いデバッグ変数は削除されました。現在は sv_cheats 1 を有効にした上で ent_skeleton PLAYER または cl_ent_bbox を使用します。"
+        },
+        {
+          "heading": "2. 自分の画面だけ vs ロビー全員：誰に見えるのか？",
+          "body": "sv_cheats 1 はホストがサーバー側で有効化しますが、骨格表示（ent_skeleton PLAYER、cl_ent_bbox、thirdperson）はコンソールに入力したプレイヤー本人のPC画面にのみ描画されます。"
+        },
+        {
+          "heading": "3. 1v1デュエル一式＆VACバンゼロ保証",
+          "body": "mp_teammates_are_enemies 1、mp_freezetime 0、mp_respawn_on_death_ct 1 を併用すると連続1v1に最適です。Premier や FACEIT では sv_cheats 1 が無効化されるため、VACバンは絶対に発生しません。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "ent_skeleton PLAYER を使うと CS2 で VAC バンされますか？",
+          "a": "いいえ。開発者コンソールは公式機能であり、sv_cheats 1 は Valve 公式・FACEIT サーバーでは完全にブロックされています。"
+        },
+        {
+          "q": "1v1 で自分がオンにしたらフレンドにも透視が見えますか？",
+          "a": "見えません。相手も自分のコンソールにコマンドを打たない限り、自分の画面だけに表示されます。"
+        }
+      ]
+    },
+    "cs2-cheats-console-guide": {
+      "title": "CS2 コンソールチート一覧 (sv_cheats 1)：飛行 (noclip)・無限弾薬・無敵＆レーダー",
+      "metaTitle": "CS2 コンソールチートコマンド (sv_cheats 1)：Noclip・無限弾・無敵 — CS2 Studio",
+      "metaDesc": "プライベートマッチで使える CS2 チートコマンド総まとめ：壁抜け飛行 noclip、sv_infinite_ammo 1、自動回復 sv_regeneration_force_on 1、全敵レーダー表示。",
+      "keywords": [
+        "CS2 チートコマンド",
+        "CS2 noclip コマンド",
+        "sv_cheats 1 CS2",
+        "CS2 無敵コマンド"
+      ],
+      "tags": [
+        "sv_cheats 1",
+        "飛行 Noclip",
+        "無限弾薬",
+        "サンドボックス"
+      ],
+      "summary": "フレンドとのカスタム戦や練習マップで壁抜け飛行・無限弾・低重力・全体レーダー・即時回復を有効にする全コマンドを網羅。",
+      "ctaLabels": [
+        "88+ すべての CS2 コマンドを見る",
+        "3D スプレーアリーナでウォームアップ"
+      ],
+      "sections": [
+        {
+          "heading": "1. プライベートマッチでチートを許可する手順",
+          "body": "プライベート対戦またはオフライン練習を開始し、開発者コンソール (~) を開いて sv_cheats 1 と入力します。元に戻すときは sv_cheats 0 を使います。"
+        },
+        {
+          "heading": "2. 定番の便利・お遊びチートコマンド",
+          "body": "noclip（または bind \"v\" \"noclip\"）でマップ内を自由に飛べます。CS2では旧 god の代わりに sv_regeneration_force_on 1 を使い、mp_radar_showall 1 で全員をミニマップに表示できます。"
+        },
+        {
+          "heading": "3. 複数コマンドを1行にまとめてコピー",
+          "body": "CS2 Studio コマンドライブラリの (+) キューボタンを押すと、セミコロン区切りの1行コマンドや Autoexec を一発生成できます。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "CS2 で \"god\" コマンドがエラーになるのはなぜですか？",
+          "a": "CS2 では sv_cheats 1 と併せて sv_regeneration_force_on 1 または buddha 1 を使用してください。"
+        },
+        {
+          "q": "1v1 や FFA 用の設定セットはどこでコピーできますか？",
+          "a": "CS2 Studio コマンドライブラリ上部の Fun 1v1 Sandbox または Headshot-Only FFA プリセットをご利用ください。"
+        }
+      ]
+    },
+    "cs2-chicken-update-egg-feed-tier-list": {
+      "title": "CS2 ニワトリ更新 (Rush Hour)：卵・ヒヨコ・エサ(2枠消費)・Tier表＆期限チェック",
+      "metaTitle": "CS2 ペットニワトリ完全ガイド：卵とエサ(2ドロップ枠)・34種Tier表・コンソール — CS2 Studio",
+      "metaDesc": "CS2 Rush Hour ペットニワトリ徹底解説：卵(4948)とエサ(4949)が週間ドロップ2枠を消費する仕様、約7日の孵化期間、34種類のTierランキング、Food Expiration確認。",
+      "keywords": [
+        "CS2 ニワトリ アプデ",
+        "CS2 ニワトリ エサ 2枠",
+        "CS2 チキン Tier List",
+        "Food Expiration コンソール"
+      ],
+      "tags": [
+        "Rush Hour 更新",
+        "ニワトリの卵",
+        "ニワトリのエサ",
+        "2ドロップ枠",
+        "Tier表",
+        "Food Expiration"
+      ],
+      "summary": "Rush Hour アップデートでペット機能付きニワトリが登場。週間ケアパッケージでエサや卵が2枠使う仕組み、飢餓仕様、公式34品種の評価順、コンソールでのエサ期限確認法を解説。",
+      "ctaLabels": [
+        "全34種類のニワトリ画像とTier表を見る",
+        "ニワトリ用コンソールコマンドをコピー"
+      ],
+      "sections": [
+        {
+          "heading": "1. 週間ドロップ仕様：卵とエサは報酬スロットを2つ消費",
+          "body": "Primeステータスでレベルアップすると週間ケアパッケージを受け取れます。Chicken Egg (Def 4948) と Chicken Feed (Def 4949) が候補に出た場合、どちらかを選ぶと1枠ではなく2枠分を消費します（High Grade・取引不可）。"
+        },
+        {
+          "heading": "2. 孵化・成長サイクル・飢餓ペナルティとゲーム内での役割",
+          "body": "マップ上（Inferno/Italy で Eキー追従、2026年9月22日以降は Zeus が通る）とメインメニューの相棒の2役を担います。卵は約7日でヒヨコに孵化（無料ネームタグ付与）→若鶏→成鶏（約140日寿命）。エサ切れで孵化せず消えます（\"Never loved. Never hatched.\"）。"
+        },
+        {
+          "heading": "3. ターミナルで Food Expiration を確認＆全34種 Tier ランキング",
+          "body": "コンソール (~) で connect 79.72.25.221:27015（または eggserver.beepisla.com）を実行後、ログの \"Food Expiration\" でエサ期限を確認可能。cl_ent_scale 2 chicken で拡大できます。Tier表は Catalana（13種・Sランク）、Polish（12種・Aランク）、Silkie（9種・Bランク）です。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "なぜ週間ドロップでニワトリのエサを取ると2枠使われるのですか？",
+          "a": "Valve が卵 (4948) とエサ (4949) を週間ケアパッケージの2枠分にバランス設定したためです。"
+        },
+        {
+          "q": "CS2 のターミナルからペットニワトリの残りエサ時間を見られますか？",
+          "a": "はい。~ コンソールから 79.72.25.221:27015 または eggserver.beepisla.com へ接続し、\"Food Expiration\" 行を確認してください。"
+        }
+      ]
+    },
+    "cs2-oct-2026-crosshair-shader-codes": {
+      "title": "CS2 2026年10月クロスヘア解説：解像度非依存46文字 CS... コード＆Follow Recoil",
+      "metaTitle": "CS2 2026年10月クロスヘアガイド：CS... コード・半輪郭・Follow Recoil — CS2 Studio",
+      "metaDesc": "2026年10月の新クロスヘア形式（46文字 CS... 文字列、スタイル7〜9、RGBA枠線）と Follow Recoil の最適な使い分けをマスター。",
+      "keywords": [
+        "CS2 クロスヘア 作成",
+        "CS2 2026年10月 クロスヘアコード",
+        "cl_crosshair_recoil CS2",
+        "半輪郭 CS2"
+      ],
+      "tags": [
+        "クロスヘアスタジオ",
+        "2026年10月シェーダー",
+        "Follow Recoil",
+        "半輪郭"
+      ],
+      "summary": "古い CS:GO コードは 4:3 と 16:9 で太さが変わっていました。最新の46文字 CS... ピクセルコード、スタイル0〜9、Follow Recoil を解説します。",
+      "ctaLabels": [
+        "ライブクロスヘアスタジオを開く",
+        "3D スプレーアリーナで試す"
+      ],
+      "sections": [
+        {
+          "heading": "1. 46文字の CS... コードが旧 CSGO-... を置き換えた理由",
+          "body": "2026年末のクロスヘアシェーダーは正確な画面高基準とサブピクセル・RGBA輪郭を保持し、1280x960引き伸ばしとフルHDで同一表示を実現します。"
+        },
+        {
+          "heading": "2. Follow Recoil（反動追従）と動的分割",
+          "body": "cl_crosshair_recoil 1 をオンにするとリコイルに合わせて照準が動き、スプレー練習に最適。一方スタイル4は中央固定でタップ撃ち向きです。"
+        },
+        {
+          "heading": "3. リアルタイム調整とワンクリック ConVar 出力",
+          "body": "CS2 Studio では Dust2 背景上でスライダーを調整し、旧 CSGO-... も新 CS... も自在に変換して Autoexec 用コマンドを出力できます。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "CS2 でも古い CSGO-... コードは読み込めますか？",
+          "a": "大部分はゲーム内で変換可能ですが、2026年仕様の半輪郭や精密さを保つには46文字の CS... コードが推奨されます。"
+        },
+        {
+          "q": "ランク戦で Follow Recoil は使うべきですか？",
+          "a": "初心者がリコイルを覚えるには非常に有効ですが、多くのプロは静的なスタイル4を使い続けています。"
+        }
+      ]
+    },
+    "cs2-pro-players-crosshair-archive-2012-2026": {
+      "title": "CS2 全プロ選手クロスヘア一覧 (2012–2026)：donk・s1mple・ZywOo・NiKo・m0NESY",
+      "metaTitle": "CS2 プロ選手クロスヘア 2012–2026：最新＆歴代メジャーコード一覧 — CS2 Studio",
+      "metaDesc": "689件以上の検証済み CS2＆CS:GO プロクロスヘアを選手・年 (2012–2026)・チーム・スタイル・色別に絞り込み、年代比較も可能。",
+      "keywords": [
+        "CS2 プロ クロスヘア",
+        "donk クロスヘア 2026",
+        "s1mple クロスヘア 履歴",
+        "NiKo Falcons コード"
+      ],
+      "tags": [
+        "689+ プロ設定",
+        "年代別履歴",
+        "donk & m0NESY",
+        "s1mple & NiKo"
+      ],
+      "summary": "2026年の最新設定から2012–2025年の名メジャー大会設定まで641名・689件以上を網羅。s1mple、NiKo Falcons、donk、ZywOo、m0NESY も即比較。",
+      "ctaLabels": [
+        "689+ プロクロスヘアを絞り込む",
+        "3D アリーナでプロ照準を試す"
+      ],
+      "sections": [
+        {
+          "heading": "1. 2026年設定と歴代メジャー時代を比較する",
+          "body": "トップ選手もゲームに合わせてギャップや太さを更新します。s1mple（5時代）などのスターバッジから2019–2021年と2026年をすぐ見比べられます。"
+        },
+        {
+          "heading": "2. 選手・年・チーム・スタイル・色で瞬時にフィルター",
+          "body": "上部ドロップダウン、年選択 (2012–2026)、チーム、センタードットやT字スタイル別検索で目的の設定がすぐ見つかります。"
+        },
+        {
+          "heading": "3. シェアコードと完全なコンソール設定の両方をコピー",
+          "body": "行クリックで即3Dプレビューに適用され、{ } 展開ボタンから年代切り替えや CS.../CSGO-... コピーが行えます。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "過去の CS:GO 時代プロクロスヘアも CS2 用に正確変換されていますか？",
+          "a": "はい。全データ検証済みデコーダーを通し、旧 CSGO-... と2026 CS... の両方を出力します。"
+        },
+        {
+          "q": "CS2 を起動せずに NiKo や donk の照準を試せますか？",
+          "a": "プロDBで選手を選び、そのまま 3D Dust2 スプレーアリーナへ移動して試射できます。"
+        }
+      ]
+    },
+    "cs2-ak47-m4a1s-spray-control-guide": {
+      "title": "CS2 AK-47 & M4A1-S リコイルコントロール完全ガイド：最初の12発＆3D練習",
+      "metaTitle": "CS2 AK-47 & M4A1-S スプレー制御ガイド＆3D練習場 — CS2 Studio",
+      "metaDesc": "CS2 のリコイル制御を段階的に習得：最初の10発の垂直下げ、10m/20m/35m でのT字横移動、リアルタイム3D FPS練習方法。",
+      "keywords": [
+        "CS2 リコイル制御",
+        "AK-47 スプレーパターン",
+        "M4A1-S リコイル",
+        "CS2 スプレー練習 オンライン"
+      ],
+      "tags": [
+        "AK-47 パターン",
+        "M4A1-S リコイル",
+        "3D スプレーアリーナ",
+        "マッスルメモリー"
+      ],
+      "summary": "Source 2 に合わせた確かなマッスルメモリーを習得。AK-47 の上昇とT字横振り、M4A1-S のレーザー集弾を 10m・20m・35m で練習しよう。",
+      "ctaLabels": [
+        "3D スプレーアリーナで今すぐ練習",
+        "クロスヘア & Follow Recoil を調整"
+      ],
+      "sections": [
+        {
+          "heading": "1. 1〜10発目：一定速度でまっすぐ真下に引く",
+          "body": "CS2のライフルは最初の8〜10発がほぼ真上に跳ねます。横ブレが始まる前にマウスを滑らかに下へ引くのが基本です。"
+        },
+        {
+          "heading": "2. 11〜30発目：T字トップの左右切り替えを掴む",
+          "body": "AK-47 は上端で右→左→右へ振れます。3Dアリーナのパターン壁モードでゴーストガイドを出し、20mで横のタイミングを体得しましょう。"
+        },
+        {
+          "heading": "3. ストッピング（Counter-Strafing）の徹底",
+          "body": "歩き撃ちは弾道を大きく散らします。3Dアリーナ内で WASD＋Shift を使ってピタッと止まって撃つ感覚を磨きましょう。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "マウス感度はリコイルの体得に影響しますか？",
+          "a": "プロの大半は 600–1000 eDPI 帯で一定の感度を保ち、手元の引き幅が変わらないようにしています。"
+        },
+        {
+          "q": "3D アリーナは実際の CS2 の視野角とリコイルを再現していますか？",
+          "a": "はい。74°垂直FOVのデュアルパス分離深度レンダリングと実機の Source 2 曲線を実装しています。"
+        }
+      ]
+    },
+    "pgl-major-singapore-2026-pickem-buchholz": {
+      "title": "PGL Major Singapore 2026 Pick’Em 攻略＆ライブ Buchholz 予想シミュレーター",
+      "metaTitle": "PGL Major Singapore 2026 Pick’Em ガイド＆Buchholz シミュレーター — CS2 Studio",
+      "metaDesc": "PGL Major Singapore 2026 の Stage 1–3 スイス方式とプレーオフを公式 Buchholz 計算および2,000回モンテカルロ試算で事前検証。",
+      "keywords": [
+        "PGL Major Singapore 2026 PickEm",
+        "スイス式 シミュレーター CS2",
+        "Buchholz 計算機 2026"
+      ],
+      "tags": [
+        "シンガポール Major 2026",
+        "PickEm 戦略",
+        "Buchholz タイブレーク",
+        "スイス方式"
+      ],
+      "summary": "勘だけの 3-0 / 0-3 予想は卒業。Valve 公式 Buchholz 指数が第4・第5ラウンドの対戦カードをどう組み替えるか、シンガポール大会をまるごと事前シミュレーション。",
+      "ctaLabels": [
+        "シンガポール 2026 Pick’Em を起動",
+        "他の Major 記事も見る"
+      ],
+      "sections": [
+        {
+          "heading": "1. 優勝候補は 3-0 ではなく 3-1 / 3-2 枠に置くべき理由",
+          "body": "3-0 は無敗時しかポイントになりません。強豪を通過枠へ回し、波乱型の伏兵を 3-0 に置くことで BO1 の番狂わせからダイヤモンドコインを守れます。"
+        },
+        {
+          "heading": "2. Buchholz 値によるシード変動の仕組み",
+          "body": "Buchholz 値はこれまで戦った全対戦相手の勝敗差合計で決まります。CS2 Studio で勝敗をクリックすると即座に第4・5戦と準々決勝枠が再計算されます。"
+        },
+        {
+          "heading": "3. 自動保存＆2,000回モンテカルロ突破率",
+          "body": "アカウント不要でブラウザに自動保存され、Liquipedia のライブ更新と確率シミュレーションを同時に参照できます。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "シンガポール Major の試合結果は自動更新されますか？",
+          "a": "はい。Edge API 経由で Stage 1–3 とプレーオフを自動同期します（オフラインフォールバック付き）。"
+        },
+        {
+          "q": "ページを更新しても Pick’Em の予想は消えませんか？",
+          "a": "消えません。すべての選択はお使いのブラウザに自動保存されます。"
+        }
+      ]
+    },
+    "cs2-best-viewmodel-switchhands-settings-2026": {
+      "title": "2026最新 CS2 おすすめビューモデル設定：FOV 68・switchhands ＆ cl_usenewbob 0",
+      "metaTitle": "CS2 ビューモデル最適設定 2026：FOV 68・利き手切替・揺れ軽減 — CS2 Studio",
+      "metaDesc": "viewmodel_fov 68 で視界を広げ、Vキーでの左右持ち替え (switchhands) と cl_usenewbob 0 による揺れ抑制を3Dプレビューで構築。",
+      "keywords": [
+        "CS2 おすすめ viewmodel 2026",
+        "switchhands バインド",
+        "cl_usenewbob 0",
+        "viewmodel_fov 68"
+      ],
+      "tags": [
+        "Viewmodel FOV 68",
+        "switchhands",
+        "cl_usenewbob 0",
+        "視認性向上"
+      ],
+      "summary": "銃身で角の敵を見落とさないために。3Dプレビューを見ながら FOV 68・X 2.5・cl_usenewbob 0・switchhands を完璧に設定しましょう。",
+      "ctaLabels": [
+        "3D スタジオで Viewmodel を調整",
+        "Autoexec 一式を生成"
+      ],
+      "sections": [
+        {
+          "heading": "1. プロ推奨の最適オフセット (FOV 68 · X 2.5 · Y 0 · Z -1.5)",
+          "body": "FOV 68 と Z -1.5 の組み合わせによりライフルが画面隅にスッキリ収まり、狭い角のクリアリングが快適になります。"
+        },
+        {
+          "heading": "2. bind \"v\" \"switchhands\" で試合中に左右スイッチ",
+          "body": "CS2 では cl_righthand 0 に代わって switchhands が実装されました。左壁をピークする前に一瞬で銃を持ち替えられます。"
+        },
+        {
+          "heading": "3. cl_usenewbob 0 で移動時の武器ブレを抑制",
+          "body": "cl_usenewbob 0 を設定するとカニ歩き中の過度な銃揺れが抑えられ、視認性が向上します。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "なぜ cl_righthand 0 は CS2 で使えないのですか？",
+          "a": "cl_prefer_lefthanded とアニメーション付きのライブ切替コマンド switchhands に刷新されたためです。"
+        },
+        {
+          "q": "Viewmodel を変えると弾道もズレますか？",
+          "a": "いいえ。弾丸は常にクロスヘアど真ん中から発射されます。"
+        }
+      ]
+    },
+    "cs2-fps-boost-low-latency-autoexec-2026": {
+      "title": "CS2 FPS向上＆低遅延 2026年プロ仕様 Autoexec.cfg 作成ガイド（保存場所・起動設定）",
+      "metaTitle": "CS2 2026 Autoexec.cfg 作成手順：FPS最適化・即スナイプ解除・保存フォルダ — CS2 Studio",
+      "metaDesc": "engine_low_latency 1 や cl_sniper_delay_unscope 0、公式テレメトリー表示を組み込んだ 2026年最新 autoexec.cfg の作り方と正しい cfg パス解説。",
+      "keywords": [
+        "CS2 autoexec 作成 2026",
+        "autoexec どこに入れる CS2",
+        "+exec autoexec.cfg",
+        "cl_sniper_delay_unscope 0"
+      ],
+      "tags": [
+        "Autoexec 2026",
+        "低遅延",
+        "即アンズーム",
+        "FPS テレメトリー"
+      ],
+      "summary": "AWP即スコープ解除や低入力遅延エンジン設定を盛り込んだエラーなし Source 2 autoexec.cfg を作成し、正しい Steam フォルダへ配置しましょう。",
+      "ctaLabels": [
+        "autoexec.cfg を作成＆ダウンロード",
+        "FPS・テレメトリーコマンドを見る"
+      ],
+      "sections": [
+        {
+          "heading": "1. 正しい 2026年 CS2 cfg フォルダ（旧 CS:GO フォルダに注意）",
+          "body": "Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg へ保存し、起動オプションに +exec autoexec.cfg を追加してください。"
+        },
+        {
+          "heading": "2. 2026年競技シーン必須の ConVars",
+          "body": "cl_sniper_delay_unscope \"0\"、engine_low_latency \"1\"、sleep_after_client_tick \"true\"、味方頭上アイコン cl_teamid_overhead_mode \"2\" が定番です。"
+        },
+        {
+          "heading": "3. net_graph に代わる公式 CS2 テレメトリー表示",
+          "body": "cl_hud_telemetry_frametime_show \"2\" と cl_hud_telemetry_ping_show \"2\" により、コンソールエラーなしで FPS/Ping を常時監視できます。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "ゲーム起動時に autoexec.cfg が自動で読み込まれません",
+          "a": "/game/csgo/cfg/ にあるか、末尾に host_writeconfig が書かれているか、Steam 起動オプションに +exec autoexec.cfg があるか確認してください。"
+        },
+        {
+          "q": "AWP の即座アンズームは公式サーバーでも許可されていますか？",
+          "a": "はい、cl_sniper_delay_unscope \"0\" はゲーム標準のクライアント機能です。"
+        }
+      ]
+    },
+    "cs2-buy-binds-numpad-fkeys-setup": {
+      "title": "CS2 購入バインド設定ガイド：テンキー新名称 (kp_1..9) & F1–F8 ワンキー購入",
+      "metaTitle": "CS2 バイバインド作成：新テンキー名称 kp_ ＆投擲物一括購入 — CS2 Studio",
+      "metaDesc": "Source 2 で変わったテンキー識別子 kp_1〜kp_9 を解説。ビジュアルキーボードから AK-47/M4 やアーマー・投げ物セットを一瞬で割り当て。",
+      "keywords": [
+        "CS2 バイバインド 作成",
+        "CS2 テンキー kp_7",
+        "buy m4a1_silencer ak47"
+      ],
+      "tags": [
+        "バイバインド",
+        "テンキー kp_",
+        "マネー管理",
+        "ビジュアルキーボード"
+      ],
+      "summary": "フリーズタイム中にマウス操作で時間を失わないために。Source 2 の kp_1–kp_9 を覚えて CT/T 兼用の買い方バインドを手早く作成しましょう。",
+      "ctaLabels": [
+        "ビジュアルキーボードを開く",
+        "Autoexec.cfg へ統合する"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2 で古い CS:GO のテンキー名が廃止されました",
+          "body": "kp_end や kp_home などの旧名称は機能しません。Source 2 では kp_1 から kp_9、kp_0、kp_del、kp_plus、kp_enter を使います。"
+        },
+        {
+          "heading": "2. 1ボタンで CT 側 M4 と T 側 AK-47 の両方を買う",
+          "body": "kp_7 に buy ak47; buy m4a1; buy m4a1_silencer; を割り当てると、陣営に応じて主力ライフルを自動選択してくれます。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "購入バインドスクリプトは Premier や FACEIT で使用可能ですか？",
+          "a": "はい。1キーの購入コマンドは全大会ルールで合法です。"
+        },
+        {
+          "q": "作成したバインドはどこからまとめて書き出せますか？",
+          "a": "CS2 Studio では設定したキーが自動的に Autoexec エクスポート画面へ反映されます。"
+        }
+      ]
+    },
+    "cs2-smoke-practice-nadecam-commands": {
+      "title": "CS2 スモーク投げ練習コマンド：着弾ピップカメラ (pipreview) & リスロー・消去",
+      "metaTitle": "CS2 スモーク練習コマンド：着弾カメラ pipreview & 即リロー — CS2 Studio",
+      "metaDesc": "sv_grenade_trajectory_prac_pipreview 1 でスモーク着弾点をリアルタイム表示し、Nキー再投擲とHキー即消去で定点練習を2倍速化。",
+      "keywords": [
+        "CS2 スモーク 練習コマンド",
+        "sv_grenade_trajectory_prac_pipreview 1",
+        "CS2 投げ物カメラ"
+      ],
+      "tags": [
+        "スモークカメラ",
+        "投げ物練習",
+        "リスローバインド",
+        "定点ラインアップ"
+      ],
+      "summary": "CS2 標準のピン抜き中リアルタイム着弾プレビューカメラと、再投擲・煙消去バインドを組み合わせてセットプレイ研究を高速化します。",
+      "ctaLabels": [
+        "スモーク練習コマンドセットをコピー",
+        "投げ物ラインアップ照準を有効にする"
+      ],
+      "sections": [
+        {
+          "heading": "1. ピンを抜くだけで着弾地点がわかる Picture-in-Picture カメラ",
+          "body": "sv_cheats 1 と sv_grenade_trajectory_prac_pipreview 1 を入れると、投げる前に画面端へ着弾結果の小窓が表示されます。"
+        },
+        {
+          "heading": "2. 直前の投げ物を再現＆展開中のスモークをワンキー消去",
+          "body": "Nキーに sv_rethrow_last_grenade（自前フラッシュ確認に最適）、Hキーに smokegrenade_projectile 消去を設定すれば待ち時間ゼロです。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "投げ物用の全画面ラインアップ照準はどう出しますか？",
+          "a": "クロスヘアスタジオでラインアップ表示をオンにするか、ゲーム内 cl_grenadecrosshair_* で調整できます。"
+        },
+        {
+          "q": "ammo_grenade_limit_total 5 で全種類の投げ物を持てますか？",
+          "a": "はい。練習部屋でスモーク・フラッシュ・HE・モロトフ・デコイを同時に所持できます。"
+        }
+      ]
+    },
+    "cs2-how-to-open-developer-console-guide": {
+      "title": "CS2 でコンソールを開く方法 (~ / 半角全角 / -console) & 廃止コマンド新旧対応表",
+      "metaTitle": "CS2 開発者コンソールの開き方 (-console) と Source 2 移行リスト — CS2 Studio",
+      "metaDesc": "日本語キーボードで CS2 コンソールが開かない問題 (-console 起動設定) を解決し、net_graph や cl_righthand などの新コマンドを確認。",
+      "keywords": [
+        "CS2 コンソール 開き方",
+        "CS2 コンソール 開かない 日本語キーボード",
+        "-console 起動オプション"
+      ],
+      "tags": [
+        "コンソールを開く",
+        "初心者ガイド",
+        "Source 2",
+        "ConVars"
+      ],
+      "summary": "CS2 を始めたばかりの方へ。日本語キーボードでも30秒でコンソールを有効化し、CS:GO から変わった主要コマンドを一気に把握しましょう。",
+      "ctaLabels": [
+        "88+ の CS2 コマンドから検索",
+        "ニワトリのエサ期限コマンドを見る"
+      ],
+      "sections": [
+        {
+          "heading": "1. ゲーム内設定の有効化と日本語配列でのキー不具合対策",
+          "body": "設定 → ゲーム → 「開発者コンソールを有効にする (~)」を「はい」にし、開かない場合は Steam 起動オプションに -console を入れて F1 などに toggleconsole を割り当てます。"
+        },
+        {
+          "heading": "2. 旧 CS:GO vs 2026年最新 CS2 コマンド対照表",
+          "body": "net_graph 1 → cl_hud_telemetry_frametime_show 2、r_drawothermodels 2 → ent_skeleton PLAYER、cl_righthand 0 → switchhands へと置き換わりました。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "半角/全角キーを押してもコンソールが開かない時は？",
+          "a": "Steam ライブラリの CS2 を右クリック→プロパティ→起動オプションに -console と入力し、別キーへ再バインドしてください。"
+        },
+        {
+          "q": "ペットニワトリの残りエサ時間はどこで調べられますか？",
+          "a": "当サイトのニワトリ攻略ページを見るか、コマンドライブラリで「chicken」と検索してください。"
+        }
+      ]
+    }
+  },
+  "newsFeed": [
+    {
+      "date": "Dec 2026",
+      "badge": "MAJOR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "PGL Major Singapore 2026 Pick’Em & ライブ Buchholz トーナメント表",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
+    },
+    {
+      "date": "Oct 2026",
+      "badge": "CROSSHAIR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "2026年10月クロスヘアシェーダー更新 (46文字 CS... コード & プロ履歴)",
+      "slug": "cs2-oct-2026-crosshair-shader-codes"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "badge": "RUSH HOUR",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "CS2 ニワトリ更新：卵・エサ(2スロット消費)・Tier表 & コンソール確認",
+      "slug": "cs2-chicken-update-egg-feed-tier-list"
+    },
+    {
+      "date": "2026",
+      "badge": "1V1 / CONSOLE",
+      "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
+      "title": "CS2 1v1 コンソールでウォールハックを出す方法 (ent_skeleton PLAYER)",
+      "slug": "cs2-1v1-wallhack-console-commands"
+    }
+  ]
+}

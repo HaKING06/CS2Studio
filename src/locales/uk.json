@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.5.0",
+    "version": "v0.6.0",
     "arena": "Спрей 3D",
     "buyBinds": "Бінди",
     "viewmodel": "Viewmodel",
@@ -93,12 +93,12 @@
     "recenterBtn": "Recenter",
     "fpsLockTooltip": "Enables 1:1 FPS mouse look & WASD movement (with auto Virtual FPS fallback if browser blocks lock)",
     "fireHintExtended": "Left Click: Spray • Right Drag: Look • WASD: Move • R: Reload & Center • V: Hands",
-    "filterAllPlayers": "All Players",
-    "filterExactYear": "Exact Year",
-    "filterAllColors": "All Colors",
-    "filterAllStyles": "All Styles",
-    "multiEraToggle": "Multi-Era History",
-    "quickStars": "Stars:"
+    "filterAllPlayers": "Усі гравці",
+    "filterExactYear": "Точний рік",
+    "filterAllColors": "Усі кольори",
+    "filterAllStyles": "Усі стилі",
+    "multiEraToggle": "Усі епохи та історія",
+    "quickStars": "Зірки:"
   },
   "buyBinds": {
     "title": "Візуальна студія біндів закупівлі",
@@ -226,12 +226,12 @@
     "viewmodelKeywords": "CS2 viewmodel generator, viewmodel_fov CS2, viewmodel_offset_x y z, CS2 viewmodel simulator, switchhands CS2",
     "buyBindsKeywords": "CS2 buy binds generator, visual CS2 buy script, CS2 numpad buy binds, bind kp_7 buy ak47, CS2 Studio",
     "autoexecKeywords": "CS2 autoexec generator, autoexec.cfg CS2 2026, CS2 config maker, CS2 FPS autoexec, +exec autoexec.cfg, CS2 Studio",
-    "chickensTitle": "CS2 Chicken Update Guide: Eggs, Chicks, 2-Slot Feed, Tier List & Food Expiration Command — CS2 Studio",
-    "chickensDesc": "Learn how CS2 Pet Chickens work: Prime Weekly Care Package 2-slot Egg & Chicken Feed drops, ~7-day hatching, Catalana/Polish/Silkie 34-variant visual tier list, and console Food Expiration check.",
-    "chickensKeywords": "CS2 chicken update, CS2 pet chicken egg, CS2 chicken feed 2 slots, CS2 chicken tier list, Catalana Polish Silkie CS2, CS2 chicken food expiration console command, Rush Hour CS2",
-    "articlesTitle": "CS2 Articles, Patch News, Guides & Pro Setup Tutorials — CS2 Studio",
-    "articlesDesc": "Read 2026 CS2 guides on the Rush Hour chicken update, Oct 2026 crosshair share codes, PGL Major Singapore Pick’Em Buchholz math, 1v1 wallhack commands, and competitive autoexec settings.",
-    "articlesKeywords": "CS2 articles, CS2 news 2026, CS2 chicken update guide, CS2 crosshair tutorial, PGL Major Singapore 2026 guide, CS2 1v1 commands article, CS2 Studio"
+    "chickensTitle": "Оновлення курей CS2: Яйця, Курчата, Корм (2 слоти) і Tier List — CS2 Studio",
+    "chickensDesc": "Усе про курей-улюбленців Rush Hour у CS2: Яйце (4948) і Корм (4949) за 2 слоти тижневого дропу, 34 офіційні породи та команда Food Expiration.",
+    "chickensKeywords": "оновлення курей кс 2, корм для курки 2 слоти, тір лист курей, Food Expiration консоль",
+    "articlesTitle": "Статті CS2, новини оновлень і про-гайди — CS2 Studio",
+    "articlesDesc": "Читайте гайди CS2 2026 про курей Rush Hour, приціли жовт. 2026, PGL Major Singapore Pick’Em та команди ВХ 1 на 1.",
+    "articlesKeywords": "статті CS2, новини CS2 2026, гайд кури CS2, команди 1 на 1 CS2"
   },
   "singapore": {
     "heroTitle": "PGL Major Singapore 2026 · Pick’Em та Симулятор",
@@ -372,16 +372,18 @@
     "commandsA3": "No — ent_skeleton PLAYER and cl_ent_bbox only render on the screen of the player who typed them. However, because sv_cheats 1 must be enabled for the lobby, anyone else inside that private room can also type those commands on their own PC if they know them.",
     "commandsQ4": "Why does r_drawothermodels 2 say Unknown Command in CS2?",
     "commandsA4": "Valve removed r_drawothermodels in CS2’s Source 2 engine update. Use \"sv_cheats 1\" followed by \"ent_skeleton PLAYER\" or \"cl_ent_bbox\" for wallhack outlines, and \"ent_clear_debug_overlays\" to disable them.",
-    "chickensQ1": "Why does picking Chicken Egg or Chicken Feed use 2 weekly drop slots?",
-    "chickensA1": "In CS2 Weekly Care Packages, both the Chicken Egg (4948) and Chicken Feed (4949) occupy 2 reward slots simultaneously, meaning you skip normal skins/cases that week. Neither item is tradable or marketable.",
-    "chickensQ2": "How do I check my CS2 pet chicken food expiration date in the console?",
-    "chickensA2": "Open the developer console (~), run connect 79.72.25.221:27015 (or connect eggserver.beepisla.com), then reopen (~) and scroll up to the \"Food Expiration\" log line showing your remaining starvation timer.",
-    "chickensQ3": "Is there an official CS2 chicken breed tier list?",
-    "chickensA3": "Valve marks all 34 chicken variants as High Grade without official drop odds. Community tier lists rank Catalana (S-Tier) top for classic shape, followed by crested Polish (A-Tier) and fluffy Silkie (B-Tier).",
-    "articlesQ1": "Can I configure settings directly from CS2 Studio articles?",
-    "articlesA1": "Yes. Every guide embeds direct \"Configure Directly Here\" links into the interactive Crosshair Studio, 3D Spray Arena, Viewmodel Simulator, Buy Binds, Commands Library, and Chicken Guide.",
-    "articlesQ2": "Do these guides reflect late-2026 CS2 updates?",
-    "articlesA2": "Yes, all articles cover the Sept 2026 Rush Hour pet chicken update, Oct 2026 pixel-shader crosshair codes, 2026 pro viewmodel ConVars, and PGL Major Singapore 2026."
+    "chickensQ1": "Чи можна продати рідкісну курку Catalana на Торговому майданчику Steam?",
+    "chickensA1": "Ні. Яйця, корм і вилуплені улюбленці прив’язані до акаунта, їх не можна продавати або обмінювати.",
+    "chickensQ2": "Що станеться, якщо закінчиться корм для курки?",
+    "chickensA2": "Без корму яйце не вилупиться («Never loved. Never hatched.»), а голодний улюбленець назавжди піде.",
+    "chickensQ3": "Чи працює cl_ent_scale у змагальних матчах?",
+    "chickensA3": "Масштабування змінює лише вигляд у головному меню на вашому клієнті і не впливає на сервери.",
+    "articlesQ1": "Як часто оновлюються статті та про-набори CS2 Studio?",
+    "articlesA1": "Гайди оперативно відображають великі оновлення Valve 2026, ростери та турніри на кшталт PGL Major Singapore 2026.",
+    "articlesQ2": "Чи пояснюються старі коди CSGO-... поряд із новими CS...?",
+    "articlesA2": "Так. Наші інструменти та статті декодують і конвертують обидва формати — CSGO-... і жовт. 2026 CS....",
+    "articlesQ3": "Чи безпечно новачкам користуватися консоллю без ризику VAC?",
+    "articlesA3": "Так. У кожному гайді чітко розділено дозволені в Premier команди та команди sv_cheats 1 для приватних лобі."
   },
   "seoGuide": {
     "home": {
@@ -490,78 +492,147 @@
       "a3": "Yes — build a custom queue on /commands or append any line right under your autoexec settings."
     },
     "chickens": {
-      "kicker": "CS2 Rush Hour · Pet Chickens & Map Chickens Encyclopedia",
-      "title": "Everything About CS2 Chickens, Eggs, Chicks, 2-Slot Feed & Breeds",
-      "lead": "From classic ambient map chickens on Inferno to the Rush Hour Pet Chicken companion system, learn how to claim Eggs & Feed from Weekly Drops, avoid starvation, check Food Expiration via console, and browse all 34 official Valve model renders.",
-      "col1Title": "Weekly Drop Strategy & Lifecycle Management",
-      "col1Body": "Claiming Egg or Feed spends 2 reward slots per drop. Keep an eye on Food Expiration dates so your pet progresses cleanly through Egg (~7d), Chick, Pullet, and Adult Hen (~140d).",
-      "col2Title": "34 Variants Across 3 Real-World Breeds",
-      "col2Body": "Compare all 13 Catalana, 12 Polish, and 9 Silkie coats with transparent rarity facts and one-click console commands.",
-      "q1": "Can I sell my rare Catalana chicken on Steam Market?",
-      "a1": "No. Eggs, Chicken Feed, and hatched companions are strictly account-bound and untradable.",
-      "q2": "What happens if I run out of Chicken Feed?",
-      "a2": "An unfed Egg never hatches (\"Never loved. Never hatched.\"), and a starved Chick/Hen permanently leaves your account.",
-      "q3": "Does cl_ent_scale work in competitive matches?",
-      "a3": "Menu visual scaling only affects your client view and cannot give competitive advantages on ranked servers."
+      "kicker": "CS2 Rush Hour",
+      "title": "Оновлення курей у CS2: Яйця, курчата, 2-слотовий корм і Tier List",
+      "lead": "Повний огляд системи улюбленців Rush Hour: як отримати Яйця (Def 4948) та Корм (Def 4949) з тижневого дропу, усі 34 рендери Catalana / Polish / Silkie і перевірка Food Expiration.",
+      "col1Title": "Правило тижневого дропу: Займає 2 слоти нагороди",
+      "col1Body": "Вибір Яйця чи Корму в Prime Care Package забирає ОБИДВА тижневі слоти нагород (без кейсу й скіна на цьому тижні). Обмін неможливий.",
+      "col2Title": "Tier List порід і всі 34 офіційні рендери",
+      "col2Body": "Примітка: Усіх тварин позначено як High Grade без офіційних шансів. Рівні S / A / B відображають вибір спільноти.",
+      "q1": "Чи можна продати рідкісну курку Catalana на Торговому майданчику Steam?",
+      "a1": "Ні. Яйця, корм і вилуплені улюбленці прив’язані до акаунта, їх не можна продавати або обмінювати.",
+      "q2": "Що станеться, якщо закінчиться корм для курки?",
+      "a2": "Без корму яйце не вилупиться («Never loved. Never hatched.»), а голодний улюбленець назавжди піде.",
+      "q3": "Чи працює cl_ent_scale у змагальних матчах?",
+      "a3": "Масштабування змінює лише вигляд у головному меню на вашому клієнті і не впливає на сервери."
     },
     "articles": {
-      "kicker": "CS2 Studio Knowledge Base & News",
-      "title": "CS2 Patch News, Config Tutorials & Interactive Walkthroughs",
-      "lead": "Browse up-to-date Counter-Strike 2 analysis covering new gameplay updates, pro player crosshair evolution from 2012–2026, Swiss Buchholz Major Pick’Em tips, and competitive autoexec blueprints.",
-      "col1Title": "Direct Tool Integration Inside Every Article",
-      "col1Body": "Never copy-paste blindly—every article connects straight to CS2 Studio’s live Crosshair Studio, 3D Dust2 Spray Arena, and Autoexec compiler.",
-      "col2Title": "Verified Technical Accuracy",
-      "col2Body": "All ConVars and share codes are validated against current 2026 CS2 builds across all 20 supported languages.",
-      "q1": "How often are CS2 Studio articles and pro presets updated?",
-      "a1": "Guides track major 2026 Valve updates, pro rosters, and tournament results like PGL Major Singapore 2026.",
-      "q2": "Are legacy CSGO-... codes still explained alongside CS... codes?",
-      "a2": "Yes. Articles and tools support decoding and converting between legacy CSGO strings and Oct 2026 CS... pixel codes.",
-      "q3": "Can beginners use console commands without risking VAC bans?",
-      "a3": "Yes. Guides clearly separate MM-safe client commands from sv_cheats 1 private lobby commands."
+      "kicker": "CS2 Studio",
+      "title": "Статті CS2, новини патчів та інтерактивні гайди",
+      "lead": "Актуальний розбір оновлень CS2 2026: кури-улюбленці Rush Hour, нові коди прицілів жовт. 2026, сітка Бухгольця для PGL Major Singapore та консольні команди 1 на 1.",
+      "col1Title": "Спробуйте й налаштуйте в CS2 Studio",
+      "col1Body": "Актуальний розбір оновлень CS2 2026: кури-улюбленці Rush Hour, нові коди прицілів жовт. 2026, сітка Бухгольця для PGL Major Singapore та консольні команди 1 на 1.",
+      "col2Title": "Статті CS2, новини оновлень і про-гайди — CS2 Studio",
+      "col2Body": "Читайте гайди CS2 2026 про курей Rush Hour, приціли жовт. 2026, PGL Major Singapore Pick’Em та команди ВХ 1 на 1.",
+      "q1": "Як часто оновлюються статті та про-набори CS2 Studio?",
+      "a1": "Гайди оперативно відображають великі оновлення Valve 2026, ростери та турніри на кшталт PGL Major Singapore 2026.",
+      "q2": "Чи пояснюються старі коди CSGO-... поряд із новими CS...?",
+      "a2": "Так. Наші інструменти та статті декодують і конвертують обидва формати — CSGO-... і жовт. 2026 CS....",
+      "q3": "Чи безпечно новачкам користуватися консоллю без ризику VAC?",
+      "a3": "Так. У кожному гайді чітко розділено дозволені в Premier команди та команди sv_cheats 1 для приватних лобі."
     }
   },
   "chickens": {
     "navBtn": "Гайд по курках і Tier List",
-    "heroTitle": "CS2 Chicken Update: Eggs, Chicks, 2-Slot Weekly Feed & Breed Tier List",
-    "heroSubtitle": "Complete breakdown of Counter-Strike 2’s Rush Hour Pet Chicken system, how to claim Chicken Eggs (Def 4948) and Chicken Feed (Def 4949), all 34 official Catalana / Polish / Silkie renders, and the console method to inspect Food Expiration.",
-    "statDropCostLabel": "Weekly Drop Cost",
-    "statDropCostVal": "2 Slots (Egg / Feed)",
-    "statVariantsLabel": "Official Variants",
-    "breedsWord": "Breeds",
-    "statMarketLabel": "Steam Trade / Market",
-    "statMarketVal": "Untradable · Account Only",
-    "statHatchLabel": "Hatch & Lifespan",
-    "lifecycleTitle": "From Egg to Hen: Complete 4-Stage CS2 Pet Lifecycle",
-    "lifecycleSubtitle": "Keep your pet fed with Chicken Feed from Prime Weekly Care Packages so it never fails or leaves.",
-    "roleTitle": "What Do Chickens Do in CS2? (Menu Pet + Map Mechanics)",
-    "rolePetTitle": "1. Main Menu & Lobby Pet Companion (Rush Hour)",
-    "rolePetBody": "Sits next to your agent in the main menu/lobby, unlocks a free custom Name Tag at chick stage, performs spin/idle tricks when pinged during freeze time, and unlocks color coats in your HatchBook.",
-    "roleMapTitle": "2. Map Ambient Chickens (Inferno, Italy & Custom Lobbies)",
-    "roleMapBody": "Classic map chickens scatter on loud footsteps/gunfire, can be pressed with E to follow you around bomb sites, explode dynamically on grenades, and take direct Zeus x27 damage since Sept 22, 2026.",
-    "dropWarningTitle": "Weekly Care Package Warning: Occupies 2 Drop Slots",
-    "dropWarningBody": "When Prime level-up drops offer a Chicken Egg or Chicken Feed, claiming it uses BOTH weekly reward slots—forcing you to skip cases or skins for that week. All eggs, feed, and pets remain non-tradable.",
-    "patchTimelineTitle": "2026 Official Valve Chicken Changelog",
-    "consoleSectionTitle": "CS2 Chicken Terminal & Console Commands",
-    "consoleSectionSubtitle": "Inspect pet food expiration date, scale lobby chickens, or spawn map flocks.",
-    "openCommandsLibrary": "Open Full Commands Library",
-    "tierListTitle": "CS2 Chicken Breeds Tier List & All 34 Official Renders",
-    "tierListSubtitle": "Note: Valve stamps every pet High Grade without publishing official drop-rate odds or rank tiers. Tiers S / A / B below reflect community visual popularity and HatchBook rarity consensus.",
-    "tierSDesc": "Iconic classic CS chicken silhouette (13 color coats including Tan, Yellow Red Gradient & Light Blue/Red).",
-    "tierADesc": "Distinctive feathered punk crest/pom-pom (12 stylized variants including Tricolor, Neon Green & Tiger Stripes).",
-    "tierBDesc": "Fluffy, round cotton-ball feather coats (9 niche variants including Aqua, Purple, Leopard & Snowball White).",
-    "searchPlaceholder": "Search breed, color, tier (S / A / B)...",
-    "filterAll": "All Breeds",
-    "ctaHint": "Continue tuning your competitive setup alongside the Rush Hour update:"
+    "heroTitle": "Оновлення курей у CS2: Яйця, курчата, 2-слотовий корм і Tier List",
+    "heroSubtitle": "Повний огляд системи улюбленців Rush Hour: як отримати Яйця (Def 4948) та Корм (Def 4949) з тижневого дропу, усі 34 рендери Catalana / Polish / Silkie і перевірка Food Expiration.",
+    "statDropCostLabel": "Вартість у дропі",
+    "statDropCostVal": "2 слоти (Яйце / Корм)",
+    "statVariantsLabel": "Офіційні породи",
+    "breedsWord": "породи",
+    "statMarketLabel": "Торговий майданчик",
+    "statMarketVal": "Не продається · Акаунт",
+    "statHatchLabel": "Вилуплення і Вік",
+    "lifecycleTitle": "Від яйця до курки: 4 етапи життя улюбленця",
+    "lifecycleSubtitle": "Годуйте курку через Prime Weekly Care Package, щоб уникнути голоду.",
+    "roleTitle": "Що роблять кури в CS2? (Меню + Мапи)",
+    "rolePetTitle": "1. Улюбленець у головному меню й лобі (Rush Hour)",
+    "rolePetBody": "Сидить поруч з агентом, дає безкоштовний ярлик імені після вилуплення, крутиться при пінгах і заповнює HatchBook.",
+    "roleMapTitle": "2. Мапові кури (Inferno, Italy та приватні)",
+    "roleMapBody": "Лякаються пострілів, слідують за гравцем по E, вибухають від гранат і отримують шкоду від Zeus x27 із 22 вер. 2026.",
+    "dropWarningTitle": "Правило тижневого дропу: Займає 2 слоти нагороди",
+    "dropWarningBody": "Вибір Яйця чи Корму в Prime Care Package забирає ОБИДВА тижневі слоти нагород (без кейсу й скіна на цьому тижні). Обмін неможливий.",
+    "patchTimelineTitle": "Офіційна хронологія патчів курей 2026",
+    "consoleSectionTitle": "Термінал курей CS2 і консольні команди",
+    "consoleSectionSubtitle": "Перевірте Food Expiration, збільшіть курку в меню або заспавніть зграю.",
+    "openCommandsLibrary": "Відкрити бібліотеку команд",
+    "tierListTitle": "Tier List порід і всі 34 офіційні рендери",
+    "tierListSubtitle": "Примітка: Усіх тварин позначено як High Grade без офіційних шансів. Рівні S / A / B відображають вибір спільноти.",
+    "tierSDesc": "Легендарний класичний силует CS (13 варіантів включно з Tan, Yellow Red Gradient та Light Blue/Red).",
+    "tierADesc": "Пишний панк-чубчик на голові (12 варіантів включно з Tricolor, Neon Green та Tiger Stripes).",
+    "tierBDesc": "Пухнасті м’які шовкові кури (9 варіантів включно з Aqua, Purple, Leopard та Snowball).",
+    "searchPlaceholder": "Пошук породи, кольору або Tier (S / A / B)...",
+    "filterAll": "Усі породи",
+    "ctaHint": "Продовжуйте налаштування конфігу прямо в CS2 Studio:",
+    "showcaseEgg": "Куряче яйце",
+    "showcaseSlots": "2 слоти тижневого дропу",
+    "showcaseFeed": "Корм для курей",
+    "showcaseChick": "Курча-улюбленець",
+    "showcaseNameTag": "Меню + безкоштовний ярлик",
+    "showcaseHen": "Доросла курка (Catalana)",
+    "showcaseBook": "Вітрина HatchBook",
+    "allTiers": "Усі ранги",
+    "stages": [
+      {
+        "title": "Етап 1 · Яйце (~7 днів)",
+        "desc": "Рідко випадає в Prime Weekly Care Package й займає 2 слоти. Потребує їжі; без неї гине («Never loved. Never hatched.»)."
+      },
+      {
+        "title": "Етап 2 · Курча (ярлик безкоштовно)",
+        "desc": "Вилуплюється за ~7 днів біля агента, відкриває безкоштовний Name Tag і реагує на пінги."
+      },
+      {
+        "title": "Етап 3 · Молода курка (порода)",
+        "desc": "При регулярному годуванні виростає й відкриває породу Catalana, Polish чи Silkie."
+      },
+      {
+        "title": "Етап 4 · Доросла курка (~140 днів)",
+        "desc": "Досягає повного розміру в HatchBook. Завершує цикл приблизно через ~140 днів або зникає без корму."
+      }
+    ],
+    "patches": [
+      {
+        "title": "Оптимізація вибухів курей",
+        "desc": "Valve прибрала просідання FPS під час одночасного вибуху кількох курей."
+      },
+      {
+        "title": "Виправлення нахилу під час бігу",
+        "desc": "Усунено легкий бічний нахил анімації на Inferno та Italy."
+      },
+      {
+        "title": "Оновлення Rush Hour — Улюбленці й Zeus x27",
+        "desc": "Додано шкоду від Zeus x27 на мапах разом із прихованим запуском системи курей-улюбленців (4948, 4949, 34 породи)."
+      }
+    ],
+    "commands": [
+      {
+        "badge": "Перевірка Food Expiration",
+        "desc": "Вставте в консоль (~), під’єднайтеся й знову відкрийте консоль, щоб побачити точну дату «Food Expiration»."
+      },
+      {
+        "badge": "Масштаб курки в меню",
+        "desc": "Змінює розмір курки у головному меню лише у вас (2, 3 чи 5); cl_ent_scale 1 chicken повертає стандарт."
+      },
+      {
+        "badge": "Показати / приховати на мапі",
+        "desc": "Приховує або повертає курей на Inferno/Italy при увімкненому sv_cheats 1."
+      },
+      {
+        "badge": "Спавн курей і святковий одяг",
+        "desc": "Створює курку в точці прицілу або вмикає святкові светри через sv_holiday_mode 1/2."
+      }
+    ]
   },
   "articles": {
-    "heroTitle": "CS2 Articles, Patch News & Interactive Setup Guides",
-    "heroSubtitle": "In-depth analysis of 2026 Counter-Strike 2 updates, Rush Hour Pet Chickens, Oct 2026 crosshair shader math, PGL Major Singapore Pick’Em strategies, and working console commands — with direct one-click tool shortcuts inside every guide.",
-    "catAll": "All Guides",
-    "catUpdates": "Updates & Chickens",
-    "catCrosshair": "Crosshair & Aim",
-    "catEsports": "Esports & Major",
-    "catCommands": "Commands & Economy",
-    "searchPlaceholder": "Filter articles, topics, or ConVars...",
-    "configureDirectly": "Configure Directly Here"
+    "heroTitle": "Статті CS2, новини патчів та інтерактивні гайди",
+    "heroSubtitle": "Актуальний розбір оновлень CS2 2026: кури-улюбленці Rush Hour, нові коди прицілів жовт. 2026, сітка Бухгольця для PGL Major Singapore та консольні команди 1 на 1.",
+    "catAll": "Усі гайди",
+    "catUpdates": "Оновлення й Кури",
+    "catCrosshair": "Приціл і Аім",
+    "catEsports": "Кіберспорт і Major",
+    "catCommands": "Команди та Закуп",
+    "searchPlaceholder": "Фільтрувати статті, теми або команди...",
+    "configureDirectly": "Налаштувати прямо тут",
+    "readMore": "Читати гайд повністю →",
+    "backToArticles": "← Усі статті та новини CS2",
+    "relatedArticles": "Схожі гайди й статті CS2",
+    "tagsHeading": "Теми та ключові слова",
+    "copySnippet": "Скопіювати команди",
+    "codeBlockLabel": "Перевірені консольні команди / код 2026",
+    "minRead": "хв читання",
+    "newsTickerLabel": "Головні новини й оновлення CS2",
+    "directToolHeading": "Спробуйте й налаштуйте в CS2 Studio",
+    "faqsHeading": "Часті запитання",
+    "viewTool": "Перейти до налаштування →"
   }
 }

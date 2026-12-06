@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.5.0",
+    "version": "v0.6.0",
     "arena": "Sprey 3D",
     "buyBinds": "Buy Bind",
     "viewmodel": "Viewmodel",
@@ -551,7 +551,65 @@
     "tierBDesc": "Pamuk topu gibi yumuşak tüylü 9 renkli niş ırk (Aqua, Purple, Leopard ve Snowball White).",
     "searchPlaceholder": "Irk, renk veya Tier (S / A / B) ara...",
     "filterAll": "Tümü",
-    "ctaHint": "Tavuk rehberinin ardından rekabetçi ayarlarını da hemen optimize et:"
+    "ctaHint": "Tavuk rehberinin ardından rekabetçi ayarlarını da hemen optimize et:",
+    "showcaseEgg": "Tavuk Yumurtası",
+    "showcaseSlots": "2 Haftalık Drop Alanı",
+    "showcaseFeed": "Tavuk Yemi",
+    "showcaseChick": "Evcil Civciv",
+    "showcaseNameTag": "Menü + Ücretsiz İsim Etiketi",
+    "showcaseHen": "Yetişkin Tavuk (Catalana)",
+    "showcaseBook": "HatchBook Koleksiyonu",
+    "allTiers": "Tüm Seviyeler",
+    "stages": [
+      {
+        "title": "1. Aşama · Tavuk Yumurtası (~7 Gün)",
+        "desc": "Prime Haftalık Drop (Weekly Care Package) havuzundan nadir çıkar ve tek başına 2 drop slotu kaplar. Kuluçka (~1 hafta) boyunca aç kalırsa yumurta çatlamaz (\"Never loved. Never hatched.\")."
+      },
+      {
+        "title": "2. Aşama · Civciv (Ücretsiz İsim Etiketi)",
+        "desc": "Yaklaşık 7 gün sonunda civciv yumurtadan çıkarak ana menüde ajanının yanında yerini alır. Ücretsiz isim etiketi hakkı açılır ve freeze time sırasında pinglere tepki verir."
+      },
+      {
+        "title": "3. Aşama · Genç Piliç (Irk & Desen Belli Olur)",
+        "desc": "Haftalık düşürmeden alınan Tavuk Yemi ile beslemeye devam ettikçe civciv büyür ve 3 ırktan (Catalana, Polish, Silkie) hangisine ve hangi tüy desenine sahip olduğu ortaya çıkar."
+      },
+      {
+        "title": "4. Aşama · Yetişkin Tavuk (~140 Gün Ömür)",
+        "desc": "Tam yetişkin görünüme ulaşıp HatchBook koleksiyonunda sergilenir. Yemi tamamen biterse terk eder (\"Your pet has accepted a position elsewhere.\"), düzenli beslenirse ~140 gün sonunda emekliye ayrılır."
+      }
+    ],
+    "patches": [
+      {
+        "title": "Patlayan Tavuk Performans Optimizasyonu",
+        "desc": "Aynı anda patlayan harita tavuklarında oluşan FPS düşüşü giderildi."
+      },
+      {
+        "title": "Koşma Animasyonu Eğim Düzeltmesi",
+        "desc": "Inferno ve Italy haritalarındaki tavuk koşu animasyonundaki hafif yana eğilme düzeltildi."
+      },
+      {
+        "title": "Rush Hour Güncellemesi — Gizli Pet Tavuk Sistemi & Zeus x27",
+        "desc": "Resmî notlarda harita tavuklarına Zeus x27 etkileşimi duyurulurken arka planda Prime Haftalık Drop üzerinden Yumurta (4948), Yem (4949), Civciv, HatchBook ve 34 tavuk varyantlı tam Pet Tavuk sistemi oyuna eklendi."
+      }
+    ],
+    "commands": [
+      {
+        "badge": "Yem Bitiş Süresi Kontrolü",
+        "desc": "Geliştirici konsoluna (~) yapıştırıp doğrulama sunucusuna bağlandıktan sonra (~) ile konsolu yeniden açıp loglarda \"Food Expiration\" satırına bakarak yemin tam bitiş tarihini görürsün."
+      },
+      {
+        "badge": "Menü Tavuğunu Büyüt",
+        "desc": "Ana menüdeki pet civciv veya tavuğunun boyutunu kendi ekranında büyütür (örn. 2 veya 4); sıfırlamak için 1 yaz."
+      },
+      {
+        "badge": "Harita Tavuklarını Gizle / Göster (sv_cheats 1)",
+        "desc": "Özel pratik odasında sv_cheats 1 açıkken Inferno/Italy gibi haritalardaki tavukları görünmez yapar veya geri açar."
+      },
+      {
+        "badge": "Tavuk Oluştur & Etkinlik Kazağı (sv_cheats 1)",
+        "desc": "Özel sunucuda nişangahın baktığı noktaya harita tavuğu bırakır; sv_holiday_mode 1/2 ile tatil kazağı veya balkabağı kafası takar."
+      }
+    ]
   },
   "articles": {
     "heroTitle": "CS2 Makaleler, Güncelleme Haberleri & İnteraktif Kurulum Rehberleri",
@@ -562,6 +620,17 @@
     "catEsports": "Espor & Major",
     "catCommands": "Komut & Ekonomi",
     "searchPlaceholder": "Makale, konu veya ConVar ara...",
-    "configureDirectly": "Buradan Doğrudan Ayarla"
+    "configureDirectly": "Buradan Doğrudan Ayarla",
+    "readMore": "Makalenin Tamamını Oku →",
+    "backToArticles": "← Tüm CS2 Makaleleri & Haberler",
+    "relatedArticles": "İlgili Diğer CS2 Rehberleri",
+    "tagsHeading": "Etiketler & Arama Terimleri",
+    "copySnippet": "Komutları Kopyala",
+    "codeBlockLabel": "Doğrulanmış 2026 Konsol Komutları / Kod",
+    "minRead": "dk okuma",
+    "newsTickerLabel": "Öne Çıkan CS2 Güncellemeleri & Haberler",
+    "directToolHeading": "Anlatılan Ayarları CS2 Stüdyo’da Doğrudan Uygula",
+    "faqsHeading": "Sık Sorulan Sorular",
+    "viewTool": "Buradan Doğrudan Ayarla →"
   }
 }

@@ -1,0 +1,571 @@
+{
+  "articles": {
+    "cs2-1v1-wallhack-console-commands": {
+      "title": "Cum Activezi Wallhack în 1v1 pe CS2 din Consolă (ent_skeleton PLAYER)",
+      "metaTitle": "Cum Activezi Wallhack 1v1 în CS2 (ent_skeleton PLAYER & Lobby Privat) — CS2 Studio",
+      "metaDesc": "Ghid pas cu pas pentru activarea wallhack-ului în meciuri private 1v1 folosind sv_cheats 1 și ent_skeleton PLAYER. Doar pe ecranul tău și siguranță VAC.",
+      "keywords": [
+        "comanda wallhack 1v1 cs2",
+        "ent_skeleton PLAYER CS2",
+        "cl_ent_bbox",
+        "inlocuitor r_drawothermodels 2"
+      ],
+      "tags": [
+        "Wallhack 1v1",
+        "ent_skeleton PLAYER",
+        "sv_cheats 1",
+        "Lobby Privat",
+        "Fără VAC"
+      ],
+      "summary": "Valve a eliminat r_drawothermodels 2 în CS2. Învață comenzile funcționale din 2026 (ent_skeleton PLAYER și cl_ent_bbox) vizibile doar pe monitorul tău în duelurile 1v1.",
+      "ctaLabels": [
+        "Vezi și copiază codurile Wallhack 1v1",
+        "Adaugă bind-uri în Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. De ce nu mai funcționează r_drawothermodels 2 în CS2",
+          "body": "Odată cu trecerea la Source 2, Valve a șters variabilele vechi precum r_drawothermodels 2. Acum CS2 afișează scheletul și hitbox-ul prin ent_skeleton PLAYER sau cl_ent_bbox cu sv_cheats 1 activ."
+        },
+        {
+          "heading": "2. Doar pe ecranul tău vs. tot serverul: cine vede?",
+          "body": "Doar gazda activează sv_cheats 1 pentru lobby, însă contururile vizuale (ent_skeleton PLAYER, cl_ent_bbox) apar DOAR pe PC-ul jucătorului care introduce comanda."
+        },
+        {
+          "heading": "3. Pachet complet de 1v1 și garanție 100% fără VAC Ban",
+          "body": "Combină sv_cheats 1 cu mp_teammates_are_enemies 1, mp_freezetime 0 și mp_respawn_on_death_ct 1. Premier și FACEIT blochează sv_cheats 1, deci zero risc VAC."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Primești VAC ban pentru ent_skeleton PLAYER în CS2?",
+          "a": "Nu. Consola este o funcție oficială a jocului, iar sv_cheats 1 este blocat pe serverele oficiale și FACEIT."
+        },
+        {
+          "q": "Vede prietenul meu wallhack-ul dacă îl activez în 1v1?",
+          "a": "Nu, contururile apar doar la tine pe ecran dacă el nu scrie comanda în consola lui."
+        }
+      ]
+    },
+    "cs2-cheats-console-guide": {
+      "title": "Coduri Cheat CS2 (sv_cheats 1): Zbor (noclip), Muniție Infinită & Radar",
+      "metaTitle": "Comenzi Cheat CS2 (sv_cheats 1): Noclip, Muniție Infinită & God Mode — CS2 Studio",
+      "metaDesc": "Toate comenzile cheat funcționale pentru servere private CS2: zbor cu noclip, sv_infinite_ammo 1, sv_regeneration_force_on 1 și radar global.",
+      "keywords": [
+        "coduri cheat cs2",
+        "comenzi cs2 consola",
+        "noclip cs2",
+        "god mode cs2"
+      ],
+      "tags": [
+        "sv_cheats 1",
+        "Zbor Noclip",
+        "Muniție Infinită",
+        "Sandbox"
+      ],
+      "summary": "Tot ce îți trebuie pe serverul privat cu prietenii: zbor prin pereți, gloanțe nelimitate, gravitație scăzută și adversari vizibili permanent pe radar.",
+      "ctaLabels": [
+        "Explorează toate 88+ comenzi CS2",
+        "Încălzește-te în Arena Spray 3D"
+      ],
+      "sections": [
+        {
+          "heading": "1. Activarea codurilor în meciuri private",
+          "body": "Pornește un meci privat cu prietenii sau antrenament offline, deschide consola (~) și scrie sv_cheats 1. Dezactivează oricând cu sv_cheats 0."
+        },
+        {
+          "heading": "2. Principalele comenzi distractive și utile",
+          "body": "Folosește noclip (sau bind \"v\" \"noclip\") ca să zbori pe hartă. În loc de god folosește sv_regeneration_force_on 1, iar mp_radar_showall 1 arată toți jucătorii."
+        },
+        {
+          "heading": "3. Combinarea comenzilor într-o singură linie",
+          "body": "Apasă (+) în Biblioteca de Comenzi CS2 Studio pentru a copia un singur șir gata de lipit în consolă."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "De ce nu mai merge comanda \"god\" în CS2?",
+          "a": "Folosește sv_regeneration_force_on 1 sau buddha 1 împreună cu sv_cheats 1."
+        },
+        {
+          "q": "Unde găsesc seturi gata făcute de 1v1 sau FFA?",
+          "a": "În Biblioteca de Comenzi CS2 Studio prin butoanele Fun 1v1 Sandbox sau Headshot-Only FFA."
+        }
+      ]
+    },
+    "cs2-chicken-update-egg-feed-tier-list": {
+      "title": "Update Găini CS2 (Rush Hour): Ou, Pui, Hrană (2 sloturi), Tier List & Consolă",
+      "metaTitle": "Ghid Găini CS2: Ou, Hrană (2 Sloturi), Tier List & Cod Consolă — CS2 Studio",
+      "metaDesc": "Totul despre găinile de companie din CS2: Oul (4948) și Hrana (4949) consumă 2 sloturi din dropul săptămânal, ~7 zile clocire, 34 rase și Food Expiration.",
+      "keywords": [
+        "update gaini cs2",
+        "hrana gaina cs2 2 sloturi",
+        "tier list gaini cs2",
+        "Food Expiration consola"
+      ],
+      "tags": [
+        "Rush Hour",
+        "Ou de Găină",
+        "Hrană Găini",
+        "2 Sloturi Drop",
+        "Tier List",
+        "Food Expiration"
+      ],
+      "summary": "Update-ul Rush Hour a introdus găinile de companie. Află de ce Oul și Hrana ocupă 2 sloturi din dropul săptămânal, clasamentul celor 34 de variante și trucul din consolă.",
+      "ctaLabels": [
+        "Vezi toate 34 găinile și Tier List",
+        "Copiază comenzile pentru găini"
+      ],
+      "sections": [
+        {
+          "heading": "1. Dropul Săptămânal: Oul și Hrana ocupă 2 sloturi de recompensă",
+          "body": "Cu statut Prime, Weekly Care Package poate oferi Chicken Egg (Def 4948) sau Chicken Feed (Def 4949): alegerea oricăruia consumă 2 sloturi din 4 (High Grade, nu se pot vinde)."
+        },
+        {
+          "heading": "2. Ciclu de viață, înfometare și rolul în CS2",
+          "body": "Găinile există pe hărți (Inferno/Italy, te urmează pe E, iau damage de la Zeus din 22 sept. 2026) și în meniul principal. Eclozează în ~7 zile (~140 de zile viață). Fără hrană mor („Never loved. Never hatched.”)."
+        },
+        {
+          "heading": "3. Verificare Food Expiration în consolă și Tier List 34 rase",
+          "body": "Tastează connect 79.72.25.221:27015 (sau eggserver.beepisla.com) în consola ~ și citește „Food Expiration”. Mărește companionul cu cl_ent_scale 2 chicken. Top: Catalana (13, S-Tier), Polish (12, A-Tier), Silkie (9, B-Tier)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "De ce alegerea Hranei de Găină ocupă 2 sloturi la dropul săptămânal?",
+          "a": "Valve a echilibrat Oul (4948) și Hrana (4949) să ocupe două selecții în Weekly Care Package."
+        },
+        {
+          "q": "Cum verific câtă hrană mai am din terminalul CS2?",
+          "a": "Conectează-te prin ~ la 79.72.25.221:27015 sau eggserver.beepisla.com și verifică linia „Food Expiration”."
+        }
+      ]
+    },
+    "cs2-oct-2026-crosshair-shader-codes": {
+      "title": "Ghid Țintă CS2 Octombrie 2026: Coduri Pixel CS... & Follow Recoil",
+      "metaTitle": "Ghid Țintă CS2 Oct 2026: Coduri CS..., Half-Outline & Follow Recoil — CS2 Studio",
+      "metaDesc": "Stăpânește formatul de țintă octombrie 2026 (coduri de 46 de caractere CS..., stiluri 7–9, contur RGBA) și configurează Follow Recoil.",
+      "keywords": [
+        "generator tinta cs2",
+        "cod crosshair oct 2026",
+        "cl_crosshair_recoil cs2"
+      ],
+      "tags": [
+        "Studio Țintă",
+        "Shader Oct 2026",
+        "Follow Recoil",
+        "Half Outline"
+      ],
+      "summary": "Codurile vechi de CS:GO arătau diferit pe 4:3 și 16:9. Înțelege codurile exacte pe pixeli CS... de 46 caractere, stilurile 0–9 și Follow Recoil.",
+      "ctaLabels": [
+        "Deschide Studio Țintă Live",
+        "Testează în Arena Spray 3D"
+      ],
+      "sections": [
+        {
+          "heading": "1. De ce codurile CS... (46 car.) au înlocuit șirurile CSGO-...",
+          "body": "Shader-ul de la finalul lui 2026 salvează înălțimea exactă a ecranului și contururile RGBA pentru aspect identic pe 1280x960 și 1920x1080."
+        },
+        {
+          "heading": "2. Follow Recoil și împrăștiere dinamică",
+          "body": "Activând cl_crosshair_recoil 1, ținta urmărește fiecare glonț în timpul spray-ului, în timp ce Stilul 4 rămâne fix pentru tap-uri curate."
+        },
+        {
+          "heading": "3. Ajustează vizual și exportă direct în Autoexec",
+          "body": "Mișcă sliderele live peste Dust2, decodifică orice cod CSGO-... sau CS... și copiază comenzile gata de joc."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Mai funcționează vechile coduri CSGO-... în CS2?",
+          "a": "Majoritatea se convertesc automat, însă doar codurile CS... de 46 caractere păstrează detaliile exacte din 2026."
+        },
+        {
+          "q": "Merită să folosesc Follow Recoil în competitiv?",
+          "a": "Ajută enorm la început pentru controlul reculului, însă mulți pro preferă Stilul 4 static."
+        }
+      ]
+    },
+    "cs2-pro-players-crosshair-archive-2012-2026": {
+      "title": "Toate Țintele Jucătorilor Pro CS2 (2012–2026): iM, donk, s1mple, ZywOo, NiKo, m0NESY",
+      "metaTitle": "Ținte Pro CS2 2012–2026: Coduri Actuale & Istorice — CS2 Studio",
+      "metaDesc": "Filtrează peste 689 ținte verificate din CS2 și CS:GO după jucător, an exact (2012–2026), echipă, stil și culoare.",
+      "keywords": [
+        "tinte pro cs2",
+        "tinta donk 2026",
+        "istoric tinta s1mple",
+        "cod NiKo Falcons"
+      ],
+      "tags": [
+        "689+ Configs Pro",
+        "Istoric Multi-Eră",
+        "donk & m0NESY",
+        "s1mple & NiKo"
+      ],
+      "summary": "Compară setările din 2026 cu țintele legendare de la Majore (2012–2025) ale 641 de jucători profesioniști, incluzând iM, s1mple, donk, NiKo și ZywOo.",
+      "ctaLabels": [
+        "Filtrează 689+ Ținte Pro acum",
+        "Testează ținta pro în Arena 3D"
+      ],
+      "sections": [
+        {
+          "heading": "1. Compară codurile 2026 față în față cu erele de Major",
+          "body": "Vedetele își ajustează grosimea și spațierea de la an la an. Apasă pe insigne precum s1mple (5 ere) pentru a compara 2019 cu 2026."
+        },
+        {
+          "heading": "2. Filtrează după Jucător, An exact, Echipă, Stil & Culoare",
+          "body": "Restrânge cele 689+ configurații instant folosind lista de jucători și selectorul de ani 2012–2026."
+        },
+        {
+          "heading": "3. Copiază atât codul de share cât și comenzile complete",
+          "body": "Un clic aplică ținta în previzualizarea 3D; apasă { } ca să schimbi anul și să copiezi CS... sau CSGO-..."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Sunt convertite corect vechile ținte din CS:GO pentru CS2?",
+          "a": "Da, fiecare cod este decodat prin motorul verificat arătând ambele formate CSGO-... și CS... 2026."
+        },
+        {
+          "q": "Cum testez ținta lui NiKo sau donk fără să deschid CS2?",
+          "a": "Selectează jucătorul în Baza Pro și intră direct în Arena noastră 3D Spray pe Dust2."
+        }
+      ]
+    },
+    "cs2-ak47-m4a1s-spray-control-guide": {
+      "title": "Ghid Control Spray AK-47 & M4A1-S în CS2: Primele 12 Gloanțe & Recul",
+      "metaTitle": "Ghid Control Spray AK-47 & M4A1-S CS2 + Simulator 3D — CS2 Studio",
+      "metaDesc": "Îmbunătățește controlul rafalelor în CS2: tragerea verticală în jos la primele 10 gloanțe, litera T la 10m/20m/35m și antrenament FPS 3D.",
+      "keywords": [
+        "control spray cs2",
+        "pattern AK-47 cs2",
+        "recul M4A1-S",
+        "antrenament spray online"
+      ],
+      "tags": [
+        "Pattern AK-47",
+        "Recul M4A1-S",
+        "Arena Spray 3D",
+        "Memorie Musculară"
+      ],
+      "summary": "Construiește memorie musculară solidă în Source 2. Învață urcarea AK-47, raza precisă M4A1-S și exersează la 10m, 20m și 35m în 3D.",
+      "ctaLabels": [
+        "Exersează acum în Arena Spray 3D",
+        "Reglează Ținta & Follow Recoil"
+      ],
+      "sections": [
+        {
+          "heading": "1. Gloanțele 1–10: Tragere constantă pe verticală în jos",
+          "body": "Aproape orice armă în CS2 urcă drept la primele 8–10 gloanțe. Trage mouse-ul cursiv în jos înainte de balansul lateral."
+        },
+        {
+          "heading": "2. Gloanțele 11–30: Stăpânirea mișcării orizontale în T",
+          "body": "AK-47 oscilează dreapta-stânga-dreapta. Activează modul Perete cu Ghid Fantomă la 20 metri pentru a memora ritmul."
+        },
+        {
+          "heading": "3. Counter-Strafing și precizia în mișcare",
+          "body": "Trasul din mers distruge acuratețea. Exersează oprirea curată cu WASD + Shift direct în Arena 3D."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Schimbă sensibilitatea memoria musculară a spray-ului?",
+          "a": "Păstrează un eDPI stabil (pro joacă des între 600–1000 eDPI) ca distanța de tras în jos să rămână constantă."
+        },
+        {
+          "q": "Reproduce Arena 3D FOV-ul și reculul real din CS2?",
+          "a": "Da, rulează cu randare dublă la 74° FOV vertical și curbele autentice Source 2."
+        }
+      ]
+    },
+    "pgl-major-singapore-2026-pickem-buchholz": {
+      "title": "Ghid Pick’Em PGL Major Singapore 2026 & Buchholz Live: 3-0, 3-1/3-2 & Playoff",
+      "metaTitle": "Simulator Pick’Em PGL Major Singapore 2026 & Calculator Buchholz — CS2 Studio",
+      "metaDesc": "Simulează Stage 1–3 Swiss și Playoff-ul din Singapore 2026 cu regulile oficiale Buchholz și 2.000 de simulări Monte Carlo.",
+      "keywords": [
+        "PGL Major Singapore 2026 PickEm",
+        "simulator Swiss CS2",
+        "calculator Buchholz 2026"
+      ],
+      "tags": [
+        "Singapore Major 2026",
+        "Strategie PickEm",
+        "Departajare Buchholz",
+        "Tablou Swiss"
+      ],
+      "summary": "Nu mai ghici la întâmplare 3-0 și 0-3. Vezi exact cum punctajul Buchholz rearanjează rundele 4 și 5 și simulează tot turneul din Singapore 2026.",
+      "ctaLabels": [
+        "Pornește Simulatorul Pick’Em Singapore",
+        "Vezi ghiduri recente Major"
+      ],
+      "sections": [
+        {
+          "heading": "1. De ce marii favoriți stau mai bine la 3-1 / 3-2 decât la 3-0",
+          "body": "Primești puncte la 3-0 doar fără nicio înfrângere. Punând favoriții la calificare protejezi Moneda de Diamant de o surpriză în BO1."
+        },
+        {
+          "heading": "2. Cum mută scorul Buchholz împerecherile",
+          "body": "Buchholz adună diferența victorii-înfrângeri a fiecărui adversar întâlnit. Fiecare clic recalculează instant rundele următoare."
+        },
+        {
+          "heading": "3. Salvare locală și 2.000 simulări Monte Carlo",
+          "body": "Predicțiile tale rămân salvate în browser împreună cu scorurile live Liquipedia."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Se actualizează automat scorurile de la Majorul din Singapore?",
+          "a": "Da, prin Edge API sincronizat cu rezervă locală automată."
+        },
+        {
+          "q": "Îmi rămân alegerile salvate dacă dau refresh?",
+          "a": "Da, totul este salvat automat în browser fără să fie nevoie de cont."
+        }
+      ]
+    },
+    "cs2-best-viewmodel-switchhands-settings-2026": {
+      "title": "Cele Mai Bune Setări Viewmodel CS2 2026: FOV 68, switchhands & cl_usenewbob 0",
+      "metaTitle": "Cele Mai Bune Setări Viewmodel CS2 2026: FOV 68 & switchhands — CS2 Studio",
+      "metaDesc": "Eliberează unghiurile pe Mirage și Dust2 cu viewmodel_fov 68, schimbarea mâinii pe tasta V (switchhands) și cl_usenewbob 0.",
+      "keywords": [
+        "cel mai bun viewmodel cs2 2026",
+        "switchhands bind cs2",
+        "cl_usenewbob 0"
+      ],
+      "tags": [
+        "Viewmodel FOV 68",
+        "switchhands",
+        "cl_usenewbob 0",
+        "Vizibilitate"
+      ],
+      "summary": "Nu lăsa arma să acopere colțurile importante. Setează FOV 68, offset_x 2.5, cl_usenewbob 0 și schimbarea rapidă a mâinii live în 3D.",
+      "ctaLabels": [
+        "Configurează Viewmodel în Studioul 3D",
+        "Generează Autoexec complet"
+      ],
+      "sections": [
+        {
+          "heading": "1. Poziționare optimă Pro (FOV 68 · X 2.5 · Y 0 · Z -1.5)",
+          "body": "Ridicând FOV la 68 și coborând Z la -1.5, pușca stă compact în colț fără să ascundă adversarii."
+        },
+        {
+          "heading": "2. Schimbare rapidă a mâinii cu bind \"v\" \"switchhands\"",
+          "body": "CS2 a înlocuit cl_righthand 0 cu switchhands, permițând mutarea armei pe stânga/dreapta înainte de peek."
+        },
+        {
+          "heading": "3. Mișcare redusă la mers cu cl_usenewbob 0",
+          "body": "Comanda cl_usenewbob 0 calmează balansul armei în timpul deplasării laterale."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "De ce nu mai merge cl_righthand 0 în CS2?",
+          "a": "A fost înlocuit de cl_prefer_lefthanded și animația live switchhands."
+        },
+        {
+          "q": "Schimbă viewmodel-ul traiectoria gloanțelor?",
+          "a": "Niciodată — gloanțele pleacă mereu exact din centrul țintei."
+        }
+      ]
+    },
+    "cs2-fps-boost-low-latency-autoexec-2026": {
+      "title": "Creștere FPS CS2, Latență Redusă & Autoexec.cfg Pro 2026 (Unde îl pui)",
+      "metaTitle": "Ghid Autoexec.cfg CS2 2026: Comenzi FPS, Instant Unscope & Latență — CS2 Studio",
+      "metaDesc": "Creează un autoexec.cfg curat cu engine_low_latency 1, cl_sniper_delay_unscope 0, telemetrie HUD și calea exactă game/csgo/cfg.",
+      "keywords": [
+        "generator autoexec cs2 2026",
+        "unde pun autoexec cs2",
+        "+exec autoexec.cfg",
+        "fps boost cs2"
+      ],
+      "tags": [
+        "Autoexec 2026",
+        "Latență Scăzută",
+        "Instant Unscope",
+        "Telemetrie FPS"
+      ],
+      "summary": "Compilează un fișier autoexec.cfg fără erori cu ieșire instant din zoom-ul AWP, latență redusă și calea corectă din Steam.",
+      "ctaLabels": [
+        "Construiește și descarcă autoexec.cfg",
+        "Vezi comenzile FPS & Telemetrie"
+      ],
+      "sections": [
+        {
+          "heading": "1. Folderul exact în CS2 2026 (nu vechiul folder CS:GO)",
+          "body": "Salvează fișierul strict în Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg și pune +exec autoexec.cfg pe Steam."
+        },
+        {
+          "heading": "2. Comenzi esențiale de competiție în 2026",
+          "body": "Include cl_sniper_delay_unscope \"0\", engine_low_latency \"1\", sleep_after_client_tick \"true\" și cl_teamid_overhead_mode \"2\"."
+        },
+        {
+          "heading": "3. Înlocuirea net_graph cu Telemetria oficială CS2",
+          "body": "Activează cl_hud_telemetry_frametime_show \"2\" și cl_hud_telemetry_ping_show \"2\" pentru FPS și ping curate."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "De ce nu se încarcă automat autoexec-ul meu?",
+          "a": "Verifică să fie în /game/csgo/cfg/, să se termine cu host_writeconfig și să aibă +exec autoexec.cfg în opțiunile Steam."
+        },
+        {
+          "q": "Este permis instant sniper unscope pe serverele Valve?",
+          "a": "Da, cl_sniper_delay_unscope \"0\" este o setare oficială integrată în joc."
+        }
+      ]
+    },
+    "cs2-buy-binds-numpad-fkeys-setup": {
+      "title": "Ghid Buy Binds CS2: Cumpărare Rapidă Numpad (kp_1..9) & Tastele F1–F8",
+      "metaTitle": "Configurare Buy Binds CS2: Coduri Numpad kp_ & Grenade — CS2 Studio",
+      "metaDesc": "Învață noile denumiri kp_ din Source 2 și leagă AK-47/M4, armura și grenadele de o singură tastă vizual.",
+      "keywords": [
+        "generator buy binds cs2",
+        "numpad kp_7 cs2",
+        "buy m4a1_silencer ak47"
+      ],
+      "tags": [
+        "Buy Binds",
+        "Numpad kp_",
+        "Economie",
+        "Tastatură Vizuală"
+      ],
+      "summary": "Nu mai pierde secunde în meniul de cumpărare. Folosește noile coduri kp_1–kp_9 din Source 2 și creează bind-uri duble CT/T imediat.",
+      "ctaLabels": [
+        "Deschide Tastatura Mecanică Vizuală",
+        "Îmbină în Autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2 a schimbat numele vechi ale tastaturii numerice",
+          "body": "Denumirile vechi ca kp_end sau kp_home nu mai merg. Folosește kp_1 până la kp_9, kp_0, kp_del, kp_plus și kp_enter."
+        },
+        {
+          "heading": "2. O singură tastă atât pentru M4 la CT cât și AK-47 la T",
+          "body": "Comanda buy ak47; buy m4a1; buy m4a1_silencer; pe kp_7 îți cumpără automat arma principală potrivită echipei tale."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Sunt sigure scripturile de buy pe FACEIT și Premier?",
+          "a": "Da, comenzile de cumpărare pe o singură apăsare sunt permise în turnee."
+        },
+        {
+          "q": "Unde regăsesc bind-urile generate?",
+          "a": "CS2 Studio le inserează automat pe pagina Exportator Autoexec."
+        }
+      ]
+    },
+    "cs2-smoke-practice-nadecam-commands": {
+      "title": "Comenzi Antrenament Smoke CS2: Cameră Aterizare (pipreview) & Rethrow Bind",
+      "metaTitle": "Comenzi Antrenament Smoke CS2: Nadecam pipreview & Clear — CS2 Studio",
+      "metaDesc": "Antrenează smoke-uri de două ori mai repede cu camera live sv_grenade_trajectory_prac_pipreview 1, tasta N pentru repetare și H pentru ștergere.",
+      "keywords": [
+        "comenzi smoke cs2",
+        "sv_grenade_trajectory_prac_pipreview 1",
+        "nadecam cs2"
+      ],
+      "tags": [
+        "Cameră Smoke",
+        "Grenade",
+        "Rethrow Bind",
+        "Lineups"
+      ],
+      "summary": "Exersează smoke-uri, flash-uri și molotovuri la viteză dublă cu camera integrată în CS2 și ștergerea instantanee a fumului.",
+      "ctaLabels": [
+        "Copiază Pachetul Antrenament Smoke",
+        "Activează Ținta de Lineup"
+      ],
+      "sections": [
+        {
+          "heading": "1. Cameră Picture-in-Picture unde aterizează grenada",
+          "body": "Activează sv_cheats 1 și sv_grenade_trajectory_prac_pipreview 1 ca să vezi live unde pică grenada înainte să arunci."
+        },
+        {
+          "heading": "2. Repetă ultima grenadă & curăță fumul dintr-o tastă",
+          "body": "Leagă N de sv_rethrow_last_grenade și H pentru a șterge smokegrenade_projectile și molotov_projectile instant."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Cum activez ținta pe tot ecranul pentru grenade?",
+          "a": "Comută Ținta de Grenadă din Studio Țintă sau din opțiunile cl_grenadecrosshair_* din joc."
+        },
+        {
+          "q": "Permite ammo_grenade_limit_total 5 toate grenadele simultan?",
+          "a": "Da, poți purta smoke, flash, HE, molotov și decoy în același timp la antrenament."
+        }
+      ]
+    },
+    "cs2-how-to-open-developer-console-guide": {
+      "title": "Cum Deschizi Consola în CS2 (~ / -console) & Comenzi Noi Source 2",
+      "metaTitle": "Cum Deschizi Consola Dezvoltator CS2 (~ / -console) & Source 2 — CS2 Studio",
+      "metaDesc": "Rezolvă deschiderea consolei cu opțiunea -console pe Steam și vezi toate înlocuirile din 2026 pentru net_graph, r_drawothermodels și cl_righthand.",
+      "keywords": [
+        "cum deschid consola in cs2",
+        "consola nu merge cs2",
+        "-console Steam"
+      ],
+      "tags": [
+        "Deschide Consola",
+        "Ghid Începător",
+        "Source 2",
+        "ConVars"
+      ],
+      "summary": "Nou în Counter-Strike 2? Activează consola în 30 de secunde și descoperă echivalentele noi pentru comenzile clasice din CS:GO.",
+      "ctaLabels": [
+        "Caută printre 88+ comenzi CS2",
+        "Vezi trucul hranei de găină în consolă"
+      ],
+      "sections": [
+        {
+          "heading": "1. Activarea consolei și repararea tastei",
+          "body": "Setări → Joc → Activare consolă dezvoltator (~) = DA. Dacă ~ nu răspunde, adaugă -console în Steam și pune toggleconsole pe F1."
+        },
+        {
+          "heading": "2. Vechiul CS:GO vs. Modernul CS2 2026",
+          "body": "Folosește cl_hud_telemetry_frametime_show 2 în loc de net_graph 1; ent_skeleton PLAYER în loc de r_drawothermodels 2; switchhands în loc de cl_righthand 0."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Ce fac dacă tasta tilde (~) tot nu deschide consola?",
+          "a": "Pune -console în Proprietăți Steam → Opțiuni de lansare și atribuie toggleconsole altei taste."
+        },
+        {
+          "q": "Unde verific expirarea hranei de găină din consolă?",
+          "a": "Intră pe pagina noastră Găini CS2 sau caută „chicken” în Biblioteca de Comenzi."
+        }
+      ]
+    }
+  },
+  "newsFeed": [
+    {
+      "date": "Dec 2026",
+      "badge": "MAJOR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "PGL Major Singapore 2026 Pick’Em și Tablou Buchholz Live",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
+    },
+    {
+      "date": "Oct 2026",
+      "badge": "CROSSHAIR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Actualizare Țintă Oct 2026 (Coduri CS... 46 car. și Pro)",
+      "slug": "cs2-oct-2026-crosshair-shader-codes"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "badge": "RUSH HOUR",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "Actualizare Găini CS2: Ouă, Hrană (2 sloturi), Tier List & Consolă",
+      "slug": "cs2-chicken-update-egg-feed-tier-list"
+    },
+    {
+      "date": "2026",
+      "badge": "1V1 / CONSOLE",
+      "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
+      "title": "Cum activezi Wallhack 1v1 în CS2 din consolă? (ent_skeleton PLAYER)",
+      "slug": "cs2-1v1-wallhack-console-commands"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.5.0",
+    "version": "v0.6.0",
     "arena": "3D 压枪",
     "buyBinds": "买枪绑定",
     "viewmodel": "视角模型",
@@ -93,12 +93,12 @@
     "recenterBtn": "Recenter",
     "fpsLockTooltip": "Enables 1:1 FPS mouse look & WASD movement (with auto Virtual FPS fallback if browser blocks lock)",
     "fireHintExtended": "Left Click: Spray • Right Drag: Look • WASD: Move • R: Reload & Center • V: Hands",
-    "filterAllPlayers": "All Players",
-    "filterExactYear": "Exact Year",
-    "filterAllColors": "All Colors",
-    "filterAllStyles": "All Styles",
-    "multiEraToggle": "Multi-Era History",
-    "quickStars": "Stars:"
+    "filterAllPlayers": "全部选手",
+    "filterExactYear": "精确年份",
+    "filterAllColors": "全部颜色",
+    "filterAllStyles": "全部风格",
+    "multiEraToggle": "历代版本对比",
+    "quickStars": "热门星标："
   },
   "buyBinds": {
     "title": "可视化买枪绑定工作室",
@@ -226,12 +226,12 @@
     "viewmodelKeywords": "CS2 viewmodel generator, viewmodel_fov CS2, viewmodel_offset_x y z, CS2 viewmodel simulator, switchhands CS2",
     "buyBindsKeywords": "CS2 buy binds generator, visual CS2 buy script, CS2 numpad buy binds, bind kp_7 buy ak47, CS2 Studio",
     "autoexecKeywords": "CS2 autoexec generator, autoexec.cfg CS2 2026, CS2 config maker, CS2 FPS autoexec, +exec autoexec.cfg, CS2 Studio",
-    "chickensTitle": "CS2 Chicken Update Guide: Eggs, Chicks, 2-Slot Feed, Tier List & Food Expiration Command — CS2 Studio",
-    "chickensDesc": "Learn how CS2 Pet Chickens work: Prime Weekly Care Package 2-slot Egg & Chicken Feed drops, ~7-day hatching, Catalana/Polish/Silkie 34-variant visual tier list, and console Food Expiration check.",
-    "chickensKeywords": "CS2 chicken update, CS2 pet chicken egg, CS2 chicken feed 2 slots, CS2 chicken tier list, Catalana Polish Silkie CS2, CS2 chicken food expiration console command, Rush Hour CS2",
-    "articlesTitle": "CS2 Articles, Patch News, Guides & Pro Setup Tutorials — CS2 Studio",
-    "articlesDesc": "Read 2026 CS2 guides on the Rush Hour chicken update, Oct 2026 crosshair share codes, PGL Major Singapore Pick’Em Buchholz math, 1v1 wallhack commands, and competitive autoexec settings.",
-    "articlesKeywords": "CS2 articles, CS2 news 2026, CS2 chicken update guide, CS2 crosshair tutorial, PGL Major Singapore 2026 guide, CS2 1v1 commands article, CS2 Studio"
+    "chickensTitle": "CS2 小鸡更新攻略：鸡蛋、小鸡饲料占 2 格每周掉落、品种榜与控制台查询 — CS2 Studio",
+    "chickensDesc": "详细了解 CS2 Rush Hour 宠物小鸡：鸡蛋 (4948) 与饲料 (4949) 占用每周奖励包 2 个槽位、7 天孵化、34 种官方外观分级与 Food Expiration 查询。",
+    "chickensKeywords": "CS2 小鸡更新, CS2 鸡饲料 2格掉落, CS2 小鸡品种梯度榜, Food Expiration 控制台",
+    "articlesTitle": "CS2 文章攻略、更新资讯与职业配置指南 — CS2 Studio",
+    "articlesDesc": "阅读 2026 年 CS2 攻略：Rush Hour 小鸡、10 月新版准星代码、PGL 新加坡 Major Pick’Em 与 1v1 控制台指令。",
+    "articlesKeywords": "CS2 文章, CS2 2026 资讯, CS2 小鸡攻略, CS2 1v1 指令"
   },
   "singapore": {
     "heroTitle": "2026 新加坡 Major · 竞猜与瑞士轮模拟器",
@@ -372,16 +372,18 @@
     "commandsA3": "No — ent_skeleton PLAYER and cl_ent_bbox only render on the screen of the player who typed them. However, because sv_cheats 1 must be enabled for the lobby, anyone else inside that private room can also type those commands on their own PC if they know them.",
     "commandsQ4": "Why does r_drawothermodels 2 say Unknown Command in CS2?",
     "commandsA4": "Valve removed r_drawothermodels in CS2’s Source 2 engine update. Use \"sv_cheats 1\" followed by \"ent_skeleton PLAYER\" or \"cl_ent_bbox\" for wallhack outlines, and \"ent_clear_debug_overlays\" to disable them.",
-    "chickensQ1": "Why does picking Chicken Egg or Chicken Feed use 2 weekly drop slots?",
-    "chickensA1": "In CS2 Weekly Care Packages, both the Chicken Egg (4948) and Chicken Feed (4949) occupy 2 reward slots simultaneously, meaning you skip normal skins/cases that week. Neither item is tradable or marketable.",
-    "chickensQ2": "How do I check my CS2 pet chicken food expiration date in the console?",
-    "chickensA2": "Open the developer console (~), run connect 79.72.25.221:27015 (or connect eggserver.beepisla.com), then reopen (~) and scroll up to the \"Food Expiration\" log line showing your remaining starvation timer.",
-    "chickensQ3": "Is there an official CS2 chicken breed tier list?",
-    "chickensA3": "Valve marks all 34 chicken variants as High Grade without official drop odds. Community tier lists rank Catalana (S-Tier) top for classic shape, followed by crested Polish (A-Tier) and fluffy Silkie (B-Tier).",
-    "articlesQ1": "Can I configure settings directly from CS2 Studio articles?",
-    "articlesA1": "Yes. Every guide embeds direct \"Configure Directly Here\" links into the interactive Crosshair Studio, 3D Spray Arena, Viewmodel Simulator, Buy Binds, Commands Library, and Chicken Guide.",
-    "articlesQ2": "Do these guides reflect late-2026 CS2 updates?",
-    "articlesA2": "Yes, all articles cover the Sept 2026 Rush Hour pet chicken update, Oct 2026 pixel-shader crosshair codes, 2026 pro viewmodel ConVars, and PGL Major Singapore 2026."
+    "chickensQ1": "我可以把稀有的 Catalana 小鸡放到 Steam 市场交易或出售吗？",
+    "chickensA1": "不可以。鸡蛋、小鸡饲料以及孵化后的小鸡均严格绑定账号，不可交易也不可上架市场。",
+    "chickensQ2": "如果小鸡饲料用光了会怎么样？",
+    "chickensA2": "未喂食的鸡蛋永远无法孵化（\"Never loved. Never hatched.\"），饥饿的幼鸡或成年鸡也会永久离开您的账号。",
+    "chickensQ3": "cl_ent_scale 指令在官方竞技匹配里有效吗？",
+    "chickensA3": "主菜单缩放仅在您个人电脑的大厅背景生效，绝不会影响官方匹配服务器或带来任何不公平优势。",
+    "articlesQ1": "CS2 Studio 的文章和职业配置库多久更新一次？",
+    "articlesA1": "所有文章与数据库紧密追踪 2026 年 Valve 重大版本更新、职业战队阵容及 PGL 新加坡 Major 赛程结果。",
+    "articlesQ2": "老版 CSGO-... 准星码还会和新版 CS... 代码一起支持吗？",
+    "articlesA2": "会的。所有指南与准星工作室均完整支持旧 CSGO 字符串与 2026 年 10 月 CS... 像素码互转解码。",
+    "articlesQ3": "新手使用控制台指令会触发 VAC 封禁吗？",
+    "articlesA3": "完全不会。每一篇指南都明确区分了官匹安全指令与仅限私人房间运行的 sv_cheats 1 指令。"
   },
   "seoGuide": {
     "home": {
@@ -490,78 +492,147 @@
       "a3": "Yes — build a custom queue on /commands or append any line right under your autoexec settings."
     },
     "chickens": {
-      "kicker": "CS2 Rush Hour · Pet Chickens & Map Chickens Encyclopedia",
-      "title": "Everything About CS2 Chickens, Eggs, Chicks, 2-Slot Feed & Breeds",
-      "lead": "From classic ambient map chickens on Inferno to the Rush Hour Pet Chicken companion system, learn how to claim Eggs & Feed from Weekly Drops, avoid starvation, check Food Expiration via console, and browse all 34 official Valve model renders.",
-      "col1Title": "Weekly Drop Strategy & Lifecycle Management",
-      "col1Body": "Claiming Egg or Feed spends 2 reward slots per drop. Keep an eye on Food Expiration dates so your pet progresses cleanly through Egg (~7d), Chick, Pullet, and Adult Hen (~140d).",
-      "col2Title": "34 Variants Across 3 Real-World Breeds",
-      "col2Body": "Compare all 13 Catalana, 12 Polish, and 9 Silkie coats with transparent rarity facts and one-click console commands.",
-      "q1": "Can I sell my rare Catalana chicken on Steam Market?",
-      "a1": "No. Eggs, Chicken Feed, and hatched companions are strictly account-bound and untradable.",
-      "q2": "What happens if I run out of Chicken Feed?",
-      "a2": "An unfed Egg never hatches (\"Never loved. Never hatched.\"), and a starved Chick/Hen permanently leaves your account.",
-      "q3": "Does cl_ent_scale work in competitive matches?",
-      "a3": "Menu visual scaling only affects your client view and cannot give competitive advantages on ranked servers."
+      "kicker": "CS2 Rush Hour",
+      "title": "CS2 小鸡更新：鸡蛋、雏鸡、2 格每周饲料规则与 34 品种梯度榜",
+      "lead": "全面剖析 Counter-Strike 2 Rush Hour 宠物小鸡系统：如何从优先每周补给包获取鸡蛋 (Def 4948) 与小鸡饲料 (Def 4949)、全 34 种 Catalana / Polish / Silkie 官方模型及控制台查食物到期。",
+      "col1Title": "每周补给包特别提示：消耗 2 个掉落奖励格",
+      "col1Body": "Prime 升级开启每周 4 选 2 时，一旦选择鸡蛋或小鸡饲料，将直接占满本周全部 2 个领取名额（需放弃箱子和武器皮肤）。且完全不可交易。",
+      "col2Title": "CS2 小鸡品种梯度榜 (Tier List) 与 34 张官方实图",
+      "col2Body": "说明：Valve 统一将小鸡标为“高级 (High Grade)”且未公布掉率。下方 S / A / B 分级汇总自社区审美与 HatchBook 稀有热议度。",
+      "q1": "我可以把稀有的 Catalana 小鸡放到 Steam 市场交易或出售吗？",
+      "a1": "不可以。鸡蛋、小鸡饲料以及孵化后的小鸡均严格绑定账号，不可交易也不可上架市场。",
+      "q2": "如果小鸡饲料用光了会怎么样？",
+      "a2": "未喂食的鸡蛋永远无法孵化（\"Never loved. Never hatched.\"），饥饿的幼鸡或成年鸡也会永久离开您的账号。",
+      "q3": "cl_ent_scale 指令在官方竞技匹配里有效吗？",
+      "a3": "主菜单缩放仅在您个人电脑的大厅背景生效，绝不会影响官方匹配服务器或带来任何不公平优势。"
     },
     "articles": {
-      "kicker": "CS2 Studio Knowledge Base & News",
-      "title": "CS2 Patch News, Config Tutorials & Interactive Walkthroughs",
-      "lead": "Browse up-to-date Counter-Strike 2 analysis covering new gameplay updates, pro player crosshair evolution from 2012–2026, Swiss Buchholz Major Pick’Em tips, and competitive autoexec blueprints.",
-      "col1Title": "Direct Tool Integration Inside Every Article",
-      "col1Body": "Never copy-paste blindly—every article connects straight to CS2 Studio’s live Crosshair Studio, 3D Dust2 Spray Arena, and Autoexec compiler.",
-      "col2Title": "Verified Technical Accuracy",
-      "col2Body": "All ConVars and share codes are validated against current 2026 CS2 builds across all 20 supported languages.",
-      "q1": "How often are CS2 Studio articles and pro presets updated?",
-      "a1": "Guides track major 2026 Valve updates, pro rosters, and tournament results like PGL Major Singapore 2026.",
-      "q2": "Are legacy CSGO-... codes still explained alongside CS... codes?",
-      "a2": "Yes. Articles and tools support decoding and converting between legacy CSGO strings and Oct 2026 CS... pixel codes.",
-      "q3": "Can beginners use console commands without risking VAC bans?",
-      "a3": "Yes. Guides clearly separate MM-safe client commands from sv_cheats 1 private lobby commands."
+      "kicker": "CS2 Studio",
+      "title": "CS2 深度文章、版本更新解析与实战配置指南",
+      "lead": "深入解析 2026 年 CS2 版本改动、Rush Hour 宠物小鸡掉落、2026 年 10 月准星代码、PGL 新加坡 Major 竞猜及 1v1 控制台秘籍 — 每篇文章均可一键直达调节工具。",
+      "col1Title": "立即前往 CS2 Studio 工具实测配置",
+      "col1Body": "深入解析 2026 年 CS2 版本改动、Rush Hour 宠物小鸡掉落、2026 年 10 月准星代码、PGL 新加坡 Major 竞猜及 1v1 控制台秘籍 — 每篇文章均可一键直达调节工具。",
+      "col2Title": "CS2 文章攻略、更新资讯与职业配置指南 — CS2 Studio",
+      "col2Body": "阅读 2026 年 CS2 攻略：Rush Hour 小鸡、10 月新版准星代码、PGL 新加坡 Major Pick’Em 与 1v1 控制台指令。",
+      "q1": "CS2 Studio 的文章和职业配置库多久更新一次？",
+      "a1": "所有文章与数据库紧密追踪 2026 年 Valve 重大版本更新、职业战队阵容及 PGL 新加坡 Major 赛程结果。",
+      "q2": "老版 CSGO-... 准星码还会和新版 CS... 代码一起支持吗？",
+      "a2": "会的。所有指南与准星工作室均完整支持旧 CSGO 字符串与 2026 年 10 月 CS... 像素码互转解码。",
+      "q3": "新手使用控制台指令会触发 VAC 封禁吗？",
+      "a3": "完全不会。每一篇指南都明确区分了官匹安全指令与仅限私人房间运行的 sv_cheats 1 指令。"
     }
   },
   "chickens": {
     "navBtn": "小鸡更新与分级榜",
-    "heroTitle": "CS2 Chicken Update: Eggs, Chicks, 2-Slot Weekly Feed & Breed Tier List",
-    "heroSubtitle": "Complete breakdown of Counter-Strike 2’s Rush Hour Pet Chicken system, how to claim Chicken Eggs (Def 4948) and Chicken Feed (Def 4949), all 34 official Catalana / Polish / Silkie renders, and the console method to inspect Food Expiration.",
-    "statDropCostLabel": "Weekly Drop Cost",
-    "statDropCostVal": "2 Slots (Egg / Feed)",
-    "statVariantsLabel": "Official Variants",
-    "breedsWord": "Breeds",
-    "statMarketLabel": "Steam Trade / Market",
-    "statMarketVal": "Untradable · Account Only",
-    "statHatchLabel": "Hatch & Lifespan",
-    "lifecycleTitle": "From Egg to Hen: Complete 4-Stage CS2 Pet Lifecycle",
-    "lifecycleSubtitle": "Keep your pet fed with Chicken Feed from Prime Weekly Care Packages so it never fails or leaves.",
-    "roleTitle": "What Do Chickens Do in CS2? (Menu Pet + Map Mechanics)",
-    "rolePetTitle": "1. Main Menu & Lobby Pet Companion (Rush Hour)",
-    "rolePetBody": "Sits next to your agent in the main menu/lobby, unlocks a free custom Name Tag at chick stage, performs spin/idle tricks when pinged during freeze time, and unlocks color coats in your HatchBook.",
-    "roleMapTitle": "2. Map Ambient Chickens (Inferno, Italy & Custom Lobbies)",
-    "roleMapBody": "Classic map chickens scatter on loud footsteps/gunfire, can be pressed with E to follow you around bomb sites, explode dynamically on grenades, and take direct Zeus x27 damage since Sept 22, 2026.",
-    "dropWarningTitle": "Weekly Care Package Warning: Occupies 2 Drop Slots",
-    "dropWarningBody": "When Prime level-up drops offer a Chicken Egg or Chicken Feed, claiming it uses BOTH weekly reward slots—forcing you to skip cases or skins for that week. All eggs, feed, and pets remain non-tradable.",
-    "patchTimelineTitle": "2026 Official Valve Chicken Changelog",
-    "consoleSectionTitle": "CS2 Chicken Terminal & Console Commands",
-    "consoleSectionSubtitle": "Inspect pet food expiration date, scale lobby chickens, or spawn map flocks.",
-    "openCommandsLibrary": "Open Full Commands Library",
-    "tierListTitle": "CS2 Chicken Breeds Tier List & All 34 Official Renders",
-    "tierListSubtitle": "Note: Valve stamps every pet High Grade without publishing official drop-rate odds or rank tiers. Tiers S / A / B below reflect community visual popularity and HatchBook rarity consensus.",
-    "tierSDesc": "Iconic classic CS chicken silhouette (13 color coats including Tan, Yellow Red Gradient & Light Blue/Red).",
-    "tierADesc": "Distinctive feathered punk crest/pom-pom (12 stylized variants including Tricolor, Neon Green & Tiger Stripes).",
-    "tierBDesc": "Fluffy, round cotton-ball feather coats (9 niche variants including Aqua, Purple, Leopard & Snowball White).",
-    "searchPlaceholder": "Search breed, color, tier (S / A / B)...",
-    "filterAll": "All Breeds",
-    "ctaHint": "Continue tuning your competitive setup alongside the Rush Hour update:"
+    "heroTitle": "CS2 小鸡更新：鸡蛋、雏鸡、2 格每周饲料规则与 34 品种梯度榜",
+    "heroSubtitle": "全面剖析 Counter-Strike 2 Rush Hour 宠物小鸡系统：如何从优先每周补给包获取鸡蛋 (Def 4948) 与小鸡饲料 (Def 4949)、全 34 种 Catalana / Polish / Silkie 官方模型及控制台查食物到期。",
+    "statDropCostLabel": "每周掉落消耗",
+    "statDropCostVal": "2 格奖励位 (蛋 / 饲料)",
+    "statVariantsLabel": "官方品种外观",
+    "breedsWord": "大品种",
+    "statMarketLabel": "Steam 交易与市场",
+    "statMarketVal": "不可交易与上架 · 绑定账号",
+    "statHatchLabel": "孵化与寿命",
+    "lifecycleTitle": "从蛋到成鸡：完整 4 阶段宠物生命周期",
+    "lifecycleSubtitle": "记得从每周 Prime 补给包领取饲料投喂，防止断粮导致孵化失败。",
+    "roleTitle": "小鸡在 CS2 中有什么作用？(大厅伴侣 + 地图互动)",
+    "rolePetTitle": "1. 主菜单与大厅宠物伙伴 (Rush Hour)",
+    "rolePetBody": "伴随你的探员站在大厅与主菜单中，小鸡破壳赠送免费改名标签，冻结时间发信号会转圈互动，并点亮 HatchBook 图鉴。",
+    "roleMapTitle": "2. 经典地图散养小鸡 (炼狱小镇 / 意大利等)",
+    "roleMapBody": "听到枪声脚步会四散奔逃，按 E 可让它跟随你，会被手雷炸飞，自 2026 年 9 月 22 日起正式承受宙斯电击枪 x27 伤害。",
+    "dropWarningTitle": "每周补给包特别提示：消耗 2 个掉落奖励格",
+    "dropWarningBody": "Prime 升级开启每周 4 选 2 时，一旦选择鸡蛋或小鸡饲料，将直接占满本周全部 2 个领取名额（需放弃箱子和武器皮肤）。且完全不可交易。",
+    "patchTimelineTitle": "2026 官方小鸡相关更新记录",
+    "consoleSectionTitle": "CS2 小鸡终端与控制台常用指令",
+    "consoleSectionSubtitle": "查询饲料剩余期限 (Food Expiration)、放大主菜单小鸡或生成整群小鸡。",
+    "openCommandsLibrary": "前往完整指令库查看更多",
+    "tierListTitle": "CS2 小鸡品种梯度榜 (Tier List) 与 34 张官方实图",
+    "tierListSubtitle": "说明：Valve 统一将小鸡标为“高级 (High Grade)”且未公布掉率。下方 S / A / B 分级汇总自社区审美与 HatchBook 稀有热议度。",
+    "tierSDesc": "极具辨识度的经典 CS 原版小鸡身形（含 13 款配色：土黄、黄红渐变、浅蓝红等热门款）。",
+    "tierADesc": "头顶标志性蓬松炸毛冠的波兰鸡（含 12 款时尚撞色：三色冠、霓虹绿、虎纹等）。",
+    "tierBDesc": "圆滚滚像棉花球一样的丝羽鸡（含 9 款小众萌系：水蓝、紫绒、豹纹与雪球白等）。",
+    "searchPlaceholder": "搜索品种、颜色或梯队 (S / A / B)...",
+    "filterAll": "全部品种",
+    "ctaHint": "看完小鸡指南后，继续打磨您的竞技配置：",
+    "showcaseEgg": "鸡蛋 (Egg)",
+    "showcaseSlots": "占 2 个每周掉落位",
+    "showcaseFeed": "小鸡饲料 (Feed)",
+    "showcaseChick": "宠物雏鸡 (Chick)",
+    "showcaseNameTag": "大厅伴侣 + 免费改名卡",
+    "showcaseHen": "成年母鸡 (Catalana)",
+    "showcaseBook": "HatchBook 图鉴展示",
+    "allTiers": "全部分级",
+    "stages": [
+      {
+        "title": "第 1 阶段 · 鸡蛋 (~7 天孵化)",
+        "desc": "在 Prime 每周补给包偶遇掉落，占 2 格奖励位。必须保持饲料充足；若孵化前断粮会彻底失效（\"Never loved. Never hatched.\"）。"
+      },
+      {
+        "title": "第 2 阶段 · 宠物雏鸡 (送免费改名卡)",
+        "desc": "大约 7 天破壳变成小黄鸡坐在主菜单探员身旁，解锁免费自定义改名卡并在冻结时间对标点做出反应。"
+      },
+      {
+        "title": "第 3 阶段 · 青年鸡 (揭示品种与花色)",
+        "desc": "持续通过每周补给包喂食后逐渐长大，正式揭示是 Catalana、Polish 还是 Silkie 品种及具体羽色。"
+      },
+      {
+        "title": "第 4 阶段 · 成年鸡 (~140 天总寿命)",
+        "desc": "在 HatchBook 以完整成年形态和专属休闲/旋转动画展示。约 ~140 天后自然退役，或若饿太久会提前离开。"
+      }
+    ],
+    "patches": [
+      {
+        "title": "爆炸小鸡性能帧率优化",
+        "desc": "Valve 优化了多只地图小鸡同时爆炸时的客户端与服务器帧时间。"
+      },
+      {
+        "title": "奔跑动画倾斜角修复",
+        "desc": "修复了炼狱小镇与意大利地图中小鸡冲刺循环动作轻微侧倾的视觉问题。"
+      },
+      {
+        "title": "Rush Hour 更新 — 宠物小鸡与宙斯电击",
+        "desc": "官方更新公告宣布电击枪可伤害小鸡，同时悄然上线完整宠物系统（鸡蛋 4948、饲料 4949 与 34 款外观）。"
+      }
+    ],
+    "commands": [
+      {
+        "badge": "控制台查询 Food Expiration 期限",
+        "desc": "按 ~ 打开控制台粘贴连接，短暂进服后再次按 ~ 打开控制台日志即可看到 \"Food Expiration\" 精确到期时间。"
+      },
+      {
+        "badge": "放大主菜单大厅小鸡",
+        "desc": "仅在自己电脑将主菜单小鸡按比例放大（例如 2、3 或 5）；输入 cl_ent_scale 1 chicken 即可恢复原大小。"
+      },
+      {
+        "badge": "显示 / 隐藏地图小鸡",
+        "desc": "在开启 sv_cheats 1 的练习房内快速隐藏或恢复炼狱小镇/意大利的场景小鸡。"
+      },
+      {
+        "badge": "生成小鸡与节日毛衣开关",
+        "desc": "在准星指向处立即刷出一只地图小鸡，或用 sv_holiday_mode 1/2 切换节日限定装扮。"
+      }
+    ]
   },
   "articles": {
-    "heroTitle": "CS2 Articles, Patch News & Interactive Setup Guides",
-    "heroSubtitle": "In-depth analysis of 2026 Counter-Strike 2 updates, Rush Hour Pet Chickens, Oct 2026 crosshair shader math, PGL Major Singapore Pick’Em strategies, and working console commands — with direct one-click tool shortcuts inside every guide.",
-    "catAll": "All Guides",
-    "catUpdates": "Updates & Chickens",
-    "catCrosshair": "Crosshair & Aim",
-    "catEsports": "Esports & Major",
-    "catCommands": "Commands & Economy",
-    "searchPlaceholder": "Filter articles, topics, or ConVars...",
-    "configureDirectly": "Configure Directly Here"
+    "heroTitle": "CS2 深度文章、版本更新解析与实战配置指南",
+    "heroSubtitle": "深入解析 2026 年 CS2 版本改动、Rush Hour 宠物小鸡掉落、2026 年 10 月准星代码、PGL 新加坡 Major 竞猜及 1v1 控制台秘籍 — 每篇文章均可一键直达调节工具。",
+    "catAll": "全部指南",
+    "catUpdates": "版本与小鸡",
+    "catCrosshair": "准星与压枪",
+    "catEsports": "电竞与 Major",
+    "catCommands": "指令与经济",
+    "searchPlaceholder": "搜索文章、主题或控制台指令...",
+    "configureDirectly": "点击此处直接调整",
+    "readMore": "阅读完整图文指南 →",
+    "backToArticles": "← 返回全部 CS2 文章与新闻",
+    "relatedArticles": "更多相关 CS2 攻略文章",
+    "tagsHeading": "标签与热搜词",
+    "copySnippet": "复制指令片段",
+    "codeBlockLabel": "已验证 2026 控制台指令 / 代码",
+    "minRead": "分钟阅读",
+    "newsTickerLabel": "最新 CS2 热点与更新快讯",
+    "directToolHeading": "立即前往 CS2 Studio 工具实测配置",
+    "faqsHeading": "常见问题解答",
+    "viewTool": "直达设置工具 →"
   }
 }

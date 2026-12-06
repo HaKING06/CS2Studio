@@ -7,8 +7,10 @@ export function mountArticlesHub() {
   const cards = document.querySelectorAll('[data-article-card]');
   const countEl = document.getElementById('articles-visible-count');
 
-  let activeCat = 'all';
-  let query = '';
+  const params = new URLSearchParams(window.location.search);
+  let activeCat = params.get('cat') || 'all';
+  let query = params.get('q') || '';
+  if (searchEl && query) searchEl.value = query;
 
   function filterArticles() {
     let visible = 0;
@@ -51,4 +53,24 @@ export function mountArticlesHub() {
   });
 
   filterArticles();
+}
+
+export function mountArticleDetail() {
+  const btns = document.querySelectorAll('[data-copy-article-code]');
+  btns.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy-article-code') || '';
+      const doneText = btn.getAttribute('data-copy-done') || 'Copied!';
+      const origText = btn.getAttribute('data-copy-orig') || 'Copy';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = `✓ ${doneText}`;
+        setTimeout(() => {
+          btn.textContent = origText;
+        }, 1600);
+      } catch {
+        // Fallback ignore if clipboard denied
+      }
+    });
+  });
 }

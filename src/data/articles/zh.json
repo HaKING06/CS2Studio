@@ -1,0 +1,577 @@
+{
+  "articles": {
+    "cs2-1v1-wallhack-console-commands": {
+      "title": "CS2 1v1 怎么开控制台透视 (ent_skeleton PLAYER) — 单挑透视与防封全教程",
+      "metaTitle": "CS2 1v1 控制台开透视指令 (ent_skeleton PLAYER & 私人房) — CS2 Studio",
+      "metaDesc": "分步教学如何与好友在 CS2 私人 1v1 房间通过 sv_cheats 1 与 ent_skeleton PLAYER 开启透视骨骼，详解仅自己可见与 VAC 安全性。",
+      "keywords": [
+        "cs2 1v1 透视指令",
+        "cs2 控制台开透视",
+        "ent_skeleton PLAYER CS2",
+        "cl_ent_bbox",
+        "r_drawothermodels 2 替代"
+      ],
+      "tags": [
+        "1v1 透视",
+        "ent_skeleton PLAYER",
+        "sv_cheats 1",
+        "私人房间",
+        "VAC 安全"
+      ],
+      "summary": "Valve 已在 CS2 移除 CS:GO 时代的 r_drawothermodels 2。学习 2026 年真实可用的控制台指令（ent_skeleton PLAYER 与 cl_ent_bbox），在好友 1v1 私人房安全开启仅自己可见的透视轮廓。",
+      "ctaLabels": [
+        "查看并复制 1v1 透视指令",
+        "添加练习绑定到 Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. 为什么 r_drawothermodels 2 在 CS2 中失效了",
+          "body": "升级到起源2 (Source 2) 引擎后，Valve 移除了 r_drawothermodels 2 等旧版调试变量。现在启用 sv_cheats 1 后，需改用 ent_skeleton PLAYER 或 cl_ent_bbox 显示人物骨骼与碰撞框。"
+        },
+        {
+          "heading": "2. 仅自己屏幕可见 vs 全房可见：谁能看到透视？",
+          "body": "只有房主可以为房间开启 sv_cheats 1 权限，但可视化骨骼描边（ent_skeleton PLAYER、cl_ent_bbox、thirdperson）只会在输入该指令的玩家自己屏幕上渲染，好友如果不输入则完全看不到。"
+        },
+        {
+          "heading": "3. 完整 1v1 单挑配置与 100% 零 VAC 封号保障",
+          "body": "将 sv_cheats 1 与 mp_teammates_are_enemies 1、mp_freezetime 0 及 mp_respawn_on_death_ct 1 搭配使用即可无限复活对枪。优先匹配与完美/FACEIT 官方服会强制屏蔽 sv_cheats 1，使用控制台指令绝不会导致 VAC 封禁。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "在 CS2 使用 ent_skeleton PLAYER 会被 VAC 封号吗？",
+          "a": "完全不会。开发者控制台是游戏官方功能，且 sv_cheats 1 在官方竞技与对战平台服务器中默认锁定无效。"
+        },
+        {
+          "q": "我在 1v1 开启透视后，对面的朋友能看见吗？",
+          "a": "看不到，骨骼轮廓仅在您本人屏幕显示，除非对方也在控制台输入相同指令。"
+        }
+      ]
+    },
+    "cs2-cheats-console-guide": {
+      "title": "CS2 作弊指令大全 (sv_cheats 1)：穿墙飞行 (noclip)、无限子弹、低重力与雷达透视",
+      "metaTitle": "CS2 控制台作弊码 (sv_cheats 1)：飞行、无限备弹与无敌 — CS2 Studio",
+      "metaDesc": "私人服务器全部可用娱乐作弊指令：穿墙飞行 noclip、sv_infinite_ammo 1、新版回血无敌 sv_regeneration_force_on 1 及全图雷达透视。",
+      "keywords": [
+        "cs2 作弊指令",
+        "cs2 怎么开作弊",
+        "cs2 飞行指令 noclip",
+        "cs2 无敌指令"
+      ],
+      "tags": [
+        "sv_cheats 1",
+        "穿墙飞行 Noclip",
+        "无限弹药",
+        "沙盒娱乐"
+      ],
+      "summary": "在私人房间或跑图训练解锁全能控制：自由穿墙飞行、无限子弹不换弹、月球低重力、小地图全员红点显示与秒回满血。",
+      "ctaLabels": [
+        "浏览全部 88+ CS2 控制台指令",
+        "前往 3D 压枪竞技场热身"
+      ],
+      "sections": [
+        {
+          "heading": "1. 如何在私人房间解锁作弊模式",
+          "body": "开启好友私人对局或离线跑图练习后，按波浪号 (~) 打开控制台输入 sv_cheats 1；随时输入 sv_cheats 0 即可恢复正常规则。"
+        },
+        {
+          "heading": "2. 最实用的飞行与娱乐作弊指令",
+          "body": "输入 noclip（或 bind \"v\" \"noclip\"）即可穿墙飞行。CS2 用 sv_regeneration_force_on 1 替代了旧版 god 无敌指令，配合 mp_radar_showall 1 可直接在雷达看见所有敌人。"
+        },
+        {
+          "heading": "3. 将多条指令合并为单行粘贴",
+          "body": "在 CS2 Studio 指令库点击任意指令旁的 (+) 队列按钮，即可一键生成分号串联的单行指令或直接导出 Autoexec。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "为什么旧的 \"god\" 指令在 CS2 里无效了？",
+          "a": "请改用 sv_cheats 1 配合 sv_regeneration_force_on 1 或 buddha 1 防止阵亡。"
+        },
+        {
+          "q": "在哪里复制现成的 1v1 单挑或死斗参数包？",
+          "a": "打开 CS2 Studio 指令库点击顶部的“趣味 1v1 沙盒”或“仅爆头死斗”快捷方案即可。"
+        }
+      ]
+    },
+    "cs2-chicken-update-egg-feed-tier-list": {
+      "title": "CS2 小鸡更新全攻略：鸡蛋、小鸡饲料占 2 个每周掉落位、品种梯度榜与控制台过期查询",
+      "metaTitle": "CS2 宠物小鸡更新指南：鸡蛋与饲料(2掉落位)、34品种榜与控制台 — CS2 Studio",
+      "metaDesc": "全面解析 CS2 Rush Hour 宠物小鸡：鸡蛋(4948)与饲料(4949)为何占2个每周奖励位、7天孵化规则、34种官方小鸡梯度榜及控制台查询 Food Expiration。",
+      "keywords": [
+        "cs2 小鸡更新",
+        "cs2 鸡饲料 2格掉落",
+        "cs2 小鸡品种梯度榜",
+        "Food Expiration 控制台",
+        "cl_ent_scale chicken"
+      ],
+      "tags": [
+        "Rush Hour 更新",
+        "鸡蛋孵化",
+        "小鸡饲料",
+        "占2掉落格",
+        "品种梯度榜",
+        "Food Expiration"
+      ],
+      "summary": "Valve 的 Rush Hour 更新带来了电子宠物小鸡系统。了解为何优先每周补给包里选鸡蛋或饲料会占 2 个格子、饿死机制、34 种官方外观评级以及控制台查饲料过期指令。",
+      "ctaLabels": [
+        "查看全 34 种小鸡实图与梯度榜",
+        "复制小鸡控制台查询指令"
+      ],
+      "sections": [
+        {
+          "heading": "1. 每周掉落机制：鸡蛋与小鸡饲料需占用 2 个奖励槽位",
+          "body": "拥有优先状态升级后，每周补给包有概率刷出鸡蛋 (Def 4948) 或鸡饲料 (Def 4949)。与武器皮肤不同，兑换鸡蛋或饲料会一次性消耗本周 4 选 2 中的整整 2 个槽位，且均不可交易与上架市场 (High Grade)。"
+        },
+        {
+          "heading": "2. 生命周期、饿死惩罚与地图新互动",
+          "body": "小鸡现在兼顾地图环境实体（Inferno/Italy 按 E 跟随，2026年9月22日起已可被宙斯电击枪击杀）与主菜单大厅宠物。鸡蛋需喂食约 7 天孵化出雏鸡（赠送免费改名标签与信号联动）→ 青年鸡 → 成年鸡（总寿命约 140 天）。断粮会显示 \"Never loved. Never hatched.\" 并消失。"
+        },
+        {
+          "heading": "3. 控制台查看 Food Expiration 剩余时间与全 34 品种梯度榜",
+          "body": "按 ~ 打开控制台连接 connect 79.72.25.221:27015（或 eggserver.beepisla.com），再重开控制台即可读取 \"Food Expiration\" 精确到期时间。还可用 cl_ent_scale 2 chicken 放大主菜单小鸡。社区梯度榜排名：Catalana（13款，S级）第一，爆炸头波兰鸡 Polish（12款，A级）第二，绒毛丝羽鸡 Silkie（9款，B级）第三。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "为什么在每周掉落里拿鸡饲料会占 2 个格子？",
+          "a": "Valve 将鸡蛋 (4948) 与小鸡饲料 (4949) 设定为消耗每周补给包两个奖励选择权，以平衡稀有度。"
+        },
+        {
+          "q": "如何在 CS2 控制台终端里查询宠物鸡饲料剩余天数？",
+          "a": "在控制台 (~) 输入 connect 79.72.25.221:27015 或 eggserver.beepisla.com，连接后即可在终端日志中查看 \"Food Expiration\"。"
+        }
+      ]
+    },
+    "cs2-oct-2026-crosshair-shader-codes": {
+      "title": "CS2 2026年10月准星代码详解：46位跨分辨率 CS... 代码、半描边与跟随压枪",
+      "metaTitle": "CS2 2026年10月准星代码指南：CS... 代码、半描边与 Follow Recoil — CS2 Studio",
+      "metaDesc": "掌握 CS2 2026年10月分辨率无关准星格式（46字符 CS... 代码、风格 7-9、RGBA 边框），并在线可视化调节准星跟随压枪。",
+      "keywords": [
+        "CS2 准星生成器",
+        "2026年10月 CS2 准星代码",
+        "cl_crosshair_recoil CS2",
+        "CS2 半描边准星"
+      ],
+      "tags": [
+        "准星工作室",
+        "2026年10月新代码",
+        "准星跟随压枪",
+        "半描边效果"
+      ],
+      "summary": "旧版 CS:GO 准星代码在 4:3 拉伸与 16:9 下粗细不一致。全面理解 2026 年 10 月新版 46 位 CS... 像素精准代码、0-9 风格及 Follow Recoil。",
+      "ctaLabels": [
+        "立即打开实时准星工作室",
+        "去 3D 压枪竞技场实战测试"
+      ],
+      "sections": [
+        {
+          "heading": "1. 为什么 46 位 CS... 代码取代了老式 CSGO-... 字符串",
+          "body": "2026 年末更新的准星着色器直接记录屏幕比例基准、亚像素长度与 RGBA 轮廓，无论 1280x960 还是 1080p 均保持像素级完全一致。"
+        },
+        {
+          "heading": "2. Follow Recoil 准星跟随与动态分叉参数",
+          "body": "开启 cl_crosshair_recoil 1 后，步枪扫射时准星会随子弹落点实时移动，非常适合练习压枪；经典静态风格 4 则保持居中稳固用于精准爆头。"
+        },
+        {
+          "heading": "3. 可视化微调并一键导出控制台参数",
+          "body": "在 CS2 Studio 准星工作室里于 Dust2 背景上实时拖动滑块，支持解码任意 CSGO-... 或新版 CS... 代码并直接导出 ConVars。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "CS2 现在还能导入老的 CSGO-... 准星码吗？",
+          "a": "多数旧码仍可在设置里转换导入，但唯有 46 字符 CS... 新代码能完整保留 2026 半描边精度。"
+        },
+        {
+          "q": "高分段和职业哥推荐开 Follow Recoil 吗？",
+          "a": "新手用来熟悉压枪弹道非常高效，不过多数老牌职业哥依然沿用静态风格 4。"
+        }
+      ]
+    },
+    "cs2-pro-players-crosshair-archive-2012-2026": {
+      "title": "CS2 全职业选手历史与现役准星大全 (2012–2026)：donk、s1mple、ZywOo、NiKo、m0NESY",
+      "metaTitle": "CS2 职业哥准星数据库 2012-2026：现役与经典 Major 历史代码 — CS2 Studio",
+      "metaDesc": "按选手、精确年份 (2012-2026)、战队、准星风格与颜色筛选 689+ 已验证的 CS2 与 CS:GO 职业选手准星，支持多时代同屏对比。",
+      "keywords": [
+        "CS2 职业选手准星",
+        "donk 准星 2026",
+        "s1mple 历史准星",
+        "NiKo Falcons 准星",
+        "m0NESY 准星"
+      ],
+      "tags": [
+        "689+ 职业配置",
+        "多时代历史对比",
+        "donk 与 m0NESY",
+        "s1mple 与 NiKo"
+      ],
+      "summary": "对比 2026 现役配置与 2012–2025 传奇 Major 夺冠期准星，收录 641 位职业哥共计 689+ 条记录——涵盖 s1mple 斯德哥尔摩时代、NiKo Falcons、donk 与 m0NESY。",
+      "ctaLabels": [
+        "立即筛选 689+ 职业准星",
+        "前往 3D 竞技场试枪测试"
+      ],
+      "sections": [
+        {
+          "heading": "1. 2026 现役代码对比传奇 Major 历史版本",
+          "body": "顶尖明星会随着版本调整准星间距与厚度。点击带历史标记的选手（如拥有 5 个时代的 s1mple 或 ZywOo），即可对比 2019 与 2026 配置差异。"
+        },
+        {
+          "heading": "2. 支持按选手、精确年份、战队、风格与颜色极速筛选",
+          "body": "利用顶部的选手下拉框、精确年份选择器（2012–2026）、战队、静态/点准星与颜色过滤，1 秒锁定目标。"
+        },
+        {
+          "heading": "3. 同时一键复制分享代码与完整控制台命令",
+          "body": "点击列表任意一行立刻在 3D 准星屏应用预览，或点开 { } 按钮原地切换不同年份复制 CS... 与 CSGO-... 码。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "历史 CS:GO 职业哥准星转换到 CS2 准确吗？",
+          "a": "准确，本站解码器已对全库进行精准适配，同时显示老版 CSGO-... 与新版 CS... 2026 分享码。"
+        },
+        {
+          "q": "不打开游戏怎么试用 NiKo 或 donk 的准星？",
+          "a": "在职业数据库点击对应选手后，直接点击“去 3D 压枪竞技场测试”即可在线试打 Dust2。"
+        }
+      ]
+    },
+    "cs2-ak47-m4a1s-spray-control-guide": {
+      "title": "CS2 AK-47 与 M4A1-S 压枪教学：前 12 发控枪规律与 T 字横扫训练",
+      "metaTitle": "CS2 AK-47 与 M4A1-S 压枪教程 + 3D 在线压枪模拟器 — CS2 Studio",
+      "metaDesc": "系统提升 CS2 步枪控枪水平：掌握前 10 发垂直下拉、10米/20米/35米 T 字横向转折，并在 3D FPS 竞技场实战练枪。",
+      "keywords": [
+        "CS2 压枪教程",
+        "AK-47 弹道图 CS2",
+        "M4A1-S 后坐力",
+        "CS2 在线压枪练习"
+      ],
+      "tags": [
+        "AK-47 弹道",
+        "M4A1-S 控枪",
+        "3D 压枪竞技场",
+        "肌肉记忆"
+      ],
+      "summary": "练就源引擎 (Source 2) 步枪肌肉记忆。掌握 AK-47 垂直上跳与横扫规律、M4A1-S 激光束连发，并在我们的 3D 竞技场于 10m、20m 与 35m 实战巩固。",
+      "ctaLabels": [
+        "立即进入 3D 压枪竞技场",
+        "调整准星与跟随压枪"
+      ],
+      "sections": [
+        {
+          "heading": "1. 第 1–10 发子弹：稳健匀速向下拉枪",
+          "body": "CS2 绝大多数步枪的前 8–10 发均几乎纯垂直向上跳动。在弹道出现左右偏移前，保持匀速平滑下拉鼠标即可将子弹集中在胸口。"
+        },
+        {
+          "heading": "2. 第 11–30 发子弹：读懂 T 字形左右横拉节点",
+          "body": "AK-47 进入中后程会顺着 T 字顶部右-左-右大幅摆动。在 3D 竞技场切换“弹道墙模式”并开启鬼影向导，20 米练熟横拉节奏。"
+        },
+        {
+          "heading": "3. 急停 (Counter-Strafing) 与移动散射控制",
+          "body": "移动开火在 CS2 中会导致极大幅度扩散。直接在 3D 压枪竞技场内配合 WASD 与 Shift 静音步练习精准急停开火。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "鼠标灵敏度会影响压枪肌肉记忆吗？",
+          "a": "保持固定的 eDPI（职业选手主流集中于 600–1000 eDPI）能让手部下拉物理距离始终一致。"
+        },
+        {
+          "q": "3D 压枪竞技场还原了真实的 CS2 视野与后坐力吗？",
+          "a": "是的，引擎采用 74° 垂直视野双通道深度隔离渲染与真实 Source 2 武器后坐力曲线。"
+        }
+      ]
+    },
+    "pgl-major-singapore-2026-pickem-buchholz": {
+      "title": "PGL 2026 新加坡 Major Pick’Em 竞猜与实时布赫霍尔茨 (Buchholz) 计算指南",
+      "metaTitle": "PGL 新加坡 Major 2026 Pick’Em 模拟器与实时 Buchholz 计算器 — CS2 Studio",
+      "metaDesc": "全流程推演 PGL 新加坡 2026 Major Stage 1-3 瑞士轮对阵及淘汰赛树形图，内置官方布赫霍尔茨规则与 2000 次蒙特卡洛胜率计算。",
+      "keywords": [
+        "PGL 新加坡 Major 2026 竞猜",
+        "CS2 瑞士轮模拟器",
+        "布赫霍尔茨计算器 2026"
+      ],
+      "tags": [
+        "新加坡 Major 2026",
+        "PickEm 策略",
+        "布赫霍尔茨规则",
+        "瑞士轮"
+      ],
+      "summary": "告别盲猜 3-0 和 0-3。一眼看清 Valve 布赫霍尔茨难度分如何决定第 4/5 轮种子匹配，完整模拟 2026 新加坡 Major 全部赛段。",
+      "ctaLabels": [
+        "打开新加坡 Major 竞猜模拟器",
+        "阅读更多 Major 战术指南"
+      ],
+      "sections": [
+        {
+          "heading": "1. 为什么夺冠大热门放 3-1 / 3-2 比赌 3-0 更稳妥",
+          "body": "唯有全胜晋级才算 3-0 得分。把稳进战队放在晋级池、将上限极高的黑马放进 3-0，能最大限度防止 BO1 爆冷毁掉钻石币。"
+        },
+        {
+          "heading": "2. 看懂 Valve 布赫霍尔茨动态顺位偏移",
+          "body": "布赫霍尔茨分等于队伍此前所有对手的净胜场之和。在 CS2 Studio 每次点击修改赛果，第 4/5 轮与八强对阵表都会立刻重排。"
+        },
+        {
+          "heading": "3. 本地自动保存与 2000 次蒙特卡洛胜率推演",
+          "body": "全部阶段预测自动保存在浏览器本地，无需注册即可结合 Liquipedia 实时赛况进行胜率模拟。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "新加坡 Major 2026 的比赛比分会自动同步吗？",
+          "a": "会的，CS2 Studio 通过边缘 API 同步 Stage 1–3 与淘汰赛结果并带有本地快照备份。"
+        },
+        {
+          "q": "刷新网页后我的 Pick’Em 选择会丢失吗？",
+          "a": "不会，所有选择自动保存在您的本地浏览器缓存中。"
+        }
+      ]
+    },
+    "cs2-best-viewmodel-switchhands-settings-2026": {
+      "title": "2026 最佳 CS2 持枪视角设置：FOV 68、switchhands 换手绑定与 cl_usenewbob 0",
+      "metaTitle": "2026 最佳 CS2 Viewmodel 持枪参数：FOV 68 与 switchhands — CS2 Studio",
+      "metaDesc": "用 viewmodel_fov 68 减少枪模遮挡，V 键瞬间切换左右手 (switchhands)，配合 cl_usenewbob 0 降低走位晃动干扰。",
+      "keywords": [
+        "CS2 最佳持枪视角 2026",
+        "switchhands 换手绑定",
+        "cl_usenewbob 0",
+        "viewmodel_fov 68"
+      ],
+      "tags": [
+        "持枪 FOV 68",
+        "switchhands",
+        "cl_usenewbob 0",
+        "视野优化"
+      ],
+      "summary": "别再让步枪挡住 Mirage 和 Dust2 的关键架枪点。在线通过 3D 实时调好 FOV 68、X 2.5、cl_usenewbob 0 与一键左右换手。",
+      "ctaLabels": [
+        "在 3D 持枪工作室调整视角",
+        "一键生成完整 Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. 职业通用高视野偏移量（FOV 68 · X 2.5 · Y 0 · Z -1.5）",
+          "body": "将 FOV 拉满到 68、X 设 2.5、Z 降至 -1.5，可将枪体利落收进屏幕右下角，绝不遮挡狭缝来人。"
+        },
+        {
+          "heading": "2. 使用 bind \"v\" \"switchhands\" 回合中瞬间换手",
+          "body": "CS2 用动态 switchhands 取代了旧版 cl_righthand 0，搜索左侧死角前按 V 即可流畅切换左持。"
+        },
+        {
+          "heading": "3. 用 cl_usenewbob 0 还原稳健手臂抖动",
+          "body": "开启 cl_usenewbob 0 可削弱横移奔跑时枪身大幅晃动，让准心视野始终清爽。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "为什么 cl_righthand 0 在 CS2 里失效了？",
+          "a": "Valve 将其升级为了 cl_prefer_lefthanded 与带第一人称动画的 switchhands 实时切换指令。"
+        },
+        {
+          "q": "调整持枪位置会影响弹道落点吗？",
+          "a": "绝不影响——所有子弹永远从屏幕正中央发出。"
+        }
+      ]
+    },
+    "cs2-fps-boost-low-latency-autoexec-2026": {
+      "title": "CS2 帧数优化、低延迟指令与 2026 Autoexec.cfg 路径及启动项完整配置",
+      "metaTitle": "CS2 2026 Autoexec.cfg 教程：提高 FPS、AWP 秒关镜与低延迟 — CS2 Studio",
+      "metaDesc": "生成纯净可用的 2026 版 autoexec.cfg，含 engine_low_latency 1、cl_sniper_delay_unscope 0、新版 HUD 遥测及正确的 game/csgo/cfg 路径。",
+      "keywords": [
+        "CS2 autoexec 生成器 2026",
+        "autoexec 放哪个文件夹",
+        "+exec autoexec.cfg",
+        "cl_sniper_delay_unscope 0"
+      ],
+      "tags": [
+        "Autoexec 2026",
+        "低延迟优化",
+        "狙击秒关镜",
+        "FPS 遥测"
+      ],
+      "summary": "编译一份零报错的 Source 2 配置文件，集成狙击秒开/关镜延迟消除、引擎低延迟模式与准确的 Steam 安装路径指南。",
+      "ctaLabels": [
+        "在线构建并下载 autoexec.cfg",
+        "查看 FPS 与遥测控制台指令"
+      ],
+      "sections": [
+        {
+          "heading": "1. 2026 CS2 准确存放目录（切勿放进老 CS:GO 文件夹）",
+          "body": "务必将下载文件保存至 Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg，并在 Steam 启动项加上 +exec autoexec.cfg。"
+        },
+        {
+          "heading": "2. 2026 竞技必备核心变量",
+          "body": "建议写入 cl_sniper_delay_unscope \"0\"、engine_low_latency \"1\"、sleep_after_client_tick \"true\" 以及头顶队友指示 cl_teamid_overhead_mode \"2\"。"
+        },
+        {
+          "heading": "3. 用官方 CS2 HUD 遥测替代旧 net_graph",
+          "body": "启用 cl_hud_telemetry_frametime_show \"2\" 和 cl_hud_telemetry_ping_show \"2\"，在优先模式干净显示帧生成时间与延迟。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "为什么我的 autoexec 启动游戏后没有自动加载？",
+          "a": "请核对路径是否为 /game/csgo/cfg/、文件末尾是否带 host_writeconfig，且 Steam 启动项已填 +exec autoexec.cfg。"
+        },
+        {
+          "q": "cl_sniper_delay_unscope \"0\" 官方比赛可以用吗？",
+          "a": "可以，这是游戏内置的官方客户端参数。"
+        }
+      ]
+    },
+    "cs2-buy-binds-numpad-fkeys-setup": {
+      "title": "CS2 一键买枪绑键教程：小键盘新键位名 (kp_1..9) 与 F1–F8 快速购枪",
+      "metaTitle": "CS2 可视化买枪绑键设置：小键盘 kp_ 名称与全套投掷物 — CS2 Studio",
+      "metaDesc": "掌握 CS2 全新小键盘 kp_ 标识，使用可视机械键盘将 AK-47/M4、全甲及全套道具一键绑定。",
+      "keywords": [
+        "CS2 一键买枪生成器",
+        "CS2 小键盘 kp_7",
+        "buy m4a1_silencer ak47"
+      ],
+      "tags": [
+        "一键买枪",
+        "小键盘 kp_",
+        "经济配置",
+        "可视化键盘"
+      ],
+      "summary": "别在 15 秒冻结时间慢慢点轮盘了。了解 Source 2 新版小键盘键名 kp_1–kp_9，一秒绑定警匪双用主战步枪与道具包。",
+      "ctaLabels": [
+        "打开可视化机械键盘配置",
+        "合并导出至 Autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2 彻底更改了老版 CS:GO 小键盘键位名",
+          "body": "以往的 kp_end 或 kp_home 已完全失效，CS2 统一改用数字命名 kp_1 至 kp_9、kp_0、kp_del、kp_plus 与 kp_enter。"
+        },
+        {
+          "heading": "2. 一个按键同时购买 CT M4 与 T 方 AK-47",
+          "body": "把 buy ak47; buy m4a1; buy m4a1_silencer; 绑到 kp_7 后，无论在哪一边都会自动买对应主力步枪，省键又省时间。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "一键买枪脚本在优先模式、FACEIT 或完美平台合规吗？",
+          "a": "完全合规，单键触发购买指令在所有官方与第三方赛事均合法。"
+        },
+        {
+          "q": "生成的买枪绑键怎么一起打包下载？",
+          "a": "CS2 Studio 会自动将您的所有按键配置同步注入 Autoexec 导出页。"
+        }
+      ]
+    },
+    "cs2-smoke-practice-nadecam-commands": {
+      "title": "CS2 烟雾弹跑图练习指令：落点画中画相机 (pipreview)、重扔绑定与一键清烟",
+      "metaTitle": "CS2 道具跑图练习指令：落点相机 pipreview、重扔与清烟 — CS2 Studio",
+      "metaDesc": "利用 sv_grenade_trajectory_prac_pipreview 1 实时预览烟雾弹落点，配合 N 键重扔闪光、H 键清理烟火，跑图效率翻倍。",
+      "keywords": [
+        "CS2 练烟指令",
+        "sv_grenade_trajectory_prac_pipreview 1",
+        "CS2 道具相机"
+      ],
+      "tags": [
+        "落点相机",
+        "跑图练雷",
+        "重扔绑定",
+        "道具点位"
+      ],
+      "summary": "结合 CS2 原生画中画投掷物落点镜头、一键重扔上颗道具与瞬时消烟，让研究道具点位的速度提升一倍。",
+      "ctaLabels": [
+        "一键复制练烟指令套装",
+        "开启全屏道具投掷准星"
+      ],
+      "sections": [
+        {
+          "heading": "1. 实时画中画投掷物落点镜头",
+          "body": "打开 sv_cheats 1 与 sv_grenade_trajectory_prac_pipreview 1 后，拔掉拉环瞄准时角落会弹出最终落点实时镜头，无需每次飞过去看。"
+        },
+        {
+          "heading": "2. 一键重扔上颗雷并秒清场地烟火",
+          "body": "绑定 N 键执行 sv_rethrow_last_grenade 测试自闪视角，再绑定 H 键即时清除场上 smokegrenade_projectile 与燃烧弹。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "怎么开启 CS2 全屏交叉道具瞄准线？",
+          "a": "可以在 CS2 Studio 准星工作室开启道具对齐辅助线，或于游戏设置内调节 cl_grenadecrosshair_*。"
+        },
+        {
+          "q": "ammo_grenade_limit_total 5 能同时带齐五种投掷物吗？",
+          "a": "是的，可在练习房同时携带烟、闪、雷、火与诱饵弹。"
+        }
+      ]
+    },
+    "cs2-how-to-open-developer-console-guide": {
+      "title": "CS2 怎么打开控制台 (~ / -console) 及全部被替换的 CS:GO 指令对照",
+      "metaTitle": "CS2 打开开发者控制台方法 (~ / -console) 与新版 Source 2 对照 — CS2 Studio",
+      "metaDesc": "解决中文输入法或按键打不开 CS2 控制台的问题（-console 启动项），并一键查阅 net_graph、r_drawothermodels 与 cl_righthand 新版写法。",
+      "keywords": [
+        "CS2 怎么打开控制台",
+        "CS2 控制台按 ~ 没反应",
+        "-console 启动项",
+        "CS2 新旧指令对照"
+      ],
+      "tags": [
+        "打开控制台",
+        "新手必读",
+        "起源2改动",
+        "ConVars"
+      ],
+      "summary": "刚上手 Counter-Strike 2？只需 30 秒通过设置或 Steam 启动项解决控制台打不开问题，并理清所有新版 Source 2 指令变化。",
+      "ctaLabels": [
+        "在 88+ CS2 指令库中搜索",
+        "查看小鸡饲料过期控制台秘籍"
+      ],
+      "sections": [
+        {
+          "heading": "1. 开启控制台并解决按 ~ 键无响应问题",
+          "body": "进入游戏设置 → 游戏 → 启用开发者控制台 (~) 选择“是”。若切中文输入法时按 ~ 无反应，在 Steam 启动项填写 -console 或将 toggleconsole 绑至 F1。"
+        },
+        {
+          "heading": "2. 老版 CS:GO 与 2026 CS2 核心替换清单",
+          "body": "net_graph 1 改用 cl_hud_telemetry_frametime_show 2；r_drawothermodels 2 改用 ent_skeleton PLAYER；cl_righthand 0 改用 switchhands；拉枪晃动改为 cl_usenewbob 0。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "按 ~ 还是打不开 CS2 控制台怎么办？",
+          "a": "右键 Steam 里的 Counter-Strike 2 → 属性 → 通用，在启动选项填入 -console，进游戏后在按键设置改绑控制台键即可。"
+        },
+        {
+          "q": "在哪里能用控制台查宠物鸡还能撑几天不饿死？",
+          "a": "查看我们的 CS2 宠物小鸡专区，或在指令库直接搜索 “chicken” 获取 Food Expiration 查询指令。"
+        }
+      ]
+    }
+  },
+  "newsFeed": [
+    {
+      "date": "Dec 2026",
+      "badge": "MAJOR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "PGL 2026 新加坡 Major Pick’Em 预测与实时布赫霍尔茨 (Buchholz) 对阵树",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
+    },
+    {
+      "date": "Oct 2026",
+      "badge": "CROSSHAIR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "2026年10月准星着色器更新（46字符 CS... 代码与职业历史）",
+      "slug": "cs2-oct-2026-crosshair-shader-codes"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "badge": "RUSH HOUR",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "CS2 宠物小鸡更新：鸡蛋、每周掉落 2 格饲料、品种榜与控制台查过期",
+      "slug": "cs2-chicken-update-egg-feed-tier-list"
+    },
+    {
+      "date": "2026",
+      "badge": "1V1 / CONSOLE",
+      "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
+      "title": "CS2 1v1 怎么在控制台开透视？(ent_skeleton PLAYER 完整教程)",
+      "slug": "cs2-1v1-wallhack-console-commands"
+    }
+  ]
+}

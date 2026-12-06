@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.5.0",
+    "version": "v0.6.0",
     "arena": "リコイル3D",
     "buyBinds": "購入バインド",
     "viewmodel": "ビューモデル",
@@ -93,12 +93,12 @@
     "recenterBtn": "Recenter",
     "fpsLockTooltip": "Enables 1:1 FPS mouse look & WASD movement (with auto Virtual FPS fallback if browser blocks lock)",
     "fireHintExtended": "Left Click: Spray • Right Drag: Look • WASD: Move • R: Reload & Center • V: Hands",
-    "filterAllPlayers": "All Players",
-    "filterExactYear": "Exact Year",
-    "filterAllColors": "All Colors",
-    "filterAllStyles": "All Styles",
-    "multiEraToggle": "Multi-Era History",
-    "quickStars": "Stars:"
+    "filterAllPlayers": "全選手",
+    "filterExactYear": "正確な年",
+    "filterAllColors": "全カラー",
+    "filterAllStyles": "全スタイル",
+    "multiEraToggle": "全時代＆履歴表示",
+    "quickStars": "注目選手："
   },
   "buyBinds": {
     "title": "ビジュアル購入バインドスタジオ",
@@ -226,12 +226,12 @@
     "viewmodelKeywords": "CS2 viewmodel generator, viewmodel_fov CS2, viewmodel_offset_x y z, CS2 viewmodel simulator, switchhands CS2",
     "buyBindsKeywords": "CS2 buy binds generator, visual CS2 buy script, CS2 numpad buy binds, bind kp_7 buy ak47, CS2 Studio",
     "autoexecKeywords": "CS2 autoexec generator, autoexec.cfg CS2 2026, CS2 config maker, CS2 FPS autoexec, +exec autoexec.cfg, CS2 Studio",
-    "chickensTitle": "CS2 Chicken Update Guide: Eggs, Chicks, 2-Slot Feed, Tier List & Food Expiration Command — CS2 Studio",
-    "chickensDesc": "Learn how CS2 Pet Chickens work: Prime Weekly Care Package 2-slot Egg & Chicken Feed drops, ~7-day hatching, Catalana/Polish/Silkie 34-variant visual tier list, and console Food Expiration check.",
-    "chickensKeywords": "CS2 chicken update, CS2 pet chicken egg, CS2 chicken feed 2 slots, CS2 chicken tier list, Catalana Polish Silkie CS2, CS2 chicken food expiration console command, Rush Hour CS2",
-    "articlesTitle": "CS2 Articles, Patch News, Guides & Pro Setup Tutorials — CS2 Studio",
-    "articlesDesc": "Read 2026 CS2 guides on the Rush Hour chicken update, Oct 2026 crosshair share codes, PGL Major Singapore Pick’Em Buchholz math, 1v1 wallhack commands, and competitive autoexec settings.",
-    "articlesKeywords": "CS2 articles, CS2 news 2026, CS2 chicken update guide, CS2 crosshair tutorial, PGL Major Singapore 2026 guide, CS2 1v1 commands article, CS2 Studio"
+    "chickensTitle": "CS2 ニワトリ更新ガイド：卵・ヒヨコ・2枠エサ＆34種 Tier 表 — CS2 Studio",
+    "chickensDesc": "CS2 Rush Hour ペットニワトリ完全解説：週間ドロップ2枠を使う卵(4948)とエサ(4949)、約7日の孵化、全34種＆Food Expiration 確認方法。",
+    "chickensKeywords": "CS2 ニワトリ 更新, CS2 チキン エサ 2枠, CS2 ニワトリ Tier表, Food Expiration コンソール",
+    "articlesTitle": "CS2 記事・パッチ解説・プロ設定チュートリアル — CS2 Studio",
+    "articlesDesc": "CS2 2026 の最新攻略記事：Rush Hour ニワトリ、10月クロスヘアコード、シンガポール Major Pick’Em、1v1 ウォールハックコマンド。",
+    "articlesKeywords": "CS2 記事, CS2 ニュース 2026, CS2 ニワトリ 攻略, CS2 1v1 コマンド"
   },
   "singapore": {
     "heroTitle": "PGL Major Singapore 2026 · Pick’Em & Simulator",
@@ -372,16 +372,18 @@
     "commandsA3": "No — ent_skeleton PLAYER and cl_ent_bbox only render on the screen of the player who typed them. However, because sv_cheats 1 must be enabled for the lobby, anyone else inside that private room can also type those commands on their own PC if they know them.",
     "commandsQ4": "Why does r_drawothermodels 2 say Unknown Command in CS2?",
     "commandsA4": "Valve removed r_drawothermodels in CS2’s Source 2 engine update. Use \"sv_cheats 1\" followed by \"ent_skeleton PLAYER\" or \"cl_ent_bbox\" for wallhack outlines, and \"ent_clear_debug_overlays\" to disable them.",
-    "chickensQ1": "Why does picking Chicken Egg or Chicken Feed use 2 weekly drop slots?",
-    "chickensA1": "In CS2 Weekly Care Packages, both the Chicken Egg (4948) and Chicken Feed (4949) occupy 2 reward slots simultaneously, meaning you skip normal skins/cases that week. Neither item is tradable or marketable.",
-    "chickensQ2": "How do I check my CS2 pet chicken food expiration date in the console?",
-    "chickensA2": "Open the developer console (~), run connect 79.72.25.221:27015 (or connect eggserver.beepisla.com), then reopen (~) and scroll up to the \"Food Expiration\" log line showing your remaining starvation timer.",
-    "chickensQ3": "Is there an official CS2 chicken breed tier list?",
-    "chickensA3": "Valve marks all 34 chicken variants as High Grade without official drop odds. Community tier lists rank Catalana (S-Tier) top for classic shape, followed by crested Polish (A-Tier) and fluffy Silkie (B-Tier).",
-    "articlesQ1": "Can I configure settings directly from CS2 Studio articles?",
-    "articlesA1": "Yes. Every guide embeds direct \"Configure Directly Here\" links into the interactive Crosshair Studio, 3D Spray Arena, Viewmodel Simulator, Buy Binds, Commands Library, and Chicken Guide.",
-    "articlesQ2": "Do these guides reflect late-2026 CS2 updates?",
-    "articlesA2": "Yes, all articles cover the Sept 2026 Rush Hour pet chicken update, Oct 2026 pixel-shader crosshair codes, 2026 pro viewmodel ConVars, and PGL Major Singapore 2026."
+    "chickensQ1": "レアな Catalana ニワトリを Steam マーケットで売れますか？",
+    "chickensA1": "いいえ。卵・エサ・孵化したペットは完全にアカウント紐付けとなり、トレードや出品はできません。",
+    "chickensQ2": "Chicken Feed（エサ）が切れるとどうなりますか？",
+    "chickensA2": "エサなしの卵は決して孵化せず（\"Never loved. Never hatched.\"）、飢えたヒヨコ・成鶏もアカウントから離れてしまいます。",
+    "chickensQ3": "cl_ent_scale はランクマッチ中でも適用されますか？",
+    "chickensA3": "メインメニューの見た目サイズを変えるだけのクライアント専用機能であり、公式サーバーには一切影響しません。",
+    "articlesQ1": "CS2 Studio の記事やプロ設定はどれくらいの頻度で更新されますか？",
+    "articlesA1": "2026年の主要な Valve アップデートや最新ロースター、PGL Major Singapore 2026 の進行に合わせて随時更新されています。",
+    "articlesQ2": "古い CSGO-... コードも新しい CS... コードと一緒に解説されていますか？",
+    "articlesA2": "はい。記事とツールの両方で旧 CSGO-... 形式と 2026年10月 CS... ピクセルコードのデコードおよび変換に対応しています。",
+    "articlesQ3": "初心者でも VAC バンの心配なくコンソールコマンドを使えますか？",
+    "articlesA3": "はい。MM・Premier で安全なコマンドとプライベート部屋専用の sv_cheats 1 コマンドを明確に分けて案内しています。"
   },
   "seoGuide": {
     "home": {
@@ -490,78 +492,147 @@
       "a3": "Yes — build a custom queue on /commands or append any line right under your autoexec settings."
     },
     "chickens": {
-      "kicker": "CS2 Rush Hour · Pet Chickens & Map Chickens Encyclopedia",
-      "title": "Everything About CS2 Chickens, Eggs, Chicks, 2-Slot Feed & Breeds",
-      "lead": "From classic ambient map chickens on Inferno to the Rush Hour Pet Chicken companion system, learn how to claim Eggs & Feed from Weekly Drops, avoid starvation, check Food Expiration via console, and browse all 34 official Valve model renders.",
-      "col1Title": "Weekly Drop Strategy & Lifecycle Management",
-      "col1Body": "Claiming Egg or Feed spends 2 reward slots per drop. Keep an eye on Food Expiration dates so your pet progresses cleanly through Egg (~7d), Chick, Pullet, and Adult Hen (~140d).",
-      "col2Title": "34 Variants Across 3 Real-World Breeds",
-      "col2Body": "Compare all 13 Catalana, 12 Polish, and 9 Silkie coats with transparent rarity facts and one-click console commands.",
-      "q1": "Can I sell my rare Catalana chicken on Steam Market?",
-      "a1": "No. Eggs, Chicken Feed, and hatched companions are strictly account-bound and untradable.",
-      "q2": "What happens if I run out of Chicken Feed?",
-      "a2": "An unfed Egg never hatches (\"Never loved. Never hatched.\"), and a starved Chick/Hen permanently leaves your account.",
-      "q3": "Does cl_ent_scale work in competitive matches?",
-      "a3": "Menu visual scaling only affects your client view and cannot give competitive advantages on ranked servers."
+      "kicker": "CS2 Rush Hour",
+      "title": "CS2 ニワトリ更新：卵・ヒヨコ・週間2スロットエサ＆全品種 Tier 表",
+      "lead": "Rush Hour ペットニワトリの仕様を完全解説：Prime 週間ドロップでの卵 (Def 4948) とエサ (Def 4949) の仕組み、Catalana / Polish / Silkie 全34公式レンダー、Food Expiration 確認手順まで網羅。",
+      "col1Title": "週間ケアパッケージ注意：報酬スロットを 2 枠消費",
+      "col1Body": "Prime の週間ドロップで卵またはエサを選ぶと、その週の 2 つの報酬枠を丸ごと使います（ケースや武器スキンは断念）。すべて取引・売却不可です。",
+      "col2Title": "CS2 ニワトリ品種 Tier List＆全 34 公式レンダー一覧",
+      "col2Body": "注：公式レアリティは全て High Grade で確率非公開です。S / A / B ランクはコミュニティ人気と図鑑注目度を反映しています。",
+      "q1": "レアな Catalana ニワトリを Steam マーケットで売れますか？",
+      "a1": "いいえ。卵・エサ・孵化したペットは完全にアカウント紐付けとなり、トレードや出品はできません。",
+      "q2": "Chicken Feed（エサ）が切れるとどうなりますか？",
+      "a2": "エサなしの卵は決して孵化せず（\"Never loved. Never hatched.\"）、飢えたヒヨコ・成鶏もアカウントから離れてしまいます。",
+      "q3": "cl_ent_scale はランクマッチ中でも適用されますか？",
+      "a3": "メインメニューの見た目サイズを変えるだけのクライアント専用機能であり、公式サーバーには一切影響しません。"
     },
     "articles": {
-      "kicker": "CS2 Studio Knowledge Base & News",
-      "title": "CS2 Patch News, Config Tutorials & Interactive Walkthroughs",
-      "lead": "Browse up-to-date Counter-Strike 2 analysis covering new gameplay updates, pro player crosshair evolution from 2012–2026, Swiss Buchholz Major Pick’Em tips, and competitive autoexec blueprints.",
-      "col1Title": "Direct Tool Integration Inside Every Article",
-      "col1Body": "Never copy-paste blindly—every article connects straight to CS2 Studio’s live Crosshair Studio, 3D Dust2 Spray Arena, and Autoexec compiler.",
-      "col2Title": "Verified Technical Accuracy",
-      "col2Body": "All ConVars and share codes are validated against current 2026 CS2 builds across all 20 supported languages.",
-      "q1": "How often are CS2 Studio articles and pro presets updated?",
-      "a1": "Guides track major 2026 Valve updates, pro rosters, and tournament results like PGL Major Singapore 2026.",
-      "q2": "Are legacy CSGO-... codes still explained alongside CS... codes?",
-      "a2": "Yes. Articles and tools support decoding and converting between legacy CSGO strings and Oct 2026 CS... pixel codes.",
-      "q3": "Can beginners use console commands without risking VAC bans?",
-      "a3": "Yes. Guides clearly separate MM-safe client commands from sv_cheats 1 private lobby commands."
+      "kicker": "CS2 Studio",
+      "title": "CS2 最新記事・パッチニュース＆インタラクティブ設定ガイド",
+      "lead": "2026年の CS2 アップデート、Rush Hour ペットニワトリ、10月版クロスヘアコード、シンガポール Major Pick’Em、1v1 コンソールコマンドを徹底解説 — 各記事から設定ツールへ直結。",
+      "col1Title": "CS2 Studio のライブツールですぐに設定・試射",
+      "col1Body": "2026年の CS2 アップデート、Rush Hour ペットニワトリ、10月版クロスヘアコード、シンガポール Major Pick’Em、1v1 コンソールコマンドを徹底解説 — 各記事から設定ツールへ直結。",
+      "col2Title": "CS2 記事・パッチ解説・プロ設定チュートリアル — CS2 Studio",
+      "col2Body": "CS2 2026 の最新攻略記事：Rush Hour ニワトリ、10月クロスヘアコード、シンガポール Major Pick’Em、1v1 ウォールハックコマンド。",
+      "q1": "CS2 Studio の記事やプロ設定はどれくらいの頻度で更新されますか？",
+      "a1": "2026年の主要な Valve アップデートや最新ロースター、PGL Major Singapore 2026 の進行に合わせて随時更新されています。",
+      "q2": "古い CSGO-... コードも新しい CS... コードと一緒に解説されていますか？",
+      "a2": "はい。記事とツールの両方で旧 CSGO-... 形式と 2026年10月 CS... ピクセルコードのデコードおよび変換に対応しています。",
+      "q3": "初心者でも VAC バンの心配なくコンソールコマンドを使えますか？",
+      "a3": "はい。MM・Premier で安全なコマンドとプライベート部屋専用の sv_cheats 1 コマンドを明確に分けて案内しています。"
     }
   },
   "chickens": {
     "navBtn": "ニワトリ攻略＆ティア表",
-    "heroTitle": "CS2 Chicken Update: Eggs, Chicks, 2-Slot Weekly Feed & Breed Tier List",
-    "heroSubtitle": "Complete breakdown of Counter-Strike 2’s Rush Hour Pet Chicken system, how to claim Chicken Eggs (Def 4948) and Chicken Feed (Def 4949), all 34 official Catalana / Polish / Silkie renders, and the console method to inspect Food Expiration.",
-    "statDropCostLabel": "Weekly Drop Cost",
-    "statDropCostVal": "2 Slots (Egg / Feed)",
-    "statVariantsLabel": "Official Variants",
-    "breedsWord": "Breeds",
-    "statMarketLabel": "Steam Trade / Market",
-    "statMarketVal": "Untradable · Account Only",
-    "statHatchLabel": "Hatch & Lifespan",
-    "lifecycleTitle": "From Egg to Hen: Complete 4-Stage CS2 Pet Lifecycle",
-    "lifecycleSubtitle": "Keep your pet fed with Chicken Feed from Prime Weekly Care Packages so it never fails or leaves.",
-    "roleTitle": "What Do Chickens Do in CS2? (Menu Pet + Map Mechanics)",
-    "rolePetTitle": "1. Main Menu & Lobby Pet Companion (Rush Hour)",
-    "rolePetBody": "Sits next to your agent in the main menu/lobby, unlocks a free custom Name Tag at chick stage, performs spin/idle tricks when pinged during freeze time, and unlocks color coats in your HatchBook.",
-    "roleMapTitle": "2. Map Ambient Chickens (Inferno, Italy & Custom Lobbies)",
-    "roleMapBody": "Classic map chickens scatter on loud footsteps/gunfire, can be pressed with E to follow you around bomb sites, explode dynamically on grenades, and take direct Zeus x27 damage since Sept 22, 2026.",
-    "dropWarningTitle": "Weekly Care Package Warning: Occupies 2 Drop Slots",
-    "dropWarningBody": "When Prime level-up drops offer a Chicken Egg or Chicken Feed, claiming it uses BOTH weekly reward slots—forcing you to skip cases or skins for that week. All eggs, feed, and pets remain non-tradable.",
-    "patchTimelineTitle": "2026 Official Valve Chicken Changelog",
-    "consoleSectionTitle": "CS2 Chicken Terminal & Console Commands",
-    "consoleSectionSubtitle": "Inspect pet food expiration date, scale lobby chickens, or spawn map flocks.",
-    "openCommandsLibrary": "Open Full Commands Library",
-    "tierListTitle": "CS2 Chicken Breeds Tier List & All 34 Official Renders",
-    "tierListSubtitle": "Note: Valve stamps every pet High Grade without publishing official drop-rate odds or rank tiers. Tiers S / A / B below reflect community visual popularity and HatchBook rarity consensus.",
-    "tierSDesc": "Iconic classic CS chicken silhouette (13 color coats including Tan, Yellow Red Gradient & Light Blue/Red).",
-    "tierADesc": "Distinctive feathered punk crest/pom-pom (12 stylized variants including Tricolor, Neon Green & Tiger Stripes).",
-    "tierBDesc": "Fluffy, round cotton-ball feather coats (9 niche variants including Aqua, Purple, Leopard & Snowball White).",
-    "searchPlaceholder": "Search breed, color, tier (S / A / B)...",
-    "filterAll": "All Breeds",
-    "ctaHint": "Continue tuning your competitive setup alongside the Rush Hour update:"
+    "heroTitle": "CS2 ニワトリ更新：卵・ヒヨコ・週間2スロットエサ＆全品種 Tier 表",
+    "heroSubtitle": "Rush Hour ペットニワトリの仕様を完全解説：Prime 週間ドロップでの卵 (Def 4948) とエサ (Def 4949) の仕組み、Catalana / Polish / Silkie 全34公式レンダー、Food Expiration 確認手順まで網羅。",
+    "statDropCostLabel": "週間ドロップコスト",
+    "statDropCostVal": "2枠消費 (卵 / エサ)",
+    "statVariantsLabel": "公式バリエーション",
+    "breedsWord": "品種",
+    "statMarketLabel": "Steam トレード / 売買",
+    "statMarketVal": "取引不可 · アカウント専用",
+    "statHatchLabel": "孵化・寿命目安",
+    "lifecycleTitle": "卵から成鶏へ：CS2 ペット 4段階ライフサイクル",
+    "lifecycleSubtitle": "Prime 週間ケアパッケージから Chicken Feed を補充して餓死を防ぎましょう。",
+    "roleTitle": "CS2 でニワトリは何をする？（ロビー相棒＋マップ仕様）",
+    "rolePetTitle": "1. メインメニュー＆ロビーのペット（Rush Hour）",
+    "rolePetBody": "メニューでエージェントの隣に座り、ヒヨコ段階で無料ネームタグを解放。フリーズタイムのピンに反応して芸をし、HatchBook に図鑑登録されます。",
+    "roleMapTitle": "2. マップ上の環境ニワトリ（Inferno / Italy など）",
+    "roleMapBody": "足音や銃声で逃げ回り、Eキーでプレイヤーを追従。手榴弾で爆発し、2026年9月22日以降は Zeus x27 でも撃破可能です。",
+    "dropWarningTitle": "週間ケアパッケージ注意：報酬スロットを 2 枠消費",
+    "dropWarningBody": "Prime の週間ドロップで卵またはエサを選ぶと、その週の 2 つの報酬枠を丸ごと使います（ケースや武器スキンは断念）。すべて取引・売却不可です。",
+    "patchTimelineTitle": "2026年 公式 Valve ニワトリ更新履歴",
+    "consoleSectionTitle": "CS2 チキンターミナル＆コンソールコマンド",
+    "consoleSectionSubtitle": "エサ切れ時刻 (Food Expiration) の確認、ロビーサイズの拡大、マップ生成に対応。",
+    "openCommandsLibrary": "全 88+ コマンドライブラリを開く",
+    "tierListTitle": "CS2 ニワトリ品種 Tier List＆全 34 公式レンダー一覧",
+    "tierListSubtitle": "注：公式レアリティは全て High Grade で確率非公開です。S / A / B ランクはコミュニティ人気と図鑑注目度を反映しています。",
+    "tierSDesc": "象徴的なクラシック CS シルエット（Tan、Yellow Red Gradient、Light Blue/Red など全13色）。",
+    "tierADesc": "個性的なトサカ・パンク風の冠羽（Tricolor、Neon Green、Tiger Stripes など全12色）。",
+    "tierBDesc": "ふわふわの綿毛のようなシルキー種（Aqua、Purple、Leopard、Snowball White など全9色）。",
+    "searchPlaceholder": "品種・カラー・Tier (S / A / B) で検索...",
+    "filterAll": "すべての品種",
+    "ctaHint": "ニワトリ確認後は競技設定のチューニングもどうぞ：",
+    "showcaseEgg": "ニワトリの卵",
+    "showcaseSlots": "週間ドロップ 2枠消費",
+    "showcaseFeed": "ニワトリのエサ",
+    "showcaseChick": "ペットヒヨコ",
+    "showcaseNameTag": "ロビー + 無料ネームタグ",
+    "showcaseHen": "成鶏 (Catalana)",
+    "showcaseBook": "HatchBook 展示",
+    "allTiers": "全ランク",
+    "stages": [
+      {
+        "title": "段階 1 · ニワトリの卵（約7日）",
+        "desc": "Prime 週間ケアパッケージから稀に出現し 2 枠消費します。エサを与えないまま期限が切れると孵化失敗になります（\"Never loved. Never hatched.\"）。"
+      },
+      {
+        "title": "段階 2 · ペットヒヨコ（無料タグ解放）",
+        "desc": "約7日で黄色いヒヨコへ孵化しエージェントの横に待機。無料ネームタグが開きピンにも反応します。"
+      },
+      {
+        "title": "段階 3 · 若鶏（品種と柄が判明）",
+        "desc": "エサをやり続けると成長し、Catalana・Polish・Silkie のいずれかと固有カラーが確定します。"
+      },
+      {
+        "title": "段階 4 · 成鶏（寿命 約140日）",
+        "desc": "HatchBook に成鳥として登録され専用アニメーションを披露。約140日で引退するか、エサ切れで旅立ちます。"
+      }
+    ],
+    "patches": [
+      {
+        "title": "爆発ニワトリのパフォーマンス改善",
+        "desc": "同時に複数羽が爆発した際のフレーム遅延が最適化されました。"
+      },
+      {
+        "title": "走行アニメーションの傾き修正",
+        "desc": "Inferno や Italy で走る際のわずかな横傾きが修正されました。"
+      },
+      {
+        "title": "Rush Hour 更新 — ペットニワトリ＆Zeus x27",
+        "desc": "マップ上の Zeus x27 ダメージ対応と並行し、全34種のペットシステム（卵4948・エサ4949）が実装されました。"
+      }
+    ],
+    "commands": [
+      {
+        "badge": "Food Expiration エサ期限確認",
+        "desc": "開発者コンソール (~) へ貼り付けて接続後、再度 (~) を開いてログの「Food Expiration」行で正確な残り日時を確認できます。"
+      },
+      {
+        "badge": "メニュー相棒のサイズ変更",
+        "desc": "自画面のメインメニュー上のニワトリを拡大（例：2、3、5）。cl_ent_scale 1 chicken でリセット。"
+      },
+      {
+        "badge": "マップ上の表示 / 非表示",
+        "desc": "sv_cheats 1 の練習サーバーで Inferno や Italy の環境ニワトリを隠したり戻したりします。"
+      },
+      {
+        "badge": "生成＆イベントセーター着せ替え",
+        "desc": "照準位置にニワトリを出現させ、sv_holiday_mode 1/2 で季節限定セーター等を適用します。"
+      }
+    ]
   },
   "articles": {
-    "heroTitle": "CS2 Articles, Patch News & Interactive Setup Guides",
-    "heroSubtitle": "In-depth analysis of 2026 Counter-Strike 2 updates, Rush Hour Pet Chickens, Oct 2026 crosshair shader math, PGL Major Singapore Pick’Em strategies, and working console commands — with direct one-click tool shortcuts inside every guide.",
-    "catAll": "All Guides",
-    "catUpdates": "Updates & Chickens",
-    "catCrosshair": "Crosshair & Aim",
+    "heroTitle": "CS2 最新記事・パッチニュース＆インタラクティブ設定ガイド",
+    "heroSubtitle": "2026年の CS2 アップデート、Rush Hour ペットニワトリ、10月版クロスヘアコード、シンガポール Major Pick’Em、1v1 コンソールコマンドを徹底解説 — 各記事から設定ツールへ直結。",
+    "catAll": "すべてのガイド",
+    "catUpdates": "アプデ & ニワトリ",
+    "catCrosshair": "クロスヘア & Aim",
     "catEsports": "Esports & Major",
-    "catCommands": "Commands & Economy",
-    "searchPlaceholder": "Filter articles, topics, or ConVars...",
-    "configureDirectly": "Configure Directly Here"
+    "catCommands": "コマンド & 購入設定",
+    "searchPlaceholder": "記事、トピック、ConVar で絞り込み...",
+    "configureDirectly": "ここから直接設定",
+    "readMore": "全文ガイドを読む →",
+    "backToArticles": "← すべての CS2 記事・ニュース一覧へ",
+    "relatedArticles": "関連する CS2 ガイド記事",
+    "tagsHeading": "トピック・検索タグ",
+    "copySnippet": "コマンドをコピー",
+    "codeBlockLabel": "検証済み 2026 コンソールコマンド / コード",
+    "minRead": "分で読了",
+    "newsTickerLabel": "最新 CS2 ニュース & アップデート速報",
+    "directToolHeading": "CS2 Studio のライブツールですぐに設定・試射",
+    "faqsHeading": "よくある質問",
+    "viewTool": "直接設定する →"
   }
 }

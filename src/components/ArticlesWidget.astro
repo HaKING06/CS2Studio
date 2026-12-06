@@ -3,8 +3,8 @@ import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js'
 import ModuleSeoGuide from './ModuleSeoGuide.astro';
 import {
   ARTICLE_CATEGORIES,
-  CS2_NEWS_FEED,
-  CS2_ARTICLES,
+  getArticlePack,
+  getLocalizedArticles,
 } from '../utils/articlesData.js';
 
 interface Props {
@@ -15,21 +15,33 @@ interface Props {
 const { lang, isPrefixed = true } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
-const isTr = lang === 'tr';
+const pack = getArticlePack(lang);
+const newsFeed = Array.isArray(pack?.newsFeed) ? pack.newsFeed : [];
+const articles = getLocalizedArticles(lang);
+const catLabelMap = Object.fromEntries(ARTICLE_CATEGORIES.map((c) => [c.id, t(c.key)]));
 
 function ctaHref(pageKey: string, query = '') {
   return `${getLocalizedPath(lang, pageKey, isPrefixed)}${query}`;
 }
+
+function articleHref(slug: string) {
+  return getLocalizedPath(lang, 'articles', isPrefixed, slug);
+}
+
+function readTimeText(raw: string) {
+  const mins = String(raw || '5').replace(/[^0-9]/g, '') || '5';
+  return `${mins} ${t('articles.minRead')}`;
+}
 ---
 
 <section id="articles-hub-page" class="space-y-8">
-  <!-- Editorial Newsroom Header + Search/Filter -->
+  <!-- Editorial Newsroom Header + Live Ticker + Search/Filter -->
   <div class="cs2-panel p-6 sm:p-8 space-y-5">
     <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
       <div class="space-y-2 max-w-3xl">
         <div class="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span>CS2 Studio Newsroom · 2026 Guides &amp; Patch Analysis</span>
+          <span>CS2 Studio · {t('articles.newsTickerLabel')}</span>
         </div>
         <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-50">
           {t('articles.heroTitle')}
@@ -39,16 +51,19 @@ function ctaHref(pageKey: string, query = '') {
         </p>
       </div>
 
-      <span id="articles-visible-count" class="text-xs font-mono px-2.5 py-1 rounded-md bg-[#09090b] border border-white/10 text-zinc-300 self-start">
-        {CS2_ARTICLES.length} / {CS2_ARTICLES.length}
+      <span
+        id="articles-visible-count"
+        class="text-xs font-mono px-2.5 py-1 rounded-md bg-[#09090b] border border-white/10 text-zinc-300 self-start"
+      >
+        {articles.length} / {articles.length}
       </span>
     </div>
 
-    <!-- Live CS2 Updates & Headlines Ticker Grid -->
+    <!-- Live CS2 Updates & Headlines Strip (Links directly to dedicated article HTML pages) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
-      {CS2_NEWS_FEED.map((item) => (
+      {newsFeed.map((item) => (
         <a
-          href={ctaHref(item.targetPage)}
+          href={articleHref(item.slug)}
           class="bg-[#09090b] border border-white/[0.08] hover:border-amber-400/40 rounded-xl p-3.5 transition-colors flex flex-col justify-between gap-2 group"
         >
           <div class="flex items-center justify-between gap-2">
@@ -58,13 +73,13 @@ function ctaHref(pageKey: string, query = '') {
             <span class="text-[10px] font-mono text-zinc-500">{item.date}</span>
           </div>
           <div class="text-xs font-medium text-zinc-200 group-hover:text-white leading-snug">
-            {isTr ? item.titleTr : item.titleEn}
+            {item.title}
           </div>
         </a>
       ))}
     </div>
 
-    <!-- Filter Controls -->
+    <!-- Category & Search Filter Controls -->
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
       <div class="flex flex-wrap items-center gap-1.5">
         {ARTICLE_CATEGORIES.map((cat) => (
@@ -87,95 +102,95 @@ function ctaHref(pageKey: string, query = '') {
     </div>
   </div>
 
-  <!-- Full Search-Indexed Articles with Direct Tool Setup Links -->
-  <div class="space-y-6">
-    {CS2_ARTICLES.map((art, idx) => {
-      const title = isTr ? art.titleTr : art.titleEn;
-      const summary = isTr ? art.summaryTr : art.summaryEn;
-      const paragraphs = isTr ? art.paragraphsTr : art.paragraphsEn;
+  <!-- 12 Dedicated Article Index Cards (Click any card -> standalone SEO HTML page) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    {articles.map((art, idx) => {
+      const detailUrl = articleHref(art.slug);
+      const primaryCta = art.ctas[0];
+      const primaryCtaLabel = art.ctaLabels[0] || t('articles.viewTool');
 
       return (
         <article
           id={art.id}
           data-article-card
           data-category={art.category}
-          data-search={`${art.titleEn} ${art.titleTr} ${art.summaryEn} ${art.summaryTr} ${art.codeSnippet}`}
-          class="cs2-panel p-5 sm:p-6 space-y-5"
+          data-search={`${art.title} ${art.summary} ${art.tags.join(' ')} ${art.keywords.join(' ')} ${art.codeSnippet}`}
+          class="cs2-panel p-5 flex flex-col justify-between gap-4 hover:border-amber-400/35 transition-colors"
         >
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            <!-- Visual Thumbnail / Trio for Chicken Update -->
-            <div class="lg:col-span-4 space-y-3">
+          <div class="space-y-4">
+            <!-- Thumbnail Cover -->
+            <a href={detailUrl} class="block group">
               {art.secondaryImage ? (
-                <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 grid grid-cols-3 gap-2 items-center">
-                  <img src={art.secondaryImage} alt="CS2 Chicken Egg" width="96" height="96" loading="lazy" class="w-full h-24 object-contain" />
-                  <img src={art.image} alt="CS2 Catalana Pet Chicken" width="96" height="96" loading="lazy" class="w-full h-24 object-contain" />
-                  <img src={art.feedImage} alt="CS2 Chicken Feed" width="96" height="96" loading="lazy" class="w-full h-24 object-contain" />
+                <div class="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 grid grid-cols-3 gap-2 items-center aspect-[16/9]">
+                  <img src={art.secondaryImage} alt="CS2 Chicken Egg" width="96" height="96" loading="lazy" class="w-full h-28 object-contain group-hover:scale-105 transition-transform" />
+                  <img src={art.image} alt="CS2 Catalana Pet Chicken" width="96" height="96" loading="lazy" class="w-full h-28 object-contain group-hover:scale-105 transition-transform" />
+                  <img src={art.feedImage} alt="CS2 Chicken Feed" width="96" height="96" loading="lazy" class="w-full h-28 object-contain group-hover:scale-105 transition-transform" />
                 </div>
               ) : (
                 <div class="bg-[#09090b] border border-white/[0.08] rounded-xl overflow-hidden aspect-[16/9]">
                   <img
                     src={art.image}
-                    alt={title}
+                    alt={art.title}
                     width="640"
                     height="360"
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    class="w-full h-full object-cover opacity-90"
+                    loading={idx < 2 ? 'eager' : 'lazy'}
+                    class="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
               )}
+            </a>
 
-              <!-- Quick Setup Callout right inside the article card -->
-              <div class="bg-[#09090b] border border-amber-500/25 rounded-xl p-3.5 space-y-2.5">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-amber-300">
-                  {t('articles.configureDirectly')}
-                </div>
-                <div class="flex flex-col gap-2">
-                  {art.ctas.map((cta) => (
-                    <a
-                      href={ctaHref(cta.targetPage, cta.query)}
-                      class={`inline-flex items-center justify-between gap-2 px-3 py-2 rounded-lg text-xs font-semibold transition-colors ${
-                        cta.primary
-                          ? 'bg-zinc-50 hover:bg-zinc-200 text-zinc-950'
-                          : 'bg-[#111113] hover:bg-zinc-800 border border-white/10 text-zinc-100'
-                      }`}
-                    >
-                      <span>{isTr ? cta.labelTr : cta.labelEn}</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  ))}
-                </div>
-              </div>
+            <!-- Meta Strip -->
+            <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-zinc-400">
+              <span class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-amber-300">
+                {catLabelMap[art.category] || art.category}
+              </span>
+              <time datetime={art.date}>{art.date}</time>
+              <span>·</span>
+              <span>{readTimeText(art.readTime)}</span>
             </div>
 
-            <!-- Article Content -->
-            <div class="lg:col-span-8 space-y-4">
-              <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono text-zinc-400">
-                <span class="px-2 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-200 uppercase">
-                  {art.category}
-                </span>
-                <span>{art.date}</span>
-                <span>·</span>
-                <span>{art.readTime}</span>
-              </div>
-
-              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-50 leading-snug">
-                {title}
+            <!-- Headline & Concise Summary -->
+            <div class="space-y-2">
+              <h2 class="text-lg sm:text-xl font-bold tracking-tight text-zinc-50 leading-snug">
+                <a href={detailUrl} class="hover:text-amber-300 transition-colors">
+                  {art.title}
+                </a>
               </h2>
-
-              <p class="text-sm font-medium text-zinc-200 leading-relaxed">
-                {summary}
+              <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed line-clamp-3">
+                {art.summary}
               </p>
+            </div>
 
-              <div class="space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed">
-                {paragraphs.map((p) => (
-                  <p>{p}</p>
+            <!-- SEO Tags Pills -->
+            {art.tags.length > 0 && (
+              <div class="flex flex-wrap gap-1.5">
+                {art.tags.slice(0, 4).map((tag) => (
+                  <span class="px-2 py-0.5 rounded-md bg-[#09090b] border border-white/[0.08] text-[10px] font-mono text-zinc-400">
+                    #{tag}
+                  </span>
                 ))}
               </div>
+            )}
+          </div>
 
-              {art.codeSnippet && (
-                <pre dir="ltr" class="bg-[#09090b] border border-white/[0.08] rounded-xl p-3 text-xs font-mono text-amber-300 overflow-x-auto whitespace-pre-wrap">{art.codeSnippet}</pre>
-              )}
-            </div>
+          <!-- Dual Action Footer: Open Full Dedicated Article + Jump Directly Into Interactive Tool -->
+          <div class="pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2">
+            <a
+              href={detailUrl}
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-semibold transition-colors"
+            >
+              {t('articles.readMore')}
+            </a>
+
+            {primaryCta && (
+              <a
+                href={ctaHref(primaryCta.targetPage, primaryCta.query)}
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#09090b] hover:bg-zinc-800 border border-amber-500/30 text-amber-300 text-xs font-medium transition-colors"
+              >
+                <span>{primaryCtaLabel}</span>
+              </a>
+            )}
           </div>
         </article>
       );

@@ -1,0 +1,570 @@
+{
+  "articles": {
+    "cs2-1v1-wallhack-console-commands": {
+      "title": "Sådan Slår Du 1v1 Wallhack Til i CS2-konsollen (ent_skeleton PLAYER)",
+      "metaTitle": "Aktiver 1v1 Wallhack i CS2 (ent_skeleton PLAYER & Privat Lobby) — CS2 Studio",
+      "metaDesc": "Trin-for-trin guide til wallhack i private 1v1-kampe med sv_cheats 1 og ent_skeleton PLAYER. Kun din skærm vs hele serveren & VAC-sikkerhed.",
+      "keywords": [
+        "cs2 1v1 wallhack kommando",
+        "ent_skeleton PLAYER CS2",
+        "cl_ent_bbox",
+        "erstatning r_drawothermodels 2"
+      ],
+      "tags": [
+        "1v1 Wallhack",
+        "ent_skeleton PLAYER",
+        "sv_cheats 1",
+        "Privat Lobby",
+        "VAC-Sikker"
+      ],
+      "summary": "Valve fjernede r_drawothermodels 2 i CS2. Lær de fungerende 2026-kommandoer (ent_skeleton PLAYER & cl_ent_bbox), der kun ses på din egen skærm i 1v1.",
+      "ctaLabels": [
+        "Se & kopier 1v1 Wallhack-koder",
+        "Tilføj øvelsesbinds til Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. Hvorfor r_drawothermodels 2 stoppede med at virke i CS2",
+          "body": "Under overgangen til Source 2 fjernede Valve gamle debug-CVars inklusiv r_drawothermodels 2. Nu viser CS2 skeletter via ent_skeleton PLAYER eller cl_ent_bbox med sv_cheats 1."
+        },
+        {
+          "heading": "2. Kun på din skærm vs hele lobbyen – hvem ser det?",
+          "body": "Kun værten slår sv_cheats 1 til for serveren, men visuelle omrids (ent_skeleton PLAYER, cl_ent_bbox) vises UDELUKKENDE på skærmen hos den, der indtaster kommandoen."
+        },
+        {
+          "heading": "3. Komplet 1v1-duelpakke & 100 % garanti mod VAC-ban",
+          "body": "Kombiner sv_cheats 1 med mp_teammates_are_enemies 1, mp_freezetime 0 og mp_respawn_on_death_ct 1. Premier og FACEIT blokerer sv_cheats 1 fuldstændigt."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Kan ent_skeleton PLAYER give VAC-ban i CS2?",
+          "a": "Nej. Udviklerkonsollen er officiel, og sv_cheats 1 virker aldrig på Valve- og FACEIT-servere."
+        },
+        {
+          "q": "Kan min ven se wallhack, når jeg slår det til i 1v1?",
+          "a": "Nej, omrids vises kun hos dig, medmindre din ven også skriver kommandoen i sin konsol."
+        }
+      ]
+    },
+    "cs2-cheats-console-guide": {
+      "title": "CS2 Cheat-koder (sv_cheats 1): Flyve (noclip), Uendelig Ammo & Radar",
+      "metaTitle": "CS2 Konsol Cheat-kommandoer (sv_cheats 1): Noclip & God Mode — CS2 Studio",
+      "metaDesc": "Alle fungerende CS2 cheat-koder til private servere: flyve med noclip, sv_infinite_ammo 1, sv_regeneration_force_on 1 og fuld radar.",
+      "keywords": [
+        "cs2 cheat koder",
+        "cs2 noclip kommando",
+        "sv_cheats 1 cs2",
+        "cs2 god mode"
+      ],
+      "tags": [
+        "sv_cheats 1",
+        "Flyve Noclip",
+        "Uendelig Ammo",
+        "Sandkasse"
+      ],
+      "summary": "Alt til private spil med venner: flyv gennem vægge, uendelige skud, måne-tyngdekraft, fuld radar og øjeblikkelig livs-regenerering.",
+      "ctaLabels": [
+        "Udforsk alle 88+ CS2-kommandoer",
+        "Varm op i 3D Spray Arena"
+      ],
+      "sections": [
+        {
+          "heading": "1. Slå cheats til i private kampe",
+          "body": "Start en privat lobby eller offline-træning, åbn konsollen (~) og skriv sv_cheats 1. Lås alt igen med sv_cheats 0."
+        },
+        {
+          "heading": "2. De vigtigste sjove & nyttige kommandoer",
+          "body": "Brug noclip (eller bind \"v\" \"noclip\") til at flyve over banen. Erstat gamle god med sv_regeneration_force_on 1, og vis alle med mp_radar_showall 1."
+        },
+        {
+          "heading": "3. Kombiner kommandoer på én linje",
+          "body": "Klik på Kø (+) i CS2 Studios kommandobibliotek for at generere én samlet semikolon-linje lige til at indsætte."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hvorfor virker \"god\" ikke i CS2?",
+          "a": "Brug sv_regeneration_force_on 1 eller buddha 1 sammen med sv_cheats 1."
+        },
+        {
+          "q": "Hvor finder jeg færdige 1v1- eller sandbox-pakker?",
+          "a": "I CS2 Studios kommandobibliotek under Fun 1v1 Sandbox og Headshot-Only FFA."
+        }
+      ]
+    },
+    "cs2-chicken-update-egg-feed-tier-list": {
+      "title": "CS2 Kyllinge-opdatering: Æg, Kyllingefoder (2 slots), Tier List & Konsol",
+      "metaTitle": "CS2 Kyllingeguide (Rush Hour): Æg, Foder (2 Slots), Tier List & Konsol — CS2 Studio",
+      "metaDesc": "Alt om Rush Hour Pet Chickens: Æg (4948) og Foder (4949) koster 2 ugentlige drop-slots, ~7 dages udrugning, 34 racer & Food Expiration.",
+      "keywords": [
+        "cs2 kyllinge opdatering",
+        "cs2 kyllingefoder 2 slots",
+        "cs2 chicken tier list",
+        "Food Expiration konsol"
+      ],
+      "tags": [
+        "Rush Hour",
+        "Kyllingeæg",
+        "Kyllingefoder",
+        "2 Drop Slots",
+        "Tier List",
+        "Food Expiration"
+      ],
+      "summary": "Rush Hour tilføjede kæledyrs-kyllinger i CS2. Lær hvordan 2-slot Weekly Drops fungerer, se alle 34 officielle varianter og tjek Food Expiration i konsollen.",
+      "ctaLabels": [
+        "Se alle 34 kyllinger & Tier List",
+        "Kopier kyllinge-kommandoer"
+      ],
+      "sections": [
+        {
+          "heading": "1. Ugentligt Drop: Æg & Kyllingefoder bruger 2 belønningspladser",
+          "body": "Med Prime kan Weekly Care Package indeholde Chicken Egg (Def 4948) eller Chicken Feed (Def 4949): at vælge én koster 2 slots i stedet for 1 (High Grade, kan ikke byttes)."
+        },
+        {
+          "heading": "2. Livscyklus, sult & kyllingers rolle i spillet",
+          "body": "Kyllinger lever både på baner (Inferno/Italy, følger efter på E, tager Zeus-skade fra 22. sep 2026) og i hovedmenuen. Udklækkes på ~7 dage (~140 dages liv). Uden mad klækkes ægget ikke (\"Never loved. Never hatched.\")."
+        },
+        {
+          "heading": "3. Tjek Food Expiration i konsollen & Tier List for 34 racer",
+          "body": "Skriv connect 79.72.25.221:27015 (eller eggserver.beepisla.com) i konsollen ~ og aflæs \"Food Expiration\". Forstør med cl_ent_scale 2 chicken. Ranking: Catalana (13, S-Tier), Polish (12, A-Tier), Silkie (9, B-Tier)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hvorfor optager kyllingefoder 2 ugentlige drop-slots?",
+          "a": "Valve balancerede Æg (4948) og Foder (4949) til at fylde to valg i det ugentlige Care Package."
+        },
+        {
+          "q": "Hvordan ser jeg resterende madtid via CS2-terminalen?",
+          "a": "Forbind via ~ til 79.72.25.221:27015 eller eggserver.beepisla.com og læs linjen \"Food Expiration\"."
+        }
+      ]
+    },
+    "cs2-oct-2026-crosshair-shader-codes": {
+      "title": "CS2 Oktober 2026 Crosshair Guide: Pixel-præcise CS... Koder & Follow Recoil",
+      "metaTitle": "CS2 Okt 2026 Crosshair Guide: CS... Koder, Half-Outline & Follow Recoil — CS2 Studio",
+      "metaDesc": "Mestre oktober 2026-sigteformatet (46-tegns CS... strenge, stil 7–9, RGBA-kant) og sæt Follow Recoil perfekt op.",
+      "keywords": [
+        "cs2 crosshair generator",
+        "cs2 okt 2026 crosshair kode",
+        "cl_crosshair_recoil cs2"
+      ],
+      "tags": [
+        "Crosshair Studio",
+        "Okt 2026 Shader",
+        "Follow Recoil",
+        "Half Outline"
+      ],
+      "summary": "Ældre CS:GO-koder skalerede forskelligt på 4:3 og 16:9. Lær om 46-tegns pixelkoder CS..., stil 0–9 og Follow Recoil.",
+      "ctaLabels": [
+        "Åbn Live Crosshair Studio",
+        "Test sigte i 3D Spray Arena"
+      ],
+      "sections": [
+        {
+          "heading": "1. Hvorfor 46-tegns CS... koder erstattede gamle CSGO-...",
+          "body": "Slut-2026-shaderen gemmer nøjagtig skærmhøjde og RGBA-kanter så sigtet vises identisk på 1280x960 og Full HD."
+        },
+        {
+          "heading": "2. Follow Recoil & dynamisk spredning",
+          "body": "Med cl_crosshair_recoil 1 følger dit sigte hver rekylkugle i sprayet, mens Stil 4 holder midten helt rolig til præcise taps."
+        },
+        {
+          "heading": "3. Tilpas visuelt & eksporter øjeblikkeligt",
+          "body": "Juster skyderne live over Dust2, dekod både CSGO-... og CS... og kopier rene ConVars med ét klik."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Accepterer CS2 stadig gamle CSGO-... koder?",
+          "a": "De fleste konverteres stadig, men kun 46-tegns CS... bevarer præcise 2026-halvkanter."
+        },
+        {
+          "q": "Skal man bruge Follow Recoil i konkurrencekampe?",
+          "a": "Det hjælper begyndere enormt med spray, mens mange pros beholder statisk Stil 4."
+        }
+      ]
+    },
+    "cs2-pro-players-crosshair-archive-2012-2026": {
+      "title": "Alle CS2 Pro Crosshair-indstillinger (2012–2026): device, karrigan, donk, s1mple, ZywOo",
+      "metaTitle": "CS2 Pro Crosshairs 2012–2026: Aktuelle & Historiske Koder — CS2 Studio",
+      "metaDesc": "Søg og filtrer 689+ verificerede CS2- og CS:GO-sigter efter spiller, præcist år (2012–2026), hold, stil og farve.",
+      "keywords": [
+        "cs2 pro crosshairs",
+        "device crosshair 2026",
+        "donk crosshair",
+        "s1mple historie"
+      ],
+      "tags": [
+        "689+ Pro Configs",
+        "Multi-Era Historie",
+        "donk & m0NESY",
+        "s1mple & NiKo"
+      ],
+      "summary": "Udforsk både 2026-sigter og legendariske Major-opsætninger fra 2012–2025 på tværs af 641 proffer inklusiv danske stjerner som device, karrigan, blameF og s1mple.",
+      "ctaLabels": [
+        "Filtrer 689+ Pro Crosshairs nu",
+        "Test pro-sigte i 3D Arena"
+      ],
+      "sections": [
+        {
+          "heading": "1. Sammenlign 2026 side om side med klassiske Major-æraer",
+          "body": "Stjerner ændrer mellemrum og tykkelse med nye opdateringer. Klik på s1mple (5 æraer) eller device for at sammenligne år for år."
+        },
+        {
+          "heading": "2. Filtrer på Spiller, Præcist År, Hold, Stil & Farve",
+          "body": "Indsnævr 689+ opsætninger på et sekund via spillermenu og årsvælgeren 2012–2026."
+        },
+        {
+          "heading": "3. Kopier både Share Codes og komplette konsolblokke",
+          "body": "Et klik loader sigtet i 3D-visningen; åbn { } for at skifte år og kopiere CS... og CSGO-..."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Er historiske CS:GO-sigter konverteret nøjagtigt til CS2?",
+          "a": "Ja, hver kode afkodes via vores verificerede motor og viser både CSGO-... og CS... 2026."
+        },
+        {
+          "q": "Hvordan tester jeg device eller donks sigte uden at åbne CS2?",
+          "a": "Klik på spilleren i Pro-databasen og hop direkte ind i vores 3D Dust2 Spray Arena."
+        }
+      ]
+    },
+    "cs2-ak47-m4a1s-spray-control-guide": {
+      "title": "CS2 AK-47 & M4A1-S Spray Control Guide: Første 12 Skud & Rekylkontrol",
+      "metaTitle": "CS2 Spray Control AK-47 & M4A1-S + 3D Træningsarena — CS2 Studio",
+      "metaDesc": "Bliv bedre til spray control i CS2: lodret træk de første 10 skud, vandret T-bevægelse på 10m/20m/35m og interaktiv 3D FPS-træning.",
+      "keywords": [
+        "cs2 spray control guide",
+        "AK-47 spray pattern cs2",
+        "M4A1-S rekyl",
+        "træn spray online"
+      ],
+      "tags": [
+        "AK-47 Mønster",
+        "M4A1-S Rekyl",
+        "3D Spray Arena",
+        "Muskelhukommelse"
+      ],
+      "summary": "Opbyg sikker muskelhukommelse i Source 2. Lær AK-47’s stigning, M4A1-S’s præcise byge og øv dig på 10m, 20m og 35m i 3D.",
+      "ctaLabels": [
+        "Øv dig i 3D Spray Arena nu",
+        "Finpuds Crosshair & Follow Recoil"
+      ],
+      "sections": [
+        {
+          "heading": "1. Kugle 1–10: Roligt lodret træk nedad",
+          "body": "Næsten alle rifler i CS2 stiger lodret de første 8–10 skud. Træk musen jævnt ned før sideværts rekyl starter."
+        },
+        {
+          "heading": "2. Kugle 11–30: Styr vandrette T-sving",
+          "body": "AK-47 svinger højre-venstre-højre. Aktiver Væg-tilstand med Spøgelsesguide på 20m for at ramme rytmen."
+        },
+        {
+          "heading": "3. Counter-Strafing & bevægelses-unøjagtighed",
+          "body": "Skud under løb giver kæmpe spredning. Træn rene stop med WASD + Shift direkte i 3D Spray Arena."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Ændrer følsomhed på spray-muskelhukommelsen?",
+          "a": "Hold en fast eDPI (proffer bruger ofte 600–1000 eDPI), så trækafstanden altid er den samme."
+        },
+        {
+          "q": "Bruger 3D Arena ægte CS2 FOV og rekyl?",
+          "a": "Ja, dual-pass dybderendering på 74° vertikal FOV med rigtige Source 2-kurver."
+        }
+      ]
+    },
+    "pgl-major-singapore-2026-pickem-buchholz": {
+      "title": "PGL Major Singapore 2026 Pick’Em & Live Buchholz Guide: 3-0, 3-1/3-2 & Slutspil",
+      "metaTitle": "PGL Major Singapore 2026 Pick’Em Simulator & Buchholz-beregner — CS2 Studio",
+      "metaDesc": "Simuler Stage 1–3 Swiss og Slutspil i Singapore 2026 med officielle Buchholz-regler og 2.000 Monte Carlo-beregninger.",
+      "keywords": [
+        "PGL Major Singapore 2026 PickEm",
+        "Swiss simulator CS2",
+        "Buchholz beregner 2026"
+      ],
+      "tags": [
+        "Singapore Major 2026",
+        "PickEm Strategi",
+        "Buchholz Tiebreaker",
+        "Swiss Træ"
+      ],
+      "summary": "Stop med at gætte 3-0 og 0-3 i blinde. Se hvordan Buchholz flytter runde 4 & 5 og simuler hele Singapore Major 2026 live.",
+      "ctaLabels": [
+        "Åbn Singapore 2026 Pick’Em Simulator",
+        "Læs nyeste Major-guides"
+      ],
+      "sections": [
+        {
+          "heading": "1. Hvorfor storfavoritter passer bedre i 3-1 / 3-2 end 3-0",
+          "body": "Du får kun 3-0 point ved 3-0 præcist. Ved at sætte favoritter som videre sikrer du Diamantmønten mod én BO1-overraskelse."
+        },
+        {
+          "heading": "2. Forstå Valve Buchholz seed-forskydninger",
+          "body": "Buchholz summerer alle modstanderes sejr/nederlag-forskel. Hvert klik genberegner automatisk de næste matchups."
+        },
+        {
+          "heading": "3. Automatisk lokal lagring & 2.000 Monte Carlo-kørsler",
+          "body": "Dine valg gemmes i browseren sammen med live Liquipedia-resultater og sandsynligheder."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Opdateres Singapore Major-resultater automatisk?",
+          "a": "Ja, via Edge API med lokal backup."
+        },
+        {
+          "q": "Bliver mine Pick’Em-valg gemt ved genindlæsning?",
+          "a": "Ja, alt gemmes lokalt i din browser uden login."
+        }
+      ]
+    },
+    "cs2-best-viewmodel-switchhands-settings-2026": {
+      "title": "Bedste 2026 CS2 Viewmodel-indstillinger: FOV 68, switchhands & cl_usenewbob 0",
+      "metaTitle": "Bedste CS2 Viewmodel Settings 2026: FOV 68, switchhands & cl_usenewbob 0 — CS2 Studio",
+      "metaDesc": "Få maksimalt udsyn på Mirage og Dust2 med viewmodel_fov 68, håndskift på tast V (switchhands) og cl_usenewbob 0.",
+      "keywords": [
+        "bedste viewmodel cs2 2026",
+        "switchhands bind cs2",
+        "cl_usenewbob 0"
+      ],
+      "tags": [
+        "Viewmodel FOV 68",
+        "switchhands",
+        "cl_usenewbob 0",
+        "Maks Udsyn"
+      ],
+      "summary": "Undgå at riflen blokerer vigtige vinkler. Indstil FOV 68, offset_x 2.5, cl_usenewbob 0 og live switchhands i 3D.",
+      "ctaLabels": [
+        "Tilpas Viewmodel i 3D Studio",
+        "Generer komplet Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. Optimale Pro-offsets (FOV 68 · X 2.5 · Y 0 · Z -1.5)",
+          "body": "FOV 68 og Z -1.5 trækker våbnet ned i hjørnet uden at skjule fjender ved peeks."
+        },
+        {
+          "heading": "2. Skift hånd øjeblikkeligt med bind \"v\" \"switchhands\"",
+          "body": "CS2 erstattede cl_righthand 0 med switchhands, så du lynhurtigt skifter side før venstrevinkler."
+        },
+        {
+          "heading": "3. Mindre våbenvuggen med cl_usenewbob 0",
+          "body": "Aktiver cl_usenewbob 0 for roligere bevægelse under strafing."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hvorfor virker cl_righthand 0 ikke mere i CS2?",
+          "a": "Det er erstattet af cl_prefer_lefthanded og livekommandoen switchhands."
+        },
+        {
+          "q": "Påvirker viewmodel hvor skuddene rammer?",
+          "a": "Aldrig – kugler kommer altid lige fra midten af skærmen."
+        }
+      ]
+    },
+    "cs2-fps-boost-low-latency-autoexec-2026": {
+      "title": "CS2 FPS Boost, Lav Latency & 2026 Pro Autoexec.cfg Setup (Rigtig Mappe)",
+      "metaTitle": "CS2 2026 Autoexec.cfg Guide: FPS Kommandoer, Instant Unscope & Latency — CS2 Studio",
+      "metaDesc": "Lav en fejlfri autoexec.cfg med engine_low_latency 1, cl_sniper_delay_unscope 0, telemetri HUD og rigtig mappe game/csgo/cfg.",
+      "keywords": [
+        "cs2 autoexec generator 2026",
+        "hvor gemmes autoexec cs2",
+        "+exec autoexec.cfg"
+      ],
+      "tags": [
+        "Autoexec 2026",
+        "Lav Latency",
+        "Instant Unscope",
+        "FPS Telemetri"
+      ],
+      "summary": "Saml en ren Source 2 autoexec.cfg med øjeblikkelig AWP unscope, lav input-forsinkelse, skarp radar og præcis Steam-mappe.",
+      "ctaLabels": [
+        "Byg & download autoexec.cfg",
+        "Se FPS- & Telemetri-kommandoer"
+      ],
+      "sections": [
+        {
+          "heading": "1. Korrekt CS2-mappe 2026 (ikke gamle CS:GO-mappe)",
+          "body": "Gem filen udelukkende i Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg og tilføj +exec autoexec.cfg i Steam."
+        },
+        {
+          "heading": "2. Uundværlige 2026-ConVars til Premier",
+          "body": "Medtag cl_sniper_delay_unscope \"0\", engine_low_latency \"1\", sleep_after_client_tick \"true\" og cl_teamid_overhead_mode \"2\"."
+        },
+        {
+          "heading": "3. Erstat net_graph med officiel CS2 Telemetri",
+          "body": "Slå cl_hud_telemetry_frametime_show \"2\" og cl_hud_telemetry_ping_show \"2\" til uden konsolfejl."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hvorfor indlæses min autoexec ikke automatisk?",
+          "a": "Tjek at den ligger i /game/csgo/cfg/, slutter med host_writeconfig og har +exec autoexec.cfg i Steam."
+        },
+        {
+          "q": "Er instant sniper unscope lovligt på Valve-servere?",
+          "a": "Ja, cl_sniper_delay_unscope \"0\" er en standardindstilling i CS2."
+        }
+      ]
+    },
+    "cs2-buy-binds-numpad-fkeys-setup": {
+      "title": "CS2 Buy Binds Guide: Ét-Tasts Numpad (kp_1..9) & F1–F8 Hurtigkøb",
+      "metaTitle": "CS2 Visuelle Buy Binds: Numpad kp_ Koder & Granater — CS2 Studio",
+      "metaDesc": "Lær nye kp_-navne i Source 2 og bind AK-47/M4, rustning og granater til én tast visuelt på tastaturet.",
+      "keywords": [
+        "cs2 buy binds generator",
+        "numpad kp_7 cs2",
+        "buy m4a1_silencer ak47"
+      ],
+      "tags": [
+        "Buy Binds",
+        "Numpad kp_",
+        "Økonomi",
+        "Visuelt Tastatur"
+      ],
+      "summary": "Spild ingen sekunder i købsmenuen. Brug Source 2’s kp_1–kp_9 navne og lav dobbelte CT/T-riffelbinds visuelt.",
+      "ctaLabels": [
+        "Åbn Visuelt Mekanisk Tastatur",
+        "Flet ind i Autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2 ændrede gamle CS:GO numpad-navne",
+          "body": "Gamle navne som kp_end og kp_home virker ikke. Brug kp_1 til kp_9, kp_0, kp_del, kp_plus og kp_enter."
+        },
+        {
+          "heading": "2. Én tast til både CT M4 og T AK-47",
+          "body": "Med buy ak47; buy m4a1; buy m4a1_silencer; på kp_7 køber du automatisk det rette hovedvåben for dit hold."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Er buy binds tilladt på FACEIT og Premier?",
+          "a": "Ja, enkelt-tast købskommandoer har altid været lovlige til turneringer."
+        },
+        {
+          "q": "Hvor gemmes mine genererede binds?",
+          "a": "CS2 Studio indsætter automatisk alle taster direkte på Autoexec-siden."
+        }
+      ]
+    },
+    "cs2-smoke-practice-nadecam-commands": {
+      "title": "CS2 Smoke Træningskommandoer: Landingskamera (pipreview) & Rethrow",
+      "metaTitle": "CS2 Smoke-kommandoer: Nadecam pipreview, Rethrow & Clear — CS2 Studio",
+      "metaDesc": "Træn smokes dobbelt så hurtigt med live landingskamera sv_grenade_trajectory_prac_pipreview 1, tast N til gentagelse og H til at rydde røg.",
+      "keywords": [
+        "cs2 smoke kommandoer",
+        "sv_grenade_trajectory_prac_pipreview 1",
+        "nadecam cs2"
+      ],
+      "tags": [
+        "Smoke Kamera",
+        "Granat-træning",
+        "Rethrow Bind",
+        "Lineups"
+      ],
+      "summary": "Øv perfekte smokes, flashes og molotovs i dobbelt tempo med CS2’s indbyggede landingskamera og øjeblikkelig rensning.",
+      "ctaLabels": [
+        "Kopier Smoke-træningspakke",
+        "Slå Granat-lineup-sigte til"
+      ],
+      "sections": [
+        {
+          "heading": "1. Billede-i-billede kamera hvor granaten rammer",
+          "body": "Slå sv_cheats 1 og sv_grenade_trajectory_prac_pipreview 1 til for at se live hvor granaten lander mens du holder stiften."
+        },
+        {
+          "heading": "2. Gentag sidste kast & fjern aktiv røg",
+          "body": "Bind N til sv_rethrow_last_grenade og H til øjeblikkelig sletning af smokegrenade_projectile og molotovs."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hvordan aktiverer jeg fuldskærms granatsigte?",
+          "a": "Slå Granat Lineup til i Crosshair Studio eller under cl_grenadecrosshair_* i spillet."
+        },
+        {
+          "q": "Giver ammo_grenade_limit_total 5 alle granater samtidig?",
+          "a": "Ja, så kan du bære smoke, flash, HE, molotov og decoy samtidig under øvelse."
+        }
+      ]
+    },
+    "cs2-how-to-open-developer-console-guide": {
+      "title": "Sådan Åbner Du Konsollen i CS2 (~ / -console) & Nye Source 2 Kommandoer",
+      "metaTitle": "Åbn Udviklerkonsol i CS2 (~ / -console) & Source 2 — CS2 Studio",
+      "metaDesc": "Løs konsolproblemer på dansk tastatur med -console i Steam og find 2026-erstatninger for net_graph, r_drawothermodels og cl_righthand.",
+      "keywords": [
+        "åbn konsol cs2",
+        "konsol virker ikke dansk tastatur cs2",
+        "-console Steam"
+      ],
+      "tags": [
+        "Åbn Konsol",
+        "Begynderguide",
+        "Source 2",
+        "ConVars"
+      ],
+      "summary": "Ny i Counter-Strike 2? Aktiver konsollen på 30 sekunder på dansk tastatur og lær de opdaterede Source 2-navne.",
+      "ctaLabels": [
+        "Søg blandt 88+ CS2-kommandoer",
+        "Se kyllingefoder-trick i konsollen"
+      ],
+      "sections": [
+        {
+          "heading": "1. Aktiver konsol & løs ½/§-tast problem",
+          "body": "Indstillinger → Spil → Aktiver udviklerkonsol (~) = JA. Virker tasten ikke, skriv -console i Steam og bind toggleconsole til F1."
+        },
+        {
+          "heading": "2. Gammelt CS:GO vs. Nyt CS2 2026",
+          "body": "Brug cl_hud_telemetry_frametime_show 2 i stedet for net_graph 1; ent_skeleton PLAYER i stedet for r_drawothermodels 2; switchhands i stedet for cl_righthand 0."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hvad hvis tasten under Esc stadig ikke åbner konsollen?",
+          "a": "Tilføj -console under Steam Startindstillinger og sæt toggleconsole på en ny tast."
+        },
+        {
+          "q": "Hvor tjekker jeg resterende madtid for kæledyrskyllingen?",
+          "a": "Læs vores CS2 Kylling-guide eller søg ”chicken” i Kommandobiblioteket."
+        }
+      ]
+    }
+  },
+  "newsFeed": [
+    {
+      "date": "Dec 2026",
+      "badge": "MAJOR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "PGL Major Singapore 2026 Pick’Em & Live Buchholz-turneringstræ",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
+    },
+    {
+      "date": "Oct 2026",
+      "badge": "CROSSHAIR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Oktober 2026 Crosshair Shader Update (CS... 46 tegn & Pro-æraer)",
+      "slug": "cs2-oct-2026-crosshair-shader-codes"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "badge": "RUSH HOUR",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "CS2 Kyllinge-opdatering: Æg, Foder (2 slots), Tier List & Konsol",
+      "slug": "cs2-chicken-update-egg-feed-tier-list"
+    },
+    {
+      "date": "2026",
+      "badge": "1V1 / CONSOLE",
+      "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
+      "title": "Hvordan slår man 1v1 Wallhack til i CS2? (ent_skeleton PLAYER)",
+      "slug": "cs2-1v1-wallhack-console-commands"
+    }
+  ]
+}

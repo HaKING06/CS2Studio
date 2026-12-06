@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.5.0",
+    "version": "v0.6.0",
     "arena": "Spray 3D",
     "buyBinds": "Ostobindit",
     "viewmodel": "Viewmodel",
@@ -93,12 +93,12 @@
     "recenterBtn": "Recenter",
     "fpsLockTooltip": "Enables 1:1 FPS mouse look & WASD movement (with auto Virtual FPS fallback if browser blocks lock)",
     "fireHintExtended": "Left Click: Spray • Right Drag: Look • WASD: Move • R: Reload & Center • V: Hands",
-    "filterAllPlayers": "All Players",
-    "filterExactYear": "Exact Year",
-    "filterAllColors": "All Colors",
-    "filterAllStyles": "All Styles",
-    "multiEraToggle": "Multi-Era History",
-    "quickStars": "Stars:"
+    "filterAllPlayers": "Kaikki pelaajat",
+    "filterExactYear": "Tarkka vuosi",
+    "filterAllColors": "Kaikki värit",
+    "filterAllStyles": "Kaikki tyylit",
+    "multiEraToggle": "Monen aikakauden",
+    "quickStars": "Tähdet:"
   },
   "buyBinds": {
     "title": "Visuaalinen Ostobindistudio",
@@ -226,12 +226,12 @@
     "viewmodelKeywords": "CS2 viewmodel generator, viewmodel_fov CS2, viewmodel_offset_x y z, CS2 viewmodel simulator, switchhands CS2",
     "buyBindsKeywords": "CS2 buy binds generator, visual CS2 buy script, CS2 numpad buy binds, bind kp_7 buy ak47, CS2 Studio",
     "autoexecKeywords": "CS2 autoexec generator, autoexec.cfg CS2 2026, CS2 config maker, CS2 FPS autoexec, +exec autoexec.cfg, CS2 Studio",
-    "chickensTitle": "CS2 Chicken Update Guide: Eggs, Chicks, 2-Slot Feed, Tier List & Food Expiration Command — CS2 Studio",
-    "chickensDesc": "Learn how CS2 Pet Chickens work: Prime Weekly Care Package 2-slot Egg & Chicken Feed drops, ~7-day hatching, Catalana/Polish/Silkie 34-variant visual tier list, and console Food Expiration check.",
-    "chickensKeywords": "CS2 chicken update, CS2 pet chicken egg, CS2 chicken feed 2 slots, CS2 chicken tier list, Catalana Polish Silkie CS2, CS2 chicken food expiration console command, Rush Hour CS2",
-    "articlesTitle": "CS2 Articles, Patch News, Guides & Pro Setup Tutorials — CS2 Studio",
-    "articlesDesc": "Read 2026 CS2 guides on the Rush Hour chicken update, Oct 2026 crosshair share codes, PGL Major Singapore Pick’Em Buchholz math, 1v1 wallhack commands, and competitive autoexec settings.",
-    "articlesKeywords": "CS2 articles, CS2 news 2026, CS2 chicken update guide, CS2 crosshair tutorial, PGL Major Singapore 2026 guide, CS2 1v1 commands article, CS2 Studio"
+    "chickensTitle": "CS2 Kanapäivitys: Muna, Tipu, 2-Paikan Rehu & Tier List — CS2 Studio",
+    "chickensDesc": "Kaikki CS2 Rush Hour -lemmikkikanoista: Muna (4948) ja Kananrehu (4949) vievät 2 viikkopalkintopaikkaa, ~7 pv hautuminen, 34 rotua & Food Expiration.",
+    "chickensKeywords": "cs2 kanapäivitys, kananrehu 2 paikkaa, cs2 kana tier list, Food Expiration konsoli",
+    "articlesTitle": "CS2 Artikkelit, Päivitykset & Pro Asetusoppaat — CS2 Studio",
+    "articlesDesc": "Lue CS2 2026 oppaita Rush Hour -kanoista, lokakuun 2026 tähtäimistä, Singaporen Majorista ja 1v1 wallhack -komennoista.",
+    "articlesKeywords": "CS2 artikkelit, CS2 uutiset 2026, CS2 kanaopas, 1v1 komennot CS2"
   },
   "singapore": {
     "heroTitle": "PGL Major Singapore 2026 · Pick’Em & Simulator",
@@ -372,16 +372,18 @@
     "commandsA3": "No — ent_skeleton PLAYER and cl_ent_bbox only render on the screen of the player who typed them. However, because sv_cheats 1 must be enabled for the lobby, anyone else inside that private room can also type those commands on their own PC if they know them.",
     "commandsQ4": "Why does r_drawothermodels 2 say Unknown Command in CS2?",
     "commandsA4": "Valve removed r_drawothermodels in CS2’s Source 2 engine update. Use \"sv_cheats 1\" followed by \"ent_skeleton PLAYER\" or \"cl_ent_bbox\" for wallhack outlines, and \"ent_clear_debug_overlays\" to disable them.",
-    "chickensQ1": "Why does picking Chicken Egg or Chicken Feed use 2 weekly drop slots?",
-    "chickensA1": "In CS2 Weekly Care Packages, both the Chicken Egg (4948) and Chicken Feed (4949) occupy 2 reward slots simultaneously, meaning you skip normal skins/cases that week. Neither item is tradable or marketable.",
-    "chickensQ2": "How do I check my CS2 pet chicken food expiration date in the console?",
-    "chickensA2": "Open the developer console (~), run connect 79.72.25.221:27015 (or connect eggserver.beepisla.com), then reopen (~) and scroll up to the \"Food Expiration\" log line showing your remaining starvation timer.",
-    "chickensQ3": "Is there an official CS2 chicken breed tier list?",
-    "chickensA3": "Valve marks all 34 chicken variants as High Grade without official drop odds. Community tier lists rank Catalana (S-Tier) top for classic shape, followed by crested Polish (A-Tier) and fluffy Silkie (B-Tier).",
-    "articlesQ1": "Can I configure settings directly from CS2 Studio articles?",
-    "articlesA1": "Yes. Every guide embeds direct \"Configure Directly Here\" links into the interactive Crosshair Studio, 3D Spray Arena, Viewmodel Simulator, Buy Binds, Commands Library, and Chicken Guide.",
-    "articlesQ2": "Do these guides reflect late-2026 CS2 updates?",
-    "articlesA2": "Yes, all articles cover the Sept 2026 Rush Hour pet chicken update, Oct 2026 pixel-shader crosshair codes, 2026 pro viewmodel ConVars, and PGL Major Singapore 2026."
+    "chickensQ1": "Voinko myydä harvinaisen Catalana-kanani Steam-kauppapaikassa?",
+    "chickensA1": "Et. Munat, rehu ja kuoriutuneet lemmikit on sidottu pysyvästi tiliin eikä niitä voi myydä tai vaihtaa.",
+    "chickensQ2": "Mitä tapahtuu, jos kananrehu loppuu kesken?",
+    "chickensA2": "Ruokkimaton muna ei kuoriudu koskaan (\"Never loved. Never hatched.\") ja nälkiintynyt kana poistuu tililtä.",
+    "chickensQ3": "Toimiiko cl_ent_scale kilpailullisissa otteluissa?",
+    "chickensA3": "Valikon koon skaalaus vaikuttaa vain omaan alkuvalikkoon eikä anna mitään etua ottelupalvelimilla.",
+    "articlesQ1": "Kuinka usein CS2 Studion artikkeleita ja pro-koodeja päivitetään?",
+    "articlesA1": "Oppaat seuraavat tiiviisti vuoden 2026 Valve-päivityksiä, kokoonpanoja ja turnauksia kuten PGL Major Singapore 2026.",
+    "articlesQ2": "Selitetäänkö vanhat CSGO-... koodit yhä CS...-koodien rinnalla?",
+    "articlesA2": "Kyllä. Sekä artikkelit että työkalut tukevat purkamista ja muuntamista CSGO- ja loka 2026 CS... -muotojen välillä.",
+    "articlesQ3": "Voivatko aloittelijat käyttää konsolikomentoja ilman VAC-pelkoa?",
+    "articlesA3": "Kyllä. Oppaissa erotellaan selkeästi MM-turvalliset komennot ja yksityispeleihin tarkoitetut sv_cheats 1 -komennot."
   },
   "seoGuide": {
     "home": {
@@ -490,78 +492,147 @@
       "a3": "Yes — build a custom queue on /commands or append any line right under your autoexec settings."
     },
     "chickens": {
-      "kicker": "CS2 Rush Hour · Pet Chickens & Map Chickens Encyclopedia",
-      "title": "Everything About CS2 Chickens, Eggs, Chicks, 2-Slot Feed & Breeds",
-      "lead": "From classic ambient map chickens on Inferno to the Rush Hour Pet Chicken companion system, learn how to claim Eggs & Feed from Weekly Drops, avoid starvation, check Food Expiration via console, and browse all 34 official Valve model renders.",
-      "col1Title": "Weekly Drop Strategy & Lifecycle Management",
-      "col1Body": "Claiming Egg or Feed spends 2 reward slots per drop. Keep an eye on Food Expiration dates so your pet progresses cleanly through Egg (~7d), Chick, Pullet, and Adult Hen (~140d).",
-      "col2Title": "34 Variants Across 3 Real-World Breeds",
-      "col2Body": "Compare all 13 Catalana, 12 Polish, and 9 Silkie coats with transparent rarity facts and one-click console commands.",
-      "q1": "Can I sell my rare Catalana chicken on Steam Market?",
-      "a1": "No. Eggs, Chicken Feed, and hatched companions are strictly account-bound and untradable.",
-      "q2": "What happens if I run out of Chicken Feed?",
-      "a2": "An unfed Egg never hatches (\"Never loved. Never hatched.\"), and a starved Chick/Hen permanently leaves your account.",
-      "q3": "Does cl_ent_scale work in competitive matches?",
-      "a3": "Menu visual scaling only affects your client view and cannot give competitive advantages on ranked servers."
+      "kicker": "CS2 Rush Hour",
+      "title": "CS2 Kanapäivitys: Munat, Tiput, 2-Paikan Viikkorehu & Rotu Tier List",
+      "lead": "Täysi erittely Rush Hour Pet Chicken -järjestelmästä: Munien (Def 4948) ja Rehun (Def 4949) hankinta Prime-dropeista, kaikki 34 Catalana / Polish / Silkie -mallia & Food Expiration.",
+      "col1Title": "Viikkopalkintovaroitus: Vie 2 Drop-Paikkaa",
+      "col1Body": "Kun Prime-tasopudotus tarjoaa Munan tai Rehua, sen valinta käyttää MOLEMMAT viikon palkintopaikat (jäät ilman aselaatikkoa/skiniä). Ei voi myydä.",
+      "col2Title": "CS2 Kanarotujen Tier List & Kaikki 34 Virallista Mallia",
+      "col2Body": "Huom: Kaikki lemmikit ovat High Grade ilman julkaistuja drop-prosentteja. S / A / B perustuvat yhteisön suosioon.",
+      "q1": "Voinko myydä harvinaisen Catalana-kanani Steam-kauppapaikassa?",
+      "a1": "Et. Munat, rehu ja kuoriutuneet lemmikit on sidottu pysyvästi tiliin eikä niitä voi myydä tai vaihtaa.",
+      "q2": "Mitä tapahtuu, jos kananrehu loppuu kesken?",
+      "a2": "Ruokkimaton muna ei kuoriudu koskaan (\"Never loved. Never hatched.\") ja nälkiintynyt kana poistuu tililtä.",
+      "q3": "Toimiiko cl_ent_scale kilpailullisissa otteluissa?",
+      "a3": "Valikon koon skaalaus vaikuttaa vain omaan alkuvalikkoon eikä anna mitään etua ottelupalvelimilla."
     },
     "articles": {
-      "kicker": "CS2 Studio Knowledge Base & News",
-      "title": "CS2 Patch News, Config Tutorials & Interactive Walkthroughs",
-      "lead": "Browse up-to-date Counter-Strike 2 analysis covering new gameplay updates, pro player crosshair evolution from 2012–2026, Swiss Buchholz Major Pick’Em tips, and competitive autoexec blueprints.",
-      "col1Title": "Direct Tool Integration Inside Every Article",
-      "col1Body": "Never copy-paste blindly—every article connects straight to CS2 Studio’s live Crosshair Studio, 3D Dust2 Spray Arena, and Autoexec compiler.",
-      "col2Title": "Verified Technical Accuracy",
-      "col2Body": "All ConVars and share codes are validated against current 2026 CS2 builds across all 20 supported languages.",
-      "q1": "How often are CS2 Studio articles and pro presets updated?",
-      "a1": "Guides track major 2026 Valve updates, pro rosters, and tournament results like PGL Major Singapore 2026.",
-      "q2": "Are legacy CSGO-... codes still explained alongside CS... codes?",
-      "a2": "Yes. Articles and tools support decoding and converting between legacy CSGO strings and Oct 2026 CS... pixel codes.",
-      "q3": "Can beginners use console commands without risking VAC bans?",
-      "a3": "Yes. Guides clearly separate MM-safe client commands from sv_cheats 1 private lobby commands."
+      "kicker": "CS2 Studio",
+      "title": "CS2 Artikkelit, Päivitysuutiset & Interaktiiviset Oppaat",
+      "lead": "Syväluotaavat oppaat vuoden 2026 CS2-päivityksistä: Rush Hour -kanat, lokakuun 2026 tähtäinkoodit, PGL Major Singapore Pick’Em sekä konsolikomennot suorilla työkalulinkeillä.",
+      "col1Title": "Kokeile & säädä suoraan CS2 Studiossa",
+      "col1Body": "Syväluotaavat oppaat vuoden 2026 CS2-päivityksistä: Rush Hour -kanat, lokakuun 2026 tähtäinkoodit, PGL Major Singapore Pick’Em sekä konsolikomennot suorilla työkalulinkeillä.",
+      "col2Title": "CS2 Artikkelit, Päivitykset & Pro Asetusoppaat — CS2 Studio",
+      "col2Body": "Lue CS2 2026 oppaita Rush Hour -kanoista, lokakuun 2026 tähtäimistä, Singaporen Majorista ja 1v1 wallhack -komennoista.",
+      "q1": "Kuinka usein CS2 Studion artikkeleita ja pro-koodeja päivitetään?",
+      "a1": "Oppaat seuraavat tiiviisti vuoden 2026 Valve-päivityksiä, kokoonpanoja ja turnauksia kuten PGL Major Singapore 2026.",
+      "q2": "Selitetäänkö vanhat CSGO-... koodit yhä CS...-koodien rinnalla?",
+      "a2": "Kyllä. Sekä artikkelit että työkalut tukevat purkamista ja muuntamista CSGO- ja loka 2026 CS... -muotojen välillä.",
+      "q3": "Voivatko aloittelijat käyttää konsolikomentoja ilman VAC-pelkoa?",
+      "a3": "Kyllä. Oppaissa erotellaan selkeästi MM-turvalliset komennot ja yksityispeleihin tarkoitetut sv_cheats 1 -komennot."
     }
   },
   "chickens": {
     "navBtn": "Kanaopas & Tier List",
-    "heroTitle": "CS2 Chicken Update: Eggs, Chicks, 2-Slot Weekly Feed & Breed Tier List",
-    "heroSubtitle": "Complete breakdown of Counter-Strike 2’s Rush Hour Pet Chicken system, how to claim Chicken Eggs (Def 4948) and Chicken Feed (Def 4949), all 34 official Catalana / Polish / Silkie renders, and the console method to inspect Food Expiration.",
-    "statDropCostLabel": "Weekly Drop Cost",
-    "statDropCostVal": "2 Slots (Egg / Feed)",
-    "statVariantsLabel": "Official Variants",
-    "breedsWord": "Breeds",
-    "statMarketLabel": "Steam Trade / Market",
-    "statMarketVal": "Untradable · Account Only",
-    "statHatchLabel": "Hatch & Lifespan",
-    "lifecycleTitle": "From Egg to Hen: Complete 4-Stage CS2 Pet Lifecycle",
-    "lifecycleSubtitle": "Keep your pet fed with Chicken Feed from Prime Weekly Care Packages so it never fails or leaves.",
-    "roleTitle": "What Do Chickens Do in CS2? (Menu Pet + Map Mechanics)",
-    "rolePetTitle": "1. Main Menu & Lobby Pet Companion (Rush Hour)",
-    "rolePetBody": "Sits next to your agent in the main menu/lobby, unlocks a free custom Name Tag at chick stage, performs spin/idle tricks when pinged during freeze time, and unlocks color coats in your HatchBook.",
-    "roleMapTitle": "2. Map Ambient Chickens (Inferno, Italy & Custom Lobbies)",
-    "roleMapBody": "Classic map chickens scatter on loud footsteps/gunfire, can be pressed with E to follow you around bomb sites, explode dynamically on grenades, and take direct Zeus x27 damage since Sept 22, 2026.",
-    "dropWarningTitle": "Weekly Care Package Warning: Occupies 2 Drop Slots",
-    "dropWarningBody": "When Prime level-up drops offer a Chicken Egg or Chicken Feed, claiming it uses BOTH weekly reward slots—forcing you to skip cases or skins for that week. All eggs, feed, and pets remain non-tradable.",
-    "patchTimelineTitle": "2026 Official Valve Chicken Changelog",
-    "consoleSectionTitle": "CS2 Chicken Terminal & Console Commands",
-    "consoleSectionSubtitle": "Inspect pet food expiration date, scale lobby chickens, or spawn map flocks.",
-    "openCommandsLibrary": "Open Full Commands Library",
-    "tierListTitle": "CS2 Chicken Breeds Tier List & All 34 Official Renders",
-    "tierListSubtitle": "Note: Valve stamps every pet High Grade without publishing official drop-rate odds or rank tiers. Tiers S / A / B below reflect community visual popularity and HatchBook rarity consensus.",
-    "tierSDesc": "Iconic classic CS chicken silhouette (13 color coats including Tan, Yellow Red Gradient & Light Blue/Red).",
-    "tierADesc": "Distinctive feathered punk crest/pom-pom (12 stylized variants including Tricolor, Neon Green & Tiger Stripes).",
-    "tierBDesc": "Fluffy, round cotton-ball feather coats (9 niche variants including Aqua, Purple, Leopard & Snowball White).",
-    "searchPlaceholder": "Search breed, color, tier (S / A / B)...",
-    "filterAll": "All Breeds",
-    "ctaHint": "Continue tuning your competitive setup alongside the Rush Hour update:"
+    "heroTitle": "CS2 Kanapäivitys: Munat, Tiput, 2-Paikan Viikkorehu & Rotu Tier List",
+    "heroSubtitle": "Täysi erittely Rush Hour Pet Chicken -järjestelmästä: Munien (Def 4948) ja Rehun (Def 4949) hankinta Prime-dropeista, kaikki 34 Catalana / Polish / Silkie -mallia & Food Expiration.",
+    "statDropCostLabel": "Viikkodropin Hinta",
+    "statDropCostVal": "2 Paikkaa (Muna / Rehu)",
+    "statVariantsLabel": "Viralliset Muunnokset",
+    "breedsWord": "Rotua",
+    "statMarketLabel": "Steam Kauppa / Tori",
+    "statMarketVal": "Ei myytävissä · Vain tili",
+    "statHatchLabel": "Kuoriutuminen & Ikä",
+    "lifecycleTitle": "Munasta Kanaksi: Koko 4-Vaiheinen Elinkaari",
+    "lifecycleSubtitle": "Ruoki lemmikkiäsi Prime Weekly Care Packagesta saatavalla rehulla.",
+    "roleTitle": "Mitä kanat tekevät CS2:ssa? (Valikko + Kentät)",
+    "rolePetTitle": "1. Päävalikon & Aulan Kumppani (Rush Hour)",
+    "rolePetBody": "Istuu agenttisi vieressä aulassa, avaa ilmaisen nimilapun tipuvaiheessa, pyörähtää pingeistä ja täyttää HatchBookin.",
+    "roleMapTitle": "2. Kenttäkanat (Inferno, Italy & Privaatti)",
+    "roleMapBody": "Pakenevat laukauksia, seuraavat E-näppäimellä, räjähtävät kranaateista ja saavat vahinkoa Zeus x27:sta 22.9.2026 alkaen.",
+    "dropWarningTitle": "Viikkopalkintovaroitus: Vie 2 Drop-Paikkaa",
+    "dropWarningBody": "Kun Prime-tasopudotus tarjoaa Munan tai Rehua, sen valinta käyttää MOLEMMAT viikon palkintopaikat (jäät ilman aselaatikkoa/skiniä). Ei voi myydä.",
+    "patchTimelineTitle": "Virallinen Valve Kanapäivityshistoria 2026",
+    "consoleSectionTitle": "CS2 Kanaterminaali & Konsolikomennot",
+    "consoleSectionSubtitle": "Tarkista Food Expiration -aika, suurenna aulakanaa tai spawnaa parvi.",
+    "openCommandsLibrary": "Avaa Koko Komentokirjasto",
+    "tierListTitle": "CS2 Kanarotujen Tier List & Kaikki 34 Virallista Mallia",
+    "tierListSubtitle": "Huom: Kaikki lemmikit ovat High Grade ilman julkaistuja drop-prosentteja. S / A / B perustuvat yhteisön suosioon.",
+    "tierSDesc": "Ikoninen klassinen CS-siluetti (13 väriä mm. Tan, Yellow Red Gradient & Light Blue/Red).",
+    "tierADesc": "Näyttävä höyhenpeitteinen punk-harja (12 mallia mm. Tricolor, Neon Green & Tiger Stripes).",
+    "tierBDesc": "Pehmeät silkkipallokanat (9 mallia mm. Aqua, Purple, Leopard & Snowball White).",
+    "searchPlaceholder": "Hae rotua, väriä tai tasoa (S / A / B)...",
+    "filterAll": "Kaikki Rodut",
+    "ctaHint": "Jatka muun kilpailullisen konfiguraatiosi säätämistä CS2 Studiossa:",
+    "showcaseEgg": "Kananmuna",
+    "showcaseSlots": "2 Viikkodrop-paikkaa",
+    "showcaseFeed": "Kananrehu",
+    "showcaseChick": "Lemmikkitipu",
+    "showcaseNameTag": "Valikko + Ilmainen Nimilappu",
+    "showcaseHen": "Aikuinen Kana (Catalana)",
+    "showcaseBook": "HatchBook-kokoelma",
+    "allTiers": "Kaikki Tasot",
+    "stages": [
+      {
+        "title": "Vaihe 1 · Kananmuna (~7 Päivää)",
+        "desc": "Putoaa harvoin Prime Weekly Care Packagesta ja vie 2 paikkaa. Ruoka loppuu = ei kuoriudu (\"Never loved. Never hatched.\")."
+      },
+      {
+        "title": "Vaihe 2 · Tipu (Ilmainen Nimilappu)",
+        "desc": "Kuoriutuu ~7 päivässä agenttisi rinnalle, antaa ilmaisen Name Tagin ja reagoi pingeihin."
+      },
+      {
+        "title": "Vaihe 3 · Nuorikko (Rotu Paljastuu)",
+        "desc": "Ruokintaa jatkamalla rotu (Catalana, Polish tai Silkie) ja väritys varmistuvat."
+      },
+      {
+        "title": "Vaihe 4 · Aikuinen Kana (~140 Päivää)",
+        "desc": "Saavuttaa täyden koon HatchBookissa omine animaatioineen. Eläköityy ~140 päivässä tai lähtee nälkäänsä."
+      }
+    ],
+    "patches": [
+      {
+        "title": "Räjähtävien Kanojen Suorituskykykorjaus",
+        "desc": "Valve optimoi ruudunpäivitystä kun useita kanoja räjähtää samanaikaisesti."
+      },
+      {
+        "title": "Juoksuanimaation Kallistuskorjaus",
+        "desc": "Korjattu pieni sivuttaiskallistuma juoksussa Infernossa ja Italyssa."
+      },
+      {
+        "title": "Rush Hour -päivitys — Lemmikit & Zeus x27",
+        "desc": "Lisätty Zeus x27 -vahinko kenttäkanoihin ja julkaistu salaa koko Pet Chickens -järjestelmä (4948, 4949, 34 rotua)."
+      }
+    ],
+    "commands": [
+      {
+        "badge": "Tarkista Food Expiration",
+        "desc": "Liitä konsoliin (~), käy nopeasti palvelimella ja lue \"Food Expiration\" -riviltä tarkka ruoka-ajan loppuminen."
+      },
+      {
+        "badge": "Muuta Valikkokanan Kokoa",
+        "desc": "Suurentaa lemmikkiä vain omalla ruudulla (2, 3 tai 5); cl_ent_scale 1 chicken palauttaa."
+      },
+      {
+        "badge": "Näytä / Piilota Kentällä",
+        "desc": "Piilottaa tai näyttää kanat Infernossa ja Italyssa sv_cheats 1 päällä."
+      },
+      {
+        "badge": "Spawnaa & Juhlapyhävillapaidat",
+        "desc": "Luo kanan tähtäimen osoittamaan kohtaan tai kytkee neuleet komennolla sv_holiday_mode 1/2."
+      }
+    ]
   },
   "articles": {
-    "heroTitle": "CS2 Articles, Patch News & Interactive Setup Guides",
-    "heroSubtitle": "In-depth analysis of 2026 Counter-Strike 2 updates, Rush Hour Pet Chickens, Oct 2026 crosshair shader math, PGL Major Singapore Pick’Em strategies, and working console commands — with direct one-click tool shortcuts inside every guide.",
-    "catAll": "All Guides",
-    "catUpdates": "Updates & Chickens",
-    "catCrosshair": "Crosshair & Aim",
+    "heroTitle": "CS2 Artikkelit, Päivitysuutiset & Interaktiiviset Oppaat",
+    "heroSubtitle": "Syväluotaavat oppaat vuoden 2026 CS2-päivityksistä: Rush Hour -kanat, lokakuun 2026 tähtäinkoodit, PGL Major Singapore Pick’Em sekä konsolikomennot suorilla työkalulinkeillä.",
+    "catAll": "Kaikki oppaat",
+    "catUpdates": "Päivitykset & Kanat",
+    "catCrosshair": "Tähtäin & Aim",
     "catEsports": "Esports & Major",
-    "catCommands": "Commands & Economy",
-    "searchPlaceholder": "Filter articles, topics, or ConVars...",
-    "configureDirectly": "Configure Directly Here"
+    "catCommands": "Komennot & Talous",
+    "searchPlaceholder": "Suodata artikkeleita, aiheita tai komentoja...",
+    "configureDirectly": "Säädä suoraan tästä",
+    "readMore": "Lue koko opas →",
+    "backToArticles": "← Kaikki CS2 artikkelit & uutiset",
+    "relatedArticles": "Muut vastaavat CS2-oppaat",
+    "tagsHeading": "Aiheet & Hakusanat",
+    "copySnippet": "Kopioi komennot",
+    "codeBlockLabel": "Vahvistetut 2026 Konsolikomennot / Koodi",
+    "minRead": "min lukuaika",
+    "newsTickerLabel": "Tuoreimmat CS2-päivitykset & nostot",
+    "directToolHeading": "Kokeile & säädä suoraan CS2 Studiossa",
+    "faqsHeading": "Usein kysytyt kysymykset",
+    "viewTool": "Säädä suoraan →"
   }
 }

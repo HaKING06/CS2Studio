@@ -1,0 +1,219 @@
+---
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+import { ARTICLE_CATEGORIES } from '../utils/articlesData.js';
+
+interface Props {
+  lang: string;
+  article: any;
+  related: any[];
+  isPrefixed?: boolean;
+}
+
+const { lang, article, related = [], isPrefixed = true } = Astro.props;
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+const catLabelMap = Object.fromEntries(ARTICLE_CATEGORIES.map((c) => [c.id, t(c.key)]));
+
+const homeHref = getLocalizedPath(lang, 'home', isPrefixed);
+const articlesHubHref = getLocalizedPath(lang, 'articles', isPrefixed);
+
+function ctaHref(pageKey: string, query = '') {
+  return `${getLocalizedPath(lang, pageKey, isPrefixed)}${query}`;
+}
+
+function articleHref(slug: string) {
+  return getLocalizedPath(lang, 'articles', isPrefixed, slug);
+}
+
+function readTimeText(raw: string) {
+  const mins = String(raw || '5').replace(/[^0-9]/g, '') || '5';
+  return `${mins} ${t('articles.minRead')}`;
+}
+---
+
+<article id="article-detail-page" class="space-y-8 max-w-5xl mx-auto">
+  <!-- 3-Level Visible Breadcrumb + Back Nav -->
+  <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <li>
+        <a href={homeHref} class="hover:text-zinc-100 transition-colors">{t('nav.home')}</a>
+      </li>
+      <li aria-hidden="true">/</li>
+      <li>
+        <a href={articlesHubHref} class="hover:text-zinc-100 transition-colors">{t('nav.articles')}</a>
+      </li>
+      <li aria-hidden="true">/</li>
+      <li class="text-amber-300 font-medium truncate max-w-[260px] sm:max-w-md" aria-current="page">
+        {article.title}
+      </li>
+    </ol>
+
+    <a
+      href={articlesHubHref}
+      class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#09090b] hover:bg-zinc-900 border border-white/10 text-zinc-200 font-medium transition-colors"
+    >
+      {t('articles.backToArticles')}
+    </a>
+  </nav>
+
+  <!-- Main Article Card -->
+  <div class="cs2-panel p-6 sm:p-8 space-y-6">
+    <!-- Meta Strip -->
+    <div class="flex flex-wrap items-center gap-2.5 text-xs font-mono text-zinc-400">
+      <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-300 font-semibold">
+        {catLabelMap[article.category] || article.category}
+      </span>
+      <time datetime={article.date}>{article.date}</time>
+      <span>·</span>
+      <span>{readTimeText(article.readTime)}</span>
+    </div>
+
+    <!-- Primary SEO H1 -->
+    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-50 leading-tight">
+      {article.title}
+    </h1>
+
+    <!-- Lead Summary -->
+    <p class="text-sm sm:text-lg text-zinc-200 leading-relaxed border-l-2 border-amber-400/60 pl-4">
+      {article.summary}
+    </p>
+
+    <!-- Featured Visual / Official Chicken Trio -->
+    {article.secondaryImage ? (
+      <div class="bg-[#09090b] border border-white/[0.08] rounded-2xl p-6 grid grid-cols-3 gap-4 items-center">
+        <img src={article.secondaryImage} alt="CS2 Chicken Egg (Def 4948)" width="160" height="160" class="w-full h-32 sm:h-40 object-contain" />
+        <img src={article.image} alt="CS2 Pet Chicken Catalana" width="160" height="160" class="w-full h-32 sm:h-40 object-contain" />
+        <img src={article.feedImage} alt="CS2 Chicken Feed (Def 4949)" width="160" height="160" class="w-full h-32 sm:h-40 object-contain" />
+      </div>
+    ) : (
+      <div class="bg-[#09090b] border border-white/[0.08] rounded-2xl overflow-hidden aspect-[16/9] max-h-[420px]">
+        <img
+          src={article.image}
+          alt={article.title}
+          width="960"
+          height="540"
+          class="w-full h-full object-cover opacity-95"
+        />
+      </div>
+    )}
+
+    <!-- Prominent Direct Studio Action Panel ("Buradan Doğrudan Ayarla") -->
+    <div class="bg-gradient-to-r from-amber-500/10 via-[#09090b] to-emerald-500/10 border border-amber-500/35 rounded-2xl p-5 space-y-3">
+      <div class="text-xs font-mono uppercase tracking-wider text-amber-300 font-semibold">
+        {t('articles.directToolHeading')}
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {article.ctas.map((cta: any, i: number) => (
+          <a
+            href={ctaHref(cta.targetPage, cta.query)}
+            class={`inline-flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
+              i === 0
+                ? 'bg-zinc-50 hover:bg-zinc-200 text-zinc-950'
+                : 'bg-[#111113] hover:bg-zinc-800 border border-white/15 text-zinc-100'
+            }`}
+          >
+            <span>{article.ctaLabels[i] || t('articles.viewTool')}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Article Body Sections -->
+    <div class="space-y-6 pt-2">
+      {article.sections.map((sec: any) => (
+        <section class="space-y-2">
+          <h2 class="text-lg sm:text-xl font-bold text-zinc-100">{sec.heading}</h2>
+          <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">{sec.body}</p>
+        </section>
+      ))}
+    </div>
+
+    <!-- Copyable Console Commands / Config Block -->
+    {article.codeSnippet && (
+      <div class="bg-[#09090b] border border-white/10 rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-mono text-zinc-400">{t('articles.codeBlockLabel')}</span>
+          <button
+            type="button"
+            data-copy-article-code={article.codeSnippet}
+            data-copy-done={t('commands.copied') || 'Copied!'}
+            data-copy-orig={t('articles.copySnippet')}
+            class="px-3 py-1 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-semibold cursor-pointer transition-colors"
+          >
+            {t('articles.copySnippet')}
+          </button>
+        </div>
+        <pre dir="ltr" class="text-xs sm:text-sm font-mono text-amber-300 overflow-x-auto whitespace-pre-wrap select-all leading-relaxed">{article.codeSnippet}</pre>
+      </div>
+    )}
+
+    <!-- Topic Tags & Search Keywords Strip -->
+    {article.tags.length > 0 && (
+      <div class="pt-4 border-t border-white/[0.08] space-y-2.5">
+        <div class="text-xs font-mono text-zinc-400">{t('articles.tagsHeading')}</div>
+        <div class="flex flex-wrap gap-2">
+          {article.tags.map((tag: string) => (
+            <a
+              href={`${articlesHubHref}?q=${encodeURIComponent(tag)}`}
+              class="px-2.5 py-1 rounded-lg bg-[#09090b] hover:bg-zinc-900 border border-white/10 text-xs font-mono text-zinc-300 hover:text-amber-300 transition-colors"
+            >
+              #{tag}
+            </a>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+
+  <!-- Collapsible Article FAQ Accordion -->
+  {article.faqs && article.faqs.length > 0 && (
+    <div class="cs2-panel p-6 space-y-4">
+      <h2 class="text-lg font-bold text-zinc-100">{t('articles.faqsHeading')}</h2>
+      <div class="space-y-2.5">
+        {article.faqs.map((faq: any) => (
+          <details class="bg-[#09090b] border border-white/[0.08] rounded-xl p-4 group">
+            <summary class="text-sm font-semibold text-zinc-100 cursor-pointer list-none flex items-center justify-between gap-3">
+              <span>{faq.q}</span>
+              <span class="text-amber-400 font-mono text-xs group-open:rotate-45 transition-transform">+</span>
+            </summary>
+            <p class="text-xs sm:text-sm text-zinc-300 mt-3 leading-relaxed border-t border-white/[0.06] pt-3">
+              {faq.a}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  )}
+
+  <!-- Related CS2 Articles -->
+  {related && related.length > 0 && (
+    <div class="space-y-4">
+      <h2 class="text-lg sm:text-xl font-bold text-zinc-100">{t('articles.relatedArticles')}</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        {related.map((rel) => (
+          <a
+            href={articleHref(rel.slug)}
+            class="cs2-panel p-4 flex flex-col justify-between gap-2 hover:border-amber-400/40 transition-colors group"
+          >
+            <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500">
+              <span class="text-amber-300">{catLabelMap[rel.category] || rel.category}</span>
+              <span>{rel.date}</span>
+            </div>
+            <div class="text-sm font-semibold text-zinc-100 group-hover:text-amber-200 leading-snug">
+              {rel.title}
+            </div>
+            <div class="text-xs font-mono text-zinc-400 group-hover:text-zinc-200">
+              {t('articles.readMore')}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  )}
+</article>
+
+<script>
+  import { mountArticleDetail } from '../scripts/articlesWidget.js';
+  mountArticleDetail();
+</script>

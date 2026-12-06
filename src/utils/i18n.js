@@ -76,12 +76,13 @@ export function translateKey(dict, key, vars = {}) {
   return cur.replace(/\{\{(\w+)\}\}/g, (_, k) => (vars[k] !== undefined ? String(vars[k]) : `{{${k}}}`));
 }
 
-export function getLocalizedPath(lang, pageKey = 'home', usePrefix = true) {
+export function getLocalizedPath(lang, pageKey = 'home', usePrefix = true, subSlug = '') {
   const slug = PAGE_SLUGS[pageKey] ?? '';
+  const suffix = subSlug ? `/${String(subSlug).replace(/^\/+/, '')}` : '';
   if (!usePrefix) {
-    return slug ? `/${slug}` : '/';
+    return (slug ? `/${slug}` : '') + suffix || '/';
   }
-  return slug ? `/${lang}/${slug}` : `/${lang}`;
+  return (slug ? `/${lang}/${slug}` : `/${lang}`) + suffix;
 }
 
 export function getStaticLangPaths() {

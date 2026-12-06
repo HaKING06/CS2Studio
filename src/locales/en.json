@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.5.0",
+    "version": "v0.6.0",
     "arena": "Spray 3D",
     "buyBinds": "Buy Binds",
     "viewmodel": "Viewmodel",
@@ -551,7 +551,65 @@
     "tierBDesc": "Fluffy, round cotton-ball feather coats (9 niche variants including Aqua, Purple, Leopard & Snowball White).",
     "searchPlaceholder": "Search breed, color, tier (S / A / B)...",
     "filterAll": "All Breeds",
-    "ctaHint": "Continue tuning your competitive setup alongside the Rush Hour update:"
+    "ctaHint": "Continue tuning your competitive setup alongside the Rush Hour update:",
+    "showcaseEgg": "Chicken Egg",
+    "showcaseSlots": "2 Weekly Drop Slots",
+    "showcaseFeed": "Chicken Feed",
+    "showcaseChick": "Pet Chick",
+    "showcaseNameTag": "Menu + Free Name Tag",
+    "showcaseHen": "Adult Hen (Catalana)",
+    "showcaseBook": "HatchBook Showcase",
+    "allTiers": "All Tiers",
+    "stages": [
+      {
+        "title": "Stage 1 · Chicken Egg (~7 Days)",
+        "desc": "Drops occasionally in Prime Weekly Care Packages and occupies 2 drop slots. Must be kept fed; if food expires before hatching, it fails with \"Never loved. Never hatched. Those two are related.\""
+      },
+      {
+        "title": "Stage 2 · Pet Chick (Name Tag Unlocked)",
+        "desc": "Hatches into a small yellow chick sitting beside your agent in the main menu and lobby. Unlocks a free custom Name Tag and responds to pings during freeze time."
+      },
+      {
+        "title": "Stage 3 · Pullet (Breed Revealed)",
+        "desc": "As you continue feeding it via Weekly Care Packages, the chick grows into a Pullet and reveals whether it rolled Catalana, Polish, or Silkie plus its color coat."
+      },
+      {
+        "title": "Stage 4 · Adult Hen (~140-Day Lifespan)",
+        "desc": "Reaches full adult size in your HatchBook showcase with breed-specific lobby idle & spin animations. Eventually retires around ~140 days, or leaves early if starved."
+      }
+    ],
+    "patches": [
+      {
+        "title": "Exploding Chicken Performance Optimization",
+        "desc": "Valve optimized client/server frame timing when exploding chickens trigger simultaneously."
+      },
+      {
+        "title": "Chicken Running Animation Tilt Fix",
+        "desc": "Fixed a subtle side tilt in ambient CS2 chicken sprint loops across Inferno and Italy."
+      },
+      {
+        "title": "Rush Hour Update — Stealth Pet Chickens & Zeus x27",
+        "desc": "Added Zeus x27 damage handling for map chickens while quietly launching Tamagotchi-style Pet Chickens (Egg 4948, Feed 4949, HatchBook, 34 variants across Catalana, Polish, and Silkie)."
+      }
+    ],
+    "commands": [
+      {
+        "badge": "Food Expiration Lookup",
+        "desc": "Paste in developer console (~), join briefly, then re-open (~) and scroll logs to \"Food Expiration\" to see your pet chicken/egg starvation timestamp."
+      },
+      {
+        "badge": "Menu Pet Scale Trick",
+        "desc": "Resizes your main menu pet chicken (try 2, 3, or 5) purely on your client; enter cl_ent_scale 1 chicken to reset."
+      },
+      {
+        "badge": "Map Chickens Toggle (sv_cheats 1)",
+        "desc": "Hides or shows ambient map chickens on Inferno, Italy, and private servers while sv_cheats 1 is active."
+      },
+      {
+        "badge": "Spawn & Holiday Sweaters (sv_cheats 1)",
+        "desc": "Spawns ambient chickens right where your crosshair points on local lobbies, or enables seasonal sweaters/hats."
+      }
+    ]
   },
   "articles": {
     "heroTitle": "CS2 Articles, Patch News & Interactive Setup Guides",
@@ -562,6 +620,17 @@
     "catEsports": "Esports & Major",
     "catCommands": "Commands & Economy",
     "searchPlaceholder": "Filter articles, topics, or ConVars...",
-    "configureDirectly": "Configure Directly Here"
+    "configureDirectly": "Configure Directly Here",
+    "readMore": "Read Full Guide →",
+    "backToArticles": "← All CS2 Articles & News",
+    "relatedArticles": "Related CS2 Guides & Patch Tutorials",
+    "tagsHeading": "Article Topics & Keywords",
+    "copySnippet": "Copy Snippet",
+    "codeBlockLabel": "Verified 2026 Console Commands / Code",
+    "minRead": "min read",
+    "newsTickerLabel": "Latest CS2 Highlights & Breaking Updates",
+    "directToolHeading": "Try & Configure Directly in CS2 Studio",
+    "faqsHeading": "Frequently Asked Questions",
+    "viewTool": "Configure Directly →"
   }
 }

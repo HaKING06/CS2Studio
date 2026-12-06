@@ -1,0 +1,575 @@
+{
+  "articles": {
+    "cs2-1v1-wallhack-console-commands": {
+      "title": "Hoe 1v1 Wallhack Aanzetten via CS2 Console (ent_skeleton PLAYER) — Complete Gids",
+      "metaTitle": "CS2 1v1 Wallhack Aanzetten (ent_skeleton PLAYER & Privélobby) — CS2 Studio",
+      "metaDesc": "Stapsgewijze uitleg voor wallhack in privé 1v1-potjes met sv_cheats 1 en ent_skeleton PLAYER. Alleen jouw scherm vs hele server en VAC-veiligheid.",
+      "keywords": [
+        "CS2 1v1 wallhack commando",
+        "ent_skeleton PLAYER CS2",
+        "cl_ent_bbox",
+        "r_drawothermodels 2 vervanger"
+      ],
+      "tags": [
+        "1v1 Wallhack",
+        "ent_skeleton PLAYER",
+        "sv_cheats 1",
+        "Privé Lobby",
+        "VAC Veilig"
+      ],
+      "summary": "Valve verwijderde r_drawothermodels 2 in CS2. Gebruik in 2026 ent_skeleton PLAYER of cl_ent_bbox voor veilige wallhack-contouren op jouw eigen scherm in 1v1.",
+      "ctaLabels": [
+        "Bekijk & kopieer 1v1 Wallhack-codes",
+        "Voeg oefenbinds toe aan Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. Waarom r_drawothermodels 2 niet meer werkt in CS2",
+          "body": "Bij de overstap naar Source 2 verwijderde Valve oude debug-CVars zoals r_drawothermodels 2. CS2 toont nu speler-skeletten via ent_skeleton PLAYER of cl_ent_bbox na sv_cheats 1."
+        },
+        {
+          "heading": "2. Alleen op jouw scherm vs hele lobby: wie ziet het?",
+          "body": "Alleen de host zet sv_cheats 1 aan voor de server, maar visuele overlays (ent_skeleton PLAYER, cl_ent_bbox) verschijnen ENKEL bij degene die de code zelf invoert."
+        },
+        {
+          "heading": "3. Volledig 1v1-pakket & nul risico op een VAC-ban",
+          "body": "Combineer met mp_teammates_are_enemies 1, mp_freezetime 0 en mp_respawn_on_death_ct 1. Premier en FACEIT blokkeren sv_cheats 1, dus een VAC-ban is onmogelijk."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Geeft ent_skeleton PLAYER een VAC-ban in CS2?",
+          "a": "Nee. Consolecommando’s zijn officieel ingebouwd en sv_cheats 1 werkt alleen op privéservers."
+        },
+        {
+          "q": "Ziet mijn vriend wallhack als ik het aanzet in 1v1?",
+          "a": "Nee, de contouren zie je alleen zelf tenzij jouw vriend de code ook invoert."
+        }
+      ]
+    },
+    "cs2-cheats-console-guide": {
+      "title": "CS2 Cheat Codes (sv_cheats 1): Vliegen (noclip), Oneindige Munitie & Radar",
+      "metaTitle": "CS2 Console Cheat Commando’s (sv_cheats 1): Noclip & God Mode — CS2 Studio",
+      "metaDesc": "Alle werkende CS2-cheats voor privélobby’s: vliegen met noclip, sv_infinite_ammo 1, god-vervanger sv_regeneration_force_on 1 en volledige radar.",
+      "keywords": [
+        "CS2 cheat codes",
+        "cheats aanzetten CS2",
+        "CS2 noclip commando",
+        "CS2 god mode"
+      ],
+      "tags": [
+        "sv_cheats 1",
+        "Vliegen Noclip",
+        "Oneindig Munitie",
+        "Sandbox"
+      ],
+      "summary": "Alles om in je privélobby door muren te vliegen, oneindig te schieten, maan-zwaartekracht te testen of elke tegenstander op de radar te tonen.",
+      "ctaLabels": [
+        "Verken alle 88+ CS2 commando’s",
+        "Warm op in 3D Spray Arena"
+      ],
+      "sections": [
+        {
+          "heading": "1. Cheats activeren in privéwedstrijden",
+          "body": "Start een privélobby of offline oefening, open de console (~) en typ sv_cheats 1. Zet alles weer uit met sv_cheats 0."
+        },
+        {
+          "heading": "2. Belangrijkste fun- en trainingscommando’s",
+          "body": "Gebruik noclip (of bind \"v\" \"noclip\") om rond te vliegen. Vervang oude god door sv_regeneration_force_on 1 en toon iedereen met mp_radar_showall 1."
+        },
+        {
+          "heading": "3. Commando’s combineren op één regel",
+          "body": "Klik op Wachtrij (+) in de CS2 Studio Command Library om direct één gecombineerde kopieerregel te maken."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Waarom werkt \"god\" niet meer in CS2?",
+          "a": "Gebruik sv_regeneration_force_on 1 of buddha 1 samen met sv_cheats 1."
+        },
+        {
+          "q": "Waar vind ik kant-en-klare 1v1-pakketten?",
+          "a": "Klik in CS2 Studio op de presets Fun 1v1 Sandbox of Headshot-Only FFA."
+        }
+      ]
+    },
+    "cs2-chicken-update-egg-feed-tier-list": {
+      "title": "CS2 Kippen Update: Ei, Kuiken, Voer (2 Slots), Tier List & Food Expiration Code",
+      "metaTitle": "CS2 Kippen Update Gids: Ei, Voer (2 Drop Slots), Tier List & Console — CS2 Studio",
+      "metaDesc": "Alles over de Rush Hour Pet Chicken update in CS2: Ei (4948) en Voer (4949) kosten 2 Weekly Drop slots, ~7 dagen uitbroeden, 34 rassen en Food Expiration.",
+      "keywords": [
+        "CS2 kippen update",
+        "CS2 kippenvoer 2 slots",
+        "CS2 chicken tier list",
+        "Food Expiration console"
+      ],
+      "tags": [
+        "Rush Hour",
+        "Kippenei",
+        "Kippenvoer",
+        "2 Drop Slots",
+        "Tier List",
+        "Food Expiration"
+      ],
+      "summary": "De Rush Hour update introduceerde huisdier-kippen in CS2. Lees hoe 2-slot Weekly Drops werken, bekijk alle 34 officiële renders en check Food Expiration in console.",
+      "ctaLabels": [
+        "Bekijk alle 34 kippenrenders & Tier List",
+        "Kopieer kippen consolecommando’s"
+      ],
+      "sections": [
+        {
+          "heading": "1. Wekelijkse Drop: Ei & Kippenvoer gebruiken 2 beloningsslots",
+          "body": "Met Prime geeft je Weekly Care Package soms Chicken Egg (Def 4948) of Chicken Feed (Def 4949): een van beide kiezen kost 2 slots in plaats van 1 en beide zijn niet verhandelbaar (High Grade)."
+        },
+        {
+          "heading": "2. Levenscyclus, verhongering & rol in CS2",
+          "body": "Kippen lopen op maps (Inferno/Italy, volgen met E, Zeus-schade sinds 22 sept 2026) én in je hoofdmenu. Na ~7 dagen komt het kuiken uit (~140 dagen levensduur). Zonder voer komt het ei niet uit (\"Never loved. Never hatched.\")."
+        },
+        {
+          "heading": "3. Food Expiration controleren in console & Tier List van 34 rassen",
+          "body": "Voer connect 79.72.25.221:27015 (of eggserver.beepisla.com) in en lees \"Food Expiration\" uit. Gebruik cl_ent_scale 2 chicken voor een grote lobby-kip. Community-ranking: Catalana (13, S-Tier), Polish (12, A-Tier), Silkie (9, B-Tier)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Waarom kost Kippenvoer 2 wekelijkse drop-slots?",
+          "a": "Valve heeft Eieren (4948) en Kippenvoer (4949) ingesteld om twee van je wekelijkse keuzes in beslag te nemen."
+        },
+        {
+          "q": "Hoe controleer ik de resterende voertijd via de console?",
+          "a": "Verbind via ~ met 79.72.25.221:27015 of eggserver.beepisla.com en bekijk de regel \"Food Expiration\"."
+        }
+      ]
+    },
+    "cs2-oct-2026-crosshair-shader-codes": {
+      "title": "CS2 Oktober 2026 Crosshair Gids: Pixel-Exacte CS... Codes & Follow Recoil",
+      "metaTitle": "CS2 Okt 2026 Crosshair Gids: CS... Codes, Half-Outline & Follow Recoil — CS2 Studio",
+      "metaDesc": "Beheers CS2’s oktober 2026 crosshair-formaat (46-tekens CS... codes, stijlen 7–9, RGBA-randen) en stel Follow Recoil direct goed in.",
+      "keywords": [
+        "CS2 crosshair generator",
+        "CS2 okt 2026 crosshair code",
+        "cl_crosshair_recoil CS2",
+        "half outline CS2"
+      ],
+      "tags": [
+        "Crosshair Studio",
+        "Okt 2026 Shader",
+        "Follow Recoil",
+        "Half Outline"
+      ],
+      "summary": "Oude CS:GO-codes schaalden ongelijk op 4:3 en 16:9. Leer alles over de nieuwe 46-tekens CS...-codes, stijlen 0–9 en Follow Recoil.",
+      "ctaLabels": [
+        "Open Live Crosshair Studio",
+        "Test vizier in 3D Spray Arena"
+      ],
+      "sections": [
+        {
+          "heading": "1. Waarom 46-tekens CS...-codes oude CSGO-... vervangen",
+          "body": "De nieuwe 2026-shader bewaart exacte schermhoogtes, subpixels en RGBA-contouren voor identieke dikte op 1280x960 en 1920x1080."
+        },
+        {
+          "heading": "2. Follow Recoil & Dynamisch splitsen",
+          "body": "Met cl_crosshair_recoil 1 beweegt je vizier mee met de terugslag — ideaal om spray te leren — terwijl Stijl 4 strak gecentreerd blijft."
+        },
+        {
+          "heading": "3. Live aanpassen & direct exporteren",
+          "body": "Gebruik sliders boven Dust2 in CS2 Studio, decodeer oude CSGO-... of nieuwe CS...-codes en kopieer meteen de juiste ConVars."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Werken oude CSGO-... codes nog in CS2?",
+          "a": "De meeste worden geconverteerd in de instellingen, maar alleen 46-tekens CS...-codes bewaren exacte 2026-details."
+        },
+        {
+          "q": "Moet ik Follow Recoil gebruiken in ranked?",
+          "a": "Fantastisch tijdens het leren van spray control, al verkiezen veel pro’s Stijl 4 statisch."
+        }
+      ]
+    },
+    "cs2-pro-players-crosshair-archive-2012-2026": {
+      "title": "Alle CS2 Pro Crosshair Settings (2012–2026): donk, s1mple, ZywOo, NiKo & m0NESY",
+      "metaTitle": "CS2 Pro Player Crosshairs 2012–2026: Actuele & Klassieke Codes — CS2 Studio",
+      "metaDesc": "Doorzoek en filter 689+ geverifieerde pro-crosshairs uit CS2 en CS:GO op speler, exact jaar (2012–2026), team, stijl en kleur.",
+      "keywords": [
+        "CS2 pro crosshairs",
+        "donk crosshair 2026",
+        "s1mple crosshair historie",
+        "NiKo Falcons code"
+      ],
+      "tags": [
+        "689+ Pro Configs",
+        "Multi-Era Historie",
+        "donk & m0NESY",
+        "s1mple & NiKo"
+      ],
+      "summary": "Vergelijk moderne 2026-instellingen met klassieke Major-vizieren uit 2012–2025 van 641 pro’s zoals s1mple, NiKo, donk, ZywOo, m0NESY en XANTARES.",
+      "ctaLabels": [
+        "Filter 689+ Pro Crosshairs nu",
+        "Test Pro-vizier in 3D Arena"
+      ],
+      "sections": [
+        {
+          "heading": "1. Vergelijk 2026 direct met legendarische Major-jaren",
+          "body": "Sterspelers passen regelmatig gap en kleur aan. Klik op badges zoals s1mple (5 tijdperken) of ZywOo om 2019–2021 naast 2026 te zien."
+        },
+        {
+          "heading": "2. Filter op Speler, Exact Jaar, Team, Stijl & Kleur",
+          "body": "Vind binnen seconden de juiste setup uit 689+ configs via het spelersmenu en de jaarselector (2012–2026)."
+        },
+        {
+          "heading": "3. Kopieer zowel sharecodes als complete consoleblokken",
+          "body": "Eén klik laadt elk vizier in de 3D-preview; klap { } uit om tijdperken te wisselen en CS... / CSGO-... te kopiëren."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Zijn oude CS:GO-crosshairs nauwkeurig vertaald naar CS2?",
+          "a": "Ja, elke code wordt geverifieerd en toont zowel het oude CSGO-... als het nieuwe CS...-formaat."
+        },
+        {
+          "q": "Hoe test ik NiKo of donk zonder CS2 op te starten?",
+          "a": "Klik op hun naam in de Pro Database en spring meteen naar onze 3D Dust2 Spray Arena."
+        }
+      ]
+    },
+    "cs2-ak47-m4a1s-spray-control-guide": {
+      "title": "CS2 AK-47 & M4A1-S Spray Control Gids: Eerste 12 Kogels & Terugslag Beheersen",
+      "metaTitle": "CS2 AK-47 & M4A1-S Spray Control Gids & 3D Simulator — CS2 Studio",
+      "metaDesc": "Verbeter je spray control stap voor stap: verticaal omlaag trekken bij de eerste 10 kogels en horizontale T-beweging op 10m/20m/35m in 3D.",
+      "keywords": [
+        "CS2 spray control gids",
+        "AK-47 spray pattern CS2",
+        "M4A1-S terugslag",
+        "CS2 spray oefenen"
+      ],
+      "tags": [
+        "AK-47 Patroon",
+        "M4A1-S Recoil",
+        "3D Spray Arena",
+        "Spiergeheugen"
+      ],
+      "summary": "Bouw spiergeheugen op voor Source 2. Leer het AK-47-patroon, de strakke M4A1-S-laser en oefen op 10m, 20m en 35m in onze 3D Arena.",
+      "ctaLabels": [
+        "Oefen nu in 3D Spray Arena",
+        "Stel Crosshair & Follow Recoil af"
+      ],
+      "sections": [
+        {
+          "heading": "1. Kogels 1–10: Strak omlaag compenseren",
+          "body": "Bijna elk geweer in CS2 trekt de eerste 8–10 kogels recht omhoog. Beweeg je muis gelijkmatig omlaag voordat de zijwaartse zwaai begint."
+        },
+        {
+          "heading": "2. Kogels 11–30: Horizontale T-bochten controleren",
+          "body": "Een AK-47 zwaait rechts-links-rechts. Schakel Ghost Guide in Patroonmuur-modus op 20m om de exacte timing in te slijpen."
+        },
+        {
+          "heading": "3. Counter-Strafing & bewegingsonnauwkeurigheid",
+          "body": "Lopen tijdens het schieten verpest je spread. Oefen strak stilstaan met WASD + Shift direct in de 3D Arena."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Beïnvloedt muisgevoeligheid het spray-spiergeheugen?",
+          "a": "Houd één vaste eDPI aan (meeste pro’s zitten tussen 600–1000 eDPI) zodat trekafstanden constant blijven."
+        },
+        {
+          "q": "Gebruikt de 3D Spray Arena echte CS2-FOV en terugslag?",
+          "a": "Ja, dual-pass depth rendering op 74° verticale FOV met échte Source-2-curven."
+        }
+      ]
+    },
+    "pgl-major-singapore-2026-pickem-buchholz": {
+      "title": "PGL Major Singapore 2026 Pick’Em & Live Buchholz Gids: 3-0, 3-1/3-2 & Playoffs",
+      "metaTitle": "PGL Major Singapore 2026 Pick’Em Gids & Live Buchholz Simulator — CS2 Studio",
+      "metaDesc": "Simuleer Stage 1–3 Swiss-wedstrijden en Playoffs in Singapore 2026 met officiële Buchholz-regels en 2.000 Monte Carlo-runs.",
+      "keywords": [
+        "PGL Major Singapore 2026 PickEm",
+        "Singapore Major Swiss simulator",
+        "CS2 Buchholz calculator"
+      ],
+      "tags": [
+        "Singapore Major 2026",
+        "PickEm Strategie",
+        "Buchholz Tiebreaker",
+        "Swiss Schema"
+      ],
+      "summary": "Stop met blind gokken voor 3-0 en 0-3. Zie exact hoe Buchholz-punten Ronde 4 en 5 herindelen en simuleer het hele toernooi live.",
+      "ctaLabels": [
+        "Start Singapore 2026 Pick’Em Simulator",
+        "Bekijk nieuwste Major-gidsen"
+      ],
+      "sections": [
+        {
+          "heading": "1. Waarom topfavorieten veiliger zijn in 3-1 / 3-2 dan 3-0",
+          "body": "Je krijgt alleen 3-0-punten bij een ongeslagen reeks. Zet titelkandidaten bij doorgaan (3-1/3-2) om je Diamond Coin tegen één BO1-stunt te beschermen."
+        },
+        {
+          "heading": "2. Valve Buchholz-verschuivingen direct zien",
+          "body": "Buchholz telt het winst-verliessaldo op van alle eerdere tegenstanders. Elke wijziging herberekent meteen de volgende Swiss-ronden."
+        },
+        {
+          "heading": "3. Automatisch opslaan & 2.000 Monte Carlo-simulaties",
+          "body": "Al je keuzes blijven lokaal bewaard naast live Liquipedia-standen en kansberekening."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Updaten Singapore Major 2026 scores automatisch?",
+          "a": "Ja, via de geïntegreerde Edge API met lokale back-up."
+        },
+        {
+          "q": "Blijven mijn Pick’Em keuzes bewaard na vernieuwen?",
+          "a": "Ja, alles wordt lokaal opgeslagen in je browser zonder account."
+        }
+      ]
+    },
+    "cs2-best-viewmodel-switchhands-settings-2026": {
+      "title": "Beste 2026 CS2 Viewmodel Settings: FOV 68, switchhands Bind & cl_usenewbob 0",
+      "metaTitle": "Beste CS2 Viewmodel Settings 2026: FOV 68, switchhands & cl_usenewbob 0 — CS2 Studio",
+      "metaDesc": "Optimaliseer zicht op hoeken met viewmodel_fov 68, directe handwissel op V (switchhands) en minimale wiebel via cl_usenewbob 0.",
+      "keywords": [
+        "CS2 best viewmodel 2026",
+        "switchhands CS2 bind",
+        "cl_usenewbob 0",
+        "viewmodel_fov 68"
+      ],
+      "tags": [
+        "Viewmodel FOV 68",
+        "switchhands",
+        "cl_usenewbob 0",
+        "Meer Zichtveld"
+      ],
+      "summary": "Voorkom dat je geweer belangrijke hoeken op Mirage of Dust2 blokkeert. Stel FOV 68, offset_x 2.5, cl_usenewbob 0 en switchhands live in 3D in.",
+      "ctaLabels": [
+        "Pas Viewmodel aan in 3D Studio",
+        "Genereer volledige Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. Beste Pro-offsets (FOV 68 · X 2.5 · Y 0 · Z -1.5)",
+          "body": "FOV 68 met offset_z op -1.5 schuift het wapen strak in de onderhoek zodat piekende vijanden zichtbaar blijven."
+        },
+        {
+          "heading": "2. Direct schakelen met bind \"v\" \"switchhands\"",
+          "body": "CS2 verving cl_righthand 0 door live switchhands: wissel vóór een linkerhoek zodat je altijd vrij zicht hebt."
+        },
+        {
+          "heading": "3. Strakkere wapenbeweging met cl_usenewbob 0",
+          "body": "Met cl_usenewbob 0 beperk je afleidend gewiebel tijdens zijwaarts lopen."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Waarom werkt cl_righthand 0 niet meer in CS2?",
+          "a": "Dit werd vervangen door cl_prefer_lefthanded en de live animatie switchhands."
+        },
+        {
+          "q": "Verandert viewmodel waar kogels naartoe gaan?",
+          "a": "Nooit — kogels komen altijd precies uit het midden van je vizier."
+        }
+      ]
+    },
+    "cs2-fps-boost-low-latency-autoexec-2026": {
+      "title": "CS2 FPS Boost, Lage Latentie & 2026 Autoexec.cfg Setup (Juiste Map + Opties)",
+      "metaTitle": "CS2 2026 Autoexec.cfg Gids: FPS Commando’s, Unscope & Lage Latentie — CS2 Studio",
+      "metaDesc": "Bouw een foutloze autoexec.cfg met engine_low_latency 1, cl_sniper_delay_unscope 0, telemetrie-HUD en het juiste pad game/csgo/cfg.",
+      "keywords": [
+        "CS2 autoexec generator 2026",
+        "waar plaats ik autoexec CS2",
+        "+exec autoexec.cfg",
+        "cl_sniper_delay_unscope 0"
+      ],
+      "tags": [
+        "Autoexec 2026",
+        "Lage Latentie",
+        "Instant Unscope",
+        "FPS Telemetrie"
+      ],
+      "summary": "Stel een schone Source 2 autoexec.cfg samen met directe AWP-unscope, lage systeemvertraging, heldere radar en juiste Steam-locatie.",
+      "ctaLabels": [
+        "Bouw & download autoexec.cfg",
+        "Bekijk FPS- & Telemetriecommando’s"
+      ],
+      "sections": [
+        {
+          "heading": "1. Juiste CS2-map 2026 (niet de oude CS:GO-map)",
+          "body": "Sla je bestand strikt op in Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg met +exec autoexec.cfg in Steam."
+        },
+        {
+          "heading": "2. Onmisbare 2026-ConVars voor Premier",
+          "body": "Gebruik cl_sniper_delay_unscope \"0\", engine_low_latency \"1\", sleep_after_client_tick \"true\" en cl_teamid_overhead_mode \"2\"."
+        },
+        {
+          "heading": "3. Vervang net_graph door officiële CS2-telemetrie",
+          "body": "Schakel cl_hud_telemetry_frametime_show \"2\" en cl_hud_telemetry_ping_show \"2\" in zonder consolefouten."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Waarom laadt mijn autoexec niet automatisch?",
+          "a": "Controleer of het bestand in /game/csgo/cfg/ staat, eindigt op host_writeconfig en +exec autoexec.cfg in Steam staat."
+        },
+        {
+          "q": "Is instant sniper unscope toegestaan op Valve-servers?",
+          "a": "Ja, cl_sniper_delay_unscope \"0\" is een standaard ingebouwde instelling."
+        }
+      ]
+    },
+    "cs2-buy-binds-numpad-fkeys-setup": {
+      "title": "CS2 Buy Binds Gids: Numpad (kp_1..9) & F1–F8 Snelkoopscripts",
+      "metaTitle": "CS2 Visuele Buy Binds: Nieuwe kp_ Codes & Granaten — CS2 Studio",
+      "metaDesc": "Leer de nieuwe kp_ toetsnamen in Source 2 en bind AK-47/M4, armor en granaten aan één toets via het visuele toetsenbord.",
+      "keywords": [
+        "CS2 buy binds generator",
+        "CS2 numpad kp_7",
+        "buy m4a1_silencer ak47"
+      ],
+      "tags": [
+        "Buy Binds",
+        "Numpad kp_",
+        "Economie",
+        "Visueel Toetsenbord"
+      ],
+      "summary": "Verspil geen seconde meer in het koopmenu. Gebruik de nieuwe kp_1–kp_9-namen van Source 2 en genereer CT/T-geweerbinds visueel.",
+      "ctaLabels": [
+        "Open Visueel Mechanisch Toetsenbord",
+        "Voeg samen in Autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2 veranderde oude CS:GO-numpadnamen",
+          "body": "Oude namen zoals kp_end en kp_home werken niet meer. Source 2 gebruikt consequent kp_1 t/m kp_9, kp_0, kp_del, kp_plus en kp_enter."
+        },
+        {
+          "heading": "2. Eén knop voor zowel CT M4 als T AK-47",
+          "body": "Door buy ak47; buy m4a1; buy m4a1_silencer; op kp_7 te zetten koop je aan beide kanten direct jouw hoofdgeweer."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Zijn buy binds toegestaan op FACEIT en Premier?",
+          "a": "Ja, directe koopcommando’s per toets zijn altijd toernooi-legaal."
+        },
+        {
+          "q": "Waar vind ik mijn gemaakte buy binds terug?",
+          "a": "CS2 Studio zet al je ingestelde toetsen meteen klaar in de Autoexec Exporter."
+        }
+      ]
+    },
+    "cs2-smoke-practice-nadecam-commands": {
+      "title": "CS2 Smoke Oefencommando’s: Landings-camera (pipreview) & Rethrow Bind",
+      "metaTitle": "CS2 Smoke Commando’s: Nadecam pipreview, Rethrow & Clear — CS2 Studio",
+      "metaDesc": "Oefen lineups twee keer sneller met sv_grenade_trajectory_prac_pipreview 1, toets N voor herhalen en H om rook weg te halen.",
+      "keywords": [
+        "CS2 smoke commando’s",
+        "sv_grenade_trajectory_prac_pipreview 1",
+        "nadecam CS2",
+        "sv_rethrow_last_grenade"
+      ],
+      "tags": [
+        "Smoke Camera",
+        "Granaten Oefenen",
+        "Rethrow Bind",
+        "Lineups"
+      ],
+      "summary": "Train perfecte smokes, flashes en molotovs in de helft van de tijd dankzij de live landings-camera in CS2, herhaal-bind en snelle clear-knop.",
+      "ctaLabels": [
+        "Kopieer Smoke Oefenpakket",
+        "Zet Granaten Lineup-vizier aan"
+      ],
+      "sections": [
+        {
+          "heading": "1. Picture-in-Picture landingscamera bij granaatworp",
+          "body": "Zet sv_cheats 1 en sv_grenade_trajectory_prac_pipreview 1 aan om live een inzoomvenster te zien waar je granaat neerkomt."
+        },
+        {
+          "heading": "2. Herhalen en actieve rook meteen verwijderen",
+          "body": "Bind N aan sv_rethrow_last_grenade en H om smokegrenade_projectile en molotov_projectile onmiddellijk op te ruimen."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hoe activeer ik het volledige scherm lineup-vizier?",
+          "a": "Schakel Granaten Lineup in via Studio Crosshair of cl_grenadecrosshair_* in-game."
+        },
+        {
+          "q": "Geeft ammo_grenade_limit_total 5 alle granaten tegelijk?",
+          "a": "Ja, zo draag je tegelijkertijd smoke, flash, HE, molotov en decoy tijdens training."
+        }
+      ]
+    },
+    "cs2-how-to-open-developer-console-guide": {
+      "title": "Hoe Console Openen in CS2 (~ / -console) & Alle Nieuwe Source 2 Commando’s",
+      "metaTitle": "CS2 Ontwikkelaarsconsole Openen (~ / -console) & Source 2 — CS2 Studio",
+      "metaDesc": "Los het console-probleem op met -console in Steam en vind de 2026-vervangers voor net_graph, r_drawothermodels en cl_righthand.",
+      "keywords": [
+        "console openen CS2",
+        "CS2 console werkt niet",
+        "-console optie CS2",
+        "vervangen CSGO commando’s"
+      ],
+      "tags": [
+        "Console Openen",
+        "Beginnersgids",
+        "Source 2",
+        "ConVars"
+      ],
+      "summary": "Nieuw in Counter-Strike 2? Zet binnen 30 seconden de console aan en leer alle moderne vervangers van oude CS:GO-commando’s.",
+      "ctaLabels": [
+        "Zoek in 88+ CS2 commando’s",
+        "Bekijk kippenvoer console-truc"
+      ],
+      "sections": [
+        {
+          "heading": "1. Console aanzetten & toetsprobleem oplossen",
+          "body": "Ga naar Instellingen → Spel → Ontwikkelaarsconsole inschakelen = JA. Werkt ~ niet, zet -console in Steam en bind toggleconsole op F1."
+        },
+        {
+          "heading": "2. Oud CS:GO vs Modern 2026 CS2",
+          "body": "Gebruik cl_hud_telemetry_frametime_show 2 i.p.v. net_graph 1; ent_skeleton PLAYER i.p.v. r_drawothermodels 2; switchhands i.p.v. cl_righthand 0."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Wat als tilde (~) de console nog steeds niet opent?",
+          "a": "Voeg -console toe bij Steam Startopties en wijs daarna toggleconsole toe aan een andere toets."
+        },
+        {
+          "q": "Waar bekijk ik de voertijd van mijn kip via de console?",
+          "a": "Open onze CS2 Kippen-gids of zoek \"chicken\" in de Commando Bibliotheek."
+        }
+      ]
+    }
+  },
+  "newsFeed": [
+    {
+      "date": "Dec 2026",
+      "badge": "MAJOR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "PGL Major Singapore 2026 Pick’Em & Live Buchholz-schema",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
+    },
+    {
+      "date": "Oct 2026",
+      "badge": "CROSSHAIR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Oktober 2026 Crosshair Shader Update (CS... 46 tekens & Pro)",
+      "slug": "cs2-oct-2026-crosshair-shader-codes"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "badge": "RUSH HOUR",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "CS2 Kippen Update: Eieren, Voer (2 slots), Tier List & Console",
+      "slug": "cs2-chicken-update-egg-feed-tier-list"
+    },
+    {
+      "date": "2026",
+      "badge": "1V1 / CONSOLE",
+      "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
+      "title": "Hoe zet je 1v1 Wallhack aan in CS2? (ent_skeleton PLAYER)",
+      "slug": "cs2-1v1-wallhack-console-commands"
+    }
+  ]
+}

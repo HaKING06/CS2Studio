@@ -1,0 +1,570 @@
+{
+  "articles": {
+    "cs2-1v1-wallhack-console-commands": {
+      "title": "Miten Saada 1v1 Wallhack Päälle CS2 Konsolista (ent_skeleton PLAYER)",
+      "metaTitle": "CS2 1v1 Wallhack Päälle Konsolilla (ent_skeleton PLAYER & Privaatti) — CS2 Studio",
+      "metaDesc": "Vaiheittainen opas 1v1 wallhackin aktivoimiseen kaveripeleissä komenoilla sv_cheats 1 ja ent_skeleton PLAYER. Vain oma ruutu vs palvelin & VAC-turva.",
+      "keywords": [
+        "cs2 1v1 wallhack komento",
+        "ent_skeleton PLAYER CS2",
+        "cl_ent_bbox",
+        "r_drawothermodels 2 korvaaja"
+      ],
+      "tags": [
+        "1v1 Wallhack",
+        "ent_skeleton PLAYER",
+        "sv_cheats 1",
+        "Privaattipeli",
+        "VAC-Turvallinen"
+      ],
+      "summary": "Valve poisti komennon r_drawothermodels 2 CS2:sta. Käytä vuoden 2026 toimivia komentoja (ent_skeleton PLAYER & cl_ent_bbox) nähdäksesi ääriviivat vain omalla näytölläsi.",
+      "ctaLabels": [
+        "Katso & kopioi 1v1 Wallhack -koodit",
+        "Lisää treenibindit Autoexeciin"
+      ],
+      "sections": [
+        {
+          "heading": "1. Miksi r_drawothermodels 2 lakkasi toimimasta CS2:ssa",
+          "body": "Source 2 -päivitys poisti vanhat debug-komennot kuten r_drawothermodels 2. Nyt CS2 piirtää luurangot komennoilla ent_skeleton PLAYER tai cl_ent_bbox kun sv_cheats 1 on päällä."
+        },
+        {
+          "heading": "2. Vain sinun ruudullasi vs. koko aula – kuka näkee?",
+          "body": "Vain host kytkee sv_cheats 1:n päälle palvelimelle, mutta ääriviivat (ent_skeleton PLAYER, cl_ent_bbox) näkyvät VAIN sille pelaajalle, joka syöttää komennon omaan konsoliinsa."
+        },
+        {
+          "heading": "3. Täydellinen 1v1-paketti & 100 % VAC-banniton takuu",
+          "body": "Yhdistä mp_teammates_are_enemies 1, mp_freezetime 0 ja mp_respawn_on_death_ct 1. Premier ja FACEIT estävät sv_cheats 1 -komennon, joten VAC-bannia ei voi saada."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Voiko ent_skeleton PLAYER aiheuttaa VAC-bannin CS2:ssa?",
+          "a": "Ei. Kehittäjäkonsoli on virallinen ominaisuus ja sv_cheats 1 toimii vain yksityisissä tai offline-huoneissa."
+        },
+        {
+          "q": "Näkeekö kaverini wallhackin kun laitan sen päälle 1v1:ssä?",
+          "a": "Ei, ääriviivat näkyvät vain sinulla, ellei kaverisikin kirjoita samaa komentoa konsoliinsa."
+        }
+      ]
+    },
+    "cs2-cheats-console-guide": {
+      "title": "CS2 Huijauskoodit (sv_cheats 1): Lentäminen (noclip), Loputtomat Panokset & Tutka",
+      "metaTitle": "CS2 Konsolihuijaukset (sv_cheats 1): Noclip, Panokset & God Mode — CS2 Studio",
+      "metaDesc": "Kaikki toimivat CS2 huijauskomennot privaattiauloihin: seinien läpi lentäminen noclip, sv_infinite_ammo 1, sv_regeneration_force_on 1 ja koko tutka.",
+      "keywords": [
+        "cs2 huijauskomennot",
+        "cs2 noclip komento",
+        "sv_cheats 1 cs2",
+        "cs2 god mode"
+      ],
+      "tags": [
+        "sv_cheats 1",
+        "Lentäminen Noclip",
+        "Loputtomat Panokset",
+        "Hiekkalaatikko"
+      ],
+      "summary": "Kaikki hauskaan privaattipeliin ja treeniin kavereiden kanssa: seinien läpi lento, loputtomat lippaat, matala painovoima ja vihollisten tutkanäkyvyys.",
+      "ctaLabels": [
+        "Selaa kaikkia 88+ CS2-komentoja",
+        "Lämmittele 3D Spray Arenassa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Huijausten avaaminen privaattipeleissä",
+          "body": "Luo privaattipeli kavereiden kanssa tai offline-harjoitus, avaa konsoli (~) ja kirjoita sv_cheats 1. Lukitse komennoilla sv_cheats 0."
+        },
+        {
+          "heading": "2. Parhaat huvi- ja treenikomennot",
+          "body": "Käytä komentoa noclip (tai bind \"v\" \"noclip\") lentääksesi. Vanhan god-komennon tilalla toimii sv_regeneration_force_on 1, ja mp_radar_showall 1 näyttää kaikki tutkassa."
+        },
+        {
+          "heading": "3. Komennot yhdelle liitettävälle riville",
+          "body": "Paina (+) Jonotusnappia CS2 Studion komentoarkistossa luodaksesi yhden puolipisteillä erotetun rivin."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Miksi \"god\"-komento ei toimi CS2:ssa?",
+          "a": "Käytä komentoa sv_regeneration_force_on 1 tai buddha 1 yhdessä sv_cheats 1 kanssa."
+        },
+        {
+          "q": "Mistä voin kopioida valmiit 1v1- tai FFA-paketit?",
+          "a": "Avaa CS2 Studion Komentokirjasto ja klikkaa Fun 1v1 Sandbox- tai Headshot-Only FFA -esiasetuksia."
+        }
+      ]
+    },
+    "cs2-chicken-update-egg-feed-tier-list": {
+      "title": "CS2 Kanapäivitys (Rush Hour): Muna, Tipu, Rehu (2 paikkaa), Tier List & Konsolikoodi",
+      "metaTitle": "CS2 Kanapäivitys Opas: Muna, Rehu (2 Drop-paikkaa), Tier List & Konsoli — CS2 Studio",
+      "metaDesc": "Täysi opas CS2 Rush Hour -lemmikkikanoista: Muna (4948) ja Kananrehu (4949) vievät 2 viikoittaista palkintopaikkaa, ~7 pv hautuminen, 34 rotua & Food Expiration.",
+      "keywords": [
+        "cs2 kanapäivitys",
+        "cs2 kananrehu 2 paikkaa",
+        "cs2 kana tier list",
+        "Food Expiration konsoli"
+      ],
+      "tags": [
+        "Rush Hour",
+        "Kananmuna",
+        "Kananrehu",
+        "2 Drop-paikkaa",
+        "Tier List",
+        "Food Expiration"
+      ],
+      "summary": "Rush Hour toi lemmikkikanat CS2:een. Lue miksi muna ja rehu vievät 2 viikkopalkintopaikkaa, katso kaikkien 34 rodun ranking ja Food Expiration -kikka.",
+      "ctaLabels": [
+        "Katso kaikki 34 kanaa & Tier List",
+        "Kopioi kanakomennot konsoliin"
+      ],
+      "sections": [
+        {
+          "heading": "1. Viikkodropit: Muna & Kananrehu kuluttavat 2 palkintopaikkaa",
+          "body": "Prime-statuksella Weekly Care Package voi tarjota Chicken Egg (Def 4948) tai Chicken Feed (Def 4949): kumman tahansa valinta vie 2 palkintopaikkaa yhden sijasta (High Grade, ei myytävissä)."
+        },
+        {
+          "heading": "2. Elinkaari, nälkiintyminen & kanojen rooli CS2:ssa",
+          "body": "Kanoilla on kaksoisrooli: kenttähahmoina (Inferno/Italy, seuraavat E:llä, Zeuksella voi vahingoittaa 22.9.2026 alkaen) ja päävalikon kumppanina. Kuoriutuminen kestää ~7 pv (~140 pv elinikä). Ilman rehua muna kuolee (\"Never loved. Never hatched.\")."
+        },
+        {
+          "heading": "3. Food Expiration -ajan tarkistus terminaalista & 34 rodun Tier List",
+          "body": "Kirjoita connect 79.72.25.221:27015 (tai eggserver.beepisla.com) konsoliin ~ ja lue \"Food Expiration\". Suurenna lemmikkiä komennolla cl_ent_scale 2 chicken. Yhteisön ranking: Catalana (13, S-Tier), Polish (12, A-Tier), Silkie (9, B-Tier)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Miksi kananrehun valinta kuluttaa 2 viikoittaista drop-paikkaa?",
+          "a": "Valve tasapainotti Munat (4948) ja Kananrehun (4949) viemään kaksi paikkaa Weekly Care Packagesta."
+        },
+        {
+          "q": "Miten tarkistan rehun jäljellä olevan ajan CS2-konsolista?",
+          "a": "Yhdistä konsolilla (~) osoitteeseen 79.72.25.221:27015 tai eggserver.beepisla.com ja etsi rivi \"Food Expiration\"."
+        }
+      ]
+    },
+    "cs2-oct-2026-crosshair-shader-codes": {
+      "title": "CS2 Lokakuu 2026 Tähtäinopas: Resoluutiovapaat CS... Koodit & Follow Recoil",
+      "metaTitle": "CS2 Loka 2026 Crosshair Opas: CS... Koodit, Half-Outline & Follow Recoil — CS2 Studio",
+      "metaDesc": "Hallitse lokakuun 2026 tähtäinformaatti (46-merkkiset CS... koodit, tyylit 7–9, RGBA-ääriviivat) ja säädä Follow Recoil livenä.",
+      "keywords": [
+        "cs2 tähtäin generaattori",
+        "cs2 loka 2026 crosshair koodi",
+        "cl_crosshair_recoil cs2"
+      ],
+      "tags": [
+        "Crosshair Studio",
+        "Loka 2026 Shader",
+        "Follow Recoil",
+        "Half Outline"
+      ],
+      "summary": "Vanhat CS:GO-koodit skaalautuivat eri tavoin 4:3 ja 16:9 näytöillä. Ota haltuun 46 merkin pikselitarkat CS... koodit, tyylit 0–9 ja Follow Recoil.",
+      "ctaLabels": [
+        "Avaa Live Crosshair Studio",
+        "Testaa tähtäintä 3D Spray Arenassa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Miksi 46-merkkiset CS... koodit korvasivat CSGO-... merkkijonot",
+          "body": "Loppuvuoden 2026 shader tallentaa tarkan näytön korkeuden ja RGBA-reunat identtistä ulkoasua varten 1280x960 ja 1920x1080 näytöillä."
+        },
+        {
+          "heading": "2. Follow Recoil & dynaaminen laajeneminen",
+          "body": "Komennolla cl_crosshair_recoil 1 tähtäin liikkuu rekyylin mukana — loistava harjoitteluun — kun taas Tyyli 4 pysyy lukittuna keskellä."
+        },
+        {
+          "heading": "3. Muokkaa livenä & vie valmiit ConVarit",
+          "body": "Säädä liukusäätimiä Dust2:n päällä, pura vanhat CSGO-... tai uudet CS... koodit ja kopioi komennot yhdellä klikkauksella."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Tukeeko CS2 yhä vanhoja CSGO-... koodeja?",
+          "a": "Useimmat muunnetaan asetuksissa, mutta vain 46 merkin CS... säilyttää tarkan 2026-tarkkuuden."
+        },
+        {
+          "q": "Kannattaako Follow Recoil pitää päällä kilpailullisessa pelissä?",
+          "a": "Se nopeuttaa sprayn oppimista, vaikka monet huiput pysyvät staattisessa Tyylissä 4."
+        }
+      ]
+    },
+    "cs2-pro-players-crosshair-archive-2012-2026": {
+      "title": "Kaikkien Ammattipelaajien Tähtäimet (2012–2026): Aleksib, Jimpphat, donk, s1mple, ZywOo",
+      "metaTitle": "CS2 Pro Tähtäimet 2012–2026: Nykyiset & Klassiset Koodit — CS2 Studio",
+      "metaDesc": "Suodata yli 689 vahvistettua CS2- ja CS:GO-ammattilaistähtäintä pelaajan, tarkan vuoden (2012–2026), tiimin, tyylin ja värin mukaan.",
+      "keywords": [
+        "cs2 pro tähtäimet",
+        "Jimpphat crosshair",
+        "Aleksib crosshair",
+        "donk crosshair 2026"
+      ],
+      "tags": [
+        "689+ Pro Configia",
+        "Monen Aikakauden Historia",
+        "donk & Jimpphat",
+        "s1mple & Aleksib"
+      ],
+      "summary": "Vertaile vuoden 2026 tähtäimiä ja klassisia Major-asetuksia vuosilta 2012–2025 yli 641 ammattilaiselta mukaan lukien Aleksib, Jimpphat, s1mple, donk ja NiKo.",
+      "ctaLabels": [
+        "Suodata 689+ Pro Tähtäintä nyt",
+        "Kokeile 3D Spray Arenassa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Vertaa 2026 koodeja klassisiin Major-aikakausiin",
+          "body": "Huippupelaajat säätävät välejä ja paksuuksia vuosien varrella. Klikkaa tähtimerkkejä kuten s1mple (5 aikakautta) vertaillaksesi eri vuosia."
+        },
+        {
+          "heading": "2. Suodata Pelaajan, Tarkan Vuoden, Tiimin, Tyylin & Värin mukaan",
+          "body": "Rajaa 689+ vaihtoehtoa sekunnissa pelaajavalikolla tai vuosisuotimella 2012–2026."
+        },
+        {
+          "heading": "3. Kopioi sekä jakokoodit että täydet konsolilohkot",
+          "body": "Yksi klikkaus siirtää tähtäimen 3D-esikatseluun; { }-nappi vaihtaa aikakausia rivin sisällä."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Ovatko vanhat CS:GO-tähtäimet muunnettu tarkasti CS2:een?",
+          "a": "Kyllä, jokainen koodi kulkee tarkan dekooderin läpi näyttäen sekä CSGO-... että CS... 2026 -muodot."
+        },
+        {
+          "q": "Miten testaan Aleksib:n tai donkin tähtäintä avaamatta peliä?",
+          "a": "Valitse pelaaja Pro-tietokannasta ja hyppää suoraan 3D Dust2 Spray Arenallemme."
+        }
+      ]
+    },
+    "cs2-ak47-m4a1s-spray-control-guide": {
+      "title": "CS2 AK-47 & M4A1-S Spray Control Opas: Ensimmäiset 12 Luotia & Rekyyli",
+      "metaTitle": "CS2 AK-47 & M4A1-S Spray Control Opas + 3D Simulaattori — CS2 Studio",
+      "metaDesc": "Paranna CS2 spray-hallintaasi: ensimmäisten 10 luodin suora alasveto, T-kuvion sivuttaisliike 10m/20m/35m etäisyyksillä ja 3D FPS -harjoittelu.",
+      "keywords": [
+        "cs2 spray control opas",
+        "AK-47 rekyylikuvio cs2",
+        "M4A1-S rekyyli",
+        "spray treeni netissä"
+      ],
+      "tags": [
+        "AK-47 Kuvio",
+        "M4A1-S Rekyyli",
+        "3D Spray Arena",
+        "Lihasmuisti"
+      ],
+      "summary": "Rakenna varma Source 2 -lihasmuisti. Opi AK-47:n nousu, M4A1-S:n tarkka sarja ja treenaa 10m, 20m ja 35m matkoilta 3D:ssä.",
+      "ctaLabels": [
+        "Treenaa nyt 3D Spray Arenassa",
+        "Säädä Tähtäin & Follow Recoil"
+      ],
+      "sections": [
+        {
+          "heading": "1. Luodit 1–10: Tasainen pystysuora veto alaspäin",
+          "body": "Lähes jokainen kivääri CS2:ssa nousee suoraan ylös ensimmäiset 8–10 laukausta. Vedä hiirtä tasaisesti alas ennen sivuliikettä."
+        },
+        {
+          "heading": "2. Luodit 11–30: T-kirjaimen sivuttaissiirtymät haltuun",
+          "body": "AK-47 heilahtaa oikea-vasen-oikea. Käytä Seinätilassa Haamuopasta 20 metristä rytmin omaksumiseen."
+        },
+        {
+          "heading": "3. Counter-Strafing & liikkeestä ampumisen hajonta",
+          "body": "Juostessa ampuminen pilaa osumatarkkuuden. Harjoittele puhdasta pysähtymistä WASD + Shift -näppäimillä 3D Arenassamme."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Vaikuttaako hiiren herkkyys spray-lihasmuistiin?",
+          "a": "Pidä yksi vakio eDPI (ammattilaisilla usein 600–1000 eDPI), jotta vetomatkat pysyvät identtisinä."
+        },
+        {
+          "q": "Vastaako 3D Arena oikeaa CS2 FOV:ia ja rekyyliä?",
+          "a": "Kyllä, se käyttää eristettyä kaksoispassi-renderöintiä 74° pysty-FOV:lla ja oikeilla Source 2 -käyrillä."
+        }
+      ]
+    },
+    "pgl-major-singapore-2026-pickem-buchholz": {
+      "title": "PGL Major Singapore 2026 Pick’Em & Live Buchholz Opas: 3-0, 3-1/3-2 & Pudotuspelit",
+      "metaTitle": "PGL Major Singapore 2026 Pick’Em Simulaattori & Buchholz-laskuri — CS2 Studio",
+      "metaDesc": "Simuloi Singaporen Majorin Stage 1–3 Swiss-parit ja pudotuspelit virallisilla Buchholz-säännöillä ja 2 000 Monte Carlo -ajolla.",
+      "keywords": [
+        "PGL Major Singapore 2026 PickEm",
+        "Swiss simulaattori CS2",
+        "Buchholz laskuri 2026"
+      ],
+      "tags": [
+        "Singapore Major 2026",
+        "PickEm Strategia",
+        "Buchholz Ratkaisu",
+        "Swiss Kaavio"
+      ],
+      "summary": "Lopeta 3-0- ja 0-3-paikkojen arvailu. Katso miten Buchholz-pisteet ratkaisevat kierrokset 4 ja 5 sekä simuloi koko Singapore 2026.",
+      "ctaLabels": [
+        "Käynnistä Singapore 2026 Pick’Em",
+        "Katso uusimmat Major-oppaat"
+      ],
+      "sections": [
+        {
+          "heading": "1. Miksi varma suosikki kuuluu usein 3-1 / 3-2 -lokeroon eikä 3-0:aan",
+          "body": "Saat 3-0-pisteet vain puhtaalla sarjalla. Suosikkien sijoittaminen jatkoonmenijöihin suojaa Timanttikolikkosi yhdeltä BO1-yllätykseltä."
+        },
+        {
+          "heading": "2. Valven Buchholz-sijoitusten siirtymät",
+          "body": "Buchholz summaa kaikkien vastustajien voitto-tappioeron. Jokainen klikkaus päivittää välittömästi seuraavien kierrosten otteluparit."
+        },
+        {
+          "heading": "3. Paikallinen tallennus & 2 000 Monte Carlo -ajoa",
+          "body": "Valintasi tallentuvat selaimeen automaattisesti yhdessä Liquipedian live-tulosten kanssa."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Päivittyvätkö Singapore Major 2026 tulokset automaattisesti?",
+          "a": "Kyllä, CS2 Studio synkronoi tulokset Edge API:n kautta paikallisella varmuuskopiolla."
+        },
+        {
+          "q": "Säilyvätkö Pick’Em-valintani sivun päivityksen jälkeen?",
+          "a": "Kyllä, kaikki säilyy selaimessasi automaattisesti ilman kirjautumista."
+        }
+      ]
+    },
+    "cs2-best-viewmodel-switchhands-settings-2026": {
+      "title": "Parhaat 2026 CS2 Viewmodel-asetukset: FOV 68, switchhands & cl_usenewbob 0",
+      "metaTitle": "Parhaat CS2 Viewmodel Asetukset 2026: FOV 68, switchhands & cl_usenewbob 0 — CS2 Studio",
+      "metaDesc": "Vapauta näkökenttä Miragen ja Dust2:n kulmiin: viewmodel_fov 68, nopea käden vaihto V-näppäimestä (switchhands) ja cl_usenewbob 0.",
+      "keywords": [
+        "paras viewmodel cs2 2026",
+        "switchhands bind cs2",
+        "cl_usenewbob 0"
+      ],
+      "tags": [
+        "Viewmodel FOV 68",
+        "switchhands",
+        "cl_usenewbob 0",
+        "Näkyvyys"
+      ],
+      "summary": "Estä asetta peittämästä kriittisiä kulmia. Säädä FOV 68, offset_x 2.5, cl_usenewbob 0 ja switchhands livenä 3D:ssä.",
+      "ctaLabels": [
+        "Säädä Viewmodel 3D Studiossa",
+        "Luo täysi Autoexec-tiedosto"
+      ],
+      "sections": [
+        {
+          "heading": "1. Optimoitu Pro-sijainti (FOV 68 · X 2.5 · Y 0 · Z -1.5)",
+          "body": "FOV 68 ja Z -1.5 vetävät kiväärin siististi alakulmaan peittämättä vihollisia."
+        },
+        {
+          "heading": "2. Nopea käden vaihto komennolla bind \"v\" \"switchhands\"",
+          "body": "CS2 korvasi cl_righthand 0 -komennon switchhandsilla — vaihda olkapäätä heti ennen vasempia kurkkauksia."
+        },
+        {
+          "heading": "3. Vähemmän aseen heilumista: cl_usenewbob 0",
+          "body": "Kytke cl_usenewbob 0 pitääksesi tähtäysrauhan strafettaessa."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Miksi cl_righthand 0 lakkasi toimimasta CS2:ssa?",
+          "a": "Se korvattiin cl_prefer_lefthanded- ja live-switchhands-komennoilla."
+        },
+        {
+          "q": "Muuttaako viewmodel luotien lentorataa?",
+          "a": "Ei koskaan – luodit lähtevät aina tarkasti ruudun keskeltä."
+        }
+      ]
+    },
+    "cs2-fps-boost-low-latency-autoexec-2026": {
+      "title": "CS2 FPS Boost, Matala Viive & 2026 Pro Autoexec.cfg (Oikea Kansio)",
+      "metaTitle": "CS2 2026 Autoexec.cfg Opas: FPS-komennot, Instant Unscope & Viive — CS2 Studio",
+      "metaDesc": "Kokoa virheetön autoexec.cfg jossa engine_low_latency 1, cl_sniper_delay_unscope 0, telemetria HUD ja oikea game/csgo/cfg -kansio.",
+      "keywords": [
+        "cs2 autoexec generaattori 2026",
+        "minne autoexec cs2",
+        "+exec autoexec.cfg"
+      ],
+      "tags": [
+        "Autoexec 2026",
+        "Matala Viive",
+        "Instant Unscope",
+        "FPS Telemetria"
+      ],
+      "summary": "Luo puhdas Source 2 autoexec.cfg pikaisella AWP unscopella, matalalla viiveellä, selkeällä tutkalla ja oikealla Steam-polulla.",
+      "ctaLabels": [
+        "Luo & lataa autoexec.cfg",
+        "Selaa FPS- & Telemetriakomentoja"
+      ],
+      "sections": [
+        {
+          "heading": "1. Tarkka 2026 CS2-kansio (ei vanha CS:GO-kansio)",
+          "body": "Tallenna tiedosto vain polkuun Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg ja lisää +exec autoexec.cfg Steamiin."
+        },
+        {
+          "heading": "2. Tärkeimmät 2026 kilpailukomennot",
+          "body": "Sisällytä cl_sniper_delay_unscope \"0\", engine_low_latency \"1\", sleep_after_client_tick \"true\" ja cl_teamid_overhead_mode \"2\"."
+        },
+        {
+          "heading": "3. Korvaa net_graph virallisella CS2-telemetrialla",
+          "body": "Laita cl_hud_telemetry_frametime_show \"2\" ja cl_hud_telemetry_ping_show \"2\" päälle seurataksesi FPS:ää puhtaasti."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Miksi autoexec ei lataudu automaattisesti?",
+          "a": "Varmista /game/csgo/cfg/-kansio, host_writeconfig tiedoston loppuun ja +exec autoexec.cfg Steamin käynnistysasetuksiin."
+        },
+        {
+          "q": "Onko välitön sniper unscope sallittu Valven palvelimilla?",
+          "a": "Kyllä, cl_sniper_delay_unscope \"0\" on pelin oma virallinen asetus."
+        }
+      ]
+    },
+    "cs2-buy-binds-numpad-fkeys-setup": {
+      "title": "CS2 Ostobindit Opas: Yhden Painalluksen Numpad (kp_1..9) & F1–F8",
+      "metaTitle": "CS2 Visuaaliset Ostobindit: Numpad kp_ Koodit & Kranaatit — CS2 Studio",
+      "metaDesc": "Opi uudet Source 2 kp_-näppäinnimet ja sido AK-47/M4, liivit ja kaikki kranaatit yhdelle painikkeelle visuaalisella näppäimistöllä.",
+      "keywords": [
+        "cs2 ostobindit generaattori",
+        "numpad kp_7 cs2",
+        "buy m4a1_silencer ak47"
+      ],
+      "tags": [
+        "Buy Binds",
+        "Numpad kp_",
+        "Talous",
+        "Visuaalinen Näppäimistö"
+      ],
+      "summary": "Älä hukkaa freeze-timea ostovalikossa. Hallitse Source 2:n kp_1–kp_9-nimet ja luo kaksoiskivääribindit sekunneissa.",
+      "ctaLabels": [
+        "Avaa Visuaalinen Mekaaninen Näppäimistö",
+        "Yhdistä Autoexec.cfg-tiedostoon"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2 muutti vanhat numpad-näppäinten nimet",
+          "body": "Vanhat kp_end ja kp_home eivät toimi Source 2:ssa. Käytä tunnisteita kp_1 – kp_9, kp_0, kp_del, kp_plus ja kp_enter."
+        },
+        {
+          "heading": "2. Yksi nappi sekä CT M4:lle että T AK-47:lle",
+          "body": "Yhdistelmä buy ak47; buy m4a1; buy m4a1_silencer; näppäimessä kp_7 ostaa automaattisesti oman puolesi pääaseen."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Ovatko ostobindit laillisia FACEITissä ja Premierissä?",
+          "a": "Kyllä, yhden painalluksen ostokomennot ovat aina sallittuja turnauksissa."
+        },
+        {
+          "q": "Minne luodut bindit tallentuvat?",
+          "a": "CS2 Studio lisää valitsemasi näppäimet suoraan Autoexec-vientisivulle."
+        }
+      ]
+    },
+    "cs2-smoke-practice-nadecam-commands": {
+      "title": "CS2 Smoke Treenikomennot: Laskeutumiskamera (pipreview) & Uusintaheitto",
+      "metaTitle": "CS2 Smoke-treenikomennot: Nadecam pipreview, Rethrow & Clear — CS2 Studio",
+      "metaDesc": "Harjoittele savuja tuplasti nopeammin live-kameralla sv_grenade_trajectory_prac_pipreview 1, N-uusintaheitolla ja H-tyhjennyksellä.",
+      "keywords": [
+        "cs2 smoke komennot",
+        "sv_grenade_trajectory_prac_pipreview 1",
+        "nadecam cs2"
+      ],
+      "tags": [
+        "Savukamera",
+        "Kranaattitreeni",
+        "Uusintaheitto",
+        "Lineupit"
+      ],
+      "summary": "Hio savut, flashit ja molotovit huippuunsa CS2:n sisäänrakennetulla kuva-kuvassa -laskeutumiskameralla.",
+      "ctaLabels": [
+        "Kopioi Smoke-treenipaketti",
+        "Kytke Lineup-tähtäin päälle"
+      ],
+      "sections": [
+        {
+          "heading": "1. Kuva-kuvassa -kamera kranaatin osumapaikassa",
+          "body": "Kytke sv_cheats 1 ja sv_grenade_trajectory_prac_pipreview 1 nähdäksesi laskeutumisikkunan kulmassa tähdätessäsi."
+        },
+        {
+          "heading": "2. Toista viimeisin heitto & poista aktiiviset savut",
+          "body": "Sido N komentoon sv_rethrow_last_grenade ja H poistamaan smokegrenade_projectile- ja molotov-entiteetit heti."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Miten saan täyden ruudun kranaattitähtäimen?",
+          "a": "Aktivoi Kranaatti-lineup-tähtäin Crosshair Studiossa tai pelin cl_grenadecrosshair_* -asetuksista."
+        },
+        {
+          "q": "Salliiko ammo_grenade_limit_total 5 kaikki kranaatit samanaikaisesti?",
+          "a": "Kyllä, voit kantaa savua, flashia, HE:tä, polttopulloa ja houkutinta yhtä aikaa."
+        }
+      ]
+    },
+    "cs2-how-to-open-developer-console-guide": {
+      "title": "Miten Avata Konsoli CS2:ssa (~ / § / -console) & Uudet Source 2 -komennot",
+      "metaTitle": "CS2 Kehittäjäkonsolin Avaaminen (~ / -console) & Source 2 — CS2 Studio",
+      "metaDesc": "Korjaa toimimaton konsolinäppäin suomalaisella näppäimistöllä -console-vivulla ja löydä korvaajat komennoille net_graph, r_drawothermodels & cl_righthand.",
+      "keywords": [
+        "kuinka avata konsoli cs2",
+        "konsoli ei aukea cs2 suomi",
+        "-console Steam"
+      ],
+      "tags": [
+        "Avaa Konsoli",
+        "Aloittelijan Opas",
+        "Source 2",
+        "ConVarit"
+      ],
+      "summary": "Uusi Counter-Strike 2 -pelaaja? Ota konsoli käyttöön 30 sekunnissa suomalaisella näppäimistöllä ja korvaa vanhat CS:GO-komennot.",
+      "ctaLabels": [
+        "Etsi 88+ CS2-komennon joukosta",
+        "Katso kananrehujen konsolikikka"
+      ],
+      "sections": [
+        {
+          "heading": "1. Konsolin aktivointi & §-näppäimen korjaus",
+          "body": "Asetukset → Peli → Ota kehittäjäkonsoli käyttöön (~) = KYLLÄ. Jos § ei avaa konsolia, lisää -console Steamiin ja sido toggleconsole F1:een."
+        },
+        {
+          "heading": "2. Vanha CS:GO vs. Moderni CS2 2026",
+          "body": "Käytä cl_hud_telemetry_frametime_show 2 komennon net_graph 1 sijaan; ent_skeleton PLAYER komennon r_drawothermodels 2 sijaan; switchhands komennon cl_righthand 0 sijaan."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Entä jos tilde/§-näppäin ei vieläkään avaa konsolia?",
+          "a": "Lisää -console Steamin käynnistysasetuksiin ja sido toggleconsole toiselle näppäimelle."
+        },
+        {
+          "q": "Mistä tarkistan lemmikkikanan ruoka-ajan konsolista?",
+          "a": "Tutustu CS2 Kanat -oppaaseemme tai hae \"chicken\" Komentokirjastosta."
+        }
+      ]
+    }
+  },
+  "newsFeed": [
+    {
+      "date": "Dec 2026",
+      "badge": "MAJOR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "PGL Major Singapore 2026 Pick’Em & Live Buchholz -kaavio",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
+    },
+    {
+      "date": "Oct 2026",
+      "badge": "CROSSHAIR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Lokakuu 2026 Crosshair Shader -päivitys (46 mrk CS... & Pro)",
+      "slug": "cs2-oct-2026-crosshair-shader-codes"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "badge": "RUSH HOUR",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "CS2 Kanapäivitys: Munat, Rehu (2 paikkaa), Tier List & Konsoli",
+      "slug": "cs2-chicken-update-egg-feed-tier-list"
+    },
+    {
+      "date": "2026",
+      "badge": "1V1 / CONSOLE",
+      "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
+      "title": "Miten laittaa 1v1 Wallhack päälle CS2-konsolista? (ent_skeleton PLAYER)",
+      "slug": "cs2-1v1-wallhack-console-commands"
+    }
+  ]
+}

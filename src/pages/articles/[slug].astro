@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArticleDetailWidget from '../../components/ArticleDetailWidget.astro';
+import { getArticleRootPaths, getLocalizedArticle } from '../../utils/articlesData.js';
+
+export const getStaticPaths = getArticleRootPaths;
+
+const { slug } = Astro.params;
+const { article, related } = getLocalizedArticle(slug, 'en');
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="articles"
+  subSlug={slug}
+  isPrefixed={false}
+  title={article.metaTitle}
+  description={article.metaDesc}
+  keywords={article.keywords.join(', ')}
+  articleTags={article.tags}
+  articlePublished={article.date}
+  articleImage={article.image}
+  faqs={article.faqs}
+>
+  <ArticleDetailWidget lang="en" article={article} related={related} isPrefixed={false} />
+</BaseLayout>

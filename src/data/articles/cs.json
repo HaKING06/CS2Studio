@@ -1,0 +1,571 @@
+{
+  "articles": {
+    "cs2-1v1-wallhack-console-commands": {
+      "title": "Jak Zapnout 1v1 Wallhack v CS2 Přes Konzoli (ent_skeleton PLAYER)",
+      "metaTitle": "Jak Zapnout 1v1 Wallhack v CS2 (ent_skeleton PLAYER & Privátní Lobby) — CS2 Studio",
+      "metaDesc": "Návod krok za krokem pro zapnutí wallhacku v soukromých 1v1 zápasech pomocí sv_cheats 1 a ent_skeleton PLAYER. Pouze na tvé obrazovce a bezpečí před VAC.",
+      "keywords": [
+        "cs2 1v1 wallhack příkaz",
+        "ent_skeleton PLAYER CS2",
+        "cl_ent_bbox",
+        "náhrada r_drawothermodels 2"
+      ],
+      "tags": [
+        "1v1 Wallhack",
+        "ent_skeleton PLAYER",
+        "sv_cheats 1",
+        "Privátní Lobby",
+        "Bez VAC"
+      ],
+      "summary": "Valve odstranilo r_drawothermodels 2 v CS2. Použij funkční příkazy roku 2026 (ent_skeleton PLAYER a cl_ent_bbox) pro zobrazení obrysů jen na tvém monitoru v 1v1.",
+      "ctaLabels": [
+        "Zobrazit & zkopírovat kódy Wallhack 1v1",
+        "Přidat tréninkové bindy do Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. Proč r_drawothermodels 2 v CS2 přestalo fungovat",
+          "body": "Při přechodu na Source 2 Valve odstranilo staré debug proměnné včetně r_drawothermodels 2. CS2 místo nich vykresluje kostry přes ent_skeleton PLAYER nebo cl_ent_bbox po zadání sv_cheats 1."
+        },
+        {
+          "heading": "2. Pouze na tvé obrazovce vs. celé lobby – kdo to vidí?",
+          "body": "Pouze hostitel povoluje sv_cheats 1 na serveru, ale obrysy (ent_skeleton PLAYER, cl_ent_bbox) se zobrazí JEN hráči, který si příkaz napíše do své konzole."
+        },
+        {
+          "heading": "3. Kompletní 1v1 balíček & 100% jistota bez VAC banu",
+          "body": "Spoj se příkazy mp_teammates_are_enemies 1, mp_freezetime 0 a mp_respawn_on_death_ct 1. Na Premier a FACEIT serverech je sv_cheats 1 blokováno, takže VAC ban nehrozí."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Dostanu za ent_skeleton PLAYER v CS2 VAC ban?",
+          "a": "Ne. Vývojářská konzole je oficiální funkce hry a sv_cheats 1 je na oficiálních serverech blokován."
+        },
+        {
+          "q": "Uvidí kamarád wallhack, když ho zapnu v 1v1?",
+          "a": "Ne, siluety se zobrazují pouze tobě, pokud si kamarád příkaz sám nenapíše."
+        }
+      ]
+    },
+    "cs2-cheats-console-guide": {
+      "title": "CS2 Cheat Příkazy (sv_cheats 1): Létání (noclip), Nekonečná Munice & Radar",
+      "metaTitle": "CS2 Konzolové Cheaty (sv_cheats 1): Noclip, Munice & God Mode — CS2 Studio",
+      "metaDesc": "Všechny funkční cheat příkazy pro soukromé lobby: létání noclip, sv_infinite_ammo 1, sv_regeneration_force_on 1 a celý radar.",
+      "keywords": [
+        "cs2 cheaty konzole",
+        "cs2 noclip příkaz",
+        "sv_cheats 1 cs2",
+        "cs2 god mode"
+      ],
+      "tags": [
+        "sv_cheats 1",
+        "Létání Noclip",
+        "Nekonečná Munice",
+        "Sandbox"
+      ],
+      "summary": "Vše pro trénink i zábavu s přáteli na privátním serveru: průlet zdmi, neomezené náboje, nízká gravitace a kompletní odhalení radaru.",
+      "ctaLabels": [
+        "Prozkoumat 88+ CS2 příkazů",
+        "Rozehřát se v 3D Spray Aréně"
+      ],
+      "sections": [
+        {
+          "heading": "1. Povolení cheatů v soukromém zápase",
+          "body": "Spusť privátní hru s přáteli nebo offline trénink, otevři konzoli (~) a zadej sv_cheats 1. Kdykoli vypneš přes sv_cheats 0."
+        },
+        {
+          "heading": "2. Nejlepší příkazy pro pohyb a zábavu",
+          "body": "Použij noclip (nebo bind \"v\" \"noclip\") k volnému letu. Místo starého god funguje sv_regeneration_force_on 1 a mp_radar_showall 1 ukáže každého na minimapě."
+        },
+        {
+          "heading": "3. Spojení příkazů do jednoho řádku",
+          "body": "Klikni na Frontu (+) v Knihovně příkazů CS2 Studio a zkopíruj všechny příkazy na jeden řádek oddělený středníky."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Proč příkaz \"god\" v CS2 nefunguje?",
+          "a": "Použij sv_regeneration_force_on 1 nebo buddha 1 spolu se sv_cheats 1."
+        },
+        {
+          "q": "Kde zkopíruji hotové 1v1 nebo FFA sady?",
+          "a": "V Knihovně příkazů CS2 Studio klikni na předvolby Fun 1v1 Sandbox nebo Headshot-Only FFA."
+        }
+      ]
+    },
+    "cs2-chicken-update-egg-feed-tier-list": {
+      "title": "CS2 Kuřecí Update (Rush Hour): Vejce, Kuře, Krmivo (2 sloty), Tier List & Konzole",
+      "metaTitle": "Průvodce Kuřaty v CS2: Vejce, Krmivo (2 Sloty), Tier List & Konzole — CS2 Studio",
+      "metaDesc": "Vše o mazlíčcích v CS2: Vejce (4948) a Krmivo (4949) zabírají 2 sloty týdenního dropu, ~7 dní líhnutí, 34 plemen a kontrola Food Expiration.",
+      "keywords": [
+        "cs2 kuřata update",
+        "cs2 kuřecí krmivo 2 sloty",
+        "cs2 chicken tier list",
+        "Food Expiration konzole"
+      ],
+      "tags": [
+        "Rush Hour",
+        "Kuřecí Vejce",
+        "Krmivo",
+        "2 Sloty Dropu",
+        "Tier List",
+        "Food Expiration"
+      ],
+      "summary": "Update Rush Hour přidal do CS2 domácí kuřata. Zjisti, proč vejce a krmivo berou 2 sloty v týdenním dropu, žebříček všech 34 plemen a konzolový příkaz.",
+      "ctaLabels": [
+        "Zobrazit všech 34 kuřat & Tier List",
+        "Kopírovat příkazy pro kuřata"
+      ],
+      "sections": [
+        {
+          "heading": "1. Týdenní drop: Vejce a Krmivo spotřebují 2 odměnové sloty",
+          "body": "S Prime účtem může Weekly Care Package nabídnout Chicken Egg (Def 4948) nebo Chicken Feed (Def 4949): výběr jedné položky zabere 2 sloty namísto 1 (High Grade, neobchodovatelné)."
+        },
+        {
+          "heading": "2. Životní cyklus, vyhladovění & role ve hře",
+          "body": "Kuřata žijí na mapách (Inferno/Italy, následují přes E, od 22. září 2026 je zasáhne Zeus) i v hlavním menu. Líhnou se ~7 dní (~140 dní života). Bez krmiva nevylíhnou („Never loved. Never hatched.“)."
+        },
+        {
+          "heading": "3. Zjištění Food Expiration přes terminál & Tier List 34 variant",
+          "body": "Napiš connect 79.72.25.221:27015 (nebo eggserver.beepisla.com) do konzole ~ a přečti „Food Expiration“. Zvětši mazlíčka příkazem cl_ent_scale 2 chicken. Pořadí: Catalana (13, S-Tier), Polish (12, A-Tier), Silkie (9, B-Tier)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Proč krmivo pro kuře zabírá 2 týdenní drop sloty?",
+          "a": "Valve vyvážilo Vejce (4948) a Krmivo (4949) tak, aby každý kus zabral dvě volby v týdenním Prime balíčku."
+        },
+        {
+          "q": "Jak zkontrolovat zbývající čas krmiva v CS2 terminálu?",
+          "a": "Připoj se přes ~ na 79.72.25.221:27015 nebo eggserver.beepisla.com a najdi řádek „Food Expiration“."
+        }
+      ]
+    },
+    "cs2-oct-2026-crosshair-shader-codes": {
+      "title": "CS2 Říjen 2026 Crosshair Průvodce: Pixelové Kódy CS... & Follow Recoil",
+      "metaTitle": "CS2 Říj 2026 Crosshair Průvodce: Kody CS..., Half-Outline & Follow Recoil — CS2 Studio",
+      "metaDesc": "Ovládni říjnový formát zaměřovače 2026 (46znakové CS... řetězce, styly 7–9, RGBA obrys) a nastav si Follow Recoil.",
+      "keywords": [
+        "cs2 generátor zaměřovače",
+        "cs2 říjen 2026 crosshair kód",
+        "cl_crosshair_recoil cs2"
+      ],
+      "tags": [
+        "Studio Zaměřovače",
+        "Shader Říj 2026",
+        "Follow Recoil",
+        "Half Outline"
+      ],
+      "summary": "Starší kódy CS:GO vypadaly jinak na 4:3 a 16:9. Poznej přesné 46znakové CS... kódy, styly 0–9 i dynamické sledování zpětného rázu.",
+      "ctaLabels": [
+        "Otevřít živé Studio Zaměřovače",
+        "Otestovat v 3D Spray Aréně"
+      ],
+      "sections": [
+        {
+          "heading": "1. Proč 46znakové CS... kódy nahradily řetězce CSGO-...",
+          "body": "Shader konce roku 2026 ukládá přesné měřítko obrazovky a RGBA obrysy pro naprosto shodný vzhled na 1280x960 i 1920x1080."
+        },
+        {
+          "heading": "2. Follow Recoil & dynamické roztažení",
+          "body": "Zapnutí cl_crosshair_recoil 1 pohybuje zaměřovačem podle každé kulky při spreji, zatímco Styl 4 zůstává nehybně uprostřed."
+        },
+        {
+          "heading": "3. Živá úprava a okamžitý export ConVarů",
+          "body": "Laděním posuvníků nad Dust2 dekóduješ staré CSGO-... i moderní CS... kódy a exportuješ je jediným kliknutím."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Podporuje CS2 stále staré kódy CSGO-...?",
+          "a": "Většinu v nastavení převede, ale jen 46znakové CS... kódy uchovávají přesnost shaderu 2026."
+        },
+        {
+          "q": "Vyplatí se Follow Recoil v kompetitivních zápasech?",
+          "a": "Začátečníkům výrazně usnadňuje nácvik spreje, zatímco zkušení hráči často zůstávají u statického Stylu 4."
+        }
+      ]
+    },
+    "cs2-pro-players-crosshair-archive-2012-2026": {
+      "title": "Všechny Pro Crosshairy CS2 (2012–2026): donk, s1mple, ZywOo, NiKo, m0NESY & frozen",
+      "metaTitle": "CS2 Pro Crosshairy 2012–2026: Aktuální i Historické Kódy — CS2 Studio",
+      "metaDesc": "Prohledávej a filtruj 689+ ověřených zaměřovačů CS2 a CS:GO podle hráče, přesného roku (2012–2026), týmu, stylu a barvy.",
+      "keywords": [
+        "cs2 pro crosshairy",
+        "donk crosshair 2026",
+        "s1mple crosshair historie",
+        "NiKo Falcons kód"
+      ],
+      "tags": [
+        "689+ Pro Configů",
+        "Historie Ér",
+        "donk & m0NESY",
+        "s1mple & NiKo"
+      ],
+      "summary": "Porovnej moderní zaměřovače roku 2026 s historickými Major konfiguracemi z let 2012–2025 od 641 profesionálů včetně s1mple, frozena, donka a NiKa.",
+      "ctaLabels": [
+        "Filtrovat 689+ Pro Crosshairů",
+        "Otestovat v 3D Spray Aréně"
+      ],
+      "sections": [
+        {
+          "heading": "1. Srovnávej současný rok 2026 se staršími Major érami",
+          "body": "Hvězdy časem mění mezeru i tloušťku. Klikni na hráče s odznakem ér (např. s1mple s 5 érami) a porovnej jeho nastavení z let 2019–2026."
+        },
+        {
+          "heading": "2. Filtr podle Hráče, Přesného roku, Týmu, Stylu & Barvy",
+          "body": "Zúži 689+ záznamů během vteřiny přes výběr hráče, roku 2012–2026, týmu nebo barvy."
+        },
+        {
+          "heading": "3. Zkopíruj Share Code i kompletní příkazy",
+          "body": "Jedním klikem aplikuješ zaměřovač v 3D náhledu, nebo přes { } přepneš éru a zkopíruješ CS... i CSGO-..."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Jsou historické CS:GO zaměřovače přesně převedené do CS2?",
+          "a": "Ano, každý kód prochází dekodérem se zobrazením CSGO-... i CS... 2026 podoby."
+        },
+        {
+          "q": "Jak otestuji NiKa nebo donka bez spuštění CS2?",
+          "a": "Klikni na řádek v Databázi Pro a přejdi rovnou do naší 3D Dust2 Spray Arény."
+        }
+      ]
+    },
+    "cs2-ak47-m4a1s-spray-control-guide": {
+      "title": "CS2 AK-47 & M4A1-S Spray Control Průvodce: Prvních 12 Kulek & Zpětný Ráz",
+      "metaTitle": "CS2 Spray Control AK-47 & M4A1-S + 3D Tréninková Aréna — CS2 Studio",
+      "metaDesc": "Zlepši kontrolu spreje na CS2: svislé stažení prvních 10 střel, T-křivka na 10m/20m/35m a interaktivní 3D FPS trénink.",
+      "keywords": [
+        "cs2 spray control průvodce",
+        "AK-47 spray pattern CS2",
+        "M4A1-S zpětný ráz",
+        "trénink spreje online"
+      ],
+      "tags": [
+        "Vzor AK-47",
+        "Zpětný Ráz M4A1-S",
+        "3D Spray Aréna",
+        "Svalová Paměť"
+      ],
+      "summary": "Vybuduj neochvějnou svalovou paměť v Source 2. Nauč se stoupání AK-47, přesnou dávku M4A1-S a trénuj na 10m, 20m a 35m v 3D.",
+      "ctaLabels": [
+        "Trénovat nyní v 3D Spray Aréně",
+        "Doladit Crosshair & Follow Recoil"
+      ],
+      "sections": [
+        {
+          "heading": "1. Kulky 1–10: Plynulý tah myší svisle dolů",
+          "body": "Téměř každá puška v CS2 stoupá prvních 8–10 kulek příkře vzhůru. Táhneme myš plynule dolů před bočním vychýlením."
+        },
+        {
+          "heading": "2. Kulky 11–30: Zvládnutí vodorovných T-přechodů",
+          "body": "Zásobník AK-47 kmitá doprava-doleva-doprava. Zapni mód Stěna s Duch-Průvodcem na 20 metrů pro zažití přesného rytmu."
+        },
+        {
+          "heading": "3. Counter-Strafing & rozptyl při pohybu",
+          "body": "Střelba za chůze obrovsky kazí přesnost. Procvič si čisté zastavení pomocí WASD + Shift přímo v 3D Aréně."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Ovlivňuje citlivost myši svalovou paměť spreje?",
+          "a": "Udržuj stejné eDPI (většina profesionálů má 600–1000 eDPI), aby vzdálenost stažení rukou zůstala totožná."
+        },
+        {
+          "q": "Kopíruje 3D Aréna reálné FOV a recoil z CS2?",
+          "a": "Ano, běží na dvoufázovém odděleném hloubkovém vykreslování při 74° FOV s křivkami Source 2."
+        }
+      ]
+    },
+    "pgl-major-singapore-2026-pickem-buchholz": {
+      "title": "PGL Major Singapore 2026 Pick’Em & Živý Buchholz Průvodce: 3-0, 3-1/3-2 & Playoff",
+      "metaTitle": "PGL Major Singapore 2026 Pick’Em Simulátor & Buchholz Kalkulačka — CS2 Studio",
+      "metaDesc": "Simuluj Stage 1–3 Swiss a Playoff v Singapuru 2026 s oficiálním výpočtem Buchholz a 2 000 Monte Carlo simulacemi.",
+      "keywords": [
+        "PGL Major Singapore 2026 PickEm",
+        "Swiss simulátor CS2",
+        "Buchholz kalkulačka 2026"
+      ],
+      "tags": [
+        "Singapur Major 2026",
+        "PickEm Strategie",
+        "Buchholz Rozstřel",
+        "Swiss Pavouk"
+      ],
+      "summary": "Přestaň tipovat 3-0 a 0-3 naslepo. Uvidíš jak Buchholz body přeskupují 4. a 5. kolo a nasimuluješ celý turnaj v Singapuru živě.",
+      "ctaLabels": [
+        "Spustit Singapur 2026 Pick’Em Simulátor",
+        "Číst další Major průvodce"
+      ],
+      "sections": [
+        {
+          "heading": "1. Proč dávat hlavní favority spíše do 3-1 / 3-2 než 3-0",
+          "body": "Za 3-0 bereš body jen bez jediné prohry. Favority v postupu (3-1/3-2) chráníš Diamantovou minci proti jednomu BO1 klopýtnutí."
+        },
+        {
+          "heading": "2. Jak funguje změna nasazení přes Buchholz",
+          "body": "Buchholz sčítá rozdíl výher a proher všech dosavadních soupeřů. Každé kliknutí ihned přepočítá dvojice pro závěrečná kola."
+        },
+        {
+          "heading": "3. Lokální uložení & 2 000 Monte Carlo výpočtů",
+          "body": "Výběry se automaticky ukládají v prohlížeči společně s živými výsledky Liquipedia."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Aktualizují se výsledky ze Singapuru automaticky?",
+          "a": "Ano, přes Edge API s okamžitou lokální zálohou."
+        },
+        {
+          "q": "Zůstanou mé Pick’Em volby po obnovení stránky?",
+          "a": "Ano, vše se ukládá lokálně v prohlížeči bez přihlášení."
+        }
+      ]
+    },
+    "cs2-best-viewmodel-switchhands-settings-2026": {
+      "title": "Nejlepší 2026 CS2 Viewmodel Nastavení: FOV 68, switchhands & cl_usenewbob 0",
+      "metaTitle": "Nejlepší Viewmodel Nastavení CS2 2026: FOV 68 & switchhands — CS2 Studio",
+      "metaDesc": "Získej čistý výhled na rohy Mirage a Dust2 přes viewmodel_fov 68, přehození ruky na klávesu V (switchhands) a cl_usenewbob 0.",
+      "keywords": [
+        "nejlepší viewmodel cs2 2026",
+        "switchhands bind cs2",
+        "cl_usenewbob 0"
+      ],
+      "tags": [
+        "Viewmodel FOV 68",
+        "switchhands",
+        "cl_usenewbob 0",
+        "Čistý Výhled"
+      ],
+      "summary": "Nenech zbraň zakrývat důležité rohy. Nastav si FOV 68, posuv X 2.5, cl_usenewbob 0 a přepínání ruky živě v 3D.",
+      "ctaLabels": [
+        "Upravit Viewmodel v 3D Studiu",
+        "Vygenerovat kompletní Autoexec"
+      ],
+      "sections": [
+        {
+          "heading": "1. Optimální Pro posuny (FOV 68 · X 2.5 · Y 0 · Z -1.5)",
+          "body": "FOV 68 a posun Z na -1.5 stáhnou pušku nenápadně do spodního rohu displeje."
+        },
+        {
+          "heading": "2. Živé přepnutí strany pomocí bind \"v\" \"switchhands\"",
+          "body": "CS2 nahradilo cl_righthand 0 příkazem switchhands – před nahlédnutím do levého rohu si snadno přehodíš ruku."
+        },
+        {
+          "heading": "3. Klidnější pohyb zbraně s cl_usenewbob 0",
+          "body": "Přepnutí cl_usenewbob 0 zjemňuje houpání pušky při úkroku do strany."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Proč už cl_righthand 0 v CS2 nefunguje?",
+          "a": "Bylo nahrazeno funkcí cl_prefer_lefthanded a animovaným příkazem switchhands."
+        },
+        {
+          "q": "Mění nastavení viewmodelu dráhu kulek?",
+          "a": "Nikdy – střely vždy letí přesně ze středu kříže."
+        }
+      ]
+    },
+    "cs2-fps-boost-low-latency-autoexec-2026": {
+      "title": "Zvýšení FPS v CS2, Nízká Odezva & 2026 Autoexec.cfg Setup (Kam Soubor Vložit)",
+      "metaTitle": "CS2 2026 Autoexec.cfg Průvodce: FPS Příkazy, Instant Unscope & Odezva — CS2 Studio",
+      "metaDesc": "Vytvoř si čistý autoexec.cfg s engine_low_latency 1, cl_sniper_delay_unscope 0, telemetrií HUD a správnou cestou game/csgo/cfg.",
+      "keywords": [
+        "cs2 autoexec generátor 2026",
+        "kam vložit autoexec cs2",
+        "+exec autoexec.cfg",
+        "více fps cs2"
+      ],
+      "tags": [
+        "Autoexec 2026",
+        "Nízká Odezva",
+        "Instant Unscope",
+        "FPS Telemetrie"
+      ],
+      "summary": "Sestav čistý Source 2 autoexec.cfg pro rok 2026 s okamžitým oddálením AWP, nízkou latencí a přesnou Steam složkou.",
+      "ctaLabels": [
+        "Sestavit & stáhnout autoexec.cfg",
+        "Zobrazit FPS & Telemetrii"
+      ],
+      "sections": [
+        {
+          "heading": "1. Přesná složka CS2 2026 (ne stará složka CS:GO)",
+          "body": "Soubor ulož výhradně do Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg a přidej +exec autoexec.cfg do Steamu."
+        },
+        {
+          "heading": "2. Klíčové kompetitivní příkazy 2026",
+          "body": "Zapiš cl_sniper_delay_unscope \"0\", engine_low_latency \"1\", sleep_after_client_tick \"true\" a cl_teamid_overhead_mode \"2\"."
+        },
+        {
+          "heading": "3. Náhrada net_graph oficiální Telemetrií CS2",
+          "body": "Zapni cl_hud_telemetry_frametime_show \"2\" a cl_hud_telemetry_ping_show \"2\" pro přehledný ukazatel FPS a pingu."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Proč se můj autoexec nespustí automaticky?",
+          "a": "Ověř složku /game/csgo/cfg/, příkaz host_writeconfig na konci souboru a +exec autoexec.cfg ve vlastnostech Steamu."
+        },
+        {
+          "q": "Je okamžité oddálení sniperky povolené na serverech Valve?",
+          "a": "Ano, cl_sniper_delay_unscope \"0\" je oficiální volba přímo ve hře."
+        }
+      ]
+    },
+    "cs2-buy-binds-numpad-fkeys-setup": {
+      "title": "CS2 Buy Binds Průvodce: Rychlý Nákup Numpad (kp_1..9) & F1–F8",
+      "metaTitle": "CS2 Nákupní Bindy: Kódy Numpad kp_ & Granáty na 1 Klik — CS2 Studio",
+      "metaDesc": "Nauč se nová jména kláves kp_ v Source 2 a nabinduj AK-47/M4, vestu a všechny granáty vizuálně přes klávesnici.",
+      "keywords": [
+        "cs2 buy binds generátor",
+        "numpad klávesy kp_7",
+        "buy m4a1_silencer ak47"
+      ],
+      "tags": [
+        "Buy Binds",
+        "Numpad kp_",
+        "Ekonomika",
+        "Vizuální Klávesnice"
+      ],
+      "summary": "Neztrácej vteřiny v nákupním kruhu. Ovládni nové názvy kp_1–kp_9 a vygeneruj duální CT/T nákupní zkratky na jeden klik.",
+      "ctaLabels": [
+        "Otevřít Vizuální Klávesnici",
+        "Sloučit do Autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. CS2 změnilo staré názvy numerických kláves",
+          "body": "Staré názvy jako kp_end či kp_home nefungují. Source 2 používá kp_1 až kp_9, kp_0, kp_del, kp_plus a kp_enter."
+        },
+        {
+          "heading": "2. Jedno tlačítko pro CT M4 i T AK-47",
+          "body": "Příkaz buy ak47; buy m4a1; buy m4a1_silencer; na kp_7 automaticky koupí hlavní pušku podle tvé aktuální strany."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Jsou nákupní bindy povolené na FACEIT a Premier?",
+          "a": "Ano, příkazy pro nákup na jedno stisknutí byly vždy turnajově legální."
+        },
+        {
+          "q": "Kam se vygenerované bindy ukládají?",
+          "a": "CS2 Studio je automaticky vloží přímo do stránky Export Autoexecu."
+        }
+      ]
+    },
+    "cs2-smoke-practice-nadecam-commands": {
+      "title": "CS2 Příkazy pro Trénink Smoků: Kamera Dopadu (pipreview) & Opakování Hodu",
+      "metaTitle": "CS2 Trénink Granátů: Nadecam pipreview, Rethrow & Clear — CS2 Studio",
+      "metaDesc": "Cvič smouky dvakrát rychleji se živou kamerou dopadu sv_grenade_trajectory_prac_pipreview 1, klávesou N na opakování a H na smazání dýmu.",
+      "keywords": [
+        "cs2 příkazy na smouky",
+        "sv_grenade_trajectory_prac_pipreview 1",
+        "nadecam cs2"
+      ],
+      "tags": [
+        "Smoke Kamera",
+        "Granáty",
+        "Opakování Hodu",
+        "Lineupy"
+      ],
+      "summary": "Trénuj smouky, flashe a molotovy dvojnásobnou rychlostí pomocí integrované náhledové kamery dopadu a okamžitého čištění dýmu.",
+      "ctaLabels": [
+        "Kopírovat Balíček Tréninku Smoků",
+        "Zapnout Lineup Zaměřovač"
+      ],
+      "sections": [
+        {
+          "heading": "1. Okénko živé kamery v místě dopadu granátu",
+          "body": "Zapni sv_cheats 1 a sv_grenade_trajectory_prac_pipreview 1 pro zobrazení náhledu přesného místa pádu ještě s pojistkou v ruce."
+        },
+        {
+          "heading": "2. Zopakovat poslední granát & vyčistit kouř",
+          "body": "Nastav N na sv_rethrow_last_grenade a H pro okamžité smazání aktivních smokegrenade_projectile a molotov_projectile."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Jak zapnu celoobrazovkový zaměřovač na granáty?",
+          "a": "Aktivuj ho přímo v našem Studiu Zaměřovače nebo přes cl_grenadecrosshair_* ve hře."
+        },
+        {
+          "q": "Umožňuje ammo_grenade_limit_total 5 nést všechny granáty?",
+          "a": "Ano, dovolí nést smoke, flash, HE, molotov i návnadu zároveň v tréninku."
+        }
+      ]
+    },
+    "cs2-how-to-open-developer-console-guide": {
+      "title": "Jak Otevřít Konzoli v CS2 (~ / -console) & Nové Source 2 Náhrady z CS:GO",
+      "metaTitle": "Jak Otevřít Vývojářskou Konzoli CS2 (~ / -console) & Source 2 — CS2 Studio",
+      "metaDesc": "Vyřeš nefunkční klávesu konzole na české klávesnici parametrem -console a najdi 2026 náhrady pro net_graph, r_drawothermodels a cl_righthand.",
+      "keywords": [
+        "jak otevřít konzoli cs2",
+        "konzole na české klávesnici cs2",
+        "-console Steam"
+      ],
+      "tags": [
+        "Otevřít Konzoli",
+        "Návod pro Začátečníky",
+        "Source 2",
+        "Příkazy"
+      ],
+      "summary": "Začínáš s Counter-Strike 2? Aktivuj konzoli za 30 sekund i na české klávesnici a přejdi ze starých CS:GO příkazů na moderní Source 2.",
+      "ctaLabels": [
+        "Hledat mezi 88+ CS2 příkazy",
+        "Zobrazit trik s krmivem v konzoli"
+      ],
+      "sections": [
+        {
+          "heading": "1. Povolení konzole a oprava české klávesnice",
+          "body": "Nastavení → Hra → Povolit vývojářskou konzoli (~) = ANO. Pokud klávesa pod Esc nereaguje, přidej -console do Steamu a nastav toggleconsole na F1."
+        },
+        {
+          "heading": "2. Staré CS:GO vs. Moderní CS2 2026",
+          "body": "Použij cl_hud_telemetry_frametime_show 2 místo net_graph 1; ent_skeleton PLAYER místo r_drawothermodels 2; switchhands místo cl_righthand 0."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Co dělat, když klávesa vlnovka (~) konzoli neotevře?",
+          "a": "Zadej -console do Vlastností hry na Steamu → Možnosti spuštění a přenastav klávesu toggleconsole."
+        },
+        {
+          "q": "Kde zkontroluji čas vypršení krmiva kuřete v konzoli?",
+          "a": "Mrkni do našeho průvodce Kuřata v CS2 nebo hledej „chicken“ v Knihovně příkazů."
+        }
+      ]
+    }
+  },
+  "newsFeed": [
+    {
+      "date": "Dec 2026",
+      "badge": "MAJOR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "PGL Major Singapore 2026 Pick’Em & Živý pavouk Buchholz",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
+    },
+    {
+      "date": "Oct 2026",
+      "badge": "CROSSHAIR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Aktualizace Crosshair Říj 2026 (46zn. kódy CS... & Pro éry)",
+      "slug": "cs2-oct-2026-crosshair-shader-codes"
+    },
+    {
+      "date": "Sep 22, 2026",
+      "badge": "RUSH HOUR",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "CS2 Kuřecí Update: Vejce, Krmivo (2 sloty), Tier List & Konzole",
+      "slug": "cs2-chicken-update-egg-feed-tier-list"
+    },
+    {
+      "date": "2026",
+      "badge": "1V1 / CONSOLE",
+      "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
+      "title": "Jak zapnout 1v1 Wallhack v CS2 přes konzoli? (ent_skeleton PLAYER)",
+      "slug": "cs2-1v1-wallhack-console-commands"
+    }
+  ]
+}
