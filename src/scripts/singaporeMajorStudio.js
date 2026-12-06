@@ -20,13 +20,14 @@ import {
   computeStageStandings,
   evaluatePlayoffsPickem,
   evaluateSwissPickem,
+  evaluateViewerPassCoin,
   generateNextSwissMatches,
   runStageMonteCarlo,
 } from '../utils/swissEngine.js';
 import { notify, t } from './clientBridge.js';
 
 const MAJOR_STORAGE_KEY = 'cs2studio_singapore2026_v1';
-const CURRENT_UI_PHASE = 'playoffs_2026';
+const CURRENT_UI_PHASE = 'playoffs_2026_v2';
 
 const tr = (key, fallback = '') => {
   const val = t(key);
@@ -36,6 +37,15 @@ const tr = (key, fallback = '') => {
 const DEFAULT_USER_MAJOR_STATE = {
   uiPhase: CURRENT_UI_PHASE,
   activeTab: 'playoffs',
+  pickemOpen: false,
+  coinTasksOpen: false,
+  coinTasks: {
+    passActivated: true,
+    s1Placed: null,
+    s2Placed: null,
+    s3Placed: null,
+    poPlaced: null,
+  },
   sandboxUnlocked: false,
   pickems: {
     stage1: {
@@ -75,6 +85,12 @@ function loadMajorState() {
     return {
       uiPhase: CURRENT_UI_PHASE,
       activeTab: shouldPromoteToPlayoffs ? 'playoffs' : (p.activeTab || 'playoffs'),
+      pickemOpen: typeof p.pickemOpen === 'boolean' && !shouldPromoteToPlayoffs ? p.pickemOpen : false,
+      coinTasksOpen: typeof p.coinTasksOpen === 'boolean' && !shouldPromoteToPlayoffs ? p.coinTasksOpen : false,
+      coinTasks: {
+        ...DEFAULT_USER_MAJOR_STATE.coinTasks,
+        ...(p.coinTasks || {}),
+      },
       sandboxUnlocked: Boolean(p.sandboxUnlocked),
       pickems: {
         stage1: { ...DEFAULT_USER_MAJOR_STATE.pickems.stage1, ...(p.pickems?.stage1 || {}) },
@@ -189,6 +205,16 @@ export function mountSingaporeMajorPage() {
   const autoFillBtn = document.getElementById('btn-autofill-picks');
   const sharePickemBtn = document.getElementById('btn-share-pickem');
   const runMcBtn = document.getElementById('btn-run-mc');
+
+  const coinBadgePillEl = document.getElementById('major-coin-badge-pill');
+  const coinNextHintEl = document.getElementById('major-coin-next-hint');
+  const coinQuickChecksEl = document.getElementById('major-coin-quick-checks');
+  const toggleCoinTasksBtn = document.getElementById('btn-toggle-coin-tasks');
+  const coinTasksBodyEl = document.getElementById('major-coin-tasks-body');
+  const togglePickemBtn = document.getElementById('btn-toggle-pickem');
+  const pickemBodyEl = document.getElementById('major-pickem-body');
+  const pickemSummaryPillEl = document.getElementById('major-pickem-summary-pill');
+  const pickemMiniStripEl = document.getElementById('major-pickem-mini-strip');
 
   const coinSummaryEl = document.getElementById('major-coin-summary');
   const pickemHudEl = document.getElementById('major-pickem-comparison');
@@ -408,27 +434,42 @@ export function mountSingaporeMajorPage() {
     return { simBracket, officialOnlyBracket, userBracket };
   }
 
-  function renderCoinSummary(s3Standings) {
-    if (!coinSummaryEl) return;
+  const getTierDisplay = (tierKey) => ({
+    diamond: tr('singapore.coinDiamond', 'Diamond'),
+    gold: tr('singapore.coinGold', 'Gold'),
+    silver: tr('singapore.coinSilver', 'Silver'),
+    bronze: tr('singapore.coinBronze', 'Bronze'),
+    none: tr('singapore.coinInactive', 'No Pass'),
+  }[tierKey] || 'Bronze');
+
+  const getTierToneClass = (tierKey) => ({
+    diamond: 'bg-sky-500/15 border-sky-400/40 text-sky-300',
+    gold: 'bg-amber-500/15 border-amber-400/40 text-amber-300',
+    silver: 'bg-slate-300/15 border-slate-300/35 text-slate-200',
+    bronze: 'bg-orange-500/15 border-orange-500/35 text-orange-300',
+    none: 'bg-[#09090b] border-white/[0.08] text-zinc-400',
+  }[tierKey] || 'bg-[#09090b] border-white/[0.08] text-zinc-300');
+
+  function getFullCoinStatus(s3Standings) {
     const s1Eval = evaluateSwissPickem(state.pickems.stage1, stageResultsToStandings(STAGE_1_TEAMS, STAGE_1_OFFICIAL_RESULTS));
     const s2Eval = evaluateSwissPickem(state.pickems.stage2, stageResultsToStandings(STAGE_2_TEAMS, STAGE_2_OFFICIAL_RESULTS));
     const s3Eval = evaluateSwissPickem(state.pickems.stage3, s3Standings);
     const isS3Done = s3Standings.filter((x) => x.status === 'qualified').length >= 8 && !state.sandboxUnlocked;
     const { officialOnlyBracket } = getPlayoffBracketsPair(s3Standings);
     const poEval = evaluatePlayoffsPickem(state.pickems.playoffs, officialOnlyBracket);
-    const points =
-      (s1Eval.pointEarned ? 1 : 0) +
-      (s2Eval.pointEarned ? 1 : 0) +
-      (s3Eval.pointEarned ? 1 : 0) +
-      poEval.pointsEarned;
+    const coinEval = evaluateViewerPassCoin(state.coinTasks, s1Eval, s2Eval, s3Eval, poEval, officialOnlyBracket, isS3Done);
+    return { s1Eval, s2Eval, s3Eval, poEval, coinEval, officialOnlyBracket, isS3Done };
+  }
 
-    const tierLabel =
-      points >= 5 ? 'Diamond' : points >= 3 ? 'Gold' : points >= 2 ? 'Silver' : 'Bronze';
+  function renderCoinSummary(status) {
+    if (!coinSummaryEl) return;
+    const { s1Eval, s2Eval, s3Eval, poEval, coinEval, officialOnlyBracket, isS3Done } = status;
 
     const doneStr = tr('singapore.doneBadge', 'Done');
     const liveStr = tr('singapore.liveBadge', 'Live');
     const ptsStr = tr('singapore.pointsShort', 'Pts');
     const hasPoResults = officialOnlyBracket.qf.some((m) => m.winnerId);
+    const tierName = getTierDisplay(coinEval.tierKey);
 
     const items = [
       { label: tr('singapore.stageTab1', 'Stage 1'), score: `${s1Eval.hits}/10${s1Eval.pointEarned ? ' ✓' : ''}`, ok: s1Eval.pointEarned },
@@ -443,24 +484,252 @@ export function mountSingaporeMajorPage() {
         score: hasPoResults ? `${poEval.pointsEarned}/3 ${ptsStr}` : `${poEval.filledCount}/7`,
         ok: poEval.pointsEarned >= 2 || (!hasPoResults && poEval.filledCount === 7),
       },
-      { label: 'Coin Tier', score: `${tierLabel} (${points}/6)`, ok: points >= 3 },
+      {
+        label: 'Coin Tier',
+        score: `${tierName} (${coinEval.completed}/11)`,
+        customCls: getTierToneClass(coinEval.tierKey),
+        isCoinCard: true,
+      },
     ];
 
     coinSummaryEl.replaceChildren(
       ...items.map((item) => {
-        const box = el(
-          'div',
-          `min-w-0 overflow-hidden px-3 py-2 rounded-xl border ${
-            item.ok
-              ? 'bg-emerald-500/[0.07] border-emerald-500/25 text-emerald-300'
-              : 'bg-[#09090b] border-white/[0.08] text-zinc-300'
-          }`,
-        );
+        const tag = item.isCoinCard ? 'button' : 'div';
+        const baseCls = item.customCls
+          ? item.customCls
+          : item.ok
+            ? 'bg-emerald-500/[0.07] border-emerald-500/25 text-emerald-300'
+            : 'bg-[#09090b] border-white/[0.08] text-zinc-300';
+        const box = el(tag, `min-w-0 overflow-hidden px-3 py-2 rounded-xl border text-left ${baseCls} ${item.isCoinCard ? 'cursor-pointer hover:brightness-110 transition-all' : ''}`);
+        if (item.isCoinCard) {
+          box.type = 'button';
+          box.addEventListener('click', () => {
+            state.coinTasksOpen = !state.coinTasksOpen;
+            persist();
+            renderAll();
+          });
+        }
         box.appendChild(el('div', 'text-[10px] font-medium text-zinc-500 truncate', item.label));
         box.appendChild(el('div', 'text-xs sm:text-sm font-mono font-semibold mt-0.5 truncate', item.score));
         return box;
       }),
     );
+  }
+
+  function renderCoinTasksPanel(status) {
+    const { coinEval } = status;
+    const tierName = getTierDisplay(coinEval.tierKey);
+    const medalIcon = coinEval.tierKey === 'diamond' ? '💎' : coinEval.tierKey === 'gold' ? '🥇' : coinEval.tierKey === 'silver' ? '🥈' : coinEval.tierKey === 'bronze' ? '🥉' : '⚪';
+
+    if (coinBadgePillEl) {
+      coinBadgePillEl.className = `inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-xs font-semibold whitespace-nowrap ${getTierToneClass(coinEval.tierKey)}`;
+      coinBadgePillEl.textContent = `${medalIcon} ${tierName} · ${coinEval.completed}/11`;
+    }
+
+    if (coinNextHintEl) {
+      const units = tr('singapore.tasksUnit', 'tasks');
+      if (coinEval.nextTier) {
+        coinNextHintEl.textContent = `${tr('singapore.nextTierHint', 'Next:')} ${getTierDisplay(coinEval.nextTier.key)} (${coinEval.nextTier.target}/11 · +${coinEval.nextTier.remaining} ${units}) · ${tr('singapore.maxTierHint', 'Max:')} ${coinEval.maxPossible}/11 ${getTierDisplay(coinEval.maxTierKey)}`;
+      } else {
+        coinNextHintEl.textContent = `${getTierDisplay('diamond')} · 11/11 ✓`;
+      }
+    }
+
+    const preTaskDefs = [
+      { id: 'passActivated', short: tr('singapore.pillPass', 'Pass'), label: tr('singapore.taskPass', 'Viewer Pass activated (+1)') },
+      { id: 's1Placed', short: tr('singapore.pillS1', 'S1'), label: tr('singapore.taskS1Lock', 'Stage 1 (10/10) locked before start') },
+      { id: 's2Placed', short: tr('singapore.pillS2', 'S2'), label: tr('singapore.taskS2Lock', 'Stage 2 (10/10) locked before start') },
+      { id: 's3Placed', short: tr('singapore.pillS3', 'S3'), label: tr('singapore.taskS3Lock', 'Stage 3 (10/10) locked before start') },
+      { id: 'poPlaced', short: tr('singapore.pillPo', 'PO'), label: tr('singapore.taskPoLock', 'Playoffs (7/7) locked before Dec 10') },
+    ];
+
+    const togglePreTask = (taskId) => {
+      const currentVal = Boolean(coinEval.resolvedTasks[taskId]);
+      state.coinTasks[taskId] = !currentVal;
+      state.savedAt = new Date().toISOString();
+      persist();
+      renderAll();
+    };
+
+    if (coinQuickChecksEl) {
+      coinQuickChecksEl.replaceChildren(
+        ...preTaskDefs.map((def) => {
+          const checked = Boolean(coinEval.resolvedTasks[def.id]);
+          const btn = el(
+            'button',
+            `inline-flex items-center gap-1 px-2 py-1 rounded-lg border text-[11px] font-medium cursor-pointer transition-colors whitespace-nowrap ${
+              checked
+                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
+                : 'bg-[#09090b] border-white/10 hover:border-white/25 text-zinc-400'
+            }`,
+          );
+          btn.type = 'button';
+          btn.title = def.label;
+          btn.setAttribute('data-coin-task', def.id);
+          btn.setAttribute('aria-pressed', checked ? 'true' : 'false');
+          btn.append(el('span', 'font-mono', checked ? '☑' : '☐'), el('span', '', def.short));
+          btn.addEventListener('click', () => togglePreTask(def.id));
+          return btn;
+        }),
+      );
+    }
+
+    if (toggleCoinTasksBtn) {
+      toggleCoinTasksBtn.setAttribute('aria-expanded', state.coinTasksOpen ? 'true' : 'false');
+      toggleCoinTasksBtn.textContent = state.coinTasksOpen
+        ? `${tr('singapore.hideTasksBtn', 'Hide')} ▴`
+        : `${tr('singapore.showTasksBtn', '11 Challenges')} ▾`;
+    }
+
+    if (coinTasksBodyEl) {
+      coinTasksBodyEl.classList.toggle('hidden', !state.coinTasksOpen);
+      if (state.coinTasksOpen) {
+        const grid = el('div', 'grid grid-cols-1 lg:grid-cols-2 gap-4');
+
+        // Left: 5 Pre-Stage In-Game Lock Checkboxes
+        const preCard = el('div', 'cs2-surface-well p-3.5 space-y-2');
+        preCard.appendChild(el('div', 'text-xs font-semibold text-zinc-200', tr('singapore.preStageGroupTitle', 'In-Game Pre-Stage Locks (Manual Check)')));
+        preCard.appendChild(el('p', 'text-[11px] text-zinc-400 pb-1', tr('singapore.coinTasksHint', 'Check pre-stage tasks you locked in-game before deadlines.')));
+        for (const def of preTaskDefs) {
+          const checked = Boolean(coinEval.resolvedTasks[def.id]);
+          const row = el(
+            'label',
+            `flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border cursor-pointer transition-colors ${
+              checked
+                ? 'bg-emerald-500/[0.08] border-emerald-500/30 text-zinc-100'
+                : 'bg-[#111113] border-white/[0.08] hover:border-white/20 text-zinc-400'
+            }`,
+          );
+          const left = el('div', 'flex items-center gap-2 min-w-0');
+          const cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = checked;
+          cb.className = 'accent-emerald-500 w-3.5 h-3.5 cursor-pointer shrink-0';
+          cb.addEventListener('change', () => {
+            state.coinTasks[def.id] = cb.checked;
+            state.savedAt = new Date().toISOString();
+            persist();
+            renderAll();
+          });
+          left.append(cb, el('span', 'text-xs truncate', def.label));
+          row.append(left, el('span', `text-[11px] font-mono shrink-0 ${checked ? 'text-emerald-400' : 'text-zinc-500'}`, checked ? '+1 ✓' : '0/1'));
+          preCard.appendChild(row);
+        }
+
+        // Right: 6 Live Match Result Challenges
+        const liveCard = el('div', 'cs2-surface-well p-3.5 space-y-2');
+        liveCard.appendChild(el('div', 'text-xs font-semibold text-zinc-200 pb-1', tr('singapore.liveResultsGroupTitle', 'Live Match Result Challenges (Auto)')));
+        const matchDefs = [
+          { id: 's1Correct', label: tr('singapore.taskS1Win', 'Stage 1: 5/10 correct picks') },
+          { id: 's2Correct', label: tr('singapore.taskS2Win', 'Stage 2: 5/10 correct picks') },
+          { id: 's3Correct', label: tr('singapore.taskS3Win', 'Stage 3: 5/10 correct picks') },
+          { id: 'qfCorrect', label: tr('singapore.taskQfWin', 'Quarterfinals: 2/4 correct') },
+          { id: 'sfCorrect', label: tr('singapore.taskSfWin', 'Semifinals: 1/2 correct') },
+          { id: 'gfCorrect', label: tr('singapore.taskGfWin', 'Grand Final Champion correct') },
+        ];
+        for (const md of matchDefs) {
+          const ch = coinEval.challenges.find((c) => c.id === md.id);
+          const done = Boolean(ch?.done);
+          const miss = Boolean(ch?.lockedMiss);
+          const row = el(
+            'div',
+            `flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-xs ${
+              done
+                ? 'bg-emerald-500/[0.08] border-emerald-500/30 text-emerald-200'
+                : miss
+                  ? 'bg-rose-500/[0.06] border-rose-500/20 text-zinc-400'
+                  : 'bg-[#111113] border-white/[0.08] text-zinc-300'
+            }`,
+          );
+          const icon = done ? '✓' : miss ? '✗' : '⏳';
+          const left = el('div', 'flex items-center gap-2 min-w-0');
+          left.append(el('span', `font-mono shrink-0 ${done ? 'text-emerald-400' : miss ? 'text-rose-400' : 'text-amber-400'}`, icon), el('span', 'truncate', md.label));
+          row.append(left, el('span', 'text-[11px] font-mono text-zinc-400 shrink-0', `${ch?.score || '—'} · ${done ? '+1' : '0'}`));
+          liveCard.appendChild(row);
+        }
+
+        // Tier Progress Milestones Bar
+        const milestones = el('div', 'grid grid-cols-4 gap-1.5 pt-1 text-center text-[11px] font-mono');
+        for (const [k, minReq] of [['bronze', 1], ['silver', 4], ['gold', 8], ['diamond', 11]]) {
+          const reached = coinEval.completed >= minReq;
+          milestones.appendChild(
+            el(
+              'div',
+              `px-2 py-1.5 rounded-lg border ${reached ? getTierToneClass(k) : 'bg-[#111113] border-white/[0.06] text-zinc-500'}`,
+              `${getTierDisplay(k)} (${minReq}+)`,
+            ),
+          );
+        }
+        liveCard.appendChild(milestones);
+
+        grid.append(preCard, liveCard);
+        coinTasksBodyEl.replaceChildren(grid);
+      }
+    }
+  }
+
+  function renderPickemDrawerHeader(ctx, status) {
+    const { s1Eval, s2Eval, s3Eval, poEval } = status;
+    const isPo = ctx.key === 'playoffs';
+    const swissEval = ctx.key === 'stage1' ? s1Eval : ctx.key === 'stage2' ? s2Eval : s3Eval;
+
+    if (pickemSummaryPillEl) {
+      if (isPo) {
+        pickemSummaryPillEl.textContent = `${poEval.filledCount}/7 · ${poEval.pointsEarned}/3 ${tr('singapore.pointsShort', 'Pts')}`;
+        pickemSummaryPillEl.className = `text-[11px] font-mono px-2 py-0.5 rounded-full border ${
+          poEval.filledCount === 7
+            ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+            : 'bg-zinc-900 border-white/10 text-zinc-300'
+        }`;
+      } else {
+        pickemSummaryPillEl.textContent = `${swissEval.totalPicked}/10 · ${swissEval.hits}/10${swissEval.pointEarned ? ' ✓' : ''}`;
+        pickemSummaryPillEl.className = `text-[11px] font-mono px-2 py-0.5 rounded-full border ${
+          swissEval.pointEarned
+            ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+            : 'bg-zinc-900 border-white/10 text-zinc-300'
+        }`;
+      }
+    }
+
+    if (pickemMiniStripEl) {
+      const miniIds = isPo
+        ? ['qf1', 'qf2', 'qf3', 'qf4'].map((k) => state.pickems.playoffs.qf?.[k]).filter(Boolean)
+        : [
+            ...(state.pickems[ctx.key]?.threeZero || []),
+            ...(state.pickems[ctx.key]?.advance || []).slice(0, 3),
+          ];
+      const champId = isPo ? state.pickems.playoffs.gf : null;
+      const nodes = miniIds.map((id) => {
+        const tm = SINGAPORE_TEAMS[id];
+        if (!tm) return null;
+        const badge = el('span', 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#09090b] border border-white/[0.08] text-[10px] font-mono text-zinc-300');
+        badge.append(createTeamLogoImg(tm, 'w-3 h-3'), el('span', '', tm.short));
+        return badge;
+      }).filter(Boolean);
+      if (champId && SINGAPORE_TEAMS[champId]) {
+        const cm = SINGAPORE_TEAMS[champId];
+        const cBadge = el('span', 'inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-[10px] font-mono text-amber-300');
+        cBadge.append(el('span', '', '🏆'), createTeamLogoImg(cm, 'w-3 h-3'), el('span', '', cm.short));
+        nodes.push(cBadge);
+      }
+      pickemMiniStripEl.replaceChildren(...nodes);
+    }
+
+    if (togglePickemBtn) {
+      togglePickemBtn.setAttribute('aria-expanded', state.pickemOpen ? 'true' : 'false');
+      togglePickemBtn.textContent = state.pickemOpen
+        ? `${tr('singapore.closePickemBtn', 'Collapse')} ▴`
+        : `${tr('singapore.openPickemBtn', 'Edit Pick’Em')} ▾`;
+      togglePickemBtn.className = `px-3 py-1 rounded-lg border font-semibold cursor-pointer transition-colors whitespace-nowrap ${
+        state.pickemOpen
+          ? 'bg-zinc-800 border-white/25 text-zinc-100 hover:bg-zinc-700'
+          : 'bg-amber-500/20 border-amber-500/45 text-amber-200 hover:bg-amber-500/30'
+      }`;
+    }
+
+    if (pickemBodyEl) {
+      pickemBodyEl.classList.toggle('hidden', !state.pickemOpen);
+    }
   }
 
   function renderPickemPanel(ctx) {
@@ -1349,7 +1618,10 @@ export function mountSingaporeMajorPage() {
     playoffsPanelWrap?.classList.toggle('hidden', !isPlayoffsView);
 
     const s3 = getResolvedStage3();
-    renderCoinSummary(s3.standings);
+    const coinStatus = getFullCoinStatus(s3.standings);
+    renderCoinSummary(coinStatus);
+    renderCoinTasksPanel(coinStatus);
+    renderPickemDrawerHeader(ctx, coinStatus);
     renderPickemPanel(ctx);
 
     if (!isPlayoffsView) {
@@ -1471,6 +1743,18 @@ export function mountSingaporeMajorPage() {
       const targetGroup = rosterTrayEl?.querySelector(`[data-po-group="${activePoSlot}"]`);
       targetGroup?.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
     });
+  });
+
+  toggleCoinTasksBtn?.addEventListener('click', () => {
+    state.coinTasksOpen = !state.coinTasksOpen;
+    persist();
+    renderAll();
+  });
+
+  togglePickemBtn?.addEventListener('click', () => {
+    state.pickemOpen = !state.pickemOpen;
+    persist();
+    renderAll();
   });
 
   savePicksBtn?.addEventListener('click', () => {

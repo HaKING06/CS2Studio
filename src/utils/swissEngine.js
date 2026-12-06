@@ -440,6 +440,98 @@ export function evaluateSwissPickem(picks, standings) {
 }
 
 /**
+ * Evaluates all 11 CS2 Major Viewer Pass Coin Challenges (3-stage Major format: Singapore/Austin/Budapest):
+ * 5 pre-stage lock/activation tasks + 6 live match result challenges.
+ * Tiers: Bronze (1-3), Silver (4-7), Gold (8-10), Diamond (11).
+ */
+export function evaluateViewerPassCoin(coinTasks = {}, s1Eval, s2Eval, s3Eval, poEval, officialBracket = null, isS3Done = true) {
+  const resolvePreTask = (explicitVal, autoCondition) =>
+    typeof explicitVal === 'boolean' ? explicitVal : Boolean(autoCondition);
+
+  const passActivated = resolvePreTask(coinTasks?.passActivated, true);
+  const s1Placed = resolvePreTask(coinTasks?.s1Placed, (s1Eval?.totalPicked || 0) >= 10);
+  const s2Placed = resolvePreTask(coinTasks?.s2Placed, (s2Eval?.totalPicked || 0) >= 10);
+  const s3Placed = resolvePreTask(coinTasks?.s3Placed, (s3Eval?.totalPicked || 0) >= 10);
+  const poPlaced = resolvePreTask(coinTasks?.poPlaced, (poEval?.filledCount || 0) >= 7);
+
+  const qfUndecided = officialBracket?.qf ? officialBracket.qf.filter((m) => !m.winnerId).length : 4;
+  const sfUndecided = officialBracket?.sf ? officialBracket.sf.filter((m) => !m.winnerId).length : 2;
+  const gfDecided = Boolean(officialBracket?.gf?.winnerId);
+
+  const challenges = [
+    { id: 'passActivated', group: 'pre', done: passActivated, achievable: true, lockedMiss: false },
+    { id: 's1Placed', group: 'pre', done: s1Placed, achievable: s1Placed, lockedMiss: !s1Placed },
+    { id: 's2Placed', group: 'pre', done: s2Placed, achievable: s2Placed, lockedMiss: !s2Placed },
+    { id: 's3Placed', group: 'pre', done: s3Placed, achievable: s3Placed, lockedMiss: !s3Placed },
+    { id: 'poPlaced', group: 'pre', done: poPlaced, achievable: poPlaced || !officialBracket?.qf?.some((m) => m.winnerId), lockedMiss: !poPlaced && Boolean(officialBracket?.qf?.some((m) => m.winnerId)) },
+    { id: 's1Correct', group: 'match', done: Boolean(s1Eval?.pointEarned), achievable: Boolean(s1Eval?.pointEarned), lockedMiss: !s1Eval?.pointEarned, score: `${s1Eval?.hits || 0}/10` },
+    { id: 's2Correct', group: 'match', done: Boolean(s2Eval?.pointEarned), achievable: Boolean(s2Eval?.pointEarned), lockedMiss: !s2Eval?.pointEarned, score: `${s2Eval?.hits || 0}/10` },
+    {
+      id: 's3Correct',
+      group: 'match',
+      done: Boolean(s3Eval?.pointEarned),
+      achievable: Boolean(s3Eval?.pointEarned) || (!isS3Done && (s3Eval?.maxPossibleHits || 0) >= 5),
+      lockedMiss: Boolean(isS3Done) && !s3Eval?.pointEarned,
+      score: `${s3Eval?.hits || 0}/10`,
+    },
+    {
+      id: 'qfCorrect',
+      group: 'match',
+      done: Boolean(poEval?.qfPoint),
+      achievable: Boolean(poEval?.qfPoint) || ((poEval?.qfHits || 0) + qfUndecided >= 2),
+      lockedMiss: qfUndecided === 0 && !poEval?.qfPoint,
+      score: `${poEval?.qfHits || 0}/4`,
+    },
+    {
+      id: 'sfCorrect',
+      group: 'match',
+      done: Boolean(poEval?.sfPoint),
+      achievable: Boolean(poEval?.sfPoint) || ((poEval?.sfHits || 0) + sfUndecided >= 1),
+      lockedMiss: sfUndecided === 0 && !poEval?.sfPoint,
+      score: `${poEval?.sfHits || 0}/2`,
+    },
+    {
+      id: 'gfCorrect',
+      group: 'match',
+      done: Boolean(poEval?.gfPoint),
+      achievable: Boolean(poEval?.gfPoint) || !gfDecided,
+      lockedMiss: gfDecided && !poEval?.gfPoint,
+      score: `${poEval?.gfHits || 0}/1`,
+    },
+  ];
+
+  const completed = passActivated ? challenges.filter((c) => c.done).length : 0;
+  const maxPossible = passActivated
+    ? challenges.filter((c) => c.done || c.achievable).length
+    : 0;
+
+  const tierKey =
+    completed >= 11 ? 'diamond' : completed >= 8 ? 'gold' : completed >= 4 ? 'silver' : completed >= 1 ? 'bronze' : 'none';
+  const maxTierKey =
+    maxPossible >= 11 ? 'diamond' : maxPossible >= 8 ? 'gold' : maxPossible >= 4 ? 'silver' : maxPossible >= 1 ? 'bronze' : 'none';
+
+  let nextTier = null;
+  if (completed < 1) nextTier = { key: 'bronze', target: 1, remaining: 1 };
+  else if (completed < 4) nextTier = { key: 'silver', target: 4, remaining: 4 - completed };
+  else if (completed < 8) nextTier = { key: 'gold', target: 8, remaining: 8 - completed };
+  else if (completed < 11) nextTier = { key: 'diamond', target: 11, remaining: 11 - completed };
+
+  const upgradesEarned = completed >= 11 ? 3 : completed >= 8 ? 2 : completed >= 4 ? 1 : 0;
+
+  return {
+    completed,
+    total: 11,
+    maxPossible,
+    tierKey,
+    maxTierKey,
+    nextTier,
+    upgradesEarned,
+    resolvedTasks: { passActivated, s1Placed, s2Placed, s3Placed, poPlaced },
+    challenges,
+  };
+}
+
+/**
  * Fast Monte Carlo odds estimator for any remaining matches in the active Swiss stage.
  */
 export function runStageMonteCarlo(teams, fixedMatches, iterations = 1000) {
