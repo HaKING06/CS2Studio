@@ -314,7 +314,8 @@
     "sfColTitle": "準決勝 · 12/12 (Bo3)",
     "gfColTitle": "グランドファイナル · Bo5 (12/13)",
     "pointsShort": "Pt",
-    "autoFillPlayoffsToast": "Stage 3 Buchholz 上位シードでプレーオフ予想を入力しました！"
+    "autoFillPlayoffsToast": "Stage 3 Buchholz 上位シードでプレーオフ予想を入力しました！",
+    "savedBadge": "保存済み"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

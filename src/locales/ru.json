@@ -314,7 +314,8 @@
     "sfColTitle": "1/2 финала · 12 дек. (Bo3)",
     "gfColTitle": "Гранд-финал · Bo5 (13 дек.)",
     "pointsShort": "Очк.",
-    "autoFillPlayoffsToast": "Плей-офф заполнен по лучшим посевам Бухгольца!"
+    "autoFillPlayoffsToast": "Плей-офф заполнен по лучшим посевам Бухгольца!",
+    "savedBadge": "Сохранено"
   },
   "commands": {
     "kicker": "Справочник Source 2 и быстрое копирование",

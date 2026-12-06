@@ -314,7 +314,8 @@
     "sfColTitle": "4강 · 12/12 (Bo3)",
     "gfColTitle": "결승전 · Bo5 (12/13)",
     "pointsShort": "점",
-    "autoFillPlayoffsToast": "Stage 3 부흐홀츠 시드 기준으로 플레이오프 예측을 채웠습니다!"
+    "autoFillPlayoffsToast": "Stage 3 부흐홀츠 시드 기준으로 플레이오프 예측을 채웠습니다!",
+    "savedBadge": "저장됨"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

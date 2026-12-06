@@ -314,7 +314,8 @@
     "sfColTitle": "1/2 фіналу · 12 груд. (Bo3)",
     "gfColTitle": "Гранд-фінал · Bo5 (13 груд.)",
     "pointsShort": "Бал.",
-    "autoFillPlayoffsToast": "Плей-оф заповнено за посівом Бухгольца Stage 3!"
+    "autoFillPlayoffsToast": "Плей-оф заповнено за посівом Бухгольца Stage 3!",
+    "savedBadge": "Збережено"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

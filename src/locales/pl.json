@@ -314,7 +314,8 @@
     "sfColTitle": "Półfinały · 12 gru (Bo3)",
     "gfColTitle": "Wielki Finał · Bo5 (13 gru)",
     "pointsShort": "Pkt",
-    "autoFillPlayoffsToast": "Wypełniono Playoffy według rozstawienia Buchholza Fazy 3!"
+    "autoFillPlayoffsToast": "Wypełniono Playoffy według rozstawienia Buchholza Fazy 3!",
+    "savedBadge": "Zapisano"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

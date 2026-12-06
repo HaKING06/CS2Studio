@@ -44,22 +44,22 @@ const t = (key: string) => translateKey(dict, key);
       </div>
 
       <!-- Coin & Progress Summary -->
-      <div id="major-coin-summary" class="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-3 gap-2 shrink-0"></div>
+      <div id="major-coin-summary" class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-2 w-full lg:w-auto lg:min-w-[460px] shrink-0"></div>
     </div>
 
     <!-- Segmented Stage Tabs + Live Controls -->
     <div class="mt-5 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
       <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#09090b] border border-white/[0.08]">
-        <button type="button" data-major-tab="stage1" class="px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium cursor-pointer transition-colors whitespace-nowrap">
+        <button type="button" data-major-tab="stage1" class="px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium text-zinc-400 cursor-pointer transition-colors whitespace-nowrap">
           {t('singapore.stageTab1')}
         </button>
-        <button type="button" data-major-tab="stage2" class="px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium cursor-pointer transition-colors whitespace-nowrap">
+        <button type="button" data-major-tab="stage2" class="px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium text-zinc-400 cursor-pointer transition-colors whitespace-nowrap">
           {t('singapore.stageTab2')}
         </button>
-        <button type="button" data-major-tab="stage3" class="px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium cursor-pointer transition-colors whitespace-nowrap">
+        <button type="button" data-major-tab="stage3" class="px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium text-zinc-400 cursor-pointer transition-colors whitespace-nowrap">
           {t('singapore.stageTab3')}
         </button>
-        <button type="button" data-major-tab="playoffs" class="px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium cursor-pointer transition-colors whitespace-nowrap">
+        <button type="button" data-major-tab="playoffs" class="px-3 py-1.5 rounded-lg border border-transparent text-xs font-medium bg-zinc-800 text-zinc-50 cursor-pointer transition-colors whitespace-nowrap">
           {t('singapore.stageTabPlayoffs')}
         </button>
       </div>
@@ -89,7 +89,7 @@ const t = (key: string) => translateKey(dict, key);
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
     <div>
       <h2 id="major-stage-heading" class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">
-        {t('singapore.stage3Title')}
+        {t('singapore.playoffsTitle')}
       </h2>
       <p id="major-stage-subheading" class="text-sm text-zinc-400 mt-0.5"></p>
     </div>
@@ -99,7 +99,7 @@ const t = (key: string) => translateKey(dict, key);
   </div>
 
   <!-- PGL Official 6-Column Horizontal Swiss Progression Tree (Prominent Hero Bracket!) -->
-  <div id="major-swiss-container" class="space-y-5">
+  <div id="major-swiss-container" class="hidden space-y-5">
     <div class="cs2-panel p-4 sm:p-5 space-y-4">
       <div id="major-rounds-board"></div>
     </div>
@@ -142,7 +142,7 @@ const t = (key: string) => translateKey(dict, key);
         </div>
       </div>
 
-      <div id="major-swiss-slots" class="grid grid-cols-3 gap-1.5 text-xs">
+      <div id="major-swiss-slots" class="hidden grid grid-cols-3 gap-1.5 text-xs">
         <button type="button" data-pick-slot="threeZero" class="px-2 py-2 rounded-lg border font-medium cursor-pointer transition-colors whitespace-nowrap">
           {t('singapore.slotThreeZero')}
         </button>
@@ -154,7 +154,7 @@ const t = (key: string) => translateKey(dict, key);
         </button>
       </div>
 
-      <div id="major-playoff-slots" class="hidden grid grid-cols-3 gap-1.5 text-xs">
+      <div id="major-playoff-slots" class="grid grid-cols-3 gap-1.5 text-xs">
         <button type="button" data-po-slot="qf" class="px-2 py-2 rounded-lg border font-medium cursor-pointer transition-colors whitespace-nowrap">
           {t('singapore.poSlotQf')}
         </button>
@@ -175,7 +175,7 @@ const t = (key: string) => translateKey(dict, key);
   </div>
 
   <!-- SWISS STANDINGS TABLE -->
-  <div id="major-standings-wrap" class="cs2-panel p-4 sm:p-5 space-y-3">
+  <div id="major-standings-wrap" class="hidden cs2-panel p-4 sm:p-5 space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h3 class="text-lg font-semibold tracking-tight text-zinc-100">
         {t('singapore.standingsTitle')}
@@ -200,7 +200,7 @@ const t = (key: string) => translateKey(dict, key);
   </div>
 
   <!-- PLAYOFFS BRACKET -->
-  <div id="major-playoffs-container" class="hidden cs2-panel p-4 sm:p-6 space-y-4">
+  <div id="major-playoffs-container" class="cs2-panel p-4 sm:p-6 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
       <div>
         <h3 class="text-xl font-semibold tracking-tight text-zinc-100">

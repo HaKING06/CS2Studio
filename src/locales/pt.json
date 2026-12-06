@@ -314,7 +314,8 @@
     "sfColTitle": "Semifinais · 12 dez (MD3)",
     "gfColTitle": "Grande Final · MD5 (13 dez)",
     "pointsShort": "Pts",
-    "autoFillPlayoffsToast": "Playoffs preenchidos com os líderes do Buchholz Stage 3!"
+    "autoFillPlayoffsToast": "Playoffs preenchidos com os líderes do Buchholz Stage 3!",
+    "savedBadge": "Salvo"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

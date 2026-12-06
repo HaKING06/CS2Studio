@@ -26,8 +26,15 @@ import {
 import { notify, t } from './clientBridge.js';
 
 const MAJOR_STORAGE_KEY = 'cs2studio_singapore2026_v1';
+const CURRENT_UI_PHASE = 'playoffs_2026';
+
+const tr = (key, fallback = '') => {
+  const val = t(key);
+  return val && val !== key ? val : fallback;
+};
 
 const DEFAULT_USER_MAJOR_STATE = {
+  uiPhase: CURRENT_UI_PHASE,
   activeTab: 'playoffs',
   sandboxUnlocked: false,
   pickems: {
@@ -64,8 +71,10 @@ function loadMajorState() {
     const raw = localStorage.getItem(MAJOR_STORAGE_KEY);
     if (!raw) return structuredClone(DEFAULT_USER_MAJOR_STATE);
     const p = JSON.parse(raw);
+    const shouldPromoteToPlayoffs = p.uiPhase !== CURRENT_UI_PHASE;
     return {
-      activeTab: p.activeTab || 'playoffs',
+      uiPhase: CURRENT_UI_PHASE,
+      activeTab: shouldPromoteToPlayoffs ? 'playoffs' : (p.activeTab || 'playoffs'),
       sandboxUnlocked: Boolean(p.sandboxUnlocked),
       pickems: {
         stage1: { ...DEFAULT_USER_MAJOR_STATE.pickems.stage1, ...(p.pickems?.stage1 || {}) },
@@ -416,24 +425,22 @@ export function mountSingaporeMajorPage() {
     const tierLabel =
       points >= 5 ? 'Diamond' : points >= 3 ? 'Gold' : points >= 2 ? 'Silver' : 'Bronze';
 
-    const doneStr = t('singapore.doneBadge') || 'Done';
-    const liveStr = t('singapore.liveBadge') || 'Live';
-    const dec10Str = t('singapore.pendingDec10') || 'Dec 10';
+    const doneStr = tr('singapore.doneBadge', 'Done');
+    const liveStr = tr('singapore.liveBadge', 'Live');
+    const ptsStr = tr('singapore.pointsShort', 'Pts');
     const hasPoResults = officialOnlyBracket.qf.some((m) => m.winnerId);
 
     const items = [
-      { label: t('singapore.stageTab1') || 'Stage 1', score: `${s1Eval.hits}/5`, ok: s1Eval.pointEarned },
-      { label: t('singapore.stageTab2') || 'Stage 2', score: `${s2Eval.hits}/5`, ok: s2Eval.pointEarned },
+      { label: tr('singapore.stageTab1', 'Stage 1'), score: `${s1Eval.hits}/10${s1Eval.pointEarned ? ' ✓' : ''}`, ok: s1Eval.pointEarned },
+      { label: tr('singapore.stageTab2', 'Stage 2'), score: `${s2Eval.hits}/10${s2Eval.pointEarned ? ' ✓' : ''}`, ok: s2Eval.pointEarned },
       {
         label: 'Stage 3',
-        score: isS3Done ? `${s3Eval.hits}/5 · ${doneStr}` : `${s3Eval.hits}/5 (${s3Eval.alive} ${liveStr})`,
+        score: isS3Done ? `${s3Eval.hits}/10 · ${doneStr}` : `${s3Eval.hits}/10 (${s3Eval.alive} ${liveStr})`,
         ok: s3Eval.pointEarned,
       },
       {
-        label: 'Playoffs',
-        score: hasPoResults
-          ? `${poEval.pointsEarned}/3 ${t('singapore.pointsShort') || 'Pts'}`
-          : `${poEval.filledCount}/7 · ${dec10Str}`,
+        label: hasPoResults ? 'Playoffs' : 'Playoffs · 10–13',
+        score: hasPoResults ? `${poEval.pointsEarned}/3 ${ptsStr}` : `${poEval.filledCount}/7`,
         ok: poEval.pointsEarned >= 2 || (!hasPoResults && poEval.filledCount === 7),
       },
       { label: 'Coin Tier', score: `${tierLabel} (${points}/6)`, ok: points >= 3 },
@@ -443,14 +450,14 @@ export function mountSingaporeMajorPage() {
       ...items.map((item) => {
         const box = el(
           'div',
-          `px-3 py-2 rounded-xl border ${
+          `min-w-0 overflow-hidden px-3 py-2 rounded-xl border ${
             item.ok
               ? 'bg-emerald-500/[0.07] border-emerald-500/25 text-emerald-300'
               : 'bg-[#09090b] border-white/[0.08] text-zinc-300'
           }`,
         );
         box.appendChild(el('div', 'text-[10px] font-medium text-zinc-500 truncate', item.label));
-        box.appendChild(el('div', 'text-xs sm:text-sm font-mono font-semibold mt-0.5 whitespace-nowrap', item.score));
+        box.appendChild(el('div', 'text-xs sm:text-sm font-mono font-semibold mt-0.5 truncate', item.score));
         return box;
       }),
     );
@@ -671,7 +678,7 @@ export function mountSingaporeMajorPage() {
             ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
             : 'bg-zinc-900 text-zinc-300 border border-white/10'
         }`,
-        `${evalResult.hits}/5 ${evalResult.pointEarned ? '✓' : `· ${doneOrAlive}`}`,
+        `${evalResult.hits}/10 (5+) ${evalResult.pointEarned ? '✓' : `· ${doneOrAlive}`}`,
       ),
     );
 
@@ -1329,7 +1336,7 @@ export function mountSingaporeMajorPage() {
     whatIfWrapEl?.classList.toggle('hidden', isPlayoffsView || Boolean(ctx.isS3Done));
 
     if (saveStampEl) {
-      const savedTxt = t('singapore.savedBadge') || 'Saved';
+      const savedTxt = tr('singapore.savedBadge', tr('common.savedLocal', 'Saved'));
       saveStampEl.textContent = state.savedAt ? `✓ ${savedTxt} · ${formatSyncTime(state.savedAt)}` : '';
     }
 

@@ -314,7 +314,8 @@
     "sfColTitle": "Välierät · 12.12. (Bo3)",
     "gfColTitle": "Grand Final · Bo5 (13.12.)",
     "pointsShort": "P",
-    "autoFillPlayoffsToast": "Pudotuspelit täytetty Stage 3 Buchholz-sijoitusten mukaan!"
+    "autoFillPlayoffsToast": "Pudotuspelit täytetty Stage 3 Buchholz-sijoitusten mukaan!",
+    "savedBadge": "Tallennettu"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

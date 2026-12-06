@@ -314,7 +314,8 @@
     "sfColTitle": "Semifinaler · 12 dec (Bo3)",
     "gfColTitle": "Grand Final · Bo5 (13 dec)",
     "pointsShort": "Poäng",
-    "autoFillPlayoffsToast": "Fyllde slutspel med Stage 3 Buchholz-toppseed!"
+    "autoFillPlayoffsToast": "Fyllde slutspel med Stage 3 Buchholz-toppseed!",
+    "savedBadge": "Sparad"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

@@ -314,7 +314,8 @@
     "sfColTitle": "Semifinále · 12. pro (Bo3)",
     "gfColTitle": "Grand Finále · Bo5 (13. pro)",
     "pointsShort": "Bod",
-    "autoFillPlayoffsToast": "Playoff vyplněno podle Buchholz nasazení ze Stage 3!"
+    "autoFillPlayoffsToast": "Playoff vyplněno podle Buchholz nasazení ze Stage 3!",
+    "savedBadge": "Uloženo"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

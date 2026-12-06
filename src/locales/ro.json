@@ -314,7 +314,8 @@
     "sfColTitle": "Semifinale · 12 dec (Bo3)",
     "gfColTitle": "Marea Finală · Bo5 (13 dec)",
     "pointsShort": "Pct",
-    "autoFillPlayoffsToast": "Playoff completat după clasamentul Buchholz din Stage 3!"
+    "autoFillPlayoffsToast": "Playoff completat după clasamentul Buchholz din Stage 3!",
+    "savedBadge": "Salvat"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

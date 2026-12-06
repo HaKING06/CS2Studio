@@ -314,7 +314,8 @@
     "sfColTitle": "半决赛 · 12月12日 (Bo3)",
     "gfColTitle": "总决赛 · Bo5 (12月13日)",
     "pointsShort": "分",
-    "autoFillPlayoffsToast": "已根据 Stage 3 布赫霍尔茨排名填入淘汰赛晋级预测！"
+    "autoFillPlayoffsToast": "已根据 Stage 3 布赫霍尔茨排名填入淘汰赛晋级预测！",
+    "savedBadge": "已保存"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

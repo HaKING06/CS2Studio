@@ -314,7 +314,8 @@
     "sfColTitle": "Semifinales · 12 dic (Bo3)",
     "gfColTitle": "Gran Final · Bo5 (13 dic)",
     "pointsShort": "Pts",
-    "autoFillPlayoffsToast": "¡Playoffs completados según los cabezas de serie Buchholz!"
+    "autoFillPlayoffsToast": "¡Playoffs completados según los cabezas de serie Buchholz!",
+    "savedBadge": "Guardado"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

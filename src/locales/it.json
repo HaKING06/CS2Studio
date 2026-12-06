@@ -314,7 +314,8 @@
     "sfColTitle": "Semifinali · 12 dic (Bo3)",
     "gfColTitle": "Gran Finale · Bo5 (13 dic)",
     "pointsShort": "Pt",
-    "autoFillPlayoffsToast": "Playoff compilati con i top seed Buchholz di Stage 3!"
+    "autoFillPlayoffsToast": "Playoff compilati con i top seed Buchholz di Stage 3!",
+    "savedBadge": "Salvato"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

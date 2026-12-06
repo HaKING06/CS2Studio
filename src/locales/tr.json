@@ -314,7 +314,8 @@
     "sfColTitle": "Yarı Final · 12 Aralık (Bo3)",
     "gfColTitle": "Büyük Final · Bo5 (13 Aralık)",
     "pointsShort": "Puan",
-    "autoFillPlayoffsToast": "Playoff Pick’Em tahminlerin 3. Aşama Buchholz seribaşlarına göre dolduruldu!"
+    "autoFillPlayoffsToast": "Playoff Pick’Em tahminlerin 3. Aşama Buchholz seribaşlarına göre dolduruldu!",
+    "savedBadge": "Kaydedildi"
   },
   "commands": {
     "kicker": "Source 2 Güncel Kod Rehberi & Tek Tık Kopyalama",

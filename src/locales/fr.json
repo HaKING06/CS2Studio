@@ -314,7 +314,8 @@
     "sfColTitle": "Demi-finales · 12 déc. (Bo3)",
     "gfColTitle": "Grande Finale · Bo5 (13 déc.)",
     "pointsShort": "Pts",
-    "autoFillPlayoffsToast": "Playoffs remplis selon les têtes de série Buchholz Stage 3 !"
+    "autoFillPlayoffsToast": "Playoffs remplis selon les têtes de série Buchholz Stage 3 !",
+    "savedBadge": "Enregistré"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",

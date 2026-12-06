@@ -315,7 +315,8 @@
     "sfColTitle": "Halbfinale · 12. Dez. (Bo3)",
     "gfColTitle": "Grand Final · Bo5 (13. Dez.)",
     "pointsShort": "Pkt",
-    "autoFillPlayoffsToast": "Playoffs per Stage-3-Buchholz-Seeds aufgefüllt!"
+    "autoFillPlayoffsToast": "Playoffs per Stage-3-Buchholz-Seeds aufgefüllt!",
+    "savedBadge": "Gespeichert"
   },
   "commands": {
     "kicker": "Source 2 CVar Reference & One-Click Copy",
