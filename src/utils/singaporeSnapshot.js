@@ -3,9 +3,9 @@ export default {
   "ok": true,
   "tournament": "PGL Major Singapore 2026",
   "source": "liquipedia-snapshot",
-  "syncedAt": "2026-12-07T02:10:34.439Z",
+  "syncedAt": "2026-12-07T11:51:23.233Z",
   "revisions": {
-    "stage1": 3476157,
+    "stage1": 3479208,
     "stage2": 3477634,
     "stage3": 3479064,
     "playoffs": 3479077
@@ -336,7 +336,7 @@ export default {
       "winnerId": "parivision",
       "scoreA": 1,
       "scoreB": 0,
-      "maps": "Mirage 13–10",
+      "maps": "Anubis 13–10",
       "date": "Nov 25 - 15:10 SGT",
       "status": "finished",
       "hltv": "2400567"
