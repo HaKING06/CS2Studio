@@ -3,7 +3,7 @@ export default {
   "ok": true,
   "tournament": "PGL Major Singapore 2026",
   "source": "liquipedia-snapshot",
-  "syncedAt": "2026-12-06T20:46:06.688Z",
+  "syncedAt": "2026-12-07T02:10:34.439Z",
   "revisions": {
     "stage1": 3476157,
     "stage2": 3477634,
