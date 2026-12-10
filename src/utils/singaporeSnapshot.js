@@ -3,12 +3,12 @@ export default {
   "ok": true,
   "tournament": "PGL Major Singapore 2026",
   "source": "liquipedia-snapshot",
-  "syncedAt": "2026-12-08T22:46:50.133Z",
+  "syncedAt": "2026-12-10T10:57:21.906Z",
   "revisions": {
     "stage1": 3479208,
     "stage2": 3477634,
     "stage3": 3479329,
-    "playoffs": 3479077
+    "playoffs": 3479929
   },
   "stage1Matches": [
     {
@@ -1541,11 +1541,11 @@ export default {
         "teamA": "g2",
         "teamB": "nip",
         "winnerId": null,
-        "scoreA": null,
-        "scoreB": null,
-        "maps": "",
+        "scoreA": 1,
+        "scoreB": 0,
+        "maps": "Nuke 13–10, Anubis 8–4",
         "date": "Dec 10 - 17:00 SGT",
-        "status": "scheduled",
+        "status": "live",
         "hltv": "2400789"
       },
       {
