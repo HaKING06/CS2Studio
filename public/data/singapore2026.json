@@ -2,12 +2,12 @@
   "ok": true,
   "tournament": "PGL Major Singapore 2026",
   "source": "liquipedia-snapshot",
-  "syncedAt": "2026-12-11T04:07:01.362Z",
+  "syncedAt": "2026-12-11T21:10:27.086Z",
   "revisions": {
     "stage1": 3479208,
     "stage2": 3477634,
     "stage3": 3479329,
-    "playoffs": 3480073
+    "playoffs": 3480325
   },
   "stage1Matches": [
     {
@@ -1509,12 +1509,12 @@
         "bo": 3,
         "teamA": "furia",
         "teamB": "spirit",
-        "winnerId": null,
-        "scoreA": null,
-        "scoreB": null,
-        "maps": "",
-        "date": "Dec 11 - 20:00 SGT",
-        "status": "scheduled",
+        "winnerId": "furia",
+        "scoreA": 2,
+        "scoreB": 1,
+        "maps": "Ancient 10–13, Dust II 16–14, Mirage 13–8",
+        "date": "Dec 11 - 20:40 SGT",
+        "status": "finished",
         "hltv": "2400792"
       },
       {
@@ -1524,12 +1524,12 @@
         "bo": 3,
         "teamA": "theone",
         "teamB": "vitality",
-        "winnerId": null,
-        "scoreA": null,
-        "scoreB": null,
-        "maps": "",
+        "winnerId": "theone",
+        "scoreA": 2,
+        "scoreB": 0,
+        "maps": "Cache 13–11, Inferno 13–7",
         "date": "Dec 11 - 17:00 SGT",
-        "status": "scheduled",
+        "status": "finished",
         "hltv": "2400791"
       },
       {
@@ -1564,7 +1564,21 @@
       }
     ],
     "sf": [
-      null,
+      {
+        "id": "po-r2m1",
+        "round": 2,
+        "pool": "R2M1",
+        "bo": 3,
+        "teamA": "furia",
+        "teamB": "theone",
+        "winnerId": null,
+        "scoreA": null,
+        "scoreB": null,
+        "maps": "",
+        "date": "Dec 12 - 20:00 SGT",
+        "status": "scheduled",
+        "hltv": "2400794"
+      },
       {
         "id": "po-r2m2",
         "round": 2,
