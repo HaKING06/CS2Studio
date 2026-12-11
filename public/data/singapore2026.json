@@ -2,12 +2,12 @@
   "ok": true,
   "tournament": "PGL Major Singapore 2026",
   "source": "liquipedia-snapshot",
-  "syncedAt": "2026-12-10T10:57:21.906Z",
+  "syncedAt": "2026-12-11T04:07:01.362Z",
   "revisions": {
     "stage1": 3479208,
     "stage2": 3477634,
     "stage3": 3479329,
-    "playoffs": 3479929
+    "playoffs": 3480073
   },
   "stage1Matches": [
     {
@@ -1539,12 +1539,12 @@
         "bo": 3,
         "teamA": "g2",
         "teamB": "nip",
-        "winnerId": null,
-        "scoreA": 1,
+        "winnerId": "g2",
+        "scoreA": 2,
         "scoreB": 0,
-        "maps": "Nuke 13–10, Anubis 8–4",
+        "maps": "Nuke 13–10, Anubis 13–9",
         "date": "Dec 10 - 17:00 SGT",
-        "status": "live",
+        "status": "finished",
         "hltv": "2400789"
       },
       {
@@ -1554,18 +1554,32 @@
         "bo": 3,
         "teamA": "navi",
         "teamB": "fut",
-        "winnerId": null,
-        "scoreA": null,
-        "scoreB": null,
-        "maps": "",
-        "date": "Dec 10 - 20:00 SGT",
-        "status": "scheduled",
+        "winnerId": "navi",
+        "scoreA": 2,
+        "scoreB": 0,
+        "maps": "Ancient 13–10, Dust II 13–11",
+        "date": "Dec 10 - 20:25 SGT",
+        "status": "finished",
         "hltv": "2400790"
       }
     ],
     "sf": [
       null,
-      null
+      {
+        "id": "po-r2m2",
+        "round": 2,
+        "pool": "R2M2",
+        "bo": 3,
+        "teamA": "g2",
+        "teamB": "navi",
+        "winnerId": null,
+        "scoreA": null,
+        "scoreB": null,
+        "maps": "",
+        "date": "Dec 12 - 17:00 SGT",
+        "status": "scheduled",
+        "hltv": "2400793"
+      }
     ],
     "gf": null,
     "thirdPlace": null
