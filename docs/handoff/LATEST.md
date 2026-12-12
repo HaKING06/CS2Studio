@@ -1,11 +1,11 @@
 # LATEST Handoff Özeti
 
 - **Son güncelleme** 2026-12-12, ChatGPT/Codex.
-- **Dayanak** Yerel ve uzak main @ eedb10e. Çalışma ağacında 0.6.1 ve ortak devir dosyaları var.
-- **Son teslim** Komutlar sayfasının İngilizce ve Türkçe arama ve paylaşım açıklamaları güncellendi. Sürüm etiketleri ve README hizalandı. Canonical, dil alternatifleri ve sitemap üretimdeki eğik çizgili URL biçimine geçirildi.
-- **Doğrulama** Astro build 462 sayfa üretti. İki dilde meta etiketleri ve 21 hreflang doğrulandı.
-- **Sitemap** Her derlemede değişen sahte güncelleme tarihi kaldırıldı. Makale tarihleri korundu.
-- **Canlı durum** 0.6.1 henüz commit, push veya deploy edilmedi.
-- **Tanıtım** r/counterstrike2 gönderisini Reddit otomatik filtreyle kaldırdı. [Gönderi](https://www.reddit.com/r/counterstrike2/comments/1yja640/i_built_a_free_cs2_crosshair_editor_with_live_map/)
-- **Sonraki adım** 0.6.1 dağıtımı sonrasında Search Console'da komutlar sayfasının tıklama ve gösterimlerini 28 günlük dönemlerle karşılaştır. Reddit filtre nedenini moderatörlerden öğren.
-- **Masaüstü** Son Antigravity eşitlemesi eedb10e tabanındaydı. Eşitleme ve yedek bilgileri HISTORY.md'de.
+- **Sürüm ve dayanak** 0.6.1, main @ f1e4679. SEO teslimi b313bb4, Bing doğrulaması f1e4679.
+- **Canlı yayın** Cloudflare Workers üzerinden https://cs2studio.haking.tr/. Ana sayfa, EN/TR komutlar ve İngilizce crosshair sayfası canlıda 0.6.1 verdi.
+- **SEO** Canonical URL, hreflang ve sitemap eğik çizgili rotalarla eşleşiyor. Build 462 benzersiz URL üretti. Her URL için 21 dil alternatifi ve canonical doğrulandı. 252 makale tarihi korundu. Gerçek güncelleme tarihi bilinmeyen sayfalarda lastmod kullanılmıyor.
+- **Arama motorları** Google Search Console sitemap kaydı Başarılı. Bing mülkü meta etiketiyle doğrulandı, sitemap içe aktarıldı ve Success durumunda 462 keşfedilmiş URL gösterdi. robots.txt aynı sitemap'i bildiriyor.
+- **Canlı etkileşim** İngilizce komut sayfasında fps_max araması 88 kayıttan 2 sonuç gösterdi. Türkçe bağlantı /tr/commands/ adresine geçti.
+- **Ücretsiz Reddit tanıtımı** [İngilizce r/SideProject yorumu](https://www.reddit.com/r/SideProject/comments/1ppr6gh/comment/19u0uux5x83mr/) oturumda görünüyordu. [Türkçe r/TurkOyunSektoru başlığını](https://www.reddit.com/r/TurkOyunSektoru/comments/1yjael8/) ve [önceki r/counterstrike2 başlığını](https://www.reddit.com/r/counterstrike2/comments/1yja640/) Reddit filtreleri kaldırdı.
+- **Sonraki adım** Google ve Bing'de komut sayfasının sonraki taramasını ve arama performansını takip et. Yeni Reddit başlıkları için önce filtre nedenini moderatörlerden öğren.
+- **Masaüstü** Son Antigravity eşitlemesi eedb10e tabanındaydı. Yedek geçmişi HISTORY.md'de.

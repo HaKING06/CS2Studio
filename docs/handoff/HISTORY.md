@@ -4,6 +4,17 @@ En yeni kayıt en üstte tutulur. Otomatik `github-actions[bot]` veri senkroniza
 
 ---
 
+## 2026-12-12 — v0.6.1 canlı yayın, sitemap ve organik tanıtım
+
+- **Ajan** ChatGPT/Codex.
+- **Commitler** main üzerinde b313bb4 ve f1e4679.
+- **Değişiklikler** Canonical, hreflang, gezinme ve sitemap URL'leri eğik çizgili üretim yollarına uyarlandı. Geçici build tarihleri ile priority ve changefreq çıkarıldı. Bing doğrulama etiketi eklendi.
+- **Doğrulamalar** Astro build 462 sayfa üretti. Her sayfanın canonical ve 21 dil alternatifi sitemap ile eşleşti. Canlı sürüm ve sitemap HTTP üzerinden, komut arama ve Türkçe bağlantı tarayıcıdan doğrulandı.
+- **Webmaster araçları** Google sitemap Başarılı. Bing mülkü doğrulandı ve içe aktarılan sitemap Success durumunda 462 URL gösterdi.
+- **Tanıtım** [İngilizce yorum](https://www.reddit.com/r/SideProject/comments/1ppr6gh/comment/19u0uux5x83mr/) oturumda görünüyordu. [Türkçe başlığı](https://www.reddit.com/r/TurkOyunSektoru/comments/1yjael8/) Reddit filtresi kaldırdı. Kampanya trafiği ölçülmedi.
+
+---
+
 ## 2026-12-12 — Arama açıklamaları ve ücretsiz Reddit tanıtımı
 
 - **Ajan** ChatGPT/Codex.
