@@ -4,6 +4,16 @@ En yeni kayıt en üstte tutulur. Otomatik `github-actions[bot]` veri senkroniza
 
 ---
 
+## 2026-12-12 — Arama başlıkları ve tıklama başlangıç ölçümü
+
+- **Ajan ve sürüm** ChatGPT/Codex, 0.6.2. Dayanak main @ fc2ac2c.
+- **Başlangıç ölçümü** Google Search Console, CS2Studio URL filtresi, 3 Ekim–10 Aralık 2026. Yaklaşık 1.750 gösterim, 10 tıklama, %0,6 TO, 39,3 ortalama konum. Eski URL raporunda Crosshair 251, EN Commands 164, kök Commands 138, CS Commands 63, TR Commands 55 ve Autoexec 54 gösterim aldı. Bu sayfalarda sıfır tıklama kaydedildi.
+- **Değişiklik** Crosshair, Commands ve Autoexec EN/TR arama başlıkları ve açıklamaları yenilendi. CS ve RU komut meta metinleri güncellendi. Sürüm etiketleri hizalandı.
+- **Kontrol** Astro build 462 sayfa. 11 hedef çıktıda başlık, açıklama, paylaşım metni, canonical ve sürüm doğrulandı.
+- **Ölçüm** Google yeniden taradıktan sonra hedef sayfaların sorgu bazlı gösterim, tıklama, TO ve konumunu 28 günlük dönemlerle kıyasla. Eski ve yeni canonical URL'leri birlikte değerlendir.
+
+---
+
 ## 2026-12-12 — v0.6.1 canlı yayın, sitemap ve organik tanıtım
 
 - **Ajan** ChatGPT/Codex.

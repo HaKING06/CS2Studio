@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.2
+
+- Rewrite search titles and descriptions for the English and Turkish Crosshair, Commands and Autoexec pages around the tasks users can complete.
+- Localize Czech command metadata and clarify the Russian command metadata.
+
 ## 0.6.1
 
 - Update the English and Turkish search descriptions for the console command reference.

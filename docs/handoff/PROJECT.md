@@ -84,3 +84,7 @@
 İngilizce ve Türkçe konsol komutları arama açıklamaları güncellendi. Sürüm değişiklikleri kökteki CHANGELOG.md dosyasında tutulur.
 
 Üretim GitHub main dalına bağlı Cloudflare Workers projesinde çalışır. Canonical, hreflang ve sitemap, üretimdeki eğik çizgili URL biçimini kullanır. Sitemap Google Search Console ve Bing Webmaster Tools üzerinde kayıtlıdır. Bing doğrulama etiketi yalnız kök ana sayfada sunulur.
+
+### v0.6.2
+
+Crosshair, Commands ve Autoexec için hedef sorgulara uygun başlık ve açıklamalar düzenlendi. Search Console başlangıç ölçümü HISTORY.md dosyasında kayıtlı.
