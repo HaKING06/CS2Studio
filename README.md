@@ -1,12 +1,12 @@
 <div align="center">
 
-![CS2 Studio v0.2.0 Promotional Banner](./public/assets/promo-banner.png)
+![CS2 Studio promotional banner](./public/assets/promo-banner.png)
 
-# CS2 STUDIO `v0.2.0`
+# CS2 STUDIO `v0.6.1`
 
 **The 100% Client-Side Counter-Strike 2 Competitive Suite — PGL Major Singapore 2026 Pick’Em & Valve Buchholz Simulator, Oct 2026 Pixel Crosshair Engine + Grenade Line-up Reticle, 3D Spray Arena, Active Duty Maps (`de_cache`), Visual Mechanical Buy Binds & Autoexec Exporter.**
 
-[![Version](https://img.shields.io/badge/Version-0.2.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
+[![Version](https://img.shields.io/badge/Version-0.6.1-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](./LICENSE)
 [![Build](https://img.shields.io/badge/Astro-Static%20MPA-0ea5e9?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-f38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)
@@ -18,7 +18,7 @@
 
 ---
 
-## Core Modules & v0.2.0 Release Highlights
+## Core Modules
 
 CS2 Studio runs entirely on static edge HTML + client-side browser storage (`localStorage`) with **zero database or login walls**:
 
@@ -27,7 +27,7 @@ CS2 Studio runs entirely on static edge HTML + client-side browser storage (`loc
 | `/` | **Command Dashboard** | Live Obsidian hub with Singapore 2026 tracker banner & LocalStorage telemetry |
 | `/singapore-major` | **PGL Major Singapore 2026 Pick’Em** | Live Stage 1–3 & Playoffs tracker, `What-If / If X Wins → Plays Y` Valve Buchholz pairings, 32 official SVG/PNG team logos, 2,000-run Monte Carlo & LocalStorage Pick’Em diff |
 | `/spray-arena` | **3D Dust2 Spray Arena** | Authentic `de_dust2_slice.glb` A-Long range (with automatic real 1080p `de_dust2` WebGL fallback), Source 2 HD `.glb` weapons, interactive recoil compensation vs pattern wall, raycasted bullet decals & `10m/20m/35m` distances |
-| `/crosshair` | **CS2 Crosshair Generator (Oct 2026)** | Powered by `@setposgg/cs2-crosshair` + `csgo-sharecode` (`CS...` Oct 2026 pixel codes & legacy `CSGO-...`), **Dynamic Quad / Static Square / Half-Outline / Grenade Lineup Reticle**, 11 CS2 1080p map backdrops (`de_cache` included) & 674-entry Pro Database |
+| `/crosshair` | **CS2 Crosshair Generator (Oct 2026)** | Powered by `@setposgg/cs2-crosshair` + `csgo-sharecode` (`CS...` Oct 2026 pixel codes & legacy `CSGO-...`), **Dynamic Quad / Static Square / Half-Outline / Grenade Lineup Reticle**, 11 CS2 1080p map backdrops (`de_cache` included) & 689-entry Pro Database |
 | `/viewmodel` | **Live Viewmodel Simulator** | Real-time FOV and `offset_x` / `offset_y` / `offset_z` controls rendered in 3D on Dust2 Long A with Desktop / Couch / Classic presets |
 | `/buy-binds` | **Visual Buy Binds Studio** | Full mechanical keyboard layout with SortableJS drag-and-drop & Pro Numpad / F-Key presets |
 | `/autoexec` | **Autoexec.cfg Exporter** | Compiles crosshair, viewmodel, buy binds, sensitivity, FPS tweaks, telemetry, radar & competitive audio into downloadable `autoexec.cfg` |
@@ -36,7 +36,7 @@ CS2 Studio runs entirely on static edge HTML + client-side browser storage (`loc
 
 ## Localized SEO Static MPA Architecture
 
-- **126 Static HTML Pages** generated ahead of time (`output: 'static'`): 6 default routes + 20 language prefixes (`/en/`, `/tr/`, `/ru/`, `/de/`, `/pt/`, `/es/`, `/pl/`, `/fr/`, `/zh/`, `/uk/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/ja/`, `/ko/`, `/ar/`, `/cs/`, `/ro/`).
+- **462 Static HTML Pages** generated ahead of time (`output: 'static'`): 10 core routes and 12 article routes across the default and 20 language prefixes (`/en/`, `/tr/`, `/ru/`, `/de/`, `/pt/`, `/es/`, `/pl/`, `/fr/`, `/zh/`, `/uk/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/ja/`, `/ko/`, `/ar/`, `/cs/`, `/ro/`).
 - Full `<link rel="canonical">`, `21` `<link rel="alternate" hreflang="...">` entries, **Open Graph / Twitter Card** banners (`1200x630`), **Schema.org `SoftwareApplication` JSON-LD**, `robots.txt`, and multi-lingual `sitemap.xml` on every build.
 
 ---

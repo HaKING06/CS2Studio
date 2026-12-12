@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.6.0",
+    "version": "v0.6.1",
     "arena": "Sprey 3D",
     "buyBinds": "Buy Bind",
     "viewmodel": "Viewmodel",
@@ -217,7 +217,7 @@
     "singaporeMajorTitle": "PGL Major Singapur 2026 Pick’Em Tahmin, Canlı İsviçre Ağacı & Buchholz — CS2 Stüdyo",
     "singaporeMajorDesc": "Singapur Major 2026 canlı sonuçlarını 6 sütunlu resmî PGL İsviçre ağacında takip et, kendi Pick’Em tahminlerin ile karşılaştır, kim kazanırsa kimle oynar Buchholz simülasyonu yap.",
     "commandsTitle": "CS2 Konsol Komutları — 1v1 Wallhack Kodu, Konsol Açma & FPS Kodları — CS2 Stüdyo",
-    "commandsDesc": "CS2 arkadaşla 1v1 wallhack açma (ent_skeleton PLAYER, cl_ent_bbox), hiç bilmeyenler için konsol açma rehberi, kim görür açıklamaları, smoke kamerası, sınırsız mermi, sol el ve FPS kodları.",
+    "commandsDesc": "Antrenman, bot, bomba, FPS ve radar için CS2 konsol komutlarını bul ve kopyala. Konsolu nasıl açacağını ve hangi kodların özel sunucu gerektirdiğini öğren.",
     "commandsKeywords": "CS2 konsol komutları, CS2 1v1 wallhack kodu, CS2 duvar arkası görme kodu, ent_skeleton PLAYER, cl_ent_bbox, CS2 konsol nasıl açılır, r_drawothermodels 2 cs2, CS2 fps komutları, CS2 Stüdyo",
     "singaporeMajorKeywords": "Singapur Major 2026, PGL Major Singapur 2026, singapur major pickem, cs2 pickem simülatör, singapur major canlı skor, Valve Buchholz hesaplama, CS2 Stüdyo",
     "homeKeywords": "CS2 Stüdyo, cs2 stüdyo, CS2 Studio, cs2studio, CS2 crosshair oluşturucu, PGL Major Singapur 2026 PickEm, CS2 konsol komutları, CS2 wallhack kodu, autoexec.cfg indir",

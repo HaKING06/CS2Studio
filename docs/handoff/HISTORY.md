@@ -1,0 +1,95 @@
+# CS2Studio Teslim ve Değişiklik Geçmişi (HISTORY.md)
+
+En yeni kayıt en üstte tutulur. Otomatik `github-actions[bot]` veri senkronizasyonu commit'leri bir ajana atfedilmez; geçmiş işlerden ajanı Git veya erişilebilir kayıtlardan kesinleştirilemeyenler `"ajan doğrulanamadı"` olarak işaretlenir.
+
+---
+
+## 2026-12-12 — Arama açıklamaları ve ücretsiz Reddit tanıtımı
+
+- **Ajan** ChatGPT/Codex.
+- **Sürüm ve dayanak** 0.6.1, main @ eedb10e, yerel değişiklik.
+- **Değişiklikler** EN/TR komut sayfası açıklamaları, paket ve arayüz sürümü, README ve changelog.
+- **Doğrulama** Astro build 462 sayfa üretti. İki dilin meta etiketleri ve canonical/hreflang doğrulandı.
+- **Tanıtım** [r/counterstrike2 paylaşımı](https://www.reddit.com/r/counterstrike2/comments/1yja640/i_built_a_free_cs2_crosshair_editor_with_live_map/) Reddit'in otomatik filtresiyle kaldırıldı.
+- **Açık işler** Dağıtım, canonical ve yönlendirme biçimlerinin site genelinde karşılaştırılması, Reddit filtre nedeni.
+
+---
+
+## 2026-12-12 21:18 +0300 — Ana Kopya Fast-Forward ve Masaüstü Tek Yönlü Eşitleme
+- **Ajan:** `Antigravity`
+- **Paket Sürümü:** `0.6.0` (değiştirilmedi)
+- **Dal ve Commit:** `main` @ `eedb10e` (`origin/main` ile eşitlendi; `AGENTS.md` ve `docs/handoff/*` takip edilmeden korunuyor, commit/push yapılmadı)
+- **Değişiklik Özeti:**
+  - `C:\GitHub\CS2Studio` yerel `main` dalı çakışmasız `git merge --ff-only origin/main` ile `66d795f` → `eedb10e` üzerine fast-forward edildi (`AGENTS.md` ve `docs/handoff/*` korundu).
+  - `C:\Users\halit\Desktop\WEB\CS2Studio` klasörü incelendi: kullanıcıya ait ek veya değiştirilmiş dosya bulunmadı (`onlyInDtCount: 0`, `73` farklı dosyanın tamamı `v0.2.0` `b1c7547` ile SHA-256 özdeş; gizli yerel `.env`/`.vscode` dosyası yok).
+  - Mevcut masaüstü kopyası `C:\Users\halit\Desktop\WEB\CS2Studio_backup_20261212_2117` klasörüne (`18.973` dosya, `361,99 MB`) tam olarak yedeklendi.
+  - Kaynak ve proje dosyaları (`AGENTS.md`, `docs/handoff/`, `.gitignore`, `.gitattributes`, `.github/`, `src/`, `public/`, `scripts/`, `functions/`, kök proje dosyaları) masaüstüne tek yönlü aktarıldı; `.git`, `node_modules`, `dist`, `.astro` ve gizli yerel yapılandırmalar hariç tutuldu.
+- **Etkilenen Dosyalar:** `C:\GitHub\CS2Studio\docs/handoff/LATEST.md`, `C:\GitHub\CS2Studio\docs/handoff/PROJECT.md`, `C:\GitHub\CS2Studio\docs/handoff/HISTORY.md` ve eşitleme hedefi `C:\Users\halit\Desktop\WEB\CS2Studio` (yedek: `C:\Users\halit\Desktop\WEB\CS2Studio_backup_20261212_2117`).
+- **Yapılan Doğrulamalar:** `git rev-parse HEAD` (`eedb10e`), `git status -s`, masaüstü dosya SHA-256 karşılaştırması, tam yedekleme çıkışı (`robocopy` `0` hata) ve eşitleme sonrası iki kopyada tüm proje dosyaları + `package.json` + 4 devir dosyasının birebir eşleşmesi doğrulandı.
+- **Kalan İşler:** `AGENTS.md` ve `docs/handoff/*` için commit/push; istenirse masaüstünde yeni `dist` almak için `npm run build`; `README.md`/`package.json` description/`package-lock.json` sürüm tutarsızlıklarının giderilmesi.
+
+---
+
+## 2026-12-12 21:06 +0300 — Ortak Ajan Devir Sistemi Kurulumu
+- **Ajan:** `Antigravity`
+- **Paket Sürümü:** `0.6.0` (değiştirilmedi)
+- **Dal ve Commit:** Yerel `main` @ `66d795f` | Uzak `origin/main` @ `eedb10e` (bu doküman teslimi henüz commit/push edilmedi)
+- **Değişiklik Özeti:** Antigravity ve ChatGPT/Codex arasında ortak Git devir yapısı kuruldu. Yerel `HEAD` (`66d795f`) ile uzak `origin/main` (`eedb10e`) arasındaki 10 commit farkı incelendi (`pull/merge/reset` yapılmadı); `package.json`, `package-lock.json`, `README.md` sürüm/açıklama tutarsızlıkları ve Masaüstündeki `.git`'siz eski kopya tespit edilip belgelendi.
+- **Etkilenen Dosyalar:** `AGENTS.md`, `docs/handoff/LATEST.md`, `docs/handoff/PROJECT.md`, `docs/handoff/HISTORY.md`
+- **Yapılan Doğrulamalar:**
+  - `git -c http.sslBackend=openssl fetch origin --prune --tags`, `git status`, `git diff --stat HEAD..origin/main`, `git log` ve `package.json` / `package-lock.json` / `README.md` / `src/` modül taramaları.
+  - `https://cs2studio.haking.tr/` canlı HTTP kontrolleri (`200 OK`, `server: cloudflare`): `/data/singapore2026.json` (`syncedAt: 2026-12-12T11:17:46.744Z`) `origin/main` (`eedb10e`) ile bayt bazında eşleşti; `/sitemap.xml` `462` URL içeriyor; `/tr/singapore-major/` HTML'inde `#major-coin-tasks-card` ve `#major-pickem-drawer` bulunuyor (`SingaporeMajorWidget.*.OqET9ZHY.js`). Cloudflare Pages HTTP başlıkları commit SHA'sı vermediğinden kesin canlı commit SHA doğrulanamadı.
+- **Kalan İşler:** Dokümanları commit/push etmek; istenirse yerel `main`'i `origin/main` (`eedb10e`) ile `ff-only` eşitlemek; `README.md` (`v0.2.0` → güncel), `package.json` description (`v0.4.0` → güncel) ve `package-lock.json` (`0.2.0` → güncel) tutarsızlıklarını gidermek.
+
+---
+
+## 2026-12-06 20:46 UTC – 2026-12-12 11:17 UTC — Otomatik Turnuva Veri Senkronizasyonu
+- **Ajan:** Otomatik veri senkronizasyonu (`github-actions[bot]` — hiçbir ajana atfedilmez)
+- **Paket Sürümü:** `0.6.0`
+- **Dal ve Commit:** `origin/main` (`f009b85`, `2095df0`, `d97f547`, `18a681a`, `0d98cfe`, `9ebd0db`, `8978b1e`, `2dadb62`, `992ae9b`, `eedb10e`)
+- **Değişiklik Özeti:** `.github/workflows/sync-major.yml` akışı Liquipedia'dan Çeyrek Final sonuçlarını (`FURIA 2-1 Spirit`, `1win 2-0 Vitality`, `G2 2-0 NIP`, `NAVI 2-0 FUT`) ve Yarı Final 2 sonucunu (`NAVI 2-0 G2`) snapshot dosyalarına işledi.
+- **Etkilenen Dosyalar:** `public/data/singapore2026.json`, `src/utils/singaporeSnapshot.js`
+- **Yapılan Doğrulamalar:** `2026-12-12` canlı GET `https://cs2studio.haking.tr/data/singapore2026.json` yanıtı `eedb10e` ile bayt bazında eşleşti.
+- **Kalan İşler:** YF1 (`FURIA vs 1win`), 3. Lük Maçı ve Büyük Final sonuçlandıkça otomatik senkronizasyon devam eder; yerel `main` henüz `eedb10e`'yi çekmedi.
+
+---
+
+## 2026-12-06 20:13 – 20:33 +0300 — Playoff Pick’Em, 11 Görevli Madalya Sistemi ve Açılır-Kapanır Çekmece
+- **Ajan:** `Antigravity`
+- **Paket Sürümü:** `0.6.0`
+- **Dal ve Commit:** `main` @ `e83cd5f`, `8cccc76`, `66d795f`
+- **Değişiklik Özeti:** 3. Aşama 33/33 maç sonu senkronizasyonu ve `1win (The One)` düzeltmesi yapıldı; Playoff (`Çeyrek ×4`, `Yarı ×2`, `Şampiyon ×1`) Pick’Em seçici/kaydetme akışı (`✓ Tahmini Kaydet`, `Seribaşı Doldur`, `Simülasyonu Pick’Em Olarak Kaydet →`) eklendi; KPI kart çakışmaları ve `savedBadge` çevirisi giderildi; Valve resmi 11 görevli Viewer Pass madalya hesaplayıcısı (`evaluateViewerPassCoin`), 5 oyun içi kilit onay kutucuğu ve açılır-kapanır Pick’Em çekmecesi uygulandı.
+- **Etkilenen Dosyalar:** `src/utils/liquipediaParser.js`, `src/utils/singaporeMajorData.js`, `src/utils/swissEngine.js`, `src/utils/singaporeSnapshot.js`, `public/data/singapore2026.json`, `src/components/SingaporeMajorWidget.astro`, `src/scripts/singaporeMajorStudio.js`, 20 adet `src/locales/*.json`
+- **Yapılan Doğrulamalar:** `66d795f` öncesi `npm run build` (`462` sayfa), mantık/DOM doğrulama scripti ve `2026-12-06` tarihli canlı `/tr/singapore-major/` + `/en/singapore-major/` tarayıcı testi çalıştırıldı; `2026-12-12` HTTP kontrolünde yeni `#major-coin-tasks-card` ve `#major-pickem-drawer` yapılarının canlı HTML'de bulunduğu teyit edildi (`origin/main` üzerinde sonrasında 10 bot snapshot commit'i bulunmaktadır).
+- **Kalan İşler:** İngilizce `Next:` metnindeki `+1 tasks` tekil/çoğul ufak yazım cilası; canlı YF/Final maçları sırasında tarayıcı UI kontrolü.
+
+---
+
+## 2026-12-06 19:06 – 19:56 +0300 — `v0.5.0` → `v0.6.0-polish` (Pro Crosshair, Tavuklar, 252 SEO Makale)
+- **Ajan:** `ajan doğrulanamadı` *(Git yazarı: `HaKING06`)*
+- **Paket Sürümü:** `0.5.0` → `0.6.0`
+- **Dal ve Commit:** `main` @ `519185e`, `791cde8`, `a69a5c6`
+- **Değişiklik Özeti:** Çok dönemli pro crosshair arşivi (`689` kayıt) ve filtreler; CS2 Tavuk Güncellemesi (`/chickens`) ve 34/37 render; `/articles` merkezi + `12` bağımsız makale × `21` rota kümesi (`252` HTML makale sayfası); `462` URL'li `sitemap.xml`; 18 dilde SSS başlığı düzeltmesi ve `public/llms.txt`.
+- **Etkilenen Dosyalar:** `src/data/articles/*.json`, `src/data/proCrosshairs.json`, `src/pages/articles/**`, `src/pages/[lang]/articles/**`, `src/components/ChickenGuideWidget.astro`, `src/components/ArticlesWidget.astro`, `src/components/ArticleDetailWidget.astro`, `src/pages/sitemap.xml.ts`, `public/llms.txt`, `src/locales/*.json`, `package.json` (`0.6.0`)
+- **Yapılan Doğrulamalar:** Git geçmişiyle doğrulandı; dönemsel canlı dağıtım kaydı erişilebilir olmadığından canlı dağıtım atfı yapılmadı.
+- **Kalan İşler:** `package.json` `"description"` ve `README.md` sürüm metinlerinin `0.6.0`'a güncellenmesi.
+
+---
+
+## 2026-12-05 22:25 UTC – 2026-12-06 12:18 UTC — Otomatik Turnuva Veri Senkronizasyonu
+- **Ajan:** Otomatik veri senkronizasyonu (`github-actions[bot]` — hiçbir ajana atfedilmez)
+- **Paket Sürümü:** `0.4.2`
+- **Dal ve Commit:** `main` @ `8077b80`, `44073a2`
+- **Değişiklik Özeti:** 3. Aşama Swiss maç sonuçlarının zamanlanmış Liquipedia senkronizasyonu.
+- **Etkilenen Dosyalar:** `public/data/singapore2026.json`, `src/utils/singaporeSnapshot.js`
+
+---
+
+## 2026-11-14 – 2026-12-06 00:44 +0300 — Temel Sürümler (`Initial` → `v0.4.2`)
+- **Ajan:** `ajan doğrulanamadı` *(Git yazarı: `HaKING06`)*
+- **Paket Sürümü:** `0.0.2` → `0.4.2`
+- **Dal ve Commit:** `main` @ `50fcba0`, `e96be98`, `964deef`, `3cda64f`, `c6666c6` (`v0.1.0`), `b1c7547` (`v0.2.0`), `2a6e895` & `6f72ff3` & `93dfa9e` (`v0.3.0`), `cfad67f` & `1759b1f` (`v0.4.0`), `acff120` & `894523b` & `d336d29` (`v0.4.2`)
+- **Değişiklik Özeti:** 20 dilli Astro MPA mimarisi, Pick’Em & 6 sütunlu PGL Buchholz simülatörü, Ekim 2026 piksel crosshair motoru, 84→88 CS2 komutu, canlı Liquipedia CORS + `.github/workflows/sync-major.yml` kurulumu, PBR IBL 3D spray arenası (`aim-where-you-look`, prosedürel animasyonlar) ve 2026 CS2 ConVar güncellemeleri geliştirildi.
+- **Etkilenen Dosyalar:** `src/**`, `public/models/**`, `public/assets/**`, `functions/api/singapore-live.js`, `scripts/sync_major_data.mjs`, `.github/workflows/sync-major.yml`, `README.md`, `package.json`
+- **Yapılan Doğrulamalar:** Git geçmişi (`50fcba0..d336d29`) üzerinden doğrulandı; dönemsel canlı dağıtım kayıtları erişilebilir olmadığından canlı dağıtım bilgisi eklenmedi.
+- **Kalan İşler:** Yok (tarihsel temel).

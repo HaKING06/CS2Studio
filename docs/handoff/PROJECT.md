@@ -1,0 +1,84 @@
+# CS2Studio Proje Referansı (PROJECT.md)
+
+## 1. Proje Amacı ve Mimari
+
+**CS2Studio (`CS2 Stüdyo`)**, tamamen tarayıcı (client-side) üzerinde çalışan, hesap girişi veya sunucu veritabanı gerektirmeyen bir **Counter-Strike 2 rekabetçi araçlar ve PGL Major Singapore 2026 Pick’Em simülatörü** paketidir.
+
+- **Teknoloji Yığını:** `astro` (`^5.17.1`, `output: 'static'`, `trailingSlash: 'never'`, `site: 'https://cs2studio.haking.tr'`), Tailwind CSS v4 (`@tailwindcss/vite`), Three.js (`^0.187.0`), `@setposgg/cs2-crosshair`, `csgo-sharecode`, `sortablejs`, `sweetalert2`, `lucide`, `file-saver`.
+- **Çalışma Kopyaları:**
+  - **Ana Git Çalışma Kopyası:** `C:\GitHub\CS2Studio` (`origin`: `https://github.com/HaKING06/CS2Studio.git`)
+  - **İkincil Masaüstü Kopyası:** `C:\Users\halit\Desktop\WEB\CS2Studio` klasöründe `.git` bulunmaz; `2026-12-12` tarihinde ana kopya (`eedb10e` + devir dokümanları) ile tek yönlü eşitlenmiştir. Git işlemleri ve birincil geliştirme yine `C:\GitHub\CS2Studio` üzerinde yürütülmelidir.
+
+## 2. Başlıca Modüller ve Kod Konumları
+
+| Modül / Rota | Astro Bileşeni & Sayfalar | İstemci Scripti & Yardımcılar | Doğrulanmış Kapsam |
+| :--- | :--- | :--- | :--- |
+| **Dashboard** (`/`) | `HomeDashboardWidget.astro`, `src/pages/index.astro`, `src/pages/[lang]/index.astro` | `src/scripts/homeDashboard.js` | Ana özet, canlı turnuva sayacı, kayıtlı özet kartları |
+| **Singapore Major** (`/singapore-major`) | `SingaporeMajorWidget.astro`, `src/pages/singapore-major.astro`, `src/pages/[lang]/singapore-major.astro` | `src/scripts/singaporeMajorStudio.js`, `src/utils/swissEngine.js`, `src/utils/liquipediaParser.js`, `src/utils/singaporeMajorData.js`, `src/utils/singaporeSnapshot.js` | 3 aşamalı 6 sütunlu PGL Swiss ağacı, Buchholz eşleşmeleri, 2.000 Monte Carlo, Playoff Pick’Em, 11 görevli Viewer Pass madalya hesaplayıcı, açılır-kapanır çekmece |
+| **Crosshair Studio & Pro DB** (`/crosshair`) | `CrosshairStudioWidget.astro`, `ProDatabaseSection.astro`, `crosshair.astro` | `src/scripts/crosshairStudio.js`, `src/scripts/proDatabaseWidget.js`, `src/utils/crosshairCanvas.js`, `src/utils/shareCode.js`, `src/utils/proCrosshairs.js`, `src/data/proCrosshairs.json`, `src/utils/mapBackdrops.js` | Ekim 2026 piksel crosshair çizimi, CS2 share code encode/decode, `689` çok dönemli pro crosshair kaydı ve filtreleme |
+| **3D Spray Arena** (`/spray-arena`) | `SprayArenaWidget.astro`, `spray-arena.astro` | `src/scripts/sprayArena.js`, `src/utils/sprayPatterns.js`, `src/utils/dust2MapLoader.js`, `src/utils/weaponModelLoader.js`, `public/models/*.glb` | Dust2 Long A 3D poligon, bakılan noktaya ateş etme, prosedürel animasyonlar, FPS/WASD modu, kontrol & sprey duvarı |
+| **Viewmodel** (`/viewmodel`) | `ViewmodelWidget.astro`, `viewmodel.astro` | `src/scripts/viewmodelStudio.js` | Canlı FOV ve `x/y/z` offset 3D önizleme, hazır profiller |
+| **Buy Binds** (`/buy-binds`) | `BuyBindsWidget.astro`, `buy-binds.astro` | `src/scripts/buyBindsStudio.js` | Mekanik klavye düzeni, sürükle-bırak atama, Pro Numpad & F-tuş paketleri |
+| **CS2 Komutları** (`/commands`) | `CommandsWidget.astro`, `commands.astro` | `src/scripts/commandsStudio.js`, `src/utils/cs2CommandsData.js` | `88` CS2 konsol komutu, `6` hazır paket, ekran/sunucu kapsamı açıklamaları, konsol açma rehberi ve tek satır kuyruk + `.cfg` indirme |
+| **Tavuk Rehberi** (`/chickens`) | `ChickenGuideWidget.astro`, `chickens.astro` | `src/scripts/chickenTierWidget.js`, `src/utils/chickensData.js` | `4` temel yaşam döngüsü öğesi, `34` Valve 3D tavuk ırkı render’ı ve katman listesi |
+| **Makaleler & Rehberler** (`/articles`, `/articles/[slug]`) | `ArticlesWidget.astro`, `ArticleDetailWidget.astro`, `articles.astro`, `articles/[slug].astro`, `[lang]/articles.astro`, `[lang]/articles/[slug].astro` | `src/scripts/articlesWidget.js`, `src/utils/articlesData.js`, `src/data/articles/*.json` | `12` bağımsız rehber makalesi (`20` dil × `12` + `12` kök = `252` makale HTML sayfası) ve stüdyo içi bağlantılar |
+| **Autoexec** (`/autoexec`) | `AutoexecWidget.astro`, `autoexec.astro` | `src/scripts/autoexecStudio.js`, `src/utils/autoexecCompiler.js` | Crosshair, viewmodel, buy bind, hassasiyet, FPS ve radar ayarlarını tek `autoexec.cfg` çıktısına derleme |
+| **Ortak Çekirdek & SEO** | `BaseLayout.astro`, `LanguageSwitcher.astro`, `ModuleSeoGuide.astro` | `src/scripts/clientBridge.js`, `src/styles/global.css`, `src/utils/i18n.js`, `src/utils/storage.js`, `src/pages/sitemap.xml.ts`, `public/robots.txt`, `public/llms.txt`, `public/_headers` | `20` dil sözlüğü (`src/locales/*.json`), JSON-LD, `hreflang`, `462` URL'li `sitemap.xml` |
+
+## 3. Dil ve Rota Yapısı
+
+- **Desteklenen 20 Dil (`src/utils/i18n.js`):** `en`, `tr`, `ru`, `de`, `pt`, `es`, `pl`, `fr`, `zh`, `uk`, `sv`, `da`, `fi`, `nl`, `it`, `ja`, `ko`, `ar` (`RTL`), `cs`, `ro`.
+- **10 Ana Sayfa Kimliği (`PAGE_SLUGS`):** `home`, `singapore-major`, `crosshair`, `spray-arena`, `viewmodel`, `buy-binds`, `commands`, `autoexec`, `chickens`, `articles`.
+- **Statik Üretim Toplamı (`npm run build`):**
+  - `10` köksüz varsayılan rota (`/`, `/singapore-major`, vb.)
+  - `200` yerelleştirilmiş ana rota (`/[lang]/...`)
+  - `12` köksüz bağımsız makale (`/articles/[slug]`)
+  - `240` yerelleştirilmiş makale (`/[lang]/articles/[slug]`)
+  - **Toplam:** `462` HTML sayfası ve `src/pages/sitemap.xml.ts` üzerinden `462` URL (`hreflang` + `<image:image>`).
+
+## 4. Veri Senkronizasyonu ve Kaynakları
+
+- **Zamanlanmış GitHub Aksiyonu (`.github/workflows/sync-major.yml`):**
+  - 30 dakikada bir (`cron: '*/30 * * * *'`) ve manuel `workflow_dispatch` ile `node scripts/sync_major_data.mjs` çalıştırılır.
+  - Liquipedia API (`PGL/2026/Singapore/Stage_1`, `Stage_2`, `Stage_3`, `Playoffs`) wikitext + revid verisini ayrıştırıp yalnızca değişiklik olduğunda `github-actions[bot]` adına `public/data/singapore2026.json` ve `src/utils/singaporeSnapshot.js` dosyalarını commit/push eder.
+- **İstemci Canlı Senkronizasyon Zinciri (`syncLiveFromApi`, `src/scripts/singaporeMajorStudio.js`):**
+  1. `sessionStorage` önbelleği (`cs2studio_lq_cache_v1`, 90 sn) veya doğrudan tarayıcıdan CORS destekli Liquipedia API (`origin=*`, `Stage_3` ve `Playoffs`).
+  2. Yedek: `https://raw.githubusercontent.com/HaKING06/CS2Studio/main/public/data/singapore2026.json`.
+  3. Yerel statik yedek: `/data/singapore2026.json` ve derleme içi `src/utils/singaporeSnapshot.js`.
+- **Edge Function (`functions/api/singapore-live.js`):** Cloudflare Pages `/api/singapore-live` uç noktasını (45s/90s önbellekli Liquipedia çekimi) barındırır; ana istemci scripti `v0.3.0` (`6f72ff3`) itibarıyla doğrudan CORS Liquipedia + GitHub/statik JSON zincirini kullanmaktadır.
+
+## 5. Tarayıcı Depolaması
+
+| Anahtar | Tür | Dosya | Saklanan Veri |
+| :--- | :--- | :--- | :--- |
+| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.6.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena` |
+| `cs2studio_singapore2026_v1` | `localStorage` | `src/scripts/singaporeMajorStudio.js` | `uiPhase` (`playoffs_2026_v2`), `activeTab`, `pickemOpen`, `coinTasksOpen`, `coinTasks`, `sandboxUnlocked`, `pickems`, simülasyon seçimleri, `savedAt` |
+| `cs2_command_queue_v1` | `localStorage` | `src/scripts/commandsStudio.js` | Tek satır konsol komut kuyruğu |
+| `cs2_lang` | `localStorage` | `src/utils/i18n.js`, `BaseLayout.astro`, `LanguageSwitcher.astro` | Seçili dil kodu |
+| `cs2studio_lq_cache_v1` | `sessionStorage` | `src/scripts/singaporeMajorStudio.js` | 90 sn süreli Liquipedia canlı API yanıtı |
+
+## 6. Doğrulanmış Komutlar ve Dağıtım Akışı
+
+- **Bağımlılık ve Geliştirme:** `npm install` · `npm run dev` (`astro dev`) · `npm run preview` (`astro preview`)
+- **Üretim Derlemesi ve Tip Kontrolü:** `npm run build` (`astro build`, çıktı: `./dist/`) · `npm run check` (`astro check`)
+- **Turnuva Verisi Senkronizasyonu:** `node scripts/sync_major_data.mjs`
+- **Windows Git Ağ Komutları:** `git -c http.sslBackend=openssl fetch origin --prune --tags` · `git -c http.sslBackend=openssl push origin main`
+- **Dağıtım Akışı:** `main` dalına giden değişiklikler Cloudflare Pages tarafından (`npm run build` → `dist`) `https://cs2studio.haking.tr/` adresine dağıtılır (`public/_headers` önbellek ve güvenlik başlıklarıyla birlikte).
+
+## 7. Doğrulanabilir Git Kayıtlarına Göre Sürüm Özeti
+
+*(Depoda Git tag bulunmamaktadır; kilometre taşları commit mesajları ve `package.json` üzerinden doğrulanmıştır.)*
+
+- **`v0.0.2` – `v0.0.4` (`e96be98` – `3cda64f`, 2026-11-14):** Çok dilli Astro MPA iskeleti ve temel stüdyo modülleri.
+- **`v0.1.0` (`c6666c6`, 2026-11-14):** Buy Binds sürükle-bırak ve arayüz iyileştirmeleri.
+- **`v0.2.0` (`b1c7547`, 2026-12-05):** PGL Major Singapore 2026 Pick’Em & Buchholz simülatörü, Ekim 2026 piksel crosshair motoru, `de_cache` destekli harita arka planları ve takım logoları.
+- **`v0.3.0` (`2a6e895`, `6f72ff3`, 2026-12-05):** Mainline nötr koyu arayüz, Liquipedia wikitext ayrıştırıcısı, `.github/workflows/sync-major.yml`, Cloudflare Function `/api/singapore-live` ve tarayıcı doğrudan Liquipedia CORS senkronizasyonu.
+- **`v0.4.0` (`cfad67f`, `1759b1f`, 2026-12-05):** 6 sütunlu PGL Swiss ağacı, tek satırlı navigasyon, CS2 konsol komutları kütüphanesi (`/commands`), başlangıç konsol rehberi, `CS2 Stüdyo` marka uyumu ve genişletilmiş SEO rehberleri/JSON-LD.
+- **`v0.4.2` (`acff120`, `894523b`, `d336d29`, 2026-12-06):** Çift geçişli PBR IBL 3D spray arenası, FPS/WASD modu, prosedürel silah animasyonları ve 2026 CS2 ConVar güncellemeleri.
+- **`v0.5.0` (`519185e`, 2026-12-06):** Çok dönemli 689 kayıtlı Pro Crosshair arşivi, CS2 Tavuk Güncellemesi (`/chickens` + 34 varyant), Makaleler merkezi (`/articles`) ve `public/llms.txt`.
+- **`v0.6.0` / `v0.6.0-polish` (`791cde8`, `a69a5c6`, 2026-12-06):** `12` bağımsız makale × `21` rota kümesi (`252` makale HTML sayfası), %100 yerelleştirilmiş tavuk rehberi + SSS ve `462` URL'li `sitemap.xml` (`package.json` `0.6.0`).
+- **Singapore Playoff & Coin Güncellemeleri (`e83cd5f`, `8cccc76`, `66d795f`, 2026-12-06, `package.json` `0.6.0`):** Stage 3 kesinleşmiş 33 maç verisi, `1win (The One)` düzeltmesi, Playoff Pick’Em seçici/kaydetme akışı, 11 görevli Viewer Pass madalya sistemi ve açılır-kapanır Pick’Em çekmecesi.
+
+### v0.6.1
+
+İngilizce ve Türkçe konsol komutları arama açıklamaları güncellendi. Sürüm değişiklikleri kökteki CHANGELOG.md dosyasında tutulur.

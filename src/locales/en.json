@@ -5,7 +5,7 @@
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.6.0",
+    "version": "v0.6.1",
     "arena": "Spray 3D",
     "buyBinds": "Buy Binds",
     "viewmodel": "Viewmodel",
@@ -217,7 +217,7 @@
     "singaporeMajorTitle": "PGL Major Singapore 2026 Pick’Em, Live 6-Column Swiss & Buchholz Simulator — CS2 Studio",
     "singaporeMajorDesc": "Simulate PGL Major Singapore 2026 Stage 1–3 & Indoor Stadium Playoffs live. Track your saved Pick’Em coin score, view official team logos, and test Valve Buchholz \"If X Wins -> Plays Y\" Quarterfinal scenarios.",
     "commandsTitle": "CS2 Console Commands — Working 1v1 Wallhack, How to Open Console & Practice CVars — CS2 Studio",
-    "commandsDesc": "Search and copy 80+ working 2026 CS2 commands: 1v1 skeleton wallhack (ent_skeleton PLAYER), screen-only vs server-wide impact guide, smoke camera, bot control, FPS telemetry, switchhands & radar.",
+    "commandsDesc": "Find and copy CS2 console commands for practice, bots, grenades, FPS and radar. Learn how to open the console and which commands need a private server.",
     "commandsKeywords": "CS2 console commands, how to open CS2 console, CS2 1v1 wallhack command, ent_skeleton PLAYER, cl_ent_bbox, CS2 sv_cheats commands, r_drawothermodels 2 CS2, CS2 smoke practice commands",
     "singaporeMajorKeywords": "PGL Major Singapore 2026, Singapore Major PickEm, CS2 PickEm simulator 2026, Valve Buchholz simulator, Singapore Major Swiss bracket, CS2 Studio",
     "homeKeywords": "CS2 Studio, CS2 Stüdyo, cs2studio, CS2 crosshair generator, PGL Major Singapore 2026 PickEm, CS2 console commands, CS2 autoexec generator, CS2 spray arena, CS2 buy binds",

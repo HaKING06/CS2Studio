@@ -79,10 +79,9 @@ export function translateKey(dict, key, vars = {}) {
 export function getLocalizedPath(lang, pageKey = 'home', usePrefix = true, subSlug = '') {
   const slug = PAGE_SLUGS[pageKey] ?? '';
   const suffix = subSlug ? `/${String(subSlug).replace(/^\/+/, '')}` : '';
-  if (!usePrefix) {
-    return (slug ? `/${slug}` : '') + suffix || '/';
-  }
-  return (slug ? `/${lang}/${slug}` : `/${lang}`) + suffix;
+  const prefix = usePrefix ? `/${lang}` : '';
+  const page = slug ? `/${slug}` : '';
+  return `${prefix}${page}${suffix}/`;
 }
 
 export function getStaticLangPaths() {

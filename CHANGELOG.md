@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.6.1
+
+- Update the English and Turkish search descriptions for the console command reference.
+- Align the package, website version labels and README.
+- Align canonical URLs, navigation and sitemap language alternates with the public trailing-slash routes.
+- Remove build-time modification dates and advisory priority and frequency values from the sitemap. Preserve documented article dates and images.
