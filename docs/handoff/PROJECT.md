@@ -88,3 +88,7 @@
 ### v0.6.2
 
 Crosshair, Commands ve Autoexec için hedef sorgulara uygun başlık ve açıklamalar düzenlendi. Search Console başlangıç ölçümü HISTORY.md dosyasında kayıtlı.
+
+### v0.7.0
+
+EN/TR Commands içindeki PerformanceCheck, mevcut komut kataloğundan telemetri komutlarını alır. Commands istemci kodu gözlemleri değerlendirir. Autoexec doğrudan bölüme bağlanır.

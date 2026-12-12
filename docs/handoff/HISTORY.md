@@ -4,6 +4,15 @@ En yeni kayıt en üstte tutulur. Otomatik `github-actions[bot]` veri senkroniza
 
 ---
 
+## 2026-12-12 — CS2 performans teşhisi
+
+- **Ajan ve sürüm** ChatGPT/Codex, 0.7.0. Dayanak main @ aa47b62.
+- **Değişiklik** İngilizce ve Türkçe Commands sayfalarına kare süresi ve ağ belirtisi teşhisi, telemetri komutları ve Valve rehberi eklendi. Autoexec üzerinden bağlantı verildi. Eski dil yönlendirmesinin eğik çizgi farkı düzeltildi.
+- **Doğrulama** Astro build 462 sayfa. Playwright 390 ve 768 pikselde panel ve sayfa taşmasını, açılır telemetriyi, klavye odağını, gerçek tarayıcı panosunu, sonuçları, Autoexec geçişini, dil yönlendirmesini ve mevcut aramayı kontrol etti.
+- **Kapsam** Araç kullanıcının oyun içi gözlemine göre test önerir. Oyun telemetrisi tarayıcıdan okunmaz. İngilizce ve Türkçe kapsamındaki ilk teslimdir.
+
+---
+
 ## 2026-12-12 — Arama başlıkları ve tıklama başlangıç ölçümü
 
 - **Ajan ve sürüm** ChatGPT/Codex, 0.6.2. Dayanak main @ fc2ac2c.

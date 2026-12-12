@@ -1,11 +1,35 @@
 {
+  "performanceCheck": {
+    "title": "CS2 Takılma, FPS ve Paket Kaybı Teşhisi",
+    "intro": "CS2 takıldığı anda kare süresini ve ağ uyarılarını karşılaştır. Oyunda gördüğün değerlere göre sıradaki testi seç.",
+    "setup": "Telemetri ayarlarını göster",
+    "instructions": "CS2’de Ayarlar → Oyun → Telemetri bölümünü aç. Kare süresi ve FPS, ping ve ağ sorunlarını Her Zaman olarak ayarla veya bu komutları geliştirici konsoluna yapıştır.",
+    "copy": "Telemetri komutlarını kopyala",
+    "copied": "Telemetri komutları kopyalandı",
+    "source": "Steam telemetri rehberi",
+    "frame": "Takılma sırasında kare süresi sıçradı mı veya FPS düştü mü?",
+    "network": "Ping sıçradı mı veya paket kaybı ve jitter uyarısı çıktı mı?",
+    "unknown": "Henüz kontrol etmedim",
+    "yes": "Evet",
+    "no": "Hayır",
+    "unknownTitle": "Önce iki göstergeyi de ölç",
+    "unknownAdvice": "Telemetriyi açıp takılmayı tekrar oluştur. Tam o anda iki göstergeyi de not et. Maç ortalaması kısa sıçramaları gizleyebilir.",
+    "frameTitle": "Kare süresini incele",
+    "frameAdvice": "Aynı haritada aynı hareketi çevrimdışı antrenmanda tekrarla. Sıçrama sürüyorsa her denemede tek bir görüntü ayarını veya oyun içi kaplamayı değiştirip kare süresini karşılaştır.",
+    "networkTitle": "Bağlantıyı incele",
+    "networkAdvice": "Uyarının iki farklı çevrimiçi maçta tekrarlanıp tekrarlanmadığını kontrol et. İndirmeleri duraklat veya mümkünse Ethernet ile dene. Steam rehberi, arabelleğe almanın gecikmeye etkisini açıklıyor.",
+    "bothTitle": "İki belirtiyi ayrı ayrı test et",
+    "bothAdvice": "Aynı hareketi çevrimdışı tekrarla ve kare süresi sıçramasına bak. Sonra çevrimiçi maçta ağ uyarılarını yeniden ölç. Her denemede tek ayarı değiştir.",
+    "neitherTitle": "Bir örnek daha al",
+    "neitherAdvice": "Telemetri görünürken kısa bir kayıt al. Haritayı, modu ve takılmayı tetikleyen hareketi not et. Ayar değiştirmeden önce başka bir sunucuda veya çevrimdışı antrenmanda tekrarla."
+  },
   "meta": {
     "title": "CS2 Stüdyo (CS2 Studio) — Crosshair, Singapur Major Pick’Em, 1v1 Wallhack Komutları & Autoexec",
     "description": "Ücretsiz %100 tarayıcı tabanlı CS2 Stüdyo (CS2 Studio): PGL Major Singapur 2026 canlı Pick’Em ve Buchholz simülatörü, 1v1 wallhack (ent_skeleton) ve FPS konsol komutları, pro crosshair kodu, 3D sprey arenası ve autoexec.cfg oluşturucu."
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.6.2",
+    "version": "v0.7.0",
     "arena": "Sprey 3D",
     "buyBinds": "Buy Bind",
     "viewmodel": "Viewmodel",

@@ -1,0 +1,50 @@
+---
+import { CS2_COMMANDS } from '../utils/cs2CommandsData.js';
+import { getDictionary, translateKey } from '../utils/i18n.js';
+
+const { lang } = Astro.props;
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, `performanceCheck.${key}`);
+const telemetry = CS2_COMMANDS.filter(({ id }) => [
+  'cl_hud_telemetry_frametime_show',
+  'cl_hud_telemetry_ping_show',
+  'cl_hud_telemetry_net_misdelivery_show',
+].includes(id)).map(({ variants }) => variants[0]).join('; ');
+const selectClass = 'mt-auto min-h-11 w-full rounded-lg bg-zinc-950 text-zinc-100 border border-zinc-700 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
+---
+
+<section id="performance-check" class="cs2-panel p-4 sm:p-5 space-y-4 scroll-mt-28" aria-labelledby="performance-check-title">
+  <div>
+    <h2 id="performance-check-title" class="text-lg font-semibold text-zinc-100">{t('title')}</h2>
+    <p class="text-sm text-zinc-400 mt-1">{t('intro')}</p>
+  </div>
+  <details class="rounded-lg border border-zinc-700 p-3">
+    <summary class="min-h-8 cursor-pointer text-sm font-medium text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+      {t('setup')}
+    </summary>
+    <p class="text-sm text-zinc-300 mb-3">{t('instructions')}</p>
+    <code id="performance-telemetry" class="block break-words rounded bg-zinc-950 p-2 text-xs text-zinc-200">{telemetry}</code>
+    <button type="button" data-copy-telemetry data-copied={t('copied')} class="mt-2 min-h-11 rounded-lg border border-zinc-700 px-3 text-sm font-medium text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">{t('copy')}</button>
+    <a class="ml-2 inline-block text-sm text-zinc-300 underline" href="https://help.steampowered.com/en/faqs/view/5E6F-5B36-5485-F6B9">{t('source')}</a>
+  </details>
+  <div class="grid gap-3 sm:grid-cols-2">
+    {['frame', 'network'].map((signal) => (
+      <label class="flex min-w-0 flex-col gap-1 text-sm text-zinc-200">
+        <span class="block">{t(signal)}</span>
+        <select id={`performance-${signal}`} class={selectClass}>
+          <option value="unknown">{t('unknown')}</option>
+          <option value="yes">{t('yes')}</option>
+          <option value="no">{t('no')}</option>
+        </select>
+      </label>
+    ))}
+  </div>
+  <div class="rounded-lg border border-amber-500/30 bg-zinc-950 p-3 text-sm" role="status">
+    {['unknown', 'frame', 'network', 'both', 'neither'].map((result) => (
+      <div data-performance-result={result} hidden={result !== 'unknown'}>
+        <h3 class="font-semibold text-amber-200">{t(`${result}Title`)}</h3>
+        <p class="mt-1 text-zinc-300">{t(`${result}Advice`)}</p>
+      </div>
+    ))}
+  </div>
+</section>

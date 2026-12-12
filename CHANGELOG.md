@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0
+
+- Add a guided CS2 frame-time and network troubleshooting tool to English and Turkish Commands, with a link from Autoexec.
+
 ## 0.6.2
 
 - Rewrite search titles and descriptions for the English and Turkish Crosshair, Commands and Autoexec pages around the tasks users can complete.

@@ -1,6 +1,6 @@
 {
   "name": "cs2-studio",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Free browser-based Counter-Strike 2 tools for crosshairs, practice commands, spray training, viewmodels, buy binds, autoexec and Major Pick’Em.",
   "type": "module",
   "private": true,

@@ -1,11 +1,35 @@
 {
+  "performanceCheck": {
+    "title": "CS2 Stutter, FPS & Packet Loss Check",
+    "intro": "Compare frame time and network warnings at the moment CS2 stutters. Use what you observe in-game to choose the next test.",
+    "setup": "Show the telemetry setup",
+    "instructions": "In CS2, go to Settings → Game → Telemetry. Set frame time and FPS, ping, and network problems to Always, or paste these commands into the developer console.",
+    "copy": "Copy telemetry commands",
+    "copied": "Telemetry commands copied",
+    "source": "Steam telemetry guide",
+    "frame": "Did frame time spike or FPS drop during the stutter?",
+    "network": "Did ping spike or did loss / jitter warnings appear?",
+    "unknown": "Not checked yet",
+    "yes": "Yes",
+    "no": "No",
+    "unknownTitle": "Capture both signals first",
+    "unknownAdvice": "Enable the HUD, reproduce the hitch, and note both readings at that moment. A match average can hide a brief spike.",
+    "frameTitle": "Start with frame pacing",
+    "frameAdvice": "Repeat the same movement on the same map in an offline practice session. If the spike repeats, test one video setting or overlay at a time and compare frame time under the same conditions.",
+    "networkTitle": "Start with the connection",
+    "networkAdvice": "Compare two online matches and check whether the warning repeats. Pause active downloads or try Ethernet if available. Steam’s telemetry guide explains the latency trade-off of buffering.",
+    "bothTitle": "Separate the two signals",
+    "bothAdvice": "Repeat the same sequence offline to see whether the frame-time spike persists. Then test online again and compare network warnings. Change one setting per run.",
+    "neitherTitle": "Gather another sample",
+    "neitherAdvice": "Record a short clip with the telemetry visible. Note the map, mode and action that triggers the hitch. Repeat on another server or in offline practice before changing settings."
+  },
   "meta": {
     "title": "CS2 Studio — Crosshair Generator, Singapore Major Pick’Em, 1v1 Commands & Autoexec",
     "description": "Free 100% client-side CS2 Studio: PGL Major Singapore 2026 live Pick’Em & Buchholz simulator, working CS2 1v1 wallhack & FPS console commands, Oct 2026 crosshair generator, 3D spray arena, buy binds & autoexec.cfg exporter."
   },
   "nav": {
     "brand": "CS2 STUDIO",
-    "version": "v0.6.2",
+    "version": "v0.7.0",
     "arena": "Spray 3D",
     "buyBinds": "Buy Binds",
     "viewmodel": "Viewmodel",

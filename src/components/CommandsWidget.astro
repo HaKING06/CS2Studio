@@ -1,6 +1,8 @@
 ---
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
 
+import PerformanceCheck from './PerformanceCheck.astro';
+
 interface Props {
   lang: string;
   isPrefixed?: boolean;
@@ -104,6 +106,8 @@ const chickensGuideHref = getLocalizedPath(lang, 'chickens', isPrefixed);
       ))}
     </div>
   </div>
+
+  {(lang === 'en' || lang === 'tr') && <PerformanceCheck lang={lang} />}
 
   <!-- Collapsible Beginner Academy (Always Indexed by Search Engines + Clean Accordion UX) -->
   <div class="cs2-panel p-4 sm:p-5 space-y-3">
