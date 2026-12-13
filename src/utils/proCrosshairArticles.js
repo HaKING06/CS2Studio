@@ -14,6 +14,29 @@ export const CROSSHAIR_ARCHIVE_SLUG = 'cs2-pro-players-crosshair-archive-2012-20
 
 export const PRO_ARTICLE_LANGUAGES = LANGUAGE_CODES;
 
+const singaporeEditorial = {
+  donk: {
+    en: ['donk CS2 Crosshair Code – Singapore Major 2026 & History',
+      'Copy donk’s yellow Dust II crosshair from the FURIA match on 11 December 2026 and compare it with his Budapest Major preset.',
+      'What changed since Budapest?',
+      'The Dust II code comes from TinyBoost’s demo extraction. In our Budapest 2025 record the crosshair is green. The Singapore preset is yellow, with the same length of 2, thickness of 2 and gap of 1. Other maps can have different presets.'],
+    tr: ['donk CS2 Crosshair Kodu – Singapur Major 2026 ve Arşiv',
+      'donk’un 11 Aralık 2026’da FURIA karşısında Dust II’de kullandığı sarı crosshair kodunu kopyala ve Budapeşte Major kaydıyla karşılaştır.',
+      'Budapeşte’den Singapur’a ne değişti?',
+      'Dust II kodu TinyBoost’un maç demosu kaydından geliyor. Budapeşte 2025 arşivinde nişangâh yeşil, Singapur kaydında sarı. Uzunluk 2, kalınlık 2 ve boşluk 1 olarak kaldı. Diğer haritalarda farklı ayarlar kullanılabilir.'],
+  },
+  xantares: {
+    en: ['XANTARES CS2 Crosshair Code, DPI & Sensitivity (2026)',
+      'Try XANTARES’s green Mirage crosshair from Singapore Major 2026 and see the separate mouse reference for 400 DPI, 2.3 sensitivity and 920 eDPI.',
+      'Aurora Mirage preset and mouse settings',
+      'ProSettings documents this reticle against NAVI on 6 December 2026. CS2 Studio generated the share code from the published crosshair values. Length is 5 in this preset and 6 in the older Eternal Fire record. The mouse figures come from a separate settings record.'],
+    tr: ['XANTARES Crosshair Kodu, DPI ve Sens Ayarı (CS2 2026)',
+      'XANTARES’in Singapur Major 2026 Mirage nişangâhını dene. 400 DPI, 2,3 hassasiyet ve 920 eDPI değerlerini ayrı fare kaydından incele.',
+      'Aurora Mirage nişangâhı ve fare ayarları',
+      'ProSettings bu nişangâhı 6 Aralık 2026’daki NAVI maçına bağlıyor. Paylaşım kodunu CS2 Studio yayımlanan nişangâh değerlerinden üretti. Bu kayıtta uzunluk 5, eski Eternal Fire kaydında 6. Fare değerleri ayrı bir ayar kaydına ait.'],
+  },
+};
+
 export const PRO_CROSSHAIR_ARTICLES = VERIFIED_PRO_PLAYERS.map((profile) => {
   const presets = profile.eras.filter((entry) => entry.shareCode || entry.cs2Code);
   if (!presets.length) return null;
@@ -43,8 +66,9 @@ export const PRO_CROSSHAIR_ARTICLES = VERIFIED_PRO_PLAYERS.map((profile) => {
     featured: FEATURED_PRO_SLUGS.includes(profile.slug),
     category: 'crosshair',
     date: observedDate,
+    ...(singaporeEditorial[profile.slug] && { publishedAt: '2026-12-13', modifiedAt: '2026-12-13' }),
     readTime: '2 min',
-    image: profile.ogImage,
+    image: singaporeEditorial[profile.slug] ? profile.coverImage : profile.ogImage,
     coverImage: profile.coverImage,
     coverThumb: profile.coverThumb,
     coverTheme: profile.coverTheme,
@@ -134,8 +158,9 @@ export function localizeProCrosshairArticle(article, lang = 'en') {
 
   const descTpl = hasSens ? ui.descWithSens : ui.descCrosshairOnly;
 
-  const title = fmtPro(titleTpl, { name });
-  const summary = fmtPro(descTpl, { name, date });
+  const editorial = singaporeEditorial[article.playerSlug]?.[lang];
+  const title = editorial?.[0] || fmtPro(titleTpl, { name });
+  const summary = editorial?.[1] || fmtPro(descTpl, { name, date });
   const team = primary.team || article.currentTeam || '';
 
   const playerProfileLite = {
@@ -161,6 +186,7 @@ export function localizeProCrosshairArticle(article, lang = 'en') {
     ],
     tags: [name, primary.gameVersion || 'CS2', ...(team ? [team] : [])],
     sections: [
+      ...(editorial ? [{ heading: editorial[2], body: editorial[3] }] : []),
       {
         heading: ui.profileInsightsHeading,
         body: insightBody,

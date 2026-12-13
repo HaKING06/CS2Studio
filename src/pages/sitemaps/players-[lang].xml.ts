@@ -34,7 +34,7 @@ export function GET({ params }: { params: { lang: string } }) {
     return [
       '  <url>',
       `    <loc>${loc}</loc>`,
-      `    <lastmod>${art.date}</lastmod>`,
+      ...(art.modifiedAt ? [`    <lastmod>${art.modifiedAt}</lastmod>`] : []),
       buildAlternateLinks(art.slug),
       '    <image:image>',
       `      <image:loc>${imgLoc}</image:loc>`,

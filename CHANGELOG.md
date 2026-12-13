@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.1
+
+- Add sourced Singapore Major crosshair presets for donk and XANTARES and update their English and Turkish search content.
+- Separate article publication and modification dates from archived preset observation dates.
+
 ## 0.12.0
 
 - Remove the 64-card filter cutoff in the **Pro Player Directory** (`ProPlayerDirectory.astro`): replace `hits.slice(0, 64)` with full client-side pagination (`32` cards/page) over all filtered matches (showing range & total, First/Last and numbered page controls, zero duplicates/drops, automatic page-1 reset on filter change, zero-result reset state, and fetch-failure error with Retry) while keeping all static crawlable directory pages intact and excluding temporary filter states from sitemaps.

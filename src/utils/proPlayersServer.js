@@ -21,7 +21,7 @@ export const VERIFIED_PRO_PLAYERS = PRO_PLAYERS.filter((p) => Boolean(proPlayers
     status: meta?.status || 'archive',
     hasProfilePage: true,
     hasVerifiedCrosshair: true,
-    lastVerifiedDate: meta?.lastVerifiedDate || null,
+    lastVerifiedDate: primary?.observedDate || meta?.lastVerifiedDate || null,
     gameVersions: meta?.gameVersions || p.gameVersions,
     eraCount: eras.length,
     featured: FEATURED_PRO_SLUGS.includes(p.slug),

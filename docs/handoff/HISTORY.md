@@ -4,6 +4,15 @@ En yeni kayıt en üstte tutulur. Otomatik `github-actions[bot]` veri senkroniza
 
 ---
 
+## 2026-12-13 — Donk ve XANTARES arama içeriği
+
+- **Ajan ve sürüm** ChatGPT/Codex, 0.12.1. Dayanak 623b2f9.
+- **Teslim** Arşiv senkronizasyonundan ayrı kaynaklı iki Singapur Major preset'i. Donk, TinyBoost Dust II demo kodu, 11 Aralık. XANTARES, ProSettings Mirage değerlerinden üretilen kod, 6 Aralık. HLTV maç bağlamı, ayar kaynakları ve eski preset'ler korunur.
+- **SEO** EN/TR başlık, açıklama ve dönem karşılaştırması güncellendi. Makale yayım/güncelleme tarihi ile gözlem tarihi ayrıldı. Eski preset tarihleri player sitemap lastmod olarak gönderilmiyor.
+- **Ölçüm** Donk ve XANTARES oyuncu sorgularındaki gösterim, konum ve tıklamayı Search Console'da takip et. Rakiplerde daha yakın maç ve ayar kaynakları görüldü. Sıralama nedeni ve artışı doğrulanmadı.
+
+---
+
 ## 2026-12-13 — Tam Sayfalı Oyuncu Dizini, Kaynaklı Dönem Belirginleştirme ve 20 Dilli Yan Yana Crosshair Karşılaştırması (`v0.12.0`)
 
 - **Ajan ve sürüm:** Antigravity, `0.12.0`. Dayanak `main @ 8447306` (`v0.11.0`).

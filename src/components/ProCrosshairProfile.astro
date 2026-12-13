@@ -105,6 +105,9 @@ for (const p of presets) {
   if (p.verificationStatus === 'verified') {
     if (p.primarySourceUrl) addSource(p.refTitle || p.tournament || ui.primaryRef, p.primarySourceUrl, p.observedDate);
     if (p.liquipediaUrl) addSource(ui.liquipediaSource, p.liquipediaUrl, p.observedDate);
+    if (p.sourceUrl && p.sourceUrl !== p.primarySourceUrl && p.sourceUrl !== p.liquipediaUrl) {
+      addSource(p.sourceName || ui.sourcesHeading, p.sourceUrl, p.observedDate);
+    }
   }
 }
 for (const eq of article.equipmentSnapshots || []) {
@@ -355,6 +358,11 @@ const primaryIsVerified = primary.verificationStatus === 'verified';
                     class="text-amber-300 hover:text-amber-200 underline font-medium"
                   >
                     {ui.primaryRef} ↗
+                  </a>
+                )}
+                {primary.sourceUrl && primary.sourceUrl !== primary.primarySourceUrl && primary.sourceUrl !== primary.liquipediaUrl && (
+                  <a href={primary.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 underline">
+                    {primary.sourceName} ↗
                   </a>
                 )}
                 {primary.liquipediaUrl && (
@@ -915,8 +923,8 @@ const primaryIsVerified = primary.verificationStatus === 'verified';
             if (era.liquipediaUrl) {
               links.push('<a href="' + esc(era.liquipediaUrl) + '" target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 hover:text-amber-200 underline">' + esc(L.liquipediaSource) + ' ↗</a>');
             }
-            if (!links.length && era.sourceUrl) {
-              links.push('<a href="' + esc(era.sourceUrl) + '" target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 hover:text-amber-200 underline">' + esc(L.primaryRef) + ' ↗</a>');
+            if (era.sourceUrl && era.sourceUrl !== era.primarySourceUrl && era.sourceUrl !== era.liquipediaUrl) {
+              links.push('<a href="' + esc(era.sourceUrl) + '" target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 hover:text-amber-200 underline">' + esc(era.sourceName || L.primaryRef) + ' ↗</a>');
             }
             linkHtml = '<div class="flex flex-wrap items-center gap-3 text-xs">' + links.join('') + '</div>';
           } else {

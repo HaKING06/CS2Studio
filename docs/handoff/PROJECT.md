@@ -116,3 +116,7 @@ Oyuncu rehberleri proCrosshairArticles.js üzerinden mevcut pro veri arşivini k
 ### v0.12.0
 
 Pro Oyuncu Dizinindeki `64` sonuç kesintisi kaldırılarak tüm filtrelenmiş eşleşmelerde tam istemci tarafı sayfalama ve hata/yeniden dene akışı eklendi; oyuncu profillerinde tüm dönem düğmelerine metinle `Kaynaklı` / `Kaynak doğrulaması bekliyor` durumu ve kod yanında tarih/takım/doğrudan kaynak bağlantısı getirildi; `20` dilde Yan Yana Crosshair Karşılaştırma aracı (`/crosshair/compare/`, `noindex, follow`, sitemap dışı, kayıtlı `localStorage` ayarını değiştirmeden) yayımlandı.
+
+### v0.12.1
+
+Doğrudan araştırılmış maç presetleri proMatchCrosshairs.json içinde tutulur ve canlı pro kataloğuna birleştirilir. Bu dosya Liquipedia senkronizasyonundan ayrıdır.

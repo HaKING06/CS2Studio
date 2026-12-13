@@ -1,10 +1,18 @@
 import proData from '../data/proCrosshairs.json' with { type: 'json' };
+import matchRecords from '../data/proMatchCrosshairs.json' with { type: 'json' };
 
 /**
  * Client-safe audited esports pro crosshair database (multi-era 2012–2026).
  * Heavy server-only metadata (teamHistory, equipmentSnapshots, cover paths) lives in proPlayersServer.js.
  */
-export const PRO_CROSSHAIRS = proData;
+// Editorial match observations live separately from the upstream archive sync.
+const matchIds = new Set(matchRecords.map(({ id }) => id));
+const records = [...proData.filter(({ id }) => !matchIds.has(id)), ...matchRecords];
+const eraCounts = new Map();
+for (const { slug } of records) eraCounts.set(slug, (eraCounts.get(slug) || 0) + 1);
+export const PRO_CROSSHAIRS = records.map((record) => (
+  record.eraCount === eraCounts.get(record.slug) ? record : { ...record, eraCount: eraCounts.get(record.slug) }
+));
 
 export const FEATURED_PRO_SLUGS = ['donk', 'm0nesy', 'zywoo', 's1mple', 'niko', 'xantares', 'ropz'];
 
