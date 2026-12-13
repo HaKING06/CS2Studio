@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/dreamhack-winter-2014.webp",
+      "label": "DreamHack Winter 2014 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-230",
+      "itemName": "Sticker | DreamHack Winter 2014",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI68JXx61TvQB76iZ_u6SdJvaL_POo5dPHAD2LExO0g4bBtHyqwzUwlsTzSm9mqd3PEOgQmCJd3FrQPsBiwjJS5YNPd3BP7",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/dreamhack-winter-2014.webp",
+      "label": "Gold DreamHack 2014 Pick'Em Trophy",
+      "kind": "pickem_trophy",
+      "itemId": "collectible-896",
+      "itemName": "Gold DreamHack 2014 Pick'Em Trophy",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjST7UEkoLjk-FzjSB7ll5nuwiVU4_bga_01dKmQDWLFmbd0tLY-HiuwlBgl6mjUm9aqInKVZgEpCMMkRLNe4A74zIN_8QEfOQ",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -49,7 +67,21 @@
       "dates": "2014-11-28 – 2014-11-29",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m1",
+          "playoffs-m2",
+          "playoffs-m3",
+          "playoffs-m4"
+        ],
+        "sfIds": [
+          "playoffs-m5",
+          "playoffs-m6"
+        ],
+        "gfId": "playoffs-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -58,112 +90,272 @@
       "name": "Team LDLC",
       "entryStageId": "group-stage",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team LDLC",
+      "shortName": "LDLC",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/team-ldlc.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-228",
+        "itemName": "Sticker | Team LDLC.com | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI64IL151XjTR6_m8a3rXMI66v5MKA7JqnCCD-Vk7504rU5HnnrwBkhtznSyd-qcy3BZhhgVMWTo5FuXg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "group-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-210",
+        "itemName": "Sticker | Ninjas in Pyjamas | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI6-o764Fj0SBPhh5zh8CNIofOvafw6dvGXD2KVl7wgtOQ7THnqxRl1tjyAnIuuIHqXbFNxCcdyRLMU8k7v8LHlCCg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-213",
+        "itemName": "Sticker | Natus Vincere | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI6-obi4xe0R0mhyJWypXFYuKGtOKE-eaSVVjLJwLl16edsF3uxxE9ysW2HyoqvbzvJOQh91Uye",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
       "name": "Virtus.pro",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-207",
+        "itemName": "Sticker | Virtus.Pro | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI64o7m_kz0UQ_-0MXmqHZdvfD6PaVvdqmRXT_Dkegk6bU4F3zml05w4GvXm9j6dn6RPQE-SswnhYbJaiE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
       "name": "Fnatic",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-198",
+        "itemName": "Sticker | Fnatic | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI68on1_lDkD06lz5O0rHELuav6PfQ0JqHDWj_AkL8n57g4SS_nxx4jtjvSyY2seX6JLlh3-aRiq2c",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "hellraisers",
       "name": "HellRaisers",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "HellRaisers",
+      "shortName": "HR",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/hellraisers.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-224",
+        "itemName": "Sticker | HellRaisers | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI6_IL45kvmSA70jIWupHIC7qr7OfQ0eafECjHDx-h14uI9GSjjwEl36m3XzNmsdi3DOlMmX4wwG7DoyI0ZLA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "penta-sports",
       "name": "PENTA Sports",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "PENTA Sports",
+      "shortName": "PNTA",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/penta-sports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-226",
+        "itemName": "Sticker | PENTA Sports | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI65IL6_lj0URLjioWu-HMLuqSvMPw9IqXDWTaVlOtw5uBqGH2xxk1wtjmDw9ypdXqXaAN1XowwG7DkMmbeMg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-dignitas",
       "name": "Team Dignitas",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Dignitas",
+      "shortName": "DIG",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/team-dignitas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-219",
+        "itemName": "Sticker | Team Dignitas | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI68I7z5FDzQA6_nJW3_nYNv6CrO_duc6HHDzWTlL0l5uU4Fn6yxkR0tjmDyNqpJHPCaRhgVMWltvAhRw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "cloud9",
       "name": "Cloud9",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Cloud9",
+      "shortName": "C9",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/cloud9.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-201",
+        "itemName": "Sticker | Cloud9 | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI694v7_12-D02oycS5_nAK6af2a6I5ePSQVmSSxbxzsbM8TCvqlkR062_Uy4useXyJLlh3LDe74GM",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "esc-gaming",
       "name": "ESC Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "ESC Gaming",
+      "shortName": "ESC",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/esc-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-223",
+        "itemName": "Sticker | ESC Gaming | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI68ZT37VjqSBP20JXlpXYKt_OqOf0-JaLEDD_GluwjteNqTi3iwB924GyAydj9I3-TZwc-SswnCmUMPNE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "flipsid3-tactics",
       "name": "FlipSid3 Tactics",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "FlipSid3 Tactics",
+      "shortName": "F3",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/flipsid3-tactics.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-256",
+        "itemName": "Sticker | Flipsid3 Tactics | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI68ov9-kruRU6_ncSyrCQLu_T3bfE9camRXmPGkbpy4bE6G3rrkB5w423XmNr9eS-TbRhgVMXGOHQ2Cw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-ibuypower",
       "name": "Team iBUYPOWER",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Team iBUYPOWER",
+      "shortName": "IBUY",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/team-ibuypower.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-225",
+        "itemName": "Sticker | iBUYPOWER | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI6_YXh80noVhjj0MKzqyda7aOoMaU7daHDV2TCl7504uM-HnG2wEoj4G3Xwo6pcSnGZgU-Sswnoyj_mlk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "bravado-gaming",
       "name": "Bravado Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Bravado Gaming",
+      "shortName": "BVD",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/bravado-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-222",
+        "itemName": "Sticker | Bravado Gaming | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI69pX1_FjjThrwk5_u-mwOv6D5Pvxrc_HAWWKRw-0utbM7GC_gwE534ziHn9v_dHvCbQZxWcZxW6dU5SdIK0DB",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "copenhagen-wolves",
       "name": "Copenhagen Wolves",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Copenhagen Wolves",
+      "shortName": "CW",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/copenhagen-wolves.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-233",
+        "itemName": "Sticker | Copenhagen Wolves | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI694jk71fvQBr0kIHv8TRe_Lz9Ov0-dfSWCDXBw-tzseU-GXziw0om5m_dntmscHiQPFUkXMMiFu8IrFDmxaw3Hqwa",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "myxmg",
       "name": "myXMG",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "myXMG",
+      "shortName": "XMG",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/myxmg.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-229",
+        "itemName": "Sticker | myXMG | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI6-Z7s516pF0mhzsC1rHtfvqX8O_Q7I_bCDGWSlb4isrU9GXrmxE9z4juBm4r6d2XXMFEhr6vIGQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "planetkey-dynamics",
       "name": "Planetkey Dynamics",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Planetkey Dynamics",
+      "shortName": "PKD",
+      "logo": "/assets/tournaments/teams/dreamhack-winter-2014/planetkey-dynamics.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-227",
+        "itemName": "Sticker | Planetkey Dynamics | DreamHack 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM6pIinHtAI65Iv15FzzShjomo_u_C9S7OHgO_drdaGSVmSSketytLUwSizmkUVz4mzUw96pcnyRZgNyDppzR-QIsg74zIN0ZA_WaA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [

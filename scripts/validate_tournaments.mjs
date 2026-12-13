@@ -123,7 +123,7 @@ for (const meta of events) {
   if (meta.inGameFlags?.pickEm !== inGameItems.hasPickEm) err(slug, 'inGameFlags.pickEm mismatch');
   if (meta.inGameFlags?.souvenir !== inGameItems.hasSouvenir) err(slug, 'inGameFlags.souvenir mismatch');
 
-  // 2. Cover images exist physically in public/
+  // 2. Cover images + verified emblem & coin assets exist physically in public/ (zero cross-edition leaks!)
   for (const imgField of ['coverImage', 'coverThumb']) {
     const rel = ev[imgField];
     if (!rel || !rel.startsWith('/')) {
@@ -133,6 +133,29 @@ for (const meta of events) {
       if (!fs.existsSync(abs)) {
         err(slug, `Missing public asset for ${imgField}: ${rel}`);
       }
+    }
+  }
+
+  if (!ev.emblem || !ev.emblem.path || !ev.emblem.sourceUrl || !ev.emblem.usageBasis) {
+    err(slug, 'Missing complete event.emblem metadata (path, sourceUrl, usageBasis)');
+  } else {
+    const absEm = path.join(PUBLIC_DIR, ev.emblem.path.replace(/^\//, ''));
+    if (!fs.existsSync(absEm)) err(slug, `Missing emblem asset on disk: ${ev.emblem.path}`);
+    if (slug !== 'pgl-major-singapore-2026' && !ev.emblem.path.includes(slug)) {
+      err(slug, `Cross-edition emblem leak detected: ${ev.emblem.path}`);
+    }
+  }
+
+  if (slug === '2020-rmr') {
+    if (ev.coin !== null) err(slug, '2020-rmr must have event.coin === null (no official coin existed)');
+    if (ev.emblem?.kind !== 'sticker_capsule') err(slug, '2020-rmr emblem must have kind="sticker_capsule"');
+  } else if (ev.isMajor) {
+    if (!ev.coin || !ev.coin.path || !ev.coin.sourceUrl || !ev.coin.usageBasis) {
+      err(slug, 'Official Major missing complete event.coin metadata');
+    } else {
+      const absCoin = path.join(PUBLIC_DIR, ev.coin.path.replace(/^\//, ''));
+      if (!fs.existsSync(absCoin)) err(slug, `Missing coin asset on disk: ${ev.coin.path}`);
+      if (!ev.coin.path.includes(slug)) err(slug, `Cross-edition coin leak detected: ${ev.coin.path}`);
     }
   }
 
@@ -150,11 +173,24 @@ for (const meta of events) {
     }
   }
 
-  // 4. Teams registry
+  // 4. Teams registry + era-accurate logo & shortName integrity
   const teamMap = new Map();
   for (const t of teams) {
     if (!t.id || !t.name) err(slug, `Invalid team entry: ${JSON.stringify(t)}`);
+    if (!t.publishedName || !t.shortName) err(slug, `Team ${t.id} missing publishedName or shortName`);
     if (teamMap.has(t.id)) err(slug, `Duplicate team ID: ${t.id}`);
+    if (t.logo) {
+      const absLogo = path.join(PUBLIC_DIR, t.logo.replace(/^\//, ''));
+      if (!fs.existsSync(absLogo)) err(slug, `Team ${t.id} missing logo file on disk: ${t.logo}`);
+      if (slug !== 'pgl-major-singapore-2026' && !t.logo.includes(`/tournaments/teams/${slug}/`)) {
+        err(slug, `Cross-edition team logo leak for ${t.id}: ${t.logo}`);
+      }
+      if (!t.logoSource?.sourceUrl || !t.logoSource?.usageBasis) {
+        err(slug, `Team ${t.id} has logo but missing logoSource attribution`);
+      }
+    } else if (t.logoStatus !== 'unverified_era_asset') {
+      err(slug, `Team ${t.id} has null logo but logoStatus="${t.logoStatus}"`);
+    }
     teamMap.set(t.id, t);
   }
   if (teams.length === 0) err(slug, 'Empty teams[]');
@@ -222,6 +258,42 @@ for (const meta of events) {
     for (const st of stages) {
       if ((stageMatchCounts.get(st.id) || 0) === 0) {
         err(slug, `Stage "${st.id}" has 0 matches`);
+      }
+      if (st.format === 'swiss') {
+        const so = st.swissOutcomes;
+        if (!so) {
+          err(slug, `Swiss stage "${st.id}" missing swissOutcomes`);
+        } else {
+          const allBucketIds = [...so.q30, ...so.q31, ...so.q32, ...so.e03, ...so.e13, ...so.e23];
+          for (const tid of allBucketIds) {
+            if (!teamMap.has(tid)) err(slug, `Swiss stage "${st.id}" swissOutcomes unknown team: ${tid}`);
+          }
+          if (so.q30.length !== 2 || so.q31.length !== 3 || so.q32.length !== 3) {
+            err(slug, `Swiss stage "${st.id}" unexpected advancing bucket sizes: ${so.q30.length}/${so.q31.length}/${so.q32.length}`);
+          }
+        }
+      }
+      if (st.format === 'single_elim') {
+        const pt = st.playoffsTree;
+        if (!pt || pt.qfIds?.length !== 4 || pt.sfIds?.length !== 2 || !pt.gfId) {
+          err(slug, `Playoffs stage "${st.id}" missing valid playoffsTree`);
+        } else {
+          const qfM = pt.qfIds.map((id) => matchMap.get(id));
+          const sfM = pt.sfIds.map((id) => matchMap.get(id));
+          const gfM = matchMap.get(pt.gfId);
+          const sf0Teams = new Set([sfM[0].teamA, sfM[0].teamB]);
+          const sf1Teams = new Set([sfM[1].teamA, sfM[1].teamB]);
+          if (!sf0Teams.has(qfM[0].winnerId) || !sf0Teams.has(qfM[1].winnerId)) {
+            err(slug, `Playoffs "${st.id}" QF0/QF1 winners do not feed SF0`);
+          }
+          if (!sf1Teams.has(qfM[2].winnerId) || !sf1Teams.has(qfM[3].winnerId)) {
+            err(slug, `Playoffs "${st.id}" QF2/QF3 winners do not feed SF1`);
+          }
+          const gfTeams = new Set([gfM.teamA, gfM.teamB]);
+          if (!gfTeams.has(sfM[0].winnerId) || !gfTeams.has(sfM[1].winnerId)) {
+            err(slug, `Playoffs "${st.id}" SF0/SF1 winners do not feed Grand Final`);
+          }
+        }
       }
     }
 

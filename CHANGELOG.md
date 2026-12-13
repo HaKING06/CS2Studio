@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.13.1
+
+- **Restore Original 6-Column PGL Swiss Tree & Connected Playoffs Bracket Across All Suitable Tournaments (`SwissTreeBracket.astro`, `PlayoffsTreeBracket.astro`, `GslGroupsBoard.astro`, `tournamentTreeConnectors.js`):**
+  - Restored the horizontal 6-column PGL Swiss progression tree (`0–0`..`2–2` score pools, orthogonal pool-flow SVG connectors strictly between verified score pools, crimson `QUALIFIED 3–0 / 3–1 / 3–2` and slate `ELIMINATED 0–3 / 1–3 / 2–3` outcome cards, era team logos + short tags + scores) across **PGL Major Singapore 2026** and all **18 Swiss Majors** (`34` Swiss stages), with controlled horizontal scrolling, mobile round quick-jump chips, and a secondary Match List toggle (`0px` page overflow at `390px` & `768px`).
+  - Restored the connected **Playoffs single-elimination bracket** (`QF0+QF1→SF0`, `QF2+QF3→SF1`, `SF0+SF1→GF` verified paths, era team logos, series & map scores, winner highlight, plus separate 3rd-place decider only where actually played) across all **25 Valve Majors**.
+  - Preserved authentic historical **GSL Group Stage** tables (`2013–2016` Majors) and the authentic 3-tier regional **2020 RMR** (`Legends / Challengers / Contenders`) layout.
+  - Localized stage tabs and tree labels across all **20 languages** (`src/utils/tournamentsTreeI18n.js`, fixing untranslated `"Stage 1"` / `"Playoffs"` strings in Turkish and all other locales, including inside read-only `"Tahminlerim"`).
+- **Redesign Tournaments Hub Cards from the Lion Reference Card & Host Verified Official Valve Assets (`568` Local WebP Renders):**
+  - Rebuilt `TournamentsHubWidget.astro` cards directly from the clean obsidian Lion card aesthetic: left edition emblem (preserving `/assets/major/singapore2026_lion.svg` on Singapore 2026), event title/dates/city, distinct verified in-game Coin/Trophy badge (never merged with the emblem), subtle background era texture, and bottom 3-column summary (Champion + era logo + score, Runner-up/3rd, In-Game Items).
+  - Researched, downloaded, and locally optimized **568** official Valve Steam Economy / CS2 Panorama WebP assets (`public/assets/tournaments/{coins,emblems,teams}/`, attributed in `public/models/THIRD_PARTY_NOTICES.md`): `25` edition-specific Coins/Trophies (`12` Diamond Coins `2019–2026`, `11` Gold Pick’Em Trophies `2014–2018`, `2` Championship Trophies `2013–2014`; `2020-rmr` honestly keeps `coin: null`), `24` edition-specific Event Emblems + real `2020 RMR Legends Sticker Capsule`, and **`519`** exact edition-matched team stickers across all `24` Valve sticker editions (`Katowice 2014`–`Cologne 2026` + `2020 RMR`), plus all `32` local Singapore 2026 vector team logos.
+- **Era-Accurate Team Identity & Strict Asset Integrity Validation:**
+  - Separated `id`, `publishedName`, `shortName`, edition `logo`, `logoStatus`, and `logoSource` per participation across all `26` JSON archives so modern rebrands (`MOUZ` vs `mousesports`, neon `NIP` vs gold `NIP`, `Outsiders`, `THE ONE` / `1win`) never leak into older eras; all `16` `DreamHack Winter 2013` teams transparently display `unverified_era_asset` era monograms because Valve had not yet introduced team stickers in 2013.
+  - Preserved all `v0.13.0` closed-archive guarantees (26 routes, 24 sub-sitemaps / `12,033` canonical URLs, read-only `Tahminlerim`, disabled Singapore polling/cron/Pick’Em-editing/simulation).
+
 ## 0.13.0
 
 - Launch the 20-language **CS2 & CS:GO Tournaments Archive** (`/tournaments/`, `/[lang]/tournaments/`, `/tournaments/[slug]/`, and `/[lang]/tournaments/[slug]/`), linked in both desktop and mobile main navigation across all 20 `SUPPORTED_LANGUAGES` (including Arabic RTL).

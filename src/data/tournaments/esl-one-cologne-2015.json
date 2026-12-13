@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/esl-one-cologne-2015.webp",
+      "label": "ESL One Cologne 2015 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-668",
+      "itemName": "Sticker | ESL | Cologne 2015",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVz0TVOkm8TjryMIv_GvbaE0JKWSXzOTlr8i5rY4Sn-wkUR05jnUzdmodCjGcEZ-XWrEAYgK",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/esl-one-cologne-2015.webp",
+      "label": "Gold Cologne 2015 Pick'Em Trophy",
+      "kind": "pickem_trophy",
+      "itemId": "collectible-910",
+      "itemName": "Gold Cologne 2015 Pick'Em Trophy",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSU6lpKptelv2b3Uxj1l5X09C1V0PWhZKAjdfTADTaVmbYj6eM9TS_glh9w426HyY6pdSjCPwd1X8FyEOMNthHsmsqnab1Kl3HdCA",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -58,7 +76,21 @@
       "dates": "2015-08-22 – 2015-08-23",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m1",
+          "playoffs-m2",
+          "playoffs-m3",
+          "playoffs-m4"
+        ],
+        "sfIds": [
+          "playoffs-m5",
+          "playoffs-m6"
+        ],
+        "gfId": "playoffs-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -67,112 +99,272 @@
       "name": "Fnatic",
       "entryStageId": "group-stage-1",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-620",
+        "itemName": "Sticker | Fnatic | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpV_pQAn4ndi1-3QDv6Gva_Q1dPHKXDCUlbsl4LM7THjlkxtx5G3QyIz6cH-TbgQhFNIuEvdlopAH",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-envyus",
       "name": "Team EnVyUs",
       "entryStageId": "group-stage-1",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team EnVyUs",
+      "shortName": "nV",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/team-envyus.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-647",
+        "itemName": "Sticker | Team EnVyUs | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVzpVwTkjdjkqnoP6qP2MaA4eKXBWzOSx7Z0trVtGXjkkUp0sm7cztv7J3LGPw5xFNIuEqcW40NH",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-solomid",
       "name": "Team SoloMid",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team SoloMid",
+      "shortName": "TSM",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/team-solomid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-653",
+        "itemName": "Sticker | Team SoloMid | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpUroTRL8l5KupSANtvCsavw4JKXCVj_Hxeomtbk6Tn_rwEV2tzmHnNz6dnPCbVAoXIwwG7DCsWt_8A",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
       "name": "Virtus.pro",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-623",
+        "itemName": "Sticker | Virtus.Pro | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpU_uUwnkjYby8mxavav-aqI0JqnHXDXJmbxysbExSS3ql0sk4GjRzov_cHKRawAmDcRzW6dU5YS4CLp3",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "luminosity-gaming",
       "name": "Luminosity Gaming",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Luminosity Gaming",
+      "shortName": "LG",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/luminosity-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-650",
+        "itemName": "Sticker | Luminosity Gaming | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVXyTBT_kYXp6Ttc7v-nZqMjdaSVCzGUwLt34uQ_TH3gzR50t2iHyN39d32Sbg90CJV0R-Fe50K5lMqnab3dZOOzLQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-629",
+        "itemName": "Sticker | Natus Vincere | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVfmVxS_zJfm_idat6SvMfQ7dvXGDWGTl-su5LI5TSi3xktxsDmDzYqsIy7EPRhgVMWKMfRVog",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-644",
+        "itemName": "Sticker | Ninjas in Pyjamas | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVfuTxfwjZ_u7TtR7v-ve-o9JvSRCjSRlb4j6bI-SnrglB4i62TQyNqpJC6ePVQiDJd5Qu8O50TujJS5YOkq8zjz",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-kinguin",
       "name": "Team Kinguin",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Kinguin",
+      "shortName": "KNG",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/team-kinguin.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-635",
+        "itemName": "Sticker | Team Kinguin | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVLuTxrkl5iurHoK7KP4Ofc7eKLDXDeUk7lw4OJvS3DjzE9ztj-Bmdr4eXOeaAZzWIwwG7AMNEcsMg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "counter-logic-gaming",
       "name": "Counter Logic Gaming",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage-2"
+      "eliminatedStageId": "group-stage-2",
+      "publishedName": "Counter Logic Gaming",
+      "shortName": "CLG",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/counter-logic-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-665",
+        "itemName": "Sticker | Counter Logic Gaming | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVrrRlOmz8DkqSAI66b6OqI9eKiQDWHJmLYh5rE-S3q2l0t0tW3SmIyueHLEcEZ-XQEKT8DS",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "flipsid3-tactics",
       "name": "FlipSid3 Tactics",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage-2"
+      "eliminatedStageId": "group-stage-2",
+      "publishedName": "FlipSid3 Tactics",
+      "shortName": "F3",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/flipsid3-tactics.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-659",
+        "itemName": "Sticker | Flipsid3 Tactics | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpV_rSA3il5LlsyAK7KD6bKA4IaTBCDbJk-8itrE-Sn_gxkR_tj_TzN39JHOSZgZ0W5FuBbldiMLMfHM",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "renegades",
       "name": "Renegades",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage-2"
+      "eliminatedStageId": "group-stage-2",
+      "publishedName": "Renegades",
+      "shortName": "RNG",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/renegades.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-632",
+        "itemName": "Sticker | Renegades | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpUviTxj2n5Ll7mwKt6H7a6I5dqmWCGaUk-p0srJsSX6ylkgisjnVnN36dn6QbQAjX5okW6dU5STIiziG",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "cloud9",
       "name": "Cloud9",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage-2"
+      "eliminatedStageId": "group-stage-2",
+      "publishedName": "Cloud9",
+      "shortName": "C9",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/cloud9.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-641",
+        "itemName": "Sticker | Cloud9 G2A | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVrrTgj1x9ix-SEKt_T3O_Juc6jFXmHCwrZ357k4SSrlkRx05G_QzIz4JXyQbAZ0FNIuEk58rIIz",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mousesports",
       "name": "mousesports",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage-2"
+      "eliminatedStageId": "group-stage-2",
+      "publishedName": "mousesports",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/mousesports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-626",
+        "itemName": "Sticker | mousesports | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVToVA70jYbv7zZIoaf6PPw1dqLGCjTDwrYv6LY5THHgxkwi4jvRz434JX6ebQUhDJR3FrQU8k7vo7PZ_Ak",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-ebettle",
       "name": "Team eBettle",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage-2"
+      "eliminatedStageId": "group-stage-2",
+      "publishedName": "Team eBettle",
+      "shortName": "eB",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/team-ebettle.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-638",
+        "itemName": "Sticker | Team eBettle | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpVzlRAnlkpOuq3ML6av8MfM1cqKQV2HImbsk4uU_FniywEsj6j_VmdqoIinCbFMgXowwG7BcW_-4jA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-immunity",
       "name": "Team Immunity",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage-2"
+      "eliminatedStageId": "group-stage-2",
+      "publishedName": "Team Immunity",
+      "shortName": "IMM",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/team-immunity.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-656",
+        "itemName": "Sticker | Team Immunity | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpU3iQBD4k5v18ytP9rysMPY1dqLLWzTDwrgv4eJsGijrlxxxtjuGz4v4eXyRPFAgWMclTOAOrFDmxfvdMUVp",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "titan",
       "name": "Titan",
       "entryStageId": "group-stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage-2"
+      "eliminatedStageId": "group-stage-2",
+      "publishedName": "Titan",
+      "shortName": "TITAN",
+      "logo": "/assets/tournaments/teams/esl-one-cologne-2015/titan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-662",
+        "itemName": "Sticker | Titan | Cologne 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNahpU3uVRz_0JSw-HIDt6f4OPZpd6jFCjOWkbkg47Q9HijgxU4j52iHy9n_Ii2WZwI-SswnioLu4AM",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [

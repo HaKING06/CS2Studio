@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
     "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/blast-tv-austin-major-2025.webp",
+      "label": "BLAST.tv Austin 2025 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-8682",
+      "itemName": "Sticker | BLAST.tv | Austin 2025",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM69ovn_hfmFU2lzM-3qCMPu6D2Oac9cqLFVjbHluoiteU4Fii2zElztWyHyIupbzvJOYDCY73b",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/blast-tv-austin-major-2025.webp",
+      "label": "Austin 2025 Diamond Coin",
+      "kind": "diamond_coin",
+      "itemId": "collectible-5114",
+      "itemName": "Austin 2025 Diamond Coin",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJG5zlm-UfvRzd6yenqC9gQlptK760z0E02jy6nj8itV0PG8cbd5IfzdXj6Tlrgjs7cxGHuxlk4jtj_cmIuvIy6UPwd2A5V5QuZbtUO7k9LnP_SiuVImaF0ksw",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2025-06-03 – 2025-06-06",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "b8",
+          "heroic"
+        ],
+        "q31": [
+          "betboom-team",
+          "nemiga-gaming",
+          "og"
+        ],
+        "q32": [
+          "legacy",
+          "lynn-vision-gaming",
+          "tyloo"
+        ],
+        "e03": [
+          "fluxo",
+          "metizport"
+        ],
+        "e13": [
+          "chinggis-warriors",
+          "complexity-gaming",
+          "imperial-esports"
+        ],
+        "e23": [
+          "flyquest",
+          "nrg",
+          "wildcard"
+        ]
+      }
     },
     {
       "id": "stage-2",
@@ -49,7 +97,37 @@
       "dates": "2025-06-07 – 2025-06-10",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "legacy",
+          "virtus-pro"
+        ],
+        "q31": [
+          "3dmax",
+          "furia",
+          "pain-gaming"
+        ],
+        "q32": [
+          "faze-clan",
+          "lynn-vision-gaming",
+          "nemiga-gaming"
+        ],
+        "e03": [
+          "betboom-team",
+          "og"
+        ],
+        "e13": [
+          "m80",
+          "team-falcons",
+          "tyloo"
+        ],
+        "e23": [
+          "b8",
+          "heroic",
+          "mibr"
+        ]
+      }
     },
     {
       "id": "stage-3",
@@ -58,7 +136,37 @@
       "dates": "2025-06-12 – 2025-06-15",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "furia",
+          "team-spirit"
+        ],
+        "q31": [
+          "faze-clan",
+          "natus-vincere",
+          "team-vitality"
+        ],
+        "q32": [
+          "mouz",
+          "pain-gaming",
+          "the-mongolz"
+        ],
+        "e03": [
+          "nemiga-gaming",
+          "team-liquid"
+        ],
+        "e13": [
+          "3dmax",
+          "aurora-gaming",
+          "lynn-vision-gaming"
+        ],
+        "e23": [
+          "g2-esports",
+          "legacy",
+          "virtus-pro"
+        ]
+      }
     },
     {
       "id": "playoffs",
@@ -67,7 +175,21 @@
       "dates": "2025-06-19 – 2025-06-22",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m1",
+          "playoffs-m2",
+          "playoffs-m3",
+          "playoffs-m4"
+        ],
+        "sfIds": [
+          "playoffs-m5",
+          "playoffs-m6"
+        ],
+        "gfId": "playoffs-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -76,224 +198,544 @@
       "name": "Team Vitality",
       "entryStageId": "stage-3",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/team-vitality.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8554",
+        "itemName": "Sticker | Vitality | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM64o7g6xexGE_3ypKypXAKv6b6baI1daGQXTKTkr8vsuNsGijqzRkl5Tncmd_4bzvJOXxSHw6N",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "the-mongolz",
       "name": "The MongolZ",
       "entryStageId": "stage-3",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "The MongolZ",
+      "shortName": "MNGZ",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/the-mongolz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8566",
+        "itemName": "Sticker | The Mongolz | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-Ynz8BfjREXwn8e3qHYM6qb-avduJaKRVzCUk70m4rVtGi_kxklx4jvWntr9bzvJOTpoYyhR",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mouz",
       "name": "MOUZ",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/mouz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8558",
+        "itemName": "Sticker | MOUZ | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-Yjh8BflGRnzmMOzriQJ66SqbfU6eabKC2KUk7ty5eRoSnjmkEp24D6AzI6vbzvJOcDqYo0S",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "pain-gaming",
       "name": "paiN Gaming",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "paiN Gaming",
+      "shortName": "paiN",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/pain-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8602",
+        "itemName": "Sticker | paiN Gaming | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM65Ib95Be0RUX1yZTjrnQLu_atPfFudvHBD2SWl75z4-c-GiznzUh14ziHztr8bzvJOfTAKKz5",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8590",
+        "itemName": "Sticker | FaZe Clan | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM68obu7xfkQxj3nZTm_yANu_T_afxrIafDXWWTmLgv6bAwH3rrxkV_tW3TwtaqbzvJOYpEFl0G",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "furia",
       "name": "FURIA",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/furia.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8606",
+        "itemName": "Sticker | FURIA | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM68pLm4xexRESiyZfkqSEOvfH4bKFvd6TAWTLBl-8j4bVtFnqxkxsmtjndzomsbzvJObt1P6O-",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8574",
+        "itemName": "Sticker | Natus Vincere | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-obi4xezERilyZDi-3sI7vCtbvw0eabGC2bIk7hwtuI7Hyu2wk9z5G3RzNb6bzvJOU2IQFT0",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-spirit",
       "name": "Team Spirit",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/team-spirit.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8562",
+        "itemName": "Sticker | Team Spirit | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM655f9-Be_GUrymM-3qiNe7fD3OPBpcqTCXD-SlLwhtrlvHXHqlkkh42rdmdepbzvJOY6xuzgr",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8578",
+        "itemName": "Sticker | G2 Esports | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM689W6vVjjER-ims6y-HQNu_H8avBuJKnLDzPAkr8k6OdtFnvhwE9zsG_UwsHpLywUtj0iGw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "legacy",
       "name": "Legacy",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Legacy",
+      "shortName": "LGCY",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/legacy.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8678",
+        "itemName": "Sticker | Legacy | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-ID38xflF0qjzsOzqyMM7KP3afc8d_bFWmXJk74m6bU6HXrmwx524W3Qy9qobzvJOafPhlmJ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
       "name": "Virtus.pro",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8598",
+        "itemName": "Sticker | Virtus.Pro | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM64pe67F-3Qkmmz86xrCcJvPCtPvI-JPaSXGaTkLhytrJqG3DhkExzsjvVnMHpLyyRvf6v5Q",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "3dmax",
       "name": "3DMAX",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "3DMAX",
+      "shortName": "3DMAX",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/3dmax.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8594",
+        "itemName": "Sticker | 3DMAX | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6p4P5pAG3Fk-lxpLh-3tZ7aCrMaI9daHDCDXImbkj47hoTnCykUtz42-Dy963MSXA5Q3mRpE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "aurora-gaming",
       "name": "Aurora Gaming",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Aurora Gaming",
+      "shortName": "AUR",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/aurora-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8570",
+        "itemName": "Sticker | Aurora | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM69ZLm6xflFhv1ycTjqXcDv_D6bvI1I6DHXDTGk-8j57ltTSi3xUh2tjiEzo2sbzvJOdG0YQKS",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "lynn-vision-gaming",
       "name": "Lynn Vision Gaming",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Lynn Vision Gaming",
+      "shortName": "LVG",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/lynn-vision-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8674",
+        "itemName": "Sticker | Lynn Vision | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-J765BflGEmom8G3-XpdvvP9OKE6cPWXXzOTxLci57htTC3nzRgj6zyEmdj9bzvJOVtsZbZk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "nemiga-gaming",
       "name": "Nemiga Gaming",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Nemiga Gaming",
+      "shortName": "NEM",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/nemiga-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8638",
+        "itemName": "Sticker | Nemiga | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-oL54xfmFUSny8Xm-HFYvPD2afw9eKmWXD_GxO0htONvSi-ykUsl62rQmNj6bzvJOeyfuEBZ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8582",
+        "itemName": "Sticker | Team Liquid | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-I7lpFzjFU6kmpS4-yFa7KL4bPxudKXDX2KWlb1y6eNrTHHgwkpz5jnRz463MSXA26pSRcU",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "b8",
       "name": "B8",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "B8",
+      "shortName": "B8",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/b8.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8630",
+        "itemName": "Sticker | B8 | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM69t-6sgm-R06lm864pHcO7KL7PfY0daTHWjDBxO0u5bJrS37lkEh1sm7Sy8HpLyzVHW16hg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "heroic",
       "name": "HEROIC",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "HEROIC",
+      "shortName": "HERO",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/heroic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8626",
+        "itemName": "Sticker | HEROIC | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6_ILm5Re2EUmjy8S3_nQOuaqoP6JpJfHCVmPEkO8itbFvTH6ykR4htWSHwtz8bzvJOTFJoiEz",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mibr",
       "name": "MIBR",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "MIBR",
+      "shortName": "MIBR",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/mibr.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8610",
+        "itemName": "Sticker | MIBR | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-Y72-Be-FkWix8-5qiMIu6D2MKVsJKTFDDTAw-ols7htHCywxERx5TnTn9v4bzvJOZCAH1k7",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "m80",
       "name": "M80",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "M80",
+      "shortName": "M80",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/m80.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8614",
+        "itemName": "Sticker | M80 | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-d-kpFq2GUXyxsCypXAPv6qsbaFsJvTFV2SSmOous7E4TCq1lhl_4jnWw463MSXAwVfakKE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-falcons",
       "name": "Team Falcons",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Team Falcons",
+      "shortName": "FLC",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/team-falcons.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8586",
+        "itemName": "Sticker | Falcons | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM68ob4pAixExuimMTh-SMI7Pf3baA0cPaRXDCSwOp15bJoSirhwEQhtzzcwt-3MSXAzXM2St0",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "tyloo",
       "name": "TYLOO",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "TYLOO",
+      "shortName": "TYLOO",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/tyloo.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8662",
+        "itemName": "Sticker | TYLOO | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM64J74pF22Eh_0zcS4_nVY66f4MfI5c6nKDzHHwOghtuU7Sy_lx0kitj7VyY63MSXAek3jBao",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "betboom-team",
       "name": "BetBoom Team",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "BetBoom Team",
+      "shortName": "BB",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/betboom-team.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8642",
+        "itemName": "Sticker | BetBoom | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM69oW6uQm_Ex_ynMa0rnpf66X4aqdueanGXDGSw7sisuc9H3-ywkR24mzXw8HpLyzQl7IC4g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "og",
       "name": "OG",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "OG",
+      "shortName": "OG",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/og.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8634",
+        "itemName": "Sticker | OG | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-4C6sl2xRUihzJezrXtY7fT2PPE_efHEWDPElrsmtrE4GnHrwRx14GSDyMHpLywG7y3sKg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "flyquest",
       "name": "FlyQuest",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "FlyQuest",
+      "shortName": "FQ",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/flyquest.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8654",
+        "itemName": "Sticker | FlyQuest | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM68pa6swu_Fxipn5Tl-3EJuqT9OvY0eKbAXDWSmLYh5udvGXvmwk8jsTzRw8HpLyy1BtNVQg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "nrg",
       "name": "NRG",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "NRG",
+      "shortName": "NRG",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/nrg.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8650",
+        "itemName": "Sticker | NRG | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-pXzpFqxRx-gypfjqSBYtqOoOqVpIvaXVzDHkO9y4bVoG3Gyxxwm4zzWzI23MSXAc7riSNI",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "wildcard",
       "name": "Wildcard",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Wildcard",
+      "shortName": "WC",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/wildcard.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8622",
+        "itemName": "Sticker | Wildcard | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM644Tm7he-RB6kn5Ww_HIK7qD8PvM_eaTLWWKVx-0hs7k7TnC2xktz4jvdmIz6bzvJOUp7qOAr",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "chinggis-warriors",
       "name": "Chinggis Warriors",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Chinggis Warriors",
+      "shortName": "CW",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/chinggis-warriors.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8670",
+        "itemName": "Sticker | Chinggis Warriors | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM694_95BexFkygy8axr3RZtqGsavE7c6PFXmGRkbZw57I_G3mywUkj4m6Bytv7bzvJOdf34lJK",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "complexity-gaming",
       "name": "Complexity Gaming",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Complexity Gaming",
+      "shortName": "COL",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/complexity-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8618",
+        "itemName": "Sticker | Complexity Gaming | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM695f48hfiEUSiyJLlqScP7vP4afM_JPbDVmWSmO0ktrM-TSuykUVw6mXcntigbzvJOe9IH-Ov",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "imperial-esports",
       "name": "Imperial Esports",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Imperial Esports",
+      "shortName": "IMP",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/imperial-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8646",
+        "itemName": "Sticker | Imperial Esports | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6_YrkpAriEh6hzs_kqCEPu6CoPKY_IqbBD2XIxe8ntrY8G3zkzBgm6mXTy9m3MSXAaDdijjQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fluxo",
       "name": "Fluxo",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Fluxo",
+      "shortName": "FLX",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/fluxo.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8666",
+        "itemName": "Sticker | Fluxo | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM68ovh8he2FR-kxsa1rXpfufH6PfE7I6fCDz-RmL5ws7I-Fyy1kE93t2vVy9z7bzvJOc6pVWio",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "metizport",
       "name": "Metizport",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Metizport",
+      "shortName": "MZP",
+      "logo": "/assets/tournaments/teams/blast-tv-austin-major-2025/metizport.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8658",
+        "itemName": "Sticker | Metizport | Austin 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu0JinHtwM6-YLg4xfkF06mysS3pScIvvStbf1sc_GWWGOVkewh4rU7Gy_ilkxysjvQwo3_bzvJObt1PQDZ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -302,7 +744,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -325,7 +767,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "heroic",
@@ -348,7 +790,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "b8",
@@ -371,7 +813,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "betboom-team",
@@ -394,7 +836,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "tyloo",
@@ -417,7 +859,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "lynn-vision-gaming",
@@ -440,7 +882,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "wildcard",
@@ -463,7 +905,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "flyquest",
@@ -486,7 +928,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "heroic",
@@ -509,7 +951,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "b8",
@@ -532,7 +974,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "betboom-team",
@@ -555,7 +997,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "lynn-vision-gaming",
@@ -578,7 +1020,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -601,7 +1043,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "chinggis-warriors",
@@ -624,7 +1066,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "tyloo",
@@ -647,7 +1089,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "imperial-esports",
@@ -670,7 +1112,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "heroic",
@@ -687,7 +1129,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "b8",
@@ -704,7 +1146,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "betboom-team",
@@ -727,7 +1169,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "nrg",
@@ -750,7 +1192,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "lynn-vision-gaming",
@@ -773,7 +1215,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "og",
@@ -796,7 +1238,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "chinggis-warriors",
@@ -813,7 +1255,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -830,7 +1272,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "og",
@@ -847,7 +1289,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "betboom-team",
@@ -864,7 +1306,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "flyquest",
@@ -881,7 +1323,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -898,7 +1340,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "complexity-gaming",
@@ -915,7 +1357,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "lynn-vision-gaming",
@@ -932,7 +1374,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "nrg",
@@ -949,7 +1391,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "wildcard",
@@ -966,7 +1408,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "flyquest",
@@ -983,7 +1425,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-falcons",
@@ -1006,7 +1448,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1029,7 +1471,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "3dmax",
@@ -1052,7 +1494,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -1075,7 +1517,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -1098,7 +1540,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "furia",
@@ -1121,7 +1563,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "mibr",
@@ -1144,7 +1586,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "m80",
@@ -1167,7 +1609,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -1190,7 +1632,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -1213,7 +1655,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1236,7 +1678,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "3dmax",
@@ -1259,7 +1701,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-falcons",
@@ -1282,7 +1724,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "heroic",
@@ -1305,7 +1747,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "mibr",
@@ -1328,7 +1770,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "m80",
@@ -1351,7 +1793,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1368,7 +1810,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "pain-gaming",
@@ -1385,7 +1827,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "tyloo",
@@ -1408,7 +1850,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "3dmax",
@@ -1431,7 +1873,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "furia",
@@ -1454,7 +1896,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "b8",
@@ -1477,7 +1919,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "mibr",
@@ -1494,7 +1936,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "og",
@@ -1511,7 +1953,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "pain-gaming",
@@ -1528,7 +1970,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1545,7 +1987,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "furia",
@@ -1562,7 +2004,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "nemiga-gaming",
@@ -1579,7 +2021,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "tyloo",
@@ -1596,7 +2038,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "team-falcons",
@@ -1613,7 +2055,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "nemiga-gaming",
@@ -1630,7 +2072,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "b8",
@@ -1647,7 +2089,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1664,7 +2106,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1687,7 +2129,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "mouz",
@@ -1710,7 +2152,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1733,7 +2175,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1756,7 +2198,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "the-mongolz",
@@ -1779,7 +2221,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "aurora-gaming",
@@ -1802,7 +2244,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1825,7 +2267,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1848,7 +2290,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "aurora-gaming",
@@ -1871,7 +2313,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "legacy",
@@ -1894,7 +2336,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1917,7 +2359,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1940,7 +2382,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1963,7 +2405,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "mouz",
@@ -1986,7 +2428,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "g2-esports",
@@ -2009,7 +2451,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "the-mongolz",
@@ -2032,7 +2474,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "furia",
@@ -2049,7 +2491,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-spirit",
@@ -2066,7 +2508,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "legacy",
@@ -2089,7 +2531,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "3dmax",
@@ -2112,7 +2554,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "aurora-gaming",
@@ -2135,7 +2577,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "the-mongolz",
@@ -2158,7 +2600,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "mouz",
@@ -2175,7 +2617,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "pain-gaming",
@@ -2192,7 +2634,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "the-mongolz",
@@ -2209,7 +2651,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "virtus-pro",
@@ -2226,7 +2668,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -2243,7 +2685,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "legacy",
@@ -2260,7 +2702,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "3dmax",
@@ -2277,7 +2719,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -2294,7 +2736,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "legacy",
@@ -2311,7 +2753,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "the-mongolz",
@@ -2328,7 +2770,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "virtus-pro",

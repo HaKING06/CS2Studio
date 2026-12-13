@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-modern.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-modern-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/blast-tv-paris-major-2023.webp",
+      "label": "BLAST.tv Paris 2023 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-6704",
+      "itemName": "Sticker | BLAST.tv | Paris 2023",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j25krzDxj1zcXhrXdZuvGrafQ8IqnDCjSRxbsvsbY4HizikRlw5T_dzd6vc3mJLlh3GW4i2nI",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/blast-tv-paris-major-2023.webp",
+      "label": "Paris 2023 Diamond Coin",
+      "kind": "diamond_coin",
+      "itemId": "collectible-4887",
+      "itemName": "Paris 2023 Diamond Coin",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSV6Vdm4Ljk41rsRBDOzMayrh1Y_eu9fKVhbvHHWDfCw-1ytbg7Tn6wwERysD7WyI2udy6SalcgWZpyEeZesBPul9b5d7S15PkOq-g",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2023-05-08 – 2023-05-11",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "ence",
+          "g2-esports"
+        ],
+        "q31": [
+          "apeks",
+          "faze-clan",
+          "ninjas-in-pyjamas"
+        ],
+        "q32": [
+          "gamerlegion",
+          "monte",
+          "team-liquid"
+        ],
+        "e03": [
+          "fluxo",
+          "mouz"
+        ],
+        "e13": [
+          "complexity-gaming",
+          "og",
+          "the-mongolz"
+        ],
+        "e23": [
+          "forze",
+          "grayhound-gaming",
+          "pain-gaming"
+        ]
+      }
     },
     {
       "id": "legends-stage",
@@ -49,7 +97,37 @@
       "dates": "2023-05-13 – 2023-05-16",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "heroic",
+          "team-vitality"
+        ],
+        "q31": [
+          "gamerlegion",
+          "monte",
+          "team-liquid"
+        ],
+        "q32": [
+          "apeks",
+          "faze-clan",
+          "into-the-breach"
+        ],
+        "e03": [
+          "9ine",
+          "furia"
+        ],
+        "e13": [
+          "bad-news-eagles",
+          "ence",
+          "g2-esports"
+        ],
+        "e23": [
+          "fnatic",
+          "natus-vincere",
+          "ninjas-in-pyjamas"
+        ]
+      }
     },
     {
       "id": "champions-stage",
@@ -58,7 +136,21 @@
       "dates": "2023-05-18 – 2023-05-21",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "champions-stage-m1",
+          "champions-stage-m2",
+          "champions-stage-m3",
+          "champions-stage-m4"
+        ],
+        "sfIds": [
+          "champions-stage-m5",
+          "champions-stage-m6"
+        ],
+        "gfId": "champions-stage-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -67,168 +159,408 @@
       "name": "Team Vitality",
       "entryStageId": "legends-stage",
       "outcome": "champion",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/team-vitality.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6620",
+        "itemName": "Sticker | Vitality | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8ji403mD0r3zpOyqCcIu6GtMfxsdaKVCmTEkOwu4udsTHHnxx9_5zmEzI77IyqJLlh3wOZv9c8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gamerlegion",
       "name": "GamerLegion",
       "entryStageId": "challengers-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "GamerLegion",
+      "shortName": "GL",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/gamerlegion.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6660",
+        "itemName": "Sticker | GamerLegion | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jz5hfkFkj3msHiqHYP6vCra6BseKSQD2PHlegisuU4SnzqkBwj4D-DytutbzvJOU3DlxS3",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "apeks",
       "name": "Apeks",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Apeks",
+      "shortName": "APKS",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/apeks.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6664",
+        "itemName": "Sticker | Apeks | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j1-lz_D0ugn5S4pCEOt6StMfQ0I_LHXWWUk7sks-A6HS22kB9x4jyGwo2tIHOJLlh3iFV5GUE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "heroic",
       "name": "HEROIC",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "HEROIC",
+      "shortName": "HERO",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/heroic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6624",
+        "itemName": "Sticker | Heroic | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j870voD073zsGw_noM7qD6PqJpeKnHXzKVxLwn5bA8THGykBtx4WrRm4v7dXyJLlh3GzDV1sA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6676",
+        "itemName": "Sticker | FaZe Clan | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jy60PiD0jzypW4-HAJufCqOPQ8JvSXXmOTlrsv6LM6GnGwxEx_6jzdzt-gdSiJLlh3_ka5CfA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "into-the-breach",
       "name": "Into the Breach",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Into the Breach",
+      "shortName": "ITB",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/into-the-breach.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6632",
+        "itemName": "Sticker | Into The Breach | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j9_lupFB7zzcPkq3YD7ar_OfM-eaaWDT-Swrx0sbA6HHC1kBhw52XdmIn7dWXXMFGci_6WWQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "monte",
       "name": "Monte",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Monte",
+      "shortName": "MNTE",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/monte.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6668",
+        "itemName": "Sticker | Monte | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j55VfzD06myJCxrXQOvKL-bPY0JPTLC2THw74mteI8TXu1xEQl5mnVwt37J3KJLlh3Agjw6jI",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6672",
+        "itemName": "Sticker | Team Liquid | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j440ipF0iozsC4qCEO7KT2aaVsefaXXzGTkL4n4uRrTnvqzElwsW-ByYmoI2XXMFEW_WYVQQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
       "name": "Fnatic",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6608",
+        "itemName": "Sticker | Fnatic | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jy5E3kDxyozs-2r3RZ7qH7O_ZuJfTCXDfIwup3trc8HyjlxU4ism7Qzdf9dnyJLlh3Hg8gr9g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6612",
+        "itemName": "Sticker | Natus Vincere | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j660_uD0mix8PmrXMKt_arPvRpdqTCVjPBkrghsbExSS_rx09_4WTWzI34JS-JLlh3RA3pEg4",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6640",
+        "itemName": "Sticker | Ninjas in Pyjamas | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j640mpQx73ypLkpCAMu6SqaqY0c6LHDTDDkLlztOVrHX3rwB914WTXyIr7IGXXMFEViDNjbA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "bad-news-eagles",
       "name": "Bad News Eagles",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "Bad News Eagles",
+      "shortName": "BNE",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/bad-news-eagles.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6628",
+        "itemName": "Sticker | Bad News Eagles | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j25FypGEWhmsK2pCMJufT_PaY_dfHCD2LAxO9ysuVrSSziw0Qktm7Uwor8JWXXMFEMLtZu7w",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ence",
       "name": "ENCE",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "ENCE",
+      "shortName": "ENCE",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/ence.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6680",
+        "itemName": "Sticker | ENCE | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jx5FriD06gzcW0qXEP7qr5PKc0JPHAW2HFkbgv6Lk8Ti_gxkx-5jjTy4v8c3yJLlh3tIl2okc",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6644",
+        "itemName": "Sticker | G2 Esports | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jzuBexERmnyM_m-3YCuqusMfQ9JqbCWzWWlL4ns-NqGH7ikEsi5mjUmY6obzvJOaGkauJL",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "9ine",
       "name": "9INE",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "9INE",
+      "shortName": "9INE",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/9ine.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6636",
+        "itemName": "Sticker | 9INE | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j671DpD03wm8Dk_HAKtvOtOvxudfTHDDTElOwksbZrHSqwxR8ksWvVztz4dH6JLlh39SjNTPk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "furia",
       "name": "FURIA",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/furia.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6616",
+        "itemName": "Sticker | FURIA | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jy_0vuDxipzZfmpHoMv_H2PaVvd6LHXjCSmbgl5uMwG3yyzBgksTjSmNiqdimJLlh3Rji5ims",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "forze",
       "name": "forZe",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "forZe",
+      "shortName": "fZ",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/forze.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6648",
+        "itemName": "Sticker | forZe eSports | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jy5Uv9Dx6pmJCyryMDuveqOqA5IvWWDzPIwrcgsuc4Ti3iwU914T_cw9aoInOJLlh304S3LB4",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "grayhound-gaming",
       "name": "Grayhound Gaming",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "Grayhound Gaming",
+      "shortName": "GH",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/grayhound-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6684",
+        "itemName": "Sticker | Grayhound Gaming | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jz-Fj-Dxv1xpThryMDt6T_MfZsc6DDXzaTxbtw6bRrH3CylEgm5WXWyI78di-JLlh3eC_TEps",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "pain-gaming",
       "name": "paiN Gaming",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "paiN Gaming",
+      "shortName": "paiN",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/pain-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6656",
+        "itemName": "Sticker | paiN Gaming | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jk61DpD073m8Ozr3MD7faoa_xuJPPDCmHCkLl35-A6GnvhxElysj_Qm4qvJX-JLlh3vjuhSK4",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "complexity-gaming",
       "name": "Complexity Gaming",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "Complexity Gaming",
+      "shortName": "COL",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/complexity-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6692",
+        "itemName": "Sticker | Complexity Gaming | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j3-lX_Dxv1zMOwqyENvqSoMPdpd6bDCGTCmLcv6LY4Fy3nl0gksG6Dztb6dHmJLlh3m2FmKIY",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "og",
       "name": "OG",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "OG",
+      "shortName": "OG",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/og.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6652",
+        "itemName": "Sticker | OG | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j77Re-EUqkyMPkr3Zdu6Kraqc6eaLFWDDHlO0htOU_Snjmw0V14mrUzNiqbzvJOSNxujg_",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "the-mongolz",
       "name": "The MongolZ",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "The MongolZ",
+      "shortName": "MNGZ",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/the-mongolz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6700",
+        "itemName": "Sticker | The MongolZ | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j55F79Dxipm5K2pSEC6vaoavdpcvWRVjLAxO9057MwHi3ilh505jzTyI2odH6JLlh3nnp374g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fluxo",
       "name": "Fluxo",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "Fluxo",
+      "shortName": "FLX",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/fluxo.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6696",
+        "itemName": "Sticker | Fluxo | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8jy5kz_Dxn1nMDlrHMNv_OtaaU5dqGSDWGSlbok4rYxHH_jk0Vy4mTczYytJXuJLlh3NGGJj0k",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mouz",
       "name": "MOUZ",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/blast-tv-paris-major-2023/mouz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6688",
+        "itemName": "Sticker | MOUZ | Paris 2023",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNqgJ3KEtwYnp8j55Uz9D0T3m8Gx-HoPtqKqbfVocqLDD2GSkr8k4bU_HyjnwU135G_Wztn4dHyJLlh3cQVmuqE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -237,7 +569,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "monte",
@@ -260,7 +592,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -283,7 +615,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "g2-esports",
@@ -306,7 +638,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "gamerlegion",
@@ -329,7 +661,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "forze",
@@ -352,7 +684,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "apeks",
@@ -375,7 +707,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -398,7 +730,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "og",
@@ -421,7 +753,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -444,7 +776,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -467,7 +799,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "apeks",
@@ -490,7 +822,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -513,7 +845,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "monte",
@@ -536,7 +868,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "gamerlegion",
@@ -559,7 +891,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "forze",
@@ -582,7 +914,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "og",
@@ -605,7 +937,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "ence",
@@ -638,7 +970,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "apeks",
@@ -666,7 +998,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -689,7 +1021,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "forze",
@@ -712,7 +1044,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -735,7 +1067,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "the-mongolz",
@@ -758,7 +1090,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -786,7 +1118,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-liquid",
@@ -819,7 +1151,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "forze",
@@ -847,7 +1179,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -875,7 +1207,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "apeks",
@@ -908,7 +1240,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "the-mongolz",
@@ -936,7 +1268,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "team-liquid",
@@ -964,7 +1296,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -997,7 +1329,7 @@
       "stageId": "challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "monte",
@@ -1030,7 +1362,7 @@
       "stageId": "challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "forze",
@@ -1058,7 +1390,7 @@
       "stageId": "challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "team-liquid",
@@ -1086,7 +1418,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1109,7 +1441,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "9ine",
@@ -1132,7 +1464,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "furia",
@@ -1155,7 +1487,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "fnatic",
@@ -1178,7 +1510,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "heroic",
@@ -1201,7 +1533,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "into-the-breach",
@@ -1224,7 +1556,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1247,7 +1579,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "bad-news-eagles",
@@ -1270,7 +1602,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1293,7 +1625,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "fnatic",
@@ -1316,7 +1648,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1339,7 +1671,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "heroic",
@@ -1362,7 +1694,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "furia",
@@ -1385,7 +1717,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "9ine",
@@ -1408,7 +1740,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "bad-news-eagles",
@@ -1431,7 +1763,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "into-the-breach",
@@ -1454,7 +1786,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "heroic",
@@ -1487,7 +1819,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-vitality",
@@ -1515,7 +1847,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1538,7 +1870,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "fnatic",
@@ -1561,7 +1893,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "ence",
@@ -1584,7 +1916,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "apeks",
@@ -1607,7 +1939,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "furia",
@@ -1635,7 +1967,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "9ine",
@@ -1663,7 +1995,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "apeks",
@@ -1691,7 +2023,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "into-the-breach",
@@ -1719,7 +2051,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -1747,7 +2079,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "fnatic",
@@ -1780,7 +2112,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "ence",
@@ -1808,7 +2140,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1841,7 +2173,7 @@
       "stageId": "legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1874,7 +2206,7 @@
       "stageId": "legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "apeks",
@@ -1902,7 +2234,7 @@
       "stageId": "legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "into-the-breach",

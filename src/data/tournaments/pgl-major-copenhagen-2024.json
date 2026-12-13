@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
     "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/pgl-major-copenhagen-2024.webp",
+      "label": "PGL Copenhagen 2024 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-7350",
+      "itemName": "Sticker | PGL | Copenhagen 2024",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI65ID4pFrhR0ilx5C5rXoI6aX4aqZpcfWSVmbAk7l0trE_GHjiwx9-5zjUn4q3MSXAPkkBAAI",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/pgl-major-copenhagen-2024.webp",
+      "label": "Copenhagen 2024 Diamond Coin",
+      "kind": "diamond_coin",
+      "itemId": "collectible-4920",
+      "itemName": "Copenhagen 2024 Diamond Coin",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSH4lpK5I734Vzqfk-hzMLf_jBC_OavZOo4cqbCDWSUl-gu6LJoSX-wxUki5G7Wy9mpIHyWPFMnDcN2ReIK5hK6jJS5YMKAOHa2",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2024-03-17 – 2024-03-20",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "cloud9",
+          "heroic"
+        ],
+        "q31": [
+          "ecstatic",
+          "eternal-fire",
+          "pain-gaming"
+        ],
+        "q32": [
+          "furia",
+          "imperial-esports",
+          "the-mongolz"
+        ],
+        "e03": [
+          "amkal-esports",
+          "koi"
+        ],
+        "e13": [
+          "apeks",
+          "ence",
+          "lynn-vision-gaming"
+        ],
+        "e23": [
+          "gamerlegion",
+          "legacy",
+          "saw"
+        ]
+      }
     },
     {
       "id": "elimination-stage",
@@ -49,7 +97,37 @@
       "dates": "2024-03-21 – 2024-03-24",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "mouz",
+          "team-spirit"
+        ],
+        "q31": [
+          "cloud9",
+          "eternal-fire",
+          "team-vitality"
+        ],
+        "q32": [
+          "faze-clan",
+          "g2-esports",
+          "natus-vincere"
+        ],
+        "e03": [
+          "furia",
+          "the-mongolz"
+        ],
+        "e13": [
+          "ecstatic",
+          "heroic",
+          "imperial-esports"
+        ],
+        "e23": [
+          "complexity-gaming",
+          "pain-gaming",
+          "virtus-pro"
+        ]
+      }
     },
     {
       "id": "playoff-stage",
@@ -58,7 +136,21 @@
       "dates": "2024-03-28 – 2024-03-31",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoff-stage-m1",
+          "playoff-stage-m2",
+          "playoff-stage-m3",
+          "playoff-stage-m4"
+        ],
+        "sfIds": [
+          "playoff-stage-m5",
+          "playoff-stage-m6"
+        ],
+        "gfId": "playoff-stage-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -67,168 +159,408 @@
       "name": "Natus Vincere",
       "entryStageId": "elimination-stage",
       "outcome": "champion",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7254",
+        "itemName": "Sticker | Natus Vincere | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI6-obi4xe_F0SpycTm_3NfuauvafFpIfHBXmTImLoj5bVtSSqxkxx04GzQn9esbzvJOV84pacW",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "elimination-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7266",
+        "itemName": "Sticker | FaZe Clan | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI68obu7xfjQB7zyMLlqHRdvPSsMaY5I6fDXjLFk-8ls7Y_HH7jlksl4jjcztqhbzvJOdEYnDi_",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7262",
+        "itemName": "Sticker | G2 Esports | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI689W6vwzjRU3zzZW4rncCuPf_OvY_I6KRX2HEwO0ltuQ8GS_gxUt_4juAnsHpLyxV8rB6kA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-vitality",
       "name": "Team Vitality",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/team-vitality.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7274",
+        "itemName": "Sticker | Vitality | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI64o7g6xeyFET3n5Dm_yEDuqqvPPdrcPPCVjfHxblw4LZsH33rxEtz4WrWztehbzvJOfadTm_6",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "cloud9",
       "name": "Cloud9",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "Cloud9",
+      "shortName": "C9",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/cloud9.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7286",
+        "itemName": "Sticker | Cloud9 | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI69966vQuwEEz0y8PiqSdfv6qvPfNpIvKSWzPIkuwntuc_SnHhxkt362SBz8HpLyylZ_A_vA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "eternal-fire",
       "name": "Eternal Fire",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "Eternal Fire",
+      "shortName": "EF",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/eternal-fire.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7302",
+        "itemName": "Sticker | Eternal Fire | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI68ZPx-BflRRymnZW3ryZeu_T2OfNrJKPFWzKRme9y4eJqS3q2wh535z_dzderbzvJOcffn4Ox",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mouz",
       "name": "MOUZ",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/mouz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7278",
+        "itemName": "Sticker | MOUZ | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI6-Yjh8Be0Eh6in8WypHtevaf9PfNsJqPECjLGl-wh57doG3_hk05wsGXRyIqhbzvJOX5ask-j",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-spirit",
       "name": "Team Spirit",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/team-spirit.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7270",
+        "itemName": "Sticker | Team Spirit | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI655f9-BflEhimnc_i_nID7KD9MPVsIfPBCDCTlLly5LRoTirnzRxx4WzSyt36bzvJOfPBN-a5",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "complexity-gaming",
       "name": "Complexity Gaming",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "Complexity Gaming",
+      "shortName": "COL",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/complexity-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7282",
+        "itemName": "Sticker | Complexity Gaming | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI695f48he3EEr1yJKxqHECt_esaqU9JaTHDDTHwr8vtbk-GHznlx525GTTw9_8bzvJOSvtUTwO",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "pain-gaming",
       "name": "paiN Gaming",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "paiN Gaming",
+      "shortName": "paiN",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/pain-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7318",
+        "itemName": "Sticker | paiN Gaming | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI65Ib95BfjRRzyysS4rycPvPGtMac9cPTBXmPIxewus7BtH3vjzBxzsTjdnN2sbzvJOU1as8a1",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
       "name": "Virtus.pro",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7258",
+        "itemName": "Sticker | Virtus.pro | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI64pe6ugvkFUWgnc6xrnsKuKP9bPNscqjFDzHHlu90sbM5TX2wxkp14WTUnMHpLyyrjSYF-g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ecstatic",
       "name": "ECSTATIC",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "ECSTATIC",
+      "shortName": "ECS",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/ecstatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7334",
+        "itemName": "Sticker | ECSTATIC | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI68YTn_he0FUTznMO1pXUDv6GoMKZuI6nLCz7FkLsg57Q7Fiy1xE5z4mnSzdf9bzvJOS6M3-FO",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "heroic",
       "name": "HEROIC",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "HEROIC",
+      "shortName": "HERO",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/heroic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7298",
+        "itemName": "Sticker | Heroic | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI6_ILm5Re0EhylyZS3_HAKv6b5MfI-JfTLWDeRlr4nsuNsHHnlzUomsm6Gyt3_bzvJOQFPeu2J",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "imperial-esports",
       "name": "Imperial Esports",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "Imperial Esports",
+      "shortName": "IMP",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/imperial-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7322",
+        "itemName": "Sticker | Imperial Esports | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI6_YrkpFyzFBmkypK2_HEK6qD3P_A6cabGWD7Cxb91s-U4TCjjlkQm5mqGz463MSXAkCju25Y",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "furia",
       "name": "FURIA",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/furia.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7294",
+        "itemName": "Sticker | FURIA | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI68pLm4xe1E0SmnM7l_ycJ7Pb2avRvdKTBV2aSk-wis7g_SXjrwEsm4jyDzNr9bzvJOVt-UqoG",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "the-mongolz",
       "name": "The MongolZ",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "The MongolZ",
+      "shortName": "MNGZ",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/the-mongolz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7326",
+        "itemName": "Sticker | The MongolZ | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI6-Ynz8Be_EEykzpWw_yYP7PeoOqA-JKmRV2GUl7sntOA4H3nglBl152rcm9evbzvJOcX-g18Q",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gamerlegion",
       "name": "GamerLegion",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "GamerLegion",
+      "shortName": "GL",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/gamerlegion.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7310",
+        "itemName": "Sticker | GamerLegion | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI684u6sgvmERvyyJS1qydf7aCvbPZveaXBWGOSl7ck5LQ6HXzmwU5-smWHnsHpLyzIXZoZYQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "legacy",
       "name": "Legacy",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Legacy",
+      "shortName": "LGCY",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/legacy.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7342",
+        "itemName": "Sticker | Legacy | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI6-ID38xflGEWlzZTi_HsOtqL5PfRoJaeVW2SWkrtz47gwHXGwx01z6m_RyNn4bzvJOT7pa39k",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "saw",
       "name": "SAW",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "SAW",
+      "shortName": "SAW",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/saw.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7314",
+        "itemName": "Sticker | SAW | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI654bjpAq1GEWnyZTjriYJ66f-bPw1I6XACDCUx70v4Oc-Syjhkx5ztW7WnN-3MSXA-TiicYs",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "apeks",
       "name": "Apeks",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Apeks",
+      "shortName": "APKS",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/apeks.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7306",
+        "itemName": "Sticker | Apeks | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI69Zfx8hfkEEryn8ey_3ALtvatPvJod_OWXjCWwO8jteUxTSuwkEsk4TiEn9z8bzvJOb-NpFJy",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ence",
       "name": "ENCE",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "ENCE",
+      "shortName": "ENCE",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/ence.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7290",
+        "itemName": "Sticker | ENCE | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI68Yn37xfmRE_zmMK4rXoN7PasafA1I_ORXTPImb4hs7FoSXzixh8h4mrczN6qbzvJOax59TYz",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "lynn-vision-gaming",
       "name": "Lynn Vision Gaming",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Lynn Vision Gaming",
+      "shortName": "LVG",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/lynn-vision-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7346",
+        "itemName": "Sticker | Lynn Vision | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI6-J765BewFhn0ycTmr3Ff66KvPaU_eaTGWmHGl7ovtLk6Giu1k0sksW-Ewt-tbzvJOUR9ukM-",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "amkal-esports",
       "name": "AMKAL ESPORTS",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "AMKAL ESPORTS",
+      "shortName": "AMKL",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/amkal-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7330",
+        "itemName": "Sticker | AMKAL ESPORTS | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI69Yr_6xe2QEvwxpSxpHAMt6H4bPVoJvPCCD-TlrZz6bU7FivnxUV3tW7XzNaubzvJORC0poUV",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "koi",
       "name": "KOI",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "KOI",
+      "shortName": "KOI",
+      "logo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/koi.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7338",
+        "itemName": "Sticker | KOI | Copenhagen 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmxPSnHtwI6_4j9pFjhQ0Woy8Hk-HQO7KP2P_Y5eKTAWDaVwuhy4Lc9SSiyzE5z4WWGnIy3MSXAU4cRGC8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -237,7 +569,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "cloud9",
@@ -260,7 +592,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "eternal-fire",
@@ -283,7 +615,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "ence",
@@ -306,7 +638,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "apeks",
@@ -329,7 +661,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "heroic",
@@ -352,7 +684,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "gamerlegion",
@@ -375,7 +707,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "saw",
@@ -398,7 +730,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "furia",
@@ -421,7 +753,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "eternal-fire",
@@ -444,7 +776,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "heroic",
@@ -467,7 +799,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "cloud9",
@@ -490,7 +822,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "gamerlegion",
@@ -513,7 +845,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "ecstatic",
@@ -536,7 +868,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "apeks",
@@ -559,7 +891,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "ence",
@@ -582,7 +914,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "furia",
@@ -605,7 +937,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "heroic",
@@ -633,7 +965,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "cloud9",
@@ -661,7 +993,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "imperial-esports",
@@ -684,7 +1016,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -707,7 +1039,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "gamerlegion",
@@ -730,7 +1062,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "ecstatic",
@@ -753,7 +1085,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "the-mongolz",
@@ -786,7 +1118,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "koi",
@@ -814,7 +1146,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "eternal-fire",
@@ -847,7 +1179,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "saw",
@@ -875,7 +1207,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "ecstatic",
@@ -908,7 +1240,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "lynn-vision-gaming",
@@ -936,7 +1268,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "legacy",
@@ -964,7 +1296,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "ence",
@@ -992,7 +1324,7 @@
       "stageId": "opening-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "legacy",
@@ -1020,7 +1352,7 @@
       "stageId": "opening-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -1053,7 +1385,7 @@
       "stageId": "opening-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "saw",
@@ -1081,7 +1413,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1104,7 +1436,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "mouz",
@@ -1127,7 +1459,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -1150,7 +1482,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1173,7 +1505,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -1196,7 +1528,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1219,7 +1551,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1242,7 +1574,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1265,7 +1597,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1288,7 +1620,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "mouz",
@@ -1311,7 +1643,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -1334,7 +1666,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1357,7 +1689,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1380,7 +1712,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1403,7 +1735,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -1426,7 +1758,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "cloud9",
@@ -1449,7 +1781,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-spirit",
@@ -1482,7 +1814,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "mouz",
@@ -1510,7 +1842,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -1533,7 +1865,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1556,7 +1888,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1579,7 +1911,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1602,7 +1934,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "ecstatic",
@@ -1635,7 +1967,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "pain-gaming",
@@ -1668,7 +2000,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "virtus-pro",
@@ -1701,7 +2033,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "team-vitality",
@@ -1734,7 +2066,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -1767,7 +2099,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1800,7 +2132,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "pain-gaming",
@@ -1828,7 +2160,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "ecstatic",
@@ -1861,7 +2193,7 @@
       "stageId": "elimination-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1889,7 +2221,7 @@
       "stageId": "elimination-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "virtus-pro",
@@ -1922,7 +2254,7 @@
       "stageId": "elimination-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "natus-vincere",

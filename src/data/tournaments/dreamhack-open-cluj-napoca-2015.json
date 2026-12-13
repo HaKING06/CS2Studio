@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/dreamhack-open-cluj-napoca-2015.webp",
+      "label": "DreamHack Cluj-Napoca 2015 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-959",
+      "itemName": "Sticker | DreamHack | Cluj-Napoca 2015",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4P86Re-QE_zy8O2-SYL7vf_OPQ8JfPDWT7Ix7ly4bk6Sn61w0l04TnTw934bzvJOW6onm6v",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/dreamhack-open-cluj-napoca-2015.webp",
+      "label": "Gold Cluj-Napoca 2015 Pick'Em Trophy",
+      "kind": "pickem_trophy",
+      "itemId": "collectible-913",
+      "itemName": "Gold Cluj-Napoca 2015 Pick'Em Trophy",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSU6UN_y9WkuwzYUQ_0mp_j6StU4c2pZ6hpbqfFCDaTxLku5LI-GSvmxk50sDyEnoqqcXiQOFJ2CpRxFLMKtUXplNf5d7S1QUlkWOQ",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -49,7 +67,21 @@
       "dates": "2015-10-31 – 2015-11-01",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m1",
+          "playoffs-m2",
+          "playoffs-m3",
+          "playoffs-m4"
+        ],
+        "sfIds": [
+          "playoffs-m5",
+          "playoffs-m6"
+        ],
+        "gfId": "playoffs-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -58,112 +90,272 @@
       "name": "Team EnVyUs",
       "entryStageId": "group-stage",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team EnVyUs",
+      "shortName": "nV",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/team-envyus.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-950",
+        "itemName": "Sticker | Team EnVyUs | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4nipA-0Qh-jmMCwpSBfu_eqOqdodPbGDWLElr8h4uUwHXixl0wh5W7Vwou3MSXAQaveiXE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "group-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-932",
+        "itemName": "Sticker | Natus Vincere | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4n1_FCpEh7wzJflrnBf7Kv7OKdsdvTLWjWTkr4m47ZvSy2yxk514j7dyYqtIGXXMFEX25j-kg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-941",
+        "itemName": "Sticker | G2 Esports | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4CmpArlEh7wzsHhr3FevaCrO6c_JKGQDWTFwusutbU5HH6ylh4k5WXTnta3MSXAtMOUX2M",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-911",
+        "itemName": "Sticker | Ninjas in Pyjamas | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4n9-hfkFkyix5Sy_3MDt6aqOfRuc_bFVzPCkbsktrQ-Tn21wkR25WyDydypbzvJOcgFKsT2",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
       "name": "Fnatic",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-953",
+        "itemName": "Sticker | Fnatic | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4H6_lqpRUnwzsXlr3IPu_CqPPM6dvOVCmPIx-gmtbY-GXiwkRl2smjcydj6cWXXMFHcfrWPag",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "luminosity-gaming",
       "name": "Luminosity Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Luminosity Gaming",
+      "shortName": "LG",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/luminosity-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-956",
+        "itemName": "Sticker | Luminosity Gaming | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4vh51CpEEypyJC4qHNfuqL5P_Q8JvSWXjfIx-gmtbhrFizjzU134WjQnNz9dGXXMFHs-DAQCA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-solomid",
       "name": "Team SoloMid",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team SoloMid",
+      "shortName": "TSM",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/team-solomid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-947",
+        "itemName": "Sticker | Team SoloMid | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu5Pn5VXoD0_wx5fir3RduqX2Mfw9dqbDCjOSwrol6eU_SXnmwh4jtzvTzYqqIHiJLlh3QHEQ4w8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
       "name": "Virtus.pro",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-935",
+        "itemName": "Sticker | Virtus.Pro | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu5HkpFuxQE_1z862qiACvPCqMPNpcKSSW2STx7ons7c4G3znwkh14TiAzN63MSXASWfJuNw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "cloud9",
       "name": "Cloud9",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Cloud9",
+      "shortName": "C9",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/cloud9.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-938",
+        "itemName": "Sticker | Cloud9 | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4StpF3lR0yhn87kqnZfu6X2OfxvIfGVWmGSluwh5ec5Gnjlx0oj5jjUztq3MSXAm_ict5g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "counter-logic-gaming",
       "name": "Counter Logic Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Counter Logic Gaming",
+      "shortName": "CLG",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/counter-logic-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-917",
+        "itemName": "Sticker | Counter Logic Gaming | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4T47Re3Rx6nnJKxqHYDv6v7a_09eabEVzbBl-wgs7c7HSrrl0p15G_TzI3_bzvJOQ7yk9Wp",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mousesports",
       "name": "mousesports",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "mousesports",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/mousesports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-929",
+        "itemName": "Sticker | mousesports | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4rn-RezQ0uhycXhryYKv6L7O6ZudKfCCDXAw7ZwtuA8HXG1zBl-tmjQwtn7bzvJOUyu8EK7",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "titan",
       "name": "Titan",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Titan",
+      "shortName": "TITAN",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/titan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-944",
+        "itemName": "Sticker | Titan | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu5P9_hewGBukzce2qSYN7KGqOPw-c_GWXzLJluggsbUwGizmxER35D-Gn96sbzvJOSsjZHOy",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "flipsid3-tactics",
       "name": "FlipSid3 Tactics",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "FlipSid3 Tactics",
+      "shortName": "F3",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/flipsid3-tactics.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-923",
+        "itemName": "Sticker | Flipsid3 Tactics | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4H440mpExv1zZDk_iZZ7qD8bvU6IaCXXj7Fkrwh5bkxH33qxUxztjzWyY34cGXXMFFa6si5IQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-dignitas",
       "name": "Team Dignitas",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Team Dignitas",
+      "shortName": "DIG",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/team-dignitas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-914",
+        "itemName": "Sticker | Team Dignitas | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4P97RflFRuknMWy_3ENvfD9bPU0caWXXDPIl-ontLM9Si3izEtzsmnXyoqqbzvJOV-_XsH8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-926",
+        "itemName": "Sticker | Team Liquid | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu4v9-xeyEkz0ycXjqXcCuvT9P_Vrc_HDXmHEkOx05rk7Hy2xxh5-5GiHzo36bzvJORKnLytI",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "vexed-gaming",
       "name": "Vexed Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Vexed Gaming",
+      "shortName": "VXD",
+      "logo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/vexed-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-920",
+        "itemName": "Sticker | Vexed Gaming | Cluj-Napoca 2015",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmtIHHFtQcgu5Hx8he1ERulxsa5qnMOvPD8Ovc7daHFVjOWlL8is7ZvGHHqlx4ht27QyYmvbzvJOTjTehue",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [

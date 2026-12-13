@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/eleague-major-atlanta-2017.webp",
+      "label": "ELEAGUE Atlanta 2017 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-1802",
+      "itemName": "Sticker | ELEAGUE | Atlanta 2017",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpVzrRBz2i5OuqyZZuPb2OPxseKTADWHFk7pzs7E6G3Hlwkp_4muDyYupdnKQagAnCowwG7D2H27drw",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/eleague-major-atlanta-2017.webp",
+      "label": "Gold Atlanta 2017 Pick'Em Trophy",
+      "kind": "pickem_trophy",
+      "itemId": "collectible-947",
+      "itemName": "Gold Atlanta 2017 Pick'Em Trophy",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSW8Vp0-pP11UnuQhb0k6myrXMM0PWhZKAjcKOVC2SWlLkmteRsTC_mxU1w4GuEwt39InjEOlUkCsEhRLIP5xXtksqnab0YvmR2eg",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2017-01-22 – 2017-01-25",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "natus-vincere",
+          "virtus-pro"
+        ],
+        "q31": [
+          "fnatic",
+          "gambit-gaming",
+          "sk-gaming"
+        ],
+        "q32": [
+          "astralis",
+          "faze-clan",
+          "north"
+        ],
+        "e03": [
+          "flipsid3-tactics",
+          "hellraisers"
+        ],
+        "e13": [
+          "g2-esports",
+          "mousesports",
+          "optic-gaming"
+        ],
+        "e23": [
+          "godsent",
+          "team-envyus",
+          "team-liquid"
+        ]
+      }
     },
     {
       "id": "playoffs",
@@ -49,7 +97,21 @@
       "dates": "2017-01-27 – 2017-01-29",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m1",
+          "playoffs-m2",
+          "playoffs-m3",
+          "playoffs-m4"
+        ],
+        "sfIds": [
+          "playoffs-m5",
+          "playoffs-m6"
+        ],
+        "gfId": "playoffs-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -58,112 +120,272 @@
       "name": "Astralis",
       "entryStageId": "group-stage",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Astralis",
+      "shortName": "AST",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/astralis.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1738",
+        "itemName": "Sticker | Astralis | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpVj0VQ-_nMDlqSEOu_atPqA7JPSQWGOWwuog4eBvGy-ykxl15zjdm477dC-SbhhgVMU1WS38WA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
       "name": "Virtus.pro",
       "entryStageId": "group-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1798",
+        "itemName": "Sticker | Virtus.Pro | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpU_3D0jyzMPjrHsKu6uoavNvIaWVXjfHlu114LlsHnvhlB5x5j7Wyd2sI3-JLlh39YTFvfQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
       "name": "Fnatic",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1754",
+        "itemName": "Sticker | Fnatic | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpV_pVR6_yJezqyEM6av_MfY4I_XEWGPDkb0l5OI-GnzhzUh-sj-Bwtmpc3OTPRhgVMW7G1a9Dg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "sk-gaming",
       "name": "SK Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "SK Gaming",
+      "shortName": "SK",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/sk-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1790",
+        "itemName": "Sticker | SK Gaming | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpUrsD0SnmJW3-HVav_D6a6E8JqnHXz_Gx793s7BoG3G2kUxz5zjWnIv_d3-JLlh33jTk6ak",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1746",
+        "itemName": "Sticker | FaZe Clan | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpV_mWxi_zMS5rXYP7KX_P_1odPLACzOSxLou4bU7GCvkl0hw5D6Hm96geCnCahhgVMWV-urjWg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gambit-gaming",
       "name": "Gambit Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Gambit Gaming",
+      "shortName": "GMB",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/gambit-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1762",
+        "itemName": "Sticker | Gambit Gaming | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpV7mTB-_nM6zq3cO7PH6OfU5IvKQXz-Wl7sv4bc4HXzrl0t34j-Aydj_cC-VbxhgVMUZIj7lhA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1778",
+        "itemName": "Sticker | Natus Vincere | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpVfmVxS_zcaxpHNYt_D_P_Nod6jEWDDAlLhzteQ9G33kwRx0sGiEnN78cn2UOhhgVMVsxjI6Sw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "north",
       "name": "North",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "North",
+      "shortName": "NRTH",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/north.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1782",
+        "itemName": "Sticker | North | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpVfoU1PyyZOypCMIuaWvafQ5eKTEWmbAle8js7g7Fn3gwkQismvXzteveHuTcEZ-XZbqLCkk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "godsent",
       "name": "GODSENT",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "GODSENT",
+      "shortName": "GOD",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/godsent.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1766",
+        "itemName": "Sticker | GODSENT | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpV7oRVOkxs6wq3ZZu6CtOqY5d_LACmWUwu8i6bZvTHjgwxl2sTzRyoyoJyqecEZ-XahYqAbe",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-envyus",
       "name": "Team EnVyUs",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Team EnVyUs",
+      "shortName": "nV",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/team-envyus.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1742",
+        "itemName": "Sticker | Team EnVyUs | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpVfxD0ymmM60rCAM7qv2MKdpdKPHCjLEl7t3sbdvTCzmwkh-tjuGn9j9J3KJLlh3Ld569DQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1794",
+        "itemName": "Sticker | Team Liquid | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpVXuUFOlys_hpScOt_atO_Y_I_KRCmOWwO8ntLA_HnDjwx5-6mvdyo6hdHmTcEZ-XW41byWr",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1758",
+        "itemName": "Sticker | G2 Esports | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpV61D02nx5ezpHIP6vOtPvxvcKCQWmSTmOx05LE6Gni1wk106z6DyIuqIy-JLlh3JwQNtwQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mousesports",
       "name": "mousesports",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "mousesports",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/mousesports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1774",
+        "itemName": "Sticker | mousesports | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpVT0UlOmzsaz-SMDu6H-O_VpJfXDXDPEkrom6eM6F3njzR9_42XSzdr8dSiRcEZ-XQjGYIvM",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "optic-gaming",
       "name": "OpTic Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "OpTic Gaming",
+      "shortName": "OpTic",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/optic-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1786",
+        "itemName": "Sticker | OpTic Gaming | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpVb3VR6_zZCz-HZd6aT8bvJpcqfKWjfHwO0l5bExHii3kUx25W6Ez9atdnuQaRhgVMX8iHfJjA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "flipsid3-tactics",
       "name": "FlipSid3 Tactics",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "FlipSid3 Tactics",
+      "shortName": "F3",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/flipsid3-tactics.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1750",
+        "itemName": "Sticker | Flipsid3 Tactics | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpV_rSA2_zsS2pXINuauqbKVocfLAXDaSkL0m5uM_THjhzRwk5G2Gz96ueCieaxhgVMUwmhn-0Q",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "hellraisers",
       "name": "HellRaisers",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "HellRaisers",
+      "shortName": "HR",
+      "logo": "/assets/tournaments/teams/eleague-major-atlanta-2017/hellraisers.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-1770",
+        "itemName": "Sticker | HellRaisers | Atlanta 2017",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMu1OXqZ8VcnpNajpVHrU1Oixs_j_3FdvPD-MKU-IabFCDWRk-ol6bM4S3nhzE8h5mXQyduueHyScEZ-XdZAzB_j",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -172,7 +394,7 @@
       "stageId": "group-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -195,7 +417,7 @@
       "stageId": "group-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -218,7 +440,7 @@
       "stageId": "group-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -241,7 +463,7 @@
       "stageId": "group-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -264,7 +486,7 @@
       "stageId": "group-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -287,7 +509,7 @@
       "stageId": "group-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -310,7 +532,7 @@
       "stageId": "group-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "gambit-gaming",
@@ -333,7 +555,7 @@
       "stageId": "group-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "gambit-gaming",
@@ -356,7 +578,7 @@
       "stageId": "group-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "gambit-gaming",
@@ -379,7 +601,7 @@
       "stageId": "group-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "fnatic",
@@ -402,7 +624,7 @@
       "stageId": "group-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "fnatic",
@@ -425,7 +647,7 @@
       "stageId": "group-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "fnatic",
@@ -448,7 +670,7 @@
       "stageId": "group-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "fnatic",
@@ -471,7 +693,7 @@
       "stageId": "group-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "sk-gaming",
@@ -494,7 +716,7 @@
       "stageId": "group-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "sk-gaming",
@@ -517,7 +739,7 @@
       "stageId": "group-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "sk-gaming",
@@ -540,7 +762,7 @@
       "stageId": "group-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "astralis",
@@ -563,7 +785,7 @@
       "stageId": "group-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "astralis",
@@ -586,7 +808,7 @@
       "stageId": "group-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "astralis",
@@ -609,7 +831,7 @@
       "stageId": "group-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 1,
       "teamA": "astralis",
@@ -632,7 +854,7 @@
       "stageId": "group-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "faze-clan",
@@ -655,7 +877,7 @@
       "stageId": "group-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "faze-clan",
@@ -678,7 +900,7 @@
       "stageId": "group-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 1,
       "teamA": "faze-clan",
@@ -701,7 +923,7 @@
       "stageId": "group-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "north",
@@ -724,7 +946,7 @@
       "stageId": "group-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "north",
@@ -747,7 +969,7 @@
       "stageId": "group-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 1,
       "teamA": "north",
@@ -770,7 +992,7 @@
       "stageId": "group-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-envyus",
@@ -793,7 +1015,7 @@
       "stageId": "group-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-envyus",
@@ -816,7 +1038,7 @@
       "stageId": "group-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "godsent",
@@ -839,7 +1061,7 @@
       "stageId": "group-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-liquid",
@@ -862,7 +1084,7 @@
       "stageId": "group-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "team-liquid",
@@ -885,7 +1107,7 @@
       "stageId": "group-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "optic-gaming",
@@ -908,7 +1130,7 @@
       "stageId": "group-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "mousesports",

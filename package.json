@@ -1,6 +1,6 @@
 {
   "name": "cs2-studio",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "Free browser-based Counter-Strike 2 tools for crosshairs, side-by-side crosshair comparison, source-verified pro profiles, 20-language CS2/CS:GO Tournaments & Valve Major archive, performance checks, Config Lab (.cfg inspector), practice commands, spray training, viewmodels, buy binds and autoexec.",
   "type": "module",
   "private": true,

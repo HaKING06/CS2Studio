@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-modern.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-modern-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/faceit-major-london-2018.webp",
+      "label": "FACEIT London 2018 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-3051",
+      "itemName": "Sticker | FACEIT | London 2018",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-77FjkRBTl0JK0_iADtvSrMfw4JaHAD2KVleh04LQwHi2wk09_62vVzteqcnPDbAI-SswnpS--0hM",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/faceit-major-london-2018.webp",
+      "label": "Gold London 2018 Pick'Em Trophy",
+      "kind": "pickem_trophy",
+      "itemId": "collectible-968",
+      "itemName": "Gold London 2018 Pick'Em Trophy",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSb6lhx-4nL-lDkShj8ocSwrHpk6P2ibOppd6OQVj-Uk7cmteBvHnvrwR4j6j6HmIz9dnmXPVAlXpt1FuFbthO8jJS5YHKHRUbu",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2018-09-05 – 2018-09-09",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "ninjas-in-pyjamas",
+          "team-liquid"
+        ],
+        "q31": [
+          "astralis",
+          "complexity-gaming",
+          "hellraisers"
+        ],
+        "q32": [
+          "big",
+          "tyloo",
+          "vega-squadron"
+        ],
+        "e03": [
+          "space-soldiers",
+          "virtus-pro"
+        ],
+        "e13": [
+          "gambit-esports",
+          "renegades",
+          "rogue"
+        ],
+        "e23": [
+          "north",
+          "optic-gaming",
+          "team-spirit"
+        ]
+      }
     },
     {
       "id": "new-legends-stage",
@@ -49,7 +97,37 @@
       "dates": "2018-09-12 – 2018-09-16",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "complexity-gaming",
+          "team-liquid"
+        ],
+        "q31": [
+          "astralis",
+          "big",
+          "natus-vincere"
+        ],
+        "q32": [
+          "faze-clan",
+          "hellraisers",
+          "mibr"
+        ],
+        "e03": [
+          "mousesports",
+          "winstrike-team"
+        ],
+        "e13": [
+          "cloud9",
+          "tyloo",
+          "vega-squadron"
+        ],
+        "e23": [
+          "fnatic",
+          "g2-esports",
+          "ninjas-in-pyjamas"
+        ]
+      }
     },
     {
       "id": "new-champions-stage",
@@ -58,7 +136,21 @@
       "dates": "2018-09-20 – 2018-09-23",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "new-champions-stage-m1",
+          "new-champions-stage-m2",
+          "new-champions-stage-m3",
+          "new-champions-stage-m4"
+        ],
+        "sfIds": [
+          "new-champions-stage-m5",
+          "new-champions-stage-m6"
+        ],
+        "gfId": "new-champions-stage-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -67,168 +159,408 @@
       "name": "Astralis",
       "entryStageId": "new-challengers-stage",
       "outcome": "champion",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "Astralis",
+      "shortName": "AST",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/astralis.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3003",
+        "itemName": "Sticker | Astralis | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-760rzU1PwnMHlqiZa6qarOqVsIvOQWjKWxbsk5OVqTXuxkUVx4DnUytn9IirGcEZ-XW_XArBB",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "new-legends-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2963",
+        "itemName": "Sticker | Natus Vincere | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-75FjxSFOnnJO3_npe7KD2bfU5I_PKDzaSwLch4-NoGC_kl0pz5W_Qzdj9In2fcEZ-XdzpLS3G",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mibr",
       "name": "MIBR",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "MIBR",
+      "shortName": "MIBR",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/mibr.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2967",
+        "itemName": "Sticker | MIBR | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-751DlU1PwysO0-SAPuqP5PqVsJqSXDzfDwrontrltTn7rlEp_sG-HzN6hJCiTcEZ-XbTz0GE_",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3007",
+        "itemName": "Sticker | Team Liquid | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-75lD2DxyizJLl-3cPvKaqbf06daDAXj-Uwuov6bhoTHjjwRty5GvcmNz_cS2JLlh32wRuhlg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "big",
       "name": "BIG",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "BIG",
+      "shortName": "BIG",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/big.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2999",
+        "itemName": "Sticker | BIG | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-76FDgDx_znZWwqSRdv6CoPPdvd_KVV2LDlLYh6eI6TSixzUx15mmBmNugJXOJLlh3DsoyPJA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "complexity-gaming",
       "name": "Complexity Gaming",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "Complexity Gaming",
+      "shortName": "COL",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/complexity-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3023",
+        "itemName": "Sticker | compLexity Gaming | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-76VbrDxzyzc65qXVdv_CsavI-damVXzbDmLYu4Lk9GHy3wh9ytmrcmdn4ciqJLlh30upm-W0",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2959",
+        "itemName": "Sticker | FaZe Clan | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-77Fj9RFOpm5fhqXJavaKrPfc1eaiSCj_Gx-on6OVqHHrjwB4h5GiAydf8JSrDcEZ-XYxFoVx2",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "hellraisers",
       "name": "HellRaisers",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "HellRaisers",
+      "shortName": "HR",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/hellraisers.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3027",
+        "itemName": "Sticker | HellRaisers | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-74lX1D0XyzMPkrnsDufP8O_E6eaLCDz-VkLoi57NtTHGwkRh_4GuAmNyreXiJLlh3_92heMs",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
       "name": "Fnatic",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2983",
+        "itemName": "Sticker | Fnatic | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-77FfzQlOozpK3_HoO7qL8PfM1dPXGWzKWmbon6eA6H3C2zRh2sGnSyYz9dn7GcEZ-XTdSG8-q",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2979",
+        "itemName": "Sticker | G2 Esports | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-77QupER_wxs-4pSdZ6qaoaadrI6ORW2XBmLwi4LJsHHyykU4m5WTXnt-vd2XXMFH8mCt0IA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3019",
+        "itemName": "Sticker | Ninjas in Pyjamas | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-75FD3D0upn8-zq3oL66eoMfw1dvbCVmbClLsk5LlsTCvlwU4k4D7Ww4qhJXmJLlh3cf9bIyU",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "cloud9",
       "name": "Cloud9",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Cloud9",
+      "shortName": "C9",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/cloud9.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2955",
+        "itemName": "Sticker | Cloud9 | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-76QCpEUmmzMKypXIP66T-MaZrIabDDz_Bw7gitrAwSn_lkxwi6jnTmN7_ImXXMFHHIeWVsQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "tyloo",
       "name": "TYLOO",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "TYLOO",
+      "shortName": "TYLOO",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/tyloo.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3047",
+        "itemName": "Sticker | Tyloo | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-7_kDrD0jzmJK0pSAOvaL2OqE_eaCXXTHDl7om6LRrHCjqx0lz4GnVydz9cn-JLlh33UbMkao",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "vega-squadron",
       "name": "Vega Squadron",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Vega Squadron",
+      "shortName": "VEGA",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/vega-squadron.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2991",
+        "itemName": "Sticker | Vega Squadron | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-7_FzgQFOpyJXhrHBZtvb_bfBpdfXLV2WRlLsms7AxTX2xx09y4GTVy96oIimXcEZ-XRIgZheb",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mousesports",
       "name": "mousesports",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "mousesports",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/mousesports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2971",
+        "itemName": "Sticker | mousesports | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-750r0DxzyzJKy_nRevfb5a_Q7dPPEWDKVlO914uRrGnvkxkh3sjvSm42ocC2JLlh30CwyE0I",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "winstrike-team",
       "name": "Winstrike Team",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Winstrike Team",
+      "shortName": "WIN",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/winstrike-team.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2975",
+        "itemName": "Sticker | Winstrike Team | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-7_VDpUlP0n8Ph-HQK6fb_bv1oIaeQDGHFw7sitLQ-F33jlx5x5T_Sw9b9eSnEcEZ-XbU5_Lup",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "north",
       "name": "North",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "North",
+      "shortName": "NRTH",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/north.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3011",
+        "itemName": "Sticker | North | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-75Fb1D0_3mMGy-3pdt6b8OPZsdaTEXz_JkO8h5-NvH3jlwBh-sT6ByI6udX2JLlh33_bbj2M",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "optic-gaming",
       "name": "OpTic Gaming",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "OpTic Gaming",
+      "shortName": "OpTic",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/optic-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3035",
+        "itemName": "Sticker | OpTic Gaming | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-75UnzQlP1zZLlqiEKvaH7PPA6I6nKWDSRxOgg4LU5TirkzUhz6zzVy9yrJ3mUcEZ-XXvDMop8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-spirit",
       "name": "Team Spirit",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/team-spirit.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3043",
+        "itemName": "Sticker | Team Spirit | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-7-UnuU1PyxsTm-XNevab2OvA5ePTAXz7Dl7d3tOcxGXmxlhxytm-EmNf8cH2XcEZ-XYbwySks",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gambit-esports",
       "name": "Gambit Esports",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Gambit Esports",
+      "shortName": "GMB",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/gambit-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2987",
+        "itemName": "Sticker | Gambit Esports | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-77VjqQ1Omy5O3_icK6vGrPPdudqjDWD_Elr4g4bBtSiy2xEx-4jiBwtqhJH_BcEZ-XWpYHQQk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "renegades",
       "name": "Renegades",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Renegades",
+      "shortName": "RNG",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/renegades.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3031",
+        "itemName": "Sticker | Renegades | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-7-FzpD033zsHkqiFa7qCsMadrJfSSVzaUkb8g57g-TH63lh934WvSm9n4JHqJLlh3fwHtGvk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "rogue",
       "name": "Rogue",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Rogue",
+      "shortName": "RGE",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/rogue.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3039",
+        "itemName": "Sticker | Rogue | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-7-FbgD0jyn8Hhr3Jav_b8aaBrcajHWz-Skb4i6bVsGnDhw0534D7czd_9JC2JLlh3OXnX1Zw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "space-soldiers",
       "name": "Space Soldiers",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Space Soldiers",
+      "shortName": "SS",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/space-soldiers.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-2995",
+        "itemName": "Sticker | Space Soldiers | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-7-UnkD0yiysOwpCdftqv7OPRrI_PDVjWWkrhwtLQ4HSzglhgk6jvcm9_8InmJLlh3HdjV0eY",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
       "name": "Virtus.pro",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/faceit-major-london-2018/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-3015",
+        "itemName": "Sticker | Virtus.Pro | London 2018",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMauO3-Y6wQlpd-7_EmpEk73zM-5-CADv_P3aaU-dvGVWTKSlb534bk_GXrgzU136j-Az9_4cWXXMFGR-m_9ug",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -237,7 +569,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-liquid",
@@ -260,7 +592,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-liquid",
@@ -283,7 +615,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-liquid",
@@ -306,7 +638,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -329,7 +661,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -352,7 +684,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -375,7 +707,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "astralis",
@@ -398,7 +730,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "astralis",
@@ -421,7 +753,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "astralis",
@@ -444,7 +776,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -467,7 +799,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -490,7 +822,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -513,7 +845,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "hellraisers",
@@ -536,7 +868,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "hellraisers",
@@ -559,7 +891,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "hellraisers",
@@ -582,7 +914,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "big",
@@ -605,7 +937,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "big",
@@ -628,7 +960,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "big",
@@ -651,7 +983,7 @@
       "stageId": "new-challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "big",
@@ -668,7 +1000,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "vega-squadron",
@@ -691,7 +1023,7 @@
       "stageId": "new-challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "vega-squadron",
@@ -708,7 +1040,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "tyloo",
@@ -731,7 +1063,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "tyloo",
@@ -754,7 +1086,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "tyloo",
@@ -777,7 +1109,7 @@
       "stageId": "new-challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "tyloo",
@@ -794,7 +1126,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "north",
@@ -817,7 +1149,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "north",
@@ -840,7 +1172,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "north",
@@ -863,7 +1195,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-spirit",
@@ -886,7 +1218,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "optic-gaming",
@@ -909,7 +1241,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "gambit-esports",
@@ -932,7 +1264,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "rogue",
@@ -955,7 +1287,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "renegades",
@@ -978,7 +1310,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -1001,7 +1333,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -1024,7 +1356,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -1047,7 +1379,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1070,7 +1402,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1093,7 +1425,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1116,7 +1448,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "astralis",
@@ -1139,7 +1471,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "astralis",
@@ -1162,7 +1494,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "astralis",
@@ -1185,7 +1517,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1208,7 +1540,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1231,7 +1563,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1254,7 +1586,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "big",
@@ -1277,7 +1609,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "big",
@@ -1300,7 +1632,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "big",
@@ -1323,7 +1655,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1346,7 +1678,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1369,7 +1701,7 @@
       "stageId": "new-legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1386,7 +1718,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "hellraisers",
@@ -1409,7 +1741,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "hellraisers",
@@ -1432,7 +1764,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "hellraisers",
@@ -1455,7 +1787,7 @@
       "stageId": "new-legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "hellraisers",
@@ -1472,7 +1804,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "mibr",
@@ -1495,7 +1827,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "mibr",
@@ -1518,7 +1850,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "mibr",
@@ -1541,7 +1873,7 @@
       "stageId": "new-legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "mibr",
@@ -1558,7 +1890,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -1581,7 +1913,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -1604,7 +1936,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "fnatic",
@@ -1627,7 +1959,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "fnatic",
@@ -1650,7 +1982,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1673,7 +2005,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "vega-squadron",
@@ -1696,7 +2028,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "cloud9",

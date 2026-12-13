@@ -1,0 +1,87 @@
+---
+import { fmtT, getTournamentsUi } from '../utils/tournamentsI18n.js';
+
+interface Props {
+  stage: any;
+  stageMatches: any[];
+  teamById: Map<string, any>;
+  lang?: string;
+}
+
+const { stageMatches, teamById, lang = 'en' } = Astro.props;
+const ui = getTournamentsUi(lang);
+
+const byGroup = new Map<string, any[]>();
+for (const m of stageMatches) {
+  const g = m.group || 'Group';
+  if (!byGroup.has(g)) byGroup.set(g, []);
+  byGroup.get(g)!.push(m);
+}
+const groups = [...byGroup.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  {groups.map(([groupName, list]) => (
+    <div class="rounded-xl border border-white/[0.10] bg-[#0d0d10] overflow-hidden flex flex-col">
+      <div class="px-3.5 py-2 bg-[#16161b] border-b border-white/[0.08] flex items-center justify-between">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-300">{groupName}</span>
+        <span class="text-[10px] font-mono text-zinc-500" dir="ltr">{list.length} {ui.ticketMatches}</span>
+      </div>
+      <div class="divide-y divide-white/[0.06]">
+        {list.map((m: any) => {
+          const tA = teamById.get(m.teamA);
+          const tB = teamById.get(m.teamB);
+          const nameA = tA?.publishedName || tA?.name || m.teamA;
+          const nameB = tB?.publishedName || tB?.name || m.teamB;
+          const shortA = tA?.shortName || m.teamA.slice(0, 4).toUpperCase();
+          const shortB = tB?.shortName || m.teamB.slice(0, 4).toUpperCase();
+          const aWin = m.winnerId === m.teamA;
+          const bWin = m.winnerId === m.teamB;
+
+          return (
+            <div class="px-3 py-2.5 flex flex-col gap-1">
+              <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500" dir="ltr">
+                <span>{m.matchLabel}</span>
+                <span>{m.bo ? fmtT(ui.labelBo, { n: m.bo }) : 'Bo1'}</span>
+              </div>
+              <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 text-xs" dir="ltr">
+                <span class={`flex items-center gap-1.5 min-w-0 ${aWin ? 'font-semibold text-zinc-50' : 'text-zinc-400 opacity-70'}`}>
+                  {tA?.logo ? (
+                    <img src={tA.logo} alt={nameA} width="16" height="16" loading="lazy" class="w-4 h-4 object-contain shrink-0" />
+                  ) : (
+                    <span class="inline-flex items-center justify-center rounded border border-white/15 bg-zinc-900 px-1 text-[9px] font-mono font-bold text-zinc-300 shrink-0">
+                      {shortA}
+                    </span>
+                  )}
+                  <span class="truncate">{nameA}</span>
+                </span>
+
+                <span class="font-mono font-bold text-xs px-2 py-0.5 rounded bg-zinc-900 border border-white/[0.08] shrink-0">
+                  <span class={aWin ? 'text-amber-300' : 'text-zinc-500'}>{m.scoreA}</span>
+                  <span class="text-zinc-600 mx-0.5">–</span>
+                  <span class={bWin ? 'text-amber-300' : 'text-zinc-500'}>{m.scoreB}</span>
+                </span>
+
+                <span class={`flex items-center justify-end gap-1.5 min-w-0 text-right ${bWin ? 'font-semibold text-zinc-50' : 'text-zinc-400 opacity-70'}`}>
+                  <span class="truncate">{nameB}</span>
+                  {tB?.logo ? (
+                    <img src={tB.logo} alt={nameB} width="16" height="16" loading="lazy" class="w-4 h-4 object-contain shrink-0" />
+                  ) : (
+                    <span class="inline-flex items-center justify-center rounded border border-white/15 bg-zinc-900 px-1 text-[9px] font-mono font-bold text-zinc-300 shrink-0">
+                      {shortB}
+                    </span>
+                  )}
+                </span>
+              </div>
+              {m.maps && m.maps.length > 0 && (
+                <div class="text-[10px] font-mono text-zinc-500 truncate" dir="ltr">
+                  {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  ))}
+</div>

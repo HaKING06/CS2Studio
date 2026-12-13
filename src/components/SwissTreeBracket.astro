@@ -1,0 +1,372 @@
+---
+import { fmtT, getTournamentsUi } from '../utils/tournamentsI18n.js';
+import { getTreeUi } from '../utils/tournamentsTreeI18n.js';
+
+interface Props {
+  stage: any;
+  stageMatches: any[];
+  teamById: Map<string, any>;
+  lang?: string;
+}
+
+const { stage, stageMatches, teamById, lang = 'en' } = Astro.props;
+const ui = getTournamentsUi(lang);
+const tui = getTreeUi(lang);
+
+const byPool = new Map<string, any[]>();
+for (const m of stageMatches) {
+  const key = String(m.pool || `r${m.round || 1}`).replace(/–/g, '-');
+  if (!byPool.has(key)) byPool.set(key, []);
+  byPool.get(key)!.push(m);
+}
+
+const getPool = (poolKey: string, roundFallback: number) => {
+  const exact = byPool.get(poolKey);
+  if (exact && exact.length > 0) return exact;
+  return stageMatches.filter(
+    (m) => m.round === roundFallback && (!m.pool || String(m.pool).replace(/–/g, '-') === poolKey),
+  );
+};
+
+const so = stage.swissOutcomes || { q30: [], q31: [], q32: [], e03: [], e13: [], e23: [] };
+
+const poolCards = {
+  '0-0': getPool('0-0', 1),
+  '1-0': getPool('1-0', 2),
+  '0-1': getPool('0-1', 2),
+  '2-0': getPool('2-0', 3),
+  '1-1': getPool('1-1', 3),
+  '0-2': getPool('0-2', 3),
+  '2-1': getPool('2-1', 4),
+  '1-2': getPool('1-2', 4),
+  '2-2': getPool('2-2', 5),
+};
+
+const extractShortDate = (raw: string | null) => {
+  if (!raw) return '';
+  const m = String(raw).match(/([A-Za-z]{3})[A-Za-z]*\s+(\d{1,2})/);
+  if (m) return `${m[1].toUpperCase()} ${m[2]}`;
+  const iso = String(raw).match(/(\d{4})-(\d{2})-(\d{2})/);
+  if (iso) {
+    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    return `${months[Number(iso[2]) - 1] || ''} ${Number(iso[3])}`;
+  }
+  return '';
+};
+
+const poolMeta = (key: string, list: any[]) => {
+  const sample = list[0] || {};
+  const defaultBo = key === '0-0' || key === '1-0' || key === '0-1' ? 1 : 3;
+  const boVal = sample.bo || defaultBo;
+  return {
+    boTag: `BO${boVal}`,
+    dateTag: extractShortDate(sample.date),
+  };
+};
+
+const columns = [
+  {
+    colIdx: 0,
+    title: `${tui.treeRoundLabel} 1`,
+    bodyClass: 'justify-center',
+    nodes: [{ type: 'pool', nodeId: 'r1-0-0', poolKey: '0-0', matches: poolCards['0-0'] }],
+  },
+  {
+    colIdx: 1,
+    title: `${tui.treeRoundLabel} 2`,
+    bodyClass: 'justify-around gap-4',
+    nodes: [
+      { type: 'pool', nodeId: 'r2-1-0', poolKey: '1-0', matches: poolCards['1-0'] },
+      { type: 'pool', nodeId: 'r2-0-1', poolKey: '0-1', matches: poolCards['0-1'] },
+    ],
+  },
+  {
+    colIdx: 2,
+    title: `${tui.treeRoundLabel} 3`,
+    bodyClass: 'justify-between gap-3',
+    nodes: [
+      { type: 'pool', nodeId: 'r3-2-0', poolKey: '2-0', matches: poolCards['2-0'] },
+      { type: 'pool', nodeId: 'r3-1-1', poolKey: '1-1', matches: poolCards['1-1'] },
+      { type: 'pool', nodeId: 'r3-0-2', poolKey: '0-2', matches: poolCards['0-2'] },
+    ],
+  },
+  {
+    colIdx: 3,
+    title: `${tui.treeRoundLabel} 4`,
+    bodyClass: 'justify-between gap-3',
+    nodes: [
+      { type: 'outcome', nodeId: 'q-3-0', isQual: true, title: `${tui.treeQualified} 3–0`, teamIds: so.q30 },
+      { type: 'pool', nodeId: 'r4-2-1', poolKey: '2-1', matches: poolCards['2-1'] },
+      { type: 'pool', nodeId: 'r4-1-2', poolKey: '1-2', matches: poolCards['1-2'] },
+      { type: 'outcome', nodeId: 'e-0-3', isQual: false, title: `${tui.treeEliminated} 0–3`, teamIds: so.e03 },
+    ],
+  },
+  {
+    colIdx: 4,
+    title: `${tui.treeRoundLabel} 5`,
+    bodyClass: 'justify-around gap-4 py-4',
+    nodes: [
+      { type: 'outcome', nodeId: 'q-3-1', isQual: true, title: `${tui.treeQualified} 3–1`, teamIds: so.q31 },
+      { type: 'pool', nodeId: 'r5-2-2', poolKey: '2-2', matches: poolCards['2-2'] },
+      { type: 'outcome', nodeId: 'e-1-3', isQual: false, title: `${tui.treeEliminated} 1–3`, teamIds: so.e13 },
+    ],
+  },
+  {
+    colIdx: 5,
+    title: tui.treeFinalCol,
+    bodyClass: 'justify-center gap-8',
+    nodes: [
+      { type: 'outcome', nodeId: 'q-3-2', isQual: true, title: `${tui.treeQualified} 3–2`, teamIds: so.q32 },
+      { type: 'outcome', nodeId: 'e-2-3', isQual: false, title: `${tui.treeEliminated} 2–3`, teamIds: so.e23 },
+    ],
+  },
+];
+
+// Secondary grouped list by round (for mobile / accessibility toggle)
+const roundsMap = new Map<number, any[]>();
+for (const m of stageMatches) {
+  const r = m.round || 1;
+  if (!roundsMap.has(r)) roundsMap.set(r, []);
+  roundsMap.get(r)!.push(m);
+}
+const roundsList = [...roundsMap.entries()].sort((a, b) => a[0] - b[0]);
+---
+
+<div class="swiss-stage-widget flex flex-col gap-3" data-swiss-stage={stage.id}>
+  <!-- Toolbar: Tree / List View Switch + Mobile Round Quick-Jump -->
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="inline-flex items-center gap-1 p-0.5 rounded-lg bg-[#09090b] border border-white/[0.08]" role="group" aria-label={tui.viewTreeBtn}>
+      <button
+        type="button"
+        data-swiss-view-btn="tree"
+        aria-pressed="true"
+        class="px-2.5 py-1 rounded-md text-xs font-medium bg-zinc-800 text-zinc-50 transition-colors cursor-pointer"
+      >
+        {tui.viewTreeBtn}
+      </button>
+      <button
+        type="button"
+        data-swiss-view-btn="list"
+        aria-pressed="false"
+        class="px-2.5 py-1 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 transition-colors cursor-pointer"
+      >
+        {tui.viewListBtn}
+      </button>
+    </div>
+
+    <!-- Mobile / Tablet Round Quick-Jump Pills (scrolls horizontal tree smoothly) -->
+    <div class="flex lg:hidden items-center gap-1 overflow-x-auto max-w-full" data-swiss-round-jumps>
+      {columns.map((col) => (
+        <button
+          type="button"
+          data-swiss-jump-col={col.colIdx}
+          class="px-2 py-1 rounded-md border border-white/10 bg-zinc-900/80 hover:border-amber-500/40 text-[11px] font-mono text-zinc-300 whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          {col.title}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- PRIMARY VIEW: Original 6-Column PGL Horizontal Swiss Progression Tree -->
+  <div data-swiss-view-panel="tree" class="flex flex-col gap-1.5">
+    <p class="text-[11px] text-zinc-500 lg:hidden">{tui.treeScrollHint}</p>
+    <div class="pgl-swiss-scroll overflow-x-auto pb-2 max-w-full" dir="ltr">
+      <div
+        class="pgl-swiss-tree relative grid grid-cols-6 gap-3 min-w-[1160px] items-stretch select-none"
+        dir="ltr"
+        data-pgl-swiss-tree
+      >
+        {columns.map((col) => (
+          <div class="flex flex-col relative z-[2]" data-swiss-col={col.colIdx}>
+            <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-zinc-400 text-center pb-2 mb-3 border-b border-white/[0.12]">
+              {col.title}
+            </div>
+            <div class={`flex-1 flex flex-col ${col.bodyClass}`}>
+              {col.nodes.map((node: any) => {
+                if (node.type === 'outcome') {
+                  return (
+                    <div class="pgl-outcome-card" data-pgl-node={node.nodeId}>
+                      <div class={node.isQual ? 'pgl-outcome-header-qual' : 'pgl-outcome-header-elim'}>
+                        {node.title}
+                      </div>
+                      <div class="px-2.5 py-2.5 flex flex-wrap items-center justify-center gap-2.5 min-h-[48px]">
+                        {(node.teamIds || []).map((tid: string) => {
+                          const team = teamById.get(tid);
+                          const name = team?.publishedName || team?.name || tid;
+                          const short = team?.shortName || tid.slice(0, 4).toUpperCase();
+                          return (
+                            <div
+                              class={`flex flex-col items-center gap-0.5 ${node.isQual ? '' : 'opacity-60 grayscale-[35%]'}`}
+                              title={name}
+                            >
+                              {team?.logo ? (
+                                <img
+                                  src={team.logo}
+                                  alt={name}
+                                  width="28"
+                                  height="28"
+                                  loading="lazy"
+                                  decoding="async"
+                                  class="w-6 h-6 sm:w-7 sm:h-7 object-contain shrink-0"
+                                />
+                              ) : (
+                                <span class="inline-flex items-center justify-center rounded border border-white/15 bg-zinc-900 px-1.5 py-0.5 text-[10px] font-mono font-bold text-zinc-200">
+                                  {short}
+                                </span>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  );
+                }
+
+                const meta = poolMeta(node.poolKey, node.matches);
+                return (
+                  <div class="pgl-pool-card" data-pgl-node={node.nodeId}>
+                    <div class="pgl-pool-header">
+                      <span class="text-left text-zinc-400">{meta.boTag}</span>
+                      <span class="text-center text-zinc-300">{meta.dateTag}</span>
+                      <span class="text-right font-mono text-zinc-100">{node.poolKey}</span>
+                    </div>
+                    <div class="divide-y divide-white/[0.06]">
+                      {node.matches.length === 0 ? (
+                        <div class="px-2 py-2.5 text-center text-[11px] font-mono text-zinc-600">—</div>
+                      ) : (
+                        node.matches.map((m: any) => {
+                          const tA = teamById.get(m.teamA);
+                          const tB = teamById.get(m.teamB);
+                          const nameA = tA?.publishedName || tA?.name || m.teamA;
+                          const nameB = tB?.publishedName || tB?.name || m.teamB;
+                          const shortA = tA?.shortName || m.teamA.slice(0, 4).toUpperCase();
+                          const shortB = tB?.shortName || m.teamB.slice(0, 4).toUpperCase();
+                          const aWin = m.winnerId === m.teamA;
+                          const bWin = m.winnerId === m.teamB;
+                          const mapTooltip =
+                            m.maps && m.maps.length > 0
+                              ? `${nameA} vs ${nameB}: ${m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}-${mp.scoreB}`).join(', ')}`
+                              : `${nameA} ${m.scoreA}-${m.scoreB} ${nameB}`;
+
+                          return (
+                            <div
+                              class="grid grid-cols-[1fr_auto_1fr] items-center gap-0.5 px-1.5 py-1.5 text-[10.5px]"
+                              title={mapTooltip}
+                            >
+                              <div
+                                class={`flex items-center justify-end gap-1 min-w-0 py-0.5 text-right ${
+                                  aWin ? 'text-zinc-50 font-semibold' : bWin ? 'text-zinc-500 opacity-55' : 'text-zinc-200'
+                                }`}
+                              >
+                                <span class="truncate tracking-tight text-[10.5px]">{shortA}</span>
+                                {tA?.logo ? (
+                                  <img
+                                    src={tA.logo}
+                                    alt={nameA}
+                                    width="16"
+                                    height="16"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="w-4 h-4 object-contain shrink-0"
+                                  />
+                                ) : (
+                                  <span class="w-4 h-4 rounded bg-zinc-800 border border-white/10 inline-flex items-center justify-center text-[8px] font-mono text-zinc-300 shrink-0">
+                                    {shortA.slice(0, 2)}
+                                  </span>
+                                )}
+                              </div>
+
+                              <div class="px-1 text-center font-mono font-bold text-[10.5px] whitespace-nowrap">
+                                <span class={aWin ? 'text-zinc-50' : 'text-zinc-500'}>{m.scoreA}</span>
+                                <span class="text-zinc-600 mx-0.5">-</span>
+                                <span class={bWin ? 'text-zinc-50' : 'text-zinc-500'}>{m.scoreB}</span>
+                              </div>
+
+                              <div
+                                class={`flex items-center justify-start gap-1 min-w-0 py-0.5 text-left ${
+                                  bWin ? 'text-zinc-50 font-semibold' : aWin ? 'text-zinc-500 opacity-55' : 'text-zinc-200'
+                                }`}
+                              >
+                                {tB?.logo ? (
+                                  <img
+                                    src={tB.logo}
+                                    alt={nameB}
+                                    width="16"
+                                    height="16"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="w-4 h-4 object-contain shrink-0"
+                                  />
+                                ) : (
+                                  <span class="w-4 h-4 rounded bg-zinc-800 border border-white/10 inline-flex items-center justify-center text-[8px] font-mono text-zinc-300 shrink-0">
+                                    {shortB.slice(0, 2)}
+                                  </span>
+                                )}
+                                <span class="truncate tracking-tight text-[10.5px]">{shortB}</span>
+                              </div>
+                            </div>
+                          );
+                        })
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- SECONDARY ACCESSIBLE / MOBILE MATCH LIST VIEW (full published names + map scores) -->
+  <div data-swiss-view-panel="list" class="hidden flex-col gap-4">
+    {roundsList.map(([roundNum, list]) => (
+      <div class="flex flex-col gap-2">
+        <div class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">
+          {fmtT(ui.labelRound, { n: roundNum })}
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+          {list.map((m: any) => {
+            const tA = teamById.get(m.teamA);
+            const tB = teamById.get(m.teamB);
+            const nameA = tA?.publishedName || tA?.name || m.teamA;
+            const nameB = tB?.publishedName || tB?.name || m.teamB;
+            return (
+              <div class="rounded-lg border border-zinc-800/85 bg-zinc-950/75 px-3 py-2.5 flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                  <span class={`flex items-center gap-1.5 min-w-0 flex-1 ${m.winnerId === m.teamA ? 'font-semibold text-white' : 'text-zinc-400'}`}>
+                    {tA?.logo && (
+                      <img src={tA.logo} alt={nameA} width="16" height="16" loading="lazy" class="w-4 h-4 object-contain shrink-0" />
+                    )}
+                    <span class="truncate">{nameA}</span>
+                  </span>
+                  <span class="font-mono text-xs px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-amber-300 shrink-0">
+                    {m.scoreA}–{m.scoreB}
+                  </span>
+                  <span class={`flex items-center justify-end gap-1.5 min-w-0 flex-1 text-right ${m.winnerId === m.teamB ? 'font-semibold text-white' : 'text-zinc-400'}`}>
+                    <span class="truncate">{nameB}</span>
+                    {tB?.logo && (
+                      <img src={tB.logo} alt={nameB} width="16" height="16" loading="lazy" class="w-4 h-4 object-contain shrink-0" />
+                    )}
+                  </span>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono text-zinc-500" dir="ltr">
+                  <span>
+                    {[m.pool ? `Pool ${m.pool}` : null, m.bo ? fmtT(ui.labelBo, { n: m.bo }) : null].filter(Boolean).join(' · ')}
+                  </span>
+                  {m.maps && m.maps.length > 0 && (
+                    <span class="truncate max-w-[260px]">
+                      {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(', ')}
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+</div>

@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/ems-one-katowice-2014.webp",
+      "label": "EMS One Katowice 2014 ESL Wolf Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-81",
+      "itemName": "Sticker | ESL Wolf (Foil) | Katowice 2014",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVLmkZrmwidI482oZ61hbqTKCjCUk7Zw5uA7F3-3lBly4juEyNmvdirDawVzDZIjEeEKsxmwxoD5d7S1SQWYyHI",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/ems-one-katowice-2014.webp",
+      "label": "Champion at EMS One Katowice 2014 Trophy",
+      "kind": "championship_trophy",
+      "itemId": "collectible-879",
+      "itemName": "Champion at EMS One Katowice 2014",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSc5EJ6447372a1EUyloZXo_C9L5v2gJv00dKfGDTPGxbsh4bQ9GizjxEl16mqBnNioJy7CbVAlD8cmE7MLuxim0oqwr5YFih8",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -49,7 +67,21 @@
       "dates": "2014-03-14 – 2014-03-16",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m1",
+          "playoffs-m2",
+          "playoffs-m3",
+          "playoffs-m4"
+        ],
+        "sfIds": [
+          "playoffs-m5",
+          "playoffs-m6"
+        ],
+        "gfId": "playoffs-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -58,112 +90,272 @@
       "name": "Virtus.pro",
       "entryStageId": "group-stage",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-77",
+        "itemName": "Sticker | Virtus.Pro | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVLnl4T06DFL_f3gbfc1JfLFXjPAxewl5rg8HHixwB5wt2jXzIyocyiXPAQoApp2F7EK5A74zIM2Mq5r8w",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "group-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-71",
+        "itemName": "Sticker | Ninjas in Pyjamas | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL_l5jq_DFS4eK3YqVgIePdCGHJxOwk5bAwFnDrxBkmsWXUnN_9d3iXZ1AjA8B2QLICt0WwkNC1ZPSiuVKyuwQSVA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "lgb-esports",
       "name": "LGB eSports",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "LGB eSports",
+      "shortName": "LGB",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/lgb-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-63",
+        "itemName": "Sticker | LGB eSports | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL9mZSuqyQK7qD8Pvc0dvTFXD-Vluxzs7hqGn3mzU0k5DmHm4ypd3uSbQIiXIwwG7Ckzoj_bQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-dignitas",
       "name": "Team Dignitas",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Dignitas",
+      "shortName": "DIG",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/team-dignitas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-52",
+        "itemName": "Sticker | Team Dignitas | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL1l5Hu9DZa_LyrOaA8dvKWVjLAkLp05Oc5Gy-yzE4h42uEzN34dnuRZgQjD8QkQOFcrFDmxY_voY8V",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "complexity-gaming",
       "name": "Complexity Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Complexity Gaming",
+      "shortName": "COL",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/complexity-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-50",
+        "itemName": "Sticker | compLexity Gaming | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVLykZvw8SdD5ua3Jv08d_XGXzeVl7906bhvGn62xhkjsTiEzIv6IinEbgEnCJZ3RuZc5hWm0oqwz9ycayY",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
       "name": "Fnatic",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-55",
+        "itemName": "Sticker | Fnatic | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL3kJf09CEVvqStP6Y6JaaSWjfGlb8mtrM4Ti-wzE12sDjWm4mrdC6WZwMmW5JyQflK7EfDL65HwA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "hellraisers",
       "name": "HellRaisers",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "HellRaisers",
+      "shortName": "HR",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/hellraisers.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-57",
+        "itemName": "Sticker | HellRaisers | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL5m5rs7yNS_Pe8e-o1cqaWXDeWwLhy6bZsG3vlkBt2tWqEn9f4eHyRPAAoWcRxRu8NukTqjJS5YFwAHIOk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-ldlc",
       "name": "Team LDLC",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team LDLC",
+      "shortName": "LDLC",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/team-ldlc.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-61",
+        "itemName": "Sticker | Team LDLC.com | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL9mprjsyAD6fb2P6Y9eKmRCzPBwOt3s7MwG3rlxEwj5mmEzdaqdCqfPQIjAsNuBbldhnvSCr8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "3dmax",
       "name": "3DMAX",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "3DMAX",
+      "shortName": "3DMAX",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/3dmax.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-48",
+        "itemName": "Sticker | 3DMAX | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVKimpvh5WxZuab6MfY1cPPKXj7JmegmtLZtGXyyxhlz6mrUztv7cSifPwUpXpR4W6dU5eKAn36h",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "clan-mystik",
       "name": "Clan-Mystik",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Clan-Mystik",
+      "shortName": "CM",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/clan-mystik.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-67",
+        "itemName": "Sticker | Clan-Mystik | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL8h4X09CkVu6f2bPE8ePTGVz_Fxbku4LQ8Hiyyw00ktm-GwoygJy2ebA4jCscmEPlK7Efyj5HByQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "reason-gaming",
       "name": "Reason Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Reason Gaming",
+      "shortName": "RSN",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/reason-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-73",
+        "itemName": "Sticker | Reason Gaming | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVLjm5fz8iwVt6D8bPU7dKGQXTbHkLt05LE7HnDrwkxy5zuDydqhcXOVaQMmDJV3Q_lK7EchjsH25A",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "titan",
       "name": "Titan",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Titan",
+      "shortName": "TITAN",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/titan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-75",
+        "itemName": "Sticker | Titan | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVLll4Lh82xYuaf3PKY8JqPGVzWVx-t15uc8HX_ix09_tWSAz46gcSqTawEmCsN2W6dU5WsJhLBH",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mousesports",
       "name": "mousesports",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "mousesports",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/mousesports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-65",
+        "itemName": "Sticker | mousesports | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL8kYPz-DFL4OC6e-o5JKTCXGaSwLxzsrc_Gi-xxxsktmXUyNf6dCqXaVQlDMN5Q-JbsRLrjJS5YIc8_oYw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-69",
+        "itemName": "Sticker | Natus Vincere | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL_n4DpsyNZuKD2MPc9I6iQVmaWl74n6bg6HC23zB4k5D7UzYv7dCiWbgEiWcRuBbldh118oDg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-ibuypower",
       "name": "Team iBUYPOWER",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Team iBUYPOWER",
+      "shortName": "IBUY",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/team-ibuypower.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-59",
+        "itemName": "Sticker | iBUYPOWER | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVL4nIP57S1M6uDgOaA0cKjFD2bDl-8hsbZqTnDrlEsj5mzWn9uhdi7FalImXMF4F7UKuw74zIM3Z7kOtQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "vox-eminor",
       "name": "Vox Eminor",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Vox Eminor",
+      "shortName": "VOX",
+      "logo": "/assets/tournaments/teams/ems-one-katowice-2014/vox-eminor.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-79",
+        "itemName": "Sticker | Vox Eminor | Katowice 2014",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjM-sJnCW8Vli_YTxuAm2FVLnkY7l8CtV4ODgMKE-cvTLC2XDkusn4-Q_TnnmkU9w42XSyd79cX3DZgMkCMZxFOADsw74zIMX7bakIw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [

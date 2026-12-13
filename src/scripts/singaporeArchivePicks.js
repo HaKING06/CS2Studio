@@ -159,9 +159,9 @@ export function mountSingaporeArchivePicks() {
   const grid = el('div', 'grid grid-cols-1 md:grid-cols-2 gap-4');
 
   const swissStages = [
-    { title: 'Stage 1', ev: s1Eval },
-    { title: 'Stage 2', ev: s2Eval },
-    { title: 'Stage 3', ev: s3Eval },
+    { title: ui.stage1Label || 'Stage 1', ev: s1Eval },
+    { title: ui.stage2Label || 'Stage 2', ev: s2Eval },
+    { title: ui.stage3Label || 'Stage 3', ev: s3Eval },
   ];
 
   for (const st of swissStages) {
@@ -199,7 +199,7 @@ export function mountSingaporeArchivePicks() {
   if (poEval.filledCount > 0) {
     const poCard = el('div', 'rounded-xl border border-zinc-800/90 bg-zinc-950/75 p-4 flex flex-col gap-3');
     const hdr = el('div', 'flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 pb-2.5');
-    hdr.appendChild(el('h3', 'text-sm font-semibold text-zinc-100', 'Playoffs'));
+    hdr.appendChild(el('h3', 'text-sm font-semibold text-zinc-100', ui.playoffsLabel || 'Playoffs'));
     hdr.appendChild(
       el(
         'span',

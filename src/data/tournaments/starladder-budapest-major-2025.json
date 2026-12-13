@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
     "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/starladder-budapest-major-2025.webp",
+      "label": "StarLadder Budapest 2025 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-9617",
+      "itemName": "Sticker | StarLadder | Budapest 2025",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM655P1-BezQEykz5e5-3RaufD6PvJseKGVXGXGxLgm5-c-Sn-yl0x14GzRnI6hbzvJOWz0bJU4",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/starladder-budapest-major-2025.webp",
+      "label": "Budapest 2025 Diamond Coin",
+      "kind": "diamond_coin",
+      "itemId": "collectible-5213",
+      "itemName": "Budapest 2025 Diamond Coin",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJG5zlm-UfvRzd6yenmC4QQlptK76EzjE02jy6nj8itV0PG8cbd5IfzdDDGSwrwm47ZrHCvml00hsTjSn4z_IH3DO1RxC5F3FLRY5xC4loXjY_SiuVKZBAinZw",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2025-11-24 – 2025-11-27",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "flyquest",
+          "m80"
+        ],
+        "q31": [
+          "b8",
+          "fnatic",
+          "ninjas-in-pyjamas"
+        ],
+        "q32": [
+          "faze-clan",
+          "imperial-esports",
+          "parivision"
+        ],
+        "e03": [
+          "lynn-vision-gaming",
+          "rare-atom"
+        ],
+        "e13": [
+          "gamerlegion",
+          "red-canids",
+          "the-huns-esports"
+        ],
+        "e23": [
+          "fluxo",
+          "legacy",
+          "nrg"
+        ]
+      }
     },
     {
       "id": "stage-2",
@@ -49,7 +97,37 @@
       "dates": "2025-11-29 – 2025-12-02",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "faze-clan",
+          "natus-vincere"
+        ],
+        "q31": [
+          "b8",
+          "imperial-esports",
+          "parivision"
+        ],
+        "q32": [
+          "3dmax",
+          "passion-ua",
+          "team-liquid"
+        ],
+        "e03": [
+          "flyquest",
+          "mibr"
+        ],
+        "e13": [
+          "aurora-gaming",
+          "fnatic",
+          "tyloo"
+        ],
+        "e23": [
+          "astralis",
+          "m80",
+          "ninjas-in-pyjamas"
+        ]
+      }
     },
     {
       "id": "stage-3",
@@ -58,7 +136,37 @@
       "dates": "2025-12-04 – 2025-12-07",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "furia",
+          "team-spirit"
+        ],
+        "q31": [
+          "mouz",
+          "team-vitality",
+          "the-mongolz"
+        ],
+        "q32": [
+          "faze-clan",
+          "natus-vincere",
+          "team-falcons"
+        ],
+        "e03": [
+          "parivision",
+          "team-liquid"
+        ],
+        "e13": [
+          "3dmax",
+          "imperial-esports",
+          "pain-gaming"
+        ],
+        "e23": [
+          "b8",
+          "g2-esports",
+          "passion-ua"
+        ]
+      }
     },
     {
       "id": "playoffs",
@@ -67,7 +175,21 @@
       "dates": "2025-12-11 – 2025-12-14",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m2",
+          "playoffs-m1",
+          "playoffs-m3",
+          "playoffs-m4"
+        ],
+        "sfIds": [
+          "playoffs-m5",
+          "playoffs-m6"
+        ],
+        "gfId": "playoffs-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -76,224 +198,544 @@
       "name": "Team Vitality",
       "entryStageId": "stage-3",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/team-vitality.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9493",
+        "itemName": "Sticker | Vitality | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM64o7g6xfiRE6jzJTi-yMI7vH2avBpJqbGX2LJkbsk4-U_HXDmwUwktm-GnN-rbzvJOWS_p3-9",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "stage-1",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9557",
+        "itemName": "Sticker | FaZe Clan | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM68obu7xe0FEjyn8_mqSRauqGvPfVsJaeXXmTAlLlytbNvTCjll0525mXTm4qhbzvJOQ1auv0a",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9525",
+        "itemName": "Sticker | Natus Vincere | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-obi4xe1Qh_wzJXmpSFf7fOtOPxvJfSSCGOSl7ou47MwFy3nwEVy42jXm939bzvJOU-a_IW3",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-spirit",
       "name": "Team Spirit",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/team-spirit.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9509",
+        "itemName": "Sticker | Team Spirit | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM655f9-BfiQE6inM-5-HsCufH2OqA6JPLDXDfHke1w6eA7HXm3wkUk6m_dydqgbzvJOfKWSVNo",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "furia",
       "name": "FURIA",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/furia.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9489",
+        "itemName": "Sticker | FURIA | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM68pLm4xfmE0qjzMfm-3cDu6WtO6A9caLLXjeVlb4v4LNqTi_mxh5ysG2Eyd6vbzvJOR9Yz89D",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mouz",
       "name": "MOUZ",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/mouz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9505",
+        "itemName": "Sticker | MOUZ | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-Yjh8Be1EEuin8PlpScJuKf_PadsIqXHC2OTk-sn4OVrG3zjwkQh5WSGm9r9bzvJOZGRzf29",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-falcons",
       "name": "Team Falcons",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Falcons",
+      "shortName": "FLC",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/team-falcons.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9497",
+        "itemName": "Sticker | Falcons | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM68ob4pAG_EU7zzsPlrSNf7Kr_a_FodqjEDzSUx7h157FsHnrrzE8j42yByoy3MSXAbXJwh7E",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "the-mongolz",
       "name": "The MongolZ",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "The MongolZ",
+      "shortName": "MNGZ",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/the-mongolz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9501",
+        "itemName": "Sticker | The Mongolz | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-Ynz8BfiE0Wmzc_irXtZuqf9OvA4dvTKXmXGw-pw6bBoSXrnlEUl5jvVno6hbzvJOS2Sp0M0",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "b8",
       "name": "B8",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "B8",
+      "shortName": "B8",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/b8.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9561",
+        "itemName": "Sticker | B8 | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM69t-6uADkQkqpz8WzrSFdvqKsbqFrdqDBVjOUxLx15LZqSXzgkBlwsWzVnMHpLyxHUznFMw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9513",
+        "itemName": "Sticker | G2 esports | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM689W6vFzkQhmpn87jq3BZ7PCvP_c0IqiRCmTAkOog57hsGXvhlEh362jcysHpLywr1Xv1rA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "passion-ua",
       "name": "Passion UA",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Passion UA",
+      "shortName": "PUA",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/passion-ua.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9549",
+        "itemName": "Sticker | Passion UA | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM65JT6_xewRU2nm8fl_3Rauar8bPQ5daTKCzaWmO1zs7JsGi2xkU5x42qGzNv6bzvJOT_7tpNU",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "3dmax",
       "name": "3DMAX",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "3DMAX",
+      "shortName": "3DMAX",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/3dmax.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9533",
+        "itemName": "Sticker | 3DMAX | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6p4P5pAyzF06incPhr3YOvvH2PaFpI6GQVzXDmegv4OcxFi3llB5_5z7SnNm3MSXA29Jdr2g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "imperial-esports",
       "name": "Imperial Esports",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Imperial Esports",
+      "shortName": "IMP",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/imperial-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9581",
+        "itemName": "Sticker | Imperial Esports | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6_YrkpAnlQ0-kyZCw-3Ba6vf8bfBuJKnDDWXFwOou4eA6TXGyk0Vw6j-EmN23MSXATD_ocLA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "pain-gaming",
       "name": "paiN Gaming",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "paiN Gaming",
+      "shortName": "paiN",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/pain-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9517",
+        "itemName": "Sticker | paiN Gaming | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM65Ib95Be1FB-gzcTj_HoLv6r-OfI8dqSWC2XGkLgn5uQ_GnrgwRsm5Gjcy4yhbzvJOUZ8oop3",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "parivision",
       "name": "PARIVISION",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "PARIVISION",
+      "shortName": "PVIS",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/parivision.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9573",
+        "itemName": "Sticker | PARIVISION | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM65Ibm4xe_GUvwnZXmqnpft6asPPZsdKPECmXCxb8v5uM9HnHjx0t25GrTn46sbzvJOX1Soo-m",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9529",
+        "itemName": "Sticker | Team Liquid | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-I7lpAqxQ0ugn8a5qXNdufT3bPM1I6XDDDLBleh357c9HCy1l04ktzmDmda3MSXAC1xrtaA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "astralis",
       "name": "Astralis",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Astralis",
+      "shortName": "AST",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/astralis.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9537",
+        "itemName": "Sticker | Astralis | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM69ZTg-BewExuhzc60qnJavqeqPvJpc_GXX2TCl7cg5bc5Fi3qzBlytWTUzt-sbzvJOe-eXxU1",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "m80",
       "name": "M80",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "M80",
+      "shortName": "M80",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/m80.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9593",
+        "itemName": "Sticker | M80 | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-d-kpACzRxv1zse0_HMJt6T8PP05JqaRDTLGkehz4bE5Si21zEVx5G2Awty3MSXAlWHZXXk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9577",
+        "itemName": "Sticker | Ninjas in Pyjamas | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-o7kpA6yFEylmJCwq3tfuqT2PqZuJKaXCj_Hwr11s7E8Tn3hzRl1tmzXm9y3MSXA_YWUteA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "aurora-gaming",
       "name": "Aurora Gaming",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Aurora Gaming",
+      "shortName": "AUR",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/aurora-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9521",
+        "itemName": "Sticker | Aurora | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM69ZLm6xfkEk-gyMfjqXANvKf-bvw7I_WXDDTIw70lsrNoGXrgxxkj4GXcnoqubzvJOfgwWAcu",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
       "name": "Fnatic",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9569",
+        "itemName": "Sticker | fnatic | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM68ong6RflEx6knMa3_yAI6fb4PvI9cqTKWz-Wwr1y4bA5S3jnkE0l4D7Xzdn8bzvJOWmVyPXH",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "tyloo",
       "name": "TYLOO",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "TYLOO",
+      "shortName": "TYLOO",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/tyloo.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9541",
+        "itemName": "Sticker | TYLOO | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM64J74pA-_FESnmJLhqCYM6_b_bKA7IfWWDGHEkughtOBsHCyykU1y6mqEzo23MSXAnbYRYGE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "flyquest",
       "name": "FlyQuest",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "FlyQuest",
+      "shortName": "FQ",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/flyquest.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9585",
+        "itemName": "Sticker | FlyQuest | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM68pa66VjkFEilys-5_yEC7ar7OaU_cPbGXj_ClOgk4-M-Fy3mwU136zvcnMHpLyxKo0CmcQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mibr",
       "name": "MIBR",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "MIBR",
+      "shortName": "MIBR",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/mibr.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9545",
+        "itemName": "Sticker | MIBR | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-Y72-Be-REqozMCyqCQM66b9a6E4dKGSVjCWwr9y4Lc_Hi3nxhx3tW_Qmd_9bzvJOeUp1Tla",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fluxo",
       "name": "Fluxo",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Fluxo",
+      "shortName": "FLX",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/fluxo.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9597",
+        "itemName": "Sticker | Fluxo | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM68ovh8hezREz0zM_jqycN7Kb8aqc6IaKWWjWSmbpzteU-HHjmlEoh4mncm4uvbzvJOUTULOBN",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "legacy",
       "name": "Legacy",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Legacy",
+      "shortName": "LGCY",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/legacy.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9553",
+        "itemName": "Sticker | Legacy | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-ID38xfkGRuim8O3rnFe6_D4bqU7ePPBVzSRx7YgsrI9F3Dml04l4WXRn4n7bzvJOaFrj2cc",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "nrg",
       "name": "NRG",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "NRG",
+      "shortName": "NRG",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/nrg.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9609",
+        "itemName": "Sticker | NRG | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-pXzpA7lR0ymy5fkqicJ7vf3MPw1JKjLVj6SmLpy5udoS3Cxwh5_4jzVzde3MSXAVVDblnA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gamerlegion",
       "name": "GamerLegion",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "GamerLegion",
+      "shortName": "GL",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/gamerlegion.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9565",
+        "itemName": "Sticker | GamerLegion | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM684u6vFqwR0j3ncOw_HYM7Kutbv1ucafGCjHDkL4msrZoHizjzUgm5TyEy8HpLywaL64eGg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "red-canids",
       "name": "RED Canids",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "RED Canids",
+      "shortName": "RED",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/red-canids.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9601",
+        "itemName": "Sticker | RED Canids | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM65oLw6RezEhnzz8Dj-3IM7fOvO_07dvTLCmHJwLcntecwGXG1k0whtjzVw4mobzvJOXk1CEph",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "the-huns-esports",
       "name": "The Huns Esports",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "The Huns Esports",
+      "shortName": "HUNS",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/the-huns-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9605",
+        "itemName": "Sticker | The Huns | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6_JL6-RfiERv3nMG2-ycP7vH-MPw4caKXWDfHkr9y6OI6HHGwwxx15mSHyt6pbzvJOUSeHn_p",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "lynn-vision-gaming",
       "name": "Lynn Vision Gaming",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Lynn Vision Gaming",
+      "shortName": "LVG",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/lynn-vision-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9589",
+        "itemName": "Sticker | Lynn Vision | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM6-J765Be3QBipxpTirXMD6vH2MPA6JvOQXzDJxOogtec6GyvhxEl_5T-AnturbzvJOdDJFLEW",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "rare-atom",
       "name": "Rare Atom",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Rare Atom",
+      "shortName": "RA",
+      "logo": "/assets/tournaments/teams/starladder-budapest-major-2025/rare-atom.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-9613",
+        "itemName": "Sticker | Rare Atom | Budapest 2025",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMi0MSnHtwM65obg5xfmFE-pzpXh-HsL7KOsMfZocKCQXTHGkL0lsuI8Fiqywxtytz_QmNqpbzvJOW2zF9OU",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -302,7 +744,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "b8",
@@ -325,7 +767,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -348,7 +790,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "legacy",
@@ -371,7 +813,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "parivision",
@@ -394,7 +836,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -417,7 +859,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -440,7 +882,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "faze-clan",
@@ -463,7 +905,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "fnatic",
@@ -486,7 +928,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -509,7 +951,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "parivision",
@@ -532,7 +974,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "fnatic",
@@ -555,7 +997,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "faze-clan",
@@ -578,7 +1020,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "legacy",
@@ -601,7 +1043,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "b8",
@@ -624,7 +1066,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -647,7 +1089,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -670,7 +1112,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "flyquest",
@@ -698,7 +1140,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "m80",
@@ -726,7 +1168,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "legacy",
@@ -749,7 +1191,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "b8",
@@ -772,7 +1214,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "faze-clan",
@@ -795,7 +1237,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "fnatic",
@@ -818,7 +1260,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -846,7 +1288,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "the-huns-esports",
@@ -874,7 +1316,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "fluxo",
@@ -902,7 +1344,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "b8",
@@ -930,7 +1372,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "nrg",
@@ -963,7 +1405,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "red-canids",
@@ -996,7 +1438,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "parivision",
@@ -1024,7 +1466,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -1052,7 +1494,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "fluxo",
@@ -1085,7 +1527,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "nrg",
@@ -1113,7 +1555,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "parivision",
@@ -1146,7 +1588,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "astralis",
@@ -1169,7 +1611,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "3dmax",
@@ -1192,7 +1634,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "passion-ua",
@@ -1215,7 +1657,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "parivision",
@@ -1238,7 +1680,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -1261,7 +1703,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -1284,7 +1726,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "mibr",
@@ -1307,7 +1749,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "team-liquid",
@@ -1330,7 +1772,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -1353,7 +1795,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -1376,7 +1818,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -1399,7 +1841,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "fnatic",
@@ -1422,7 +1864,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "flyquest",
@@ -1445,7 +1887,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "m80",
@@ -1468,7 +1910,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "passion-ua",
@@ -1491,7 +1933,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "parivision",
@@ -1514,7 +1956,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1542,7 +1984,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -1570,7 +2012,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "passion-ua",
@@ -1593,7 +2035,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "m80",
@@ -1616,7 +2058,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "parivision",
@@ -1639,7 +2081,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "fnatic",
@@ -1662,7 +2104,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "mibr",
@@ -1690,7 +2132,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "flyquest",
@@ -1718,7 +2160,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "parivision",
@@ -1746,7 +2188,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -1779,7 +2221,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "b8",
@@ -1812,7 +2254,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "fnatic",
@@ -1840,7 +2282,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -1873,7 +2315,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "team-liquid",
@@ -1906,7 +2348,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "passion-ua",
@@ -1939,7 +2381,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "team-liquid",
@@ -1967,7 +2409,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -1995,7 +2437,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "mouz",
@@ -2018,7 +2460,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -2041,7 +2483,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "team-spirit",
@@ -2064,7 +2506,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "passion-ua",
@@ -2087,7 +2529,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "team-vitality",
@@ -2110,7 +2552,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "pain-gaming",
@@ -2133,7 +2575,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "furia",
@@ -2156,7 +2598,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "b8",
@@ -2179,7 +2621,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "pain-gaming",
@@ -2202,7 +2644,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "faze-clan",
@@ -2225,7 +2667,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "mouz",
@@ -2248,7 +2690,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "furia",
@@ -2271,7 +2713,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "3dmax",
@@ -2294,7 +2736,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "passion-ua",
@@ -2317,7 +2759,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "team-liquid",
@@ -2340,7 +2782,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "parivision",
@@ -2363,7 +2805,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "mouz",
@@ -2396,7 +2838,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "furia",
@@ -2424,7 +2866,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "faze-clan",
@@ -2447,7 +2889,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "b8",
@@ -2470,7 +2912,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "pain-gaming",
@@ -2493,7 +2935,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -2516,7 +2958,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "passion-ua",
@@ -2544,7 +2986,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "parivision",
@@ -2577,7 +3019,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -2605,7 +3047,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "mouz",
@@ -2638,7 +3080,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "g2-esports",
@@ -2666,7 +3108,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "b8",
@@ -2694,7 +3136,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "passion-ua",
@@ -2722,7 +3164,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "3dmax",
@@ -2750,7 +3192,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "b8",
@@ -2778,7 +3220,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "faze-clan",
@@ -2806,7 +3248,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "g2-esports",

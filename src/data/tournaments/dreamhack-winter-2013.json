@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/coins/dreamhack-winter-2013.webp",
+      "label": "DreamHack Winter 2013 Championship Trophy",
+      "kind": "championship_trophy",
+      "itemId": "collectible-875",
+      "itemName": "Champion at DreamHack 2013",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjST91N0-Y_16VLYE02gzanj9SNW__uhZupvJaORCzSVmewlsbRtS3nkzU9152SGzt2pcHzFO1UhCJAjFORbsBa-jJS5YHK8HUdB",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/dreamhack-winter-2013.webp",
+      "label": "Champion at DreamHack 2013 Trophy",
+      "kind": "championship_trophy",
+      "itemId": "collectible-875",
+      "itemName": "Champion at DreamHack 2013",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjST91N0-Y_16VLYE02gzanj9SNW__uhZupvJaORCzSVmewlsbRtS3nkzU9152SGzt2pcHzFO1UhCJAjFORbsBa-jJS5YHK8HUdB",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -49,7 +67,21 @@
       "dates": "2013-11-28 – 2013-11-30",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m1",
+          "playoffs-m2",
+          "playoffs-m3",
+          "playoffs-m4"
+        ],
+        "sfIds": [
+          "playoffs-m5",
+          "playoffs-m6"
+        ],
+        "gfId": "playoffs-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -58,112 +90,208 @@
       "name": "Fnatic",
       "entryStageId": "group-stage",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "group-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "complexity-gaming",
       "name": "Complexity Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Complexity Gaming",
+      "shortName": "COL",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "verygames",
       "name": "VeryGames",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "VeryGames",
+      "shortName": "VG",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "astana-dragons",
       "name": "Astana Dragons",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Astana Dragons",
+      "shortName": "AD",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "copenhagen-wolves",
       "name": "Copenhagen Wolves",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Copenhagen Wolves",
+      "shortName": "CW",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "lgb-esports",
       "name": "LGB eSports",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "LGB eSports",
+      "shortName": "LGB",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "recursive-esports",
       "name": "Recursive eSports",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Recursive eSports",
+      "shortName": "REC",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "clan-mystik",
       "name": "Clan-Mystik",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Clan-Mystik",
+      "shortName": "CM",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "n-faculty",
       "name": "n!faculty",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "n!faculty",
+      "shortName": "n!f",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "reason-gaming",
       "name": "Reason Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Reason Gaming",
+      "shortName": "RSN",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "universal-soldiers",
       "name": "Universal Soldiers",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Universal Soldiers",
+      "shortName": "US",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "ibuypower",
       "name": "iBUYPOWER",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "iBUYPOWER",
+      "shortName": "iBP",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "sk-gaming",
       "name": "SK Gaming",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "SK Gaming",
+      "shortName": "SK",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     },
     {
       "id": "xapso",
       "name": "Xapso",
       "entryStageId": "group-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "group-stage"
+      "eliminatedStageId": "group-stage",
+      "publishedName": "Xapso",
+      "shortName": "XAP",
+      "logo": null,
+      "logoStatus": "unverified_era_asset",
+      "logoSource": null,
+      "logoNote": "Valve had not yet introduced in-game Team Stickers at DreamHack Winter 2013."
     }
   ],
   "matches": [

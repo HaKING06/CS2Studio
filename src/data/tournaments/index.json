@@ -32,7 +32,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/major/singapore2026_lion.svg",
+      "label": "PGL Major Singapore 2026 Lion Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/pgl-major-singapore-2026.webp",
+      "label": "Singapore 2026 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "FURIA",
+    "championLogo": "/assets/teams/furia.svg",
+    "runnerUpShortName": "NAVI",
+    "thirdPlaceWinnerName": "G2 Esports",
+    "thirdPlaceShortName": "G2",
+    "thirdPlaceLogo": "/assets/teams/g2.svg",
+    "thirdPlaceScore": "2–1"
   },
   {
     "slug": "iem-cologne-major-2026",
@@ -67,7 +84,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/iem-cologne-major-2026.webp",
+      "label": "IEM Cologne 2026 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/iem-cologne-major-2026.webp",
+      "label": "Cologne 2026 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "FLC",
+    "championLogo": "/assets/tournaments/teams/iem-cologne-major-2026/team-falcons.webp",
+    "runnerUpShortName": "FURIA",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "starladder-budapest-major-2025",
@@ -102,7 +136,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/starladder-budapest-major-2025.webp",
+      "label": "StarLadder Budapest 2025 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/starladder-budapest-major-2025.webp",
+      "label": "Budapest 2025 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "VIT",
+    "championLogo": "/assets/tournaments/teams/starladder-budapest-major-2025/team-vitality.webp",
+    "runnerUpShortName": "FaZe",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "blast-tv-austin-major-2025",
@@ -137,7 +188,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/blast-tv-austin-major-2025.webp",
+      "label": "BLAST.tv Austin 2025 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/blast-tv-austin-major-2025.webp",
+      "label": "Austin 2025 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "VIT",
+    "championLogo": "/assets/tournaments/teams/blast-tv-austin-major-2025/team-vitality.webp",
+    "runnerUpShortName": "MNGZ",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "perfect-world-shanghai-major-2024",
@@ -172,7 +240,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/perfect-world-shanghai-major-2024.webp",
+      "label": "Perfect World Shanghai 2024 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/perfect-world-shanghai-major-2024.webp",
+      "label": "Shanghai 2024 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "TS",
+    "championLogo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/team-spirit.webp",
+    "runnerUpShortName": "FaZe",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "pgl-major-copenhagen-2024",
@@ -207,7 +292,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/pgl-major-copenhagen-2024.webp",
+      "label": "PGL Copenhagen 2024 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/pgl-major-copenhagen-2024.webp",
+      "label": "Copenhagen 2024 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "NAVI",
+    "championLogo": "/assets/tournaments/teams/pgl-major-copenhagen-2024/natus-vincere.webp",
+    "runnerUpShortName": "FaZe",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "blast-tv-paris-major-2023",
@@ -242,7 +344,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/blast-tv-paris-major-2023.webp",
+      "label": "BLAST.tv Paris 2023 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/blast-tv-paris-major-2023.webp",
+      "label": "Paris 2023 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "VIT",
+    "championLogo": "/assets/tournaments/teams/blast-tv-paris-major-2023/team-vitality.webp",
+    "runnerUpShortName": "GL",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "iem-rio-major-2022",
@@ -277,7 +396,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/iem-rio-major-2022.webp",
+      "label": "IEM Rio 2022 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/iem-rio-major-2022.webp",
+      "label": "Rio 2022 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "OUT",
+    "championLogo": "/assets/tournaments/teams/iem-rio-major-2022/outsiders.webp",
+    "runnerUpShortName": "HERO",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "pgl-major-antwerp-2022",
@@ -312,7 +448,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/pgl-major-antwerp-2022.webp",
+      "label": "PGL Antwerp 2022 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/pgl-major-antwerp-2022.webp",
+      "label": "Antwerp 2022 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "FaZe",
+    "championLogo": "/assets/tournaments/teams/pgl-major-antwerp-2022/faze-clan.webp",
+    "runnerUpShortName": "NAVI",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "pgl-major-stockholm-2021",
@@ -347,7 +500,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/pgl-major-stockholm-2021.webp",
+      "label": "PGL Stockholm 2021 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/pgl-major-stockholm-2021.webp",
+      "label": "Stockholm 2021 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "NAVI",
+    "championLogo": "/assets/tournaments/teams/pgl-major-stockholm-2021/natus-vincere.webp",
+    "runnerUpShortName": "G2",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "2020-rmr",
@@ -382,7 +552,20 @@
       "viewerPass": false,
       "pickEm": false,
       "souvenir": false
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/2020-rmr.webp",
+      "label": "2020 RMR Legends Sticker Capsule",
+      "kind": "sticker_capsule"
+    },
+    "coin": null,
+    "championShortName": null,
+    "championLogo": null,
+    "runnerUpShortName": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "starladder-berlin-major-2019",
@@ -417,7 +600,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/starladder-berlin-major-2019.webp",
+      "label": "StarLadder Berlin 2019 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/starladder-berlin-major-2019.webp",
+      "label": "Berlin 2019 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "AST",
+    "championLogo": "/assets/tournaments/teams/starladder-berlin-major-2019/astralis.webp",
+    "runnerUpShortName": "AVG",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "iem-katowice-major-2019",
@@ -452,7 +652,24 @@
       "viewerPass": true,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/iem-katowice-major-2019.webp",
+      "label": "IEM Katowice 2019 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/iem-katowice-major-2019.webp",
+      "label": "Katowice 2019 Diamond Coin",
+      "kind": "diamond_coin"
+    },
+    "championShortName": "AST",
+    "championLogo": "/assets/tournaments/teams/iem-katowice-major-2019/astralis.webp",
+    "runnerUpShortName": "ENCE",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "faceit-major-london-2018",
@@ -487,7 +704,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/faceit-major-london-2018.webp",
+      "label": "FACEIT London 2018 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/faceit-major-london-2018.webp",
+      "label": "Gold London 2018 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "AST",
+    "championLogo": "/assets/tournaments/teams/faceit-major-london-2018/astralis.webp",
+    "runnerUpShortName": "NAVI",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "eleague-major-boston-2018",
@@ -522,7 +756,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/eleague-major-boston-2018.webp",
+      "label": "ELEAGUE Boston 2018 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/eleague-major-boston-2018.webp",
+      "label": "Gold Boston 2018 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "C9",
+    "championLogo": "/assets/tournaments/teams/eleague-major-boston-2018/cloud9.webp",
+    "runnerUpShortName": "FaZe",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "pgl-major-krakow-2017",
@@ -557,7 +808,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/pgl-major-krakow-2017.webp",
+      "label": "PGL Krakow 2017 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/pgl-major-krakow-2017.webp",
+      "label": "Gold Krakow 2017 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "GMB",
+    "championLogo": "/assets/tournaments/teams/pgl-major-krakow-2017/gambit-esports.webp",
+    "runnerUpShortName": "IMT",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "eleague-major-atlanta-2017",
@@ -592,7 +860,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/eleague-major-atlanta-2017.webp",
+      "label": "ELEAGUE Atlanta 2017 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/eleague-major-atlanta-2017.webp",
+      "label": "Gold Atlanta 2017 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "AST",
+    "championLogo": "/assets/tournaments/teams/eleague-major-atlanta-2017/astralis.webp",
+    "runnerUpShortName": "VP",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "esl-one-cologne-2016",
@@ -627,7 +912,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/esl-one-cologne-2016.webp",
+      "label": "ESL One Cologne 2016 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/esl-one-cologne-2016.webp",
+      "label": "Gold Cologne 2016 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "SK",
+    "championLogo": "/assets/tournaments/teams/esl-one-cologne-2016/sk-gaming.webp",
+    "runnerUpShortName": "TL",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "mlg-major-championship-columbus-2016",
@@ -662,7 +964,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/mlg-major-championship-columbus-2016.webp",
+      "label": "MLG Columbus 2016 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/mlg-major-championship-columbus-2016.webp",
+      "label": "Gold Columbus 2016 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "LG",
+    "championLogo": "/assets/tournaments/teams/mlg-major-championship-columbus-2016/luminosity-gaming.webp",
+    "runnerUpShortName": "NAVI",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "dreamhack-open-cluj-napoca-2015",
@@ -697,7 +1016,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/dreamhack-open-cluj-napoca-2015.webp",
+      "label": "DreamHack Cluj-Napoca 2015 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/dreamhack-open-cluj-napoca-2015.webp",
+      "label": "Gold Cluj-Napoca 2015 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "nV",
+    "championLogo": "/assets/tournaments/teams/dreamhack-open-cluj-napoca-2015/team-envyus.webp",
+    "runnerUpShortName": "NAVI",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "esl-one-cologne-2015",
@@ -732,7 +1068,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/esl-one-cologne-2015.webp",
+      "label": "ESL One Cologne 2015 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/esl-one-cologne-2015.webp",
+      "label": "Gold Cologne 2015 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "FNC",
+    "championLogo": "/assets/tournaments/teams/esl-one-cologne-2015/fnatic.webp",
+    "runnerUpShortName": "nV",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "esl-one-katowice-2015",
@@ -767,7 +1120,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/esl-one-katowice-2015.webp",
+      "label": "ESL One Katowice 2015 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/esl-one-katowice-2015.webp",
+      "label": "Gold Katowice 2015 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "FNC",
+    "championLogo": "/assets/tournaments/teams/esl-one-katowice-2015/fnatic.webp",
+    "runnerUpShortName": "NIP",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "dreamhack-winter-2014",
@@ -802,7 +1172,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/dreamhack-winter-2014.webp",
+      "label": "DreamHack Winter 2014 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/dreamhack-winter-2014.webp",
+      "label": "Gold DreamHack 2014 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "LDLC",
+    "championLogo": "/assets/tournaments/teams/dreamhack-winter-2014/team-ldlc.webp",
+    "runnerUpShortName": "NIP",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "esl-one-cologne-2014",
@@ -837,7 +1224,24 @@
       "viewerPass": false,
       "pickEm": true,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/esl-one-cologne-2014.webp",
+      "label": "ESL One Cologne 2014 Event Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/esl-one-cologne-2014.webp",
+      "label": "Gold Cologne 2014 Pick'Em Trophy",
+      "kind": "pickem_trophy"
+    },
+    "championShortName": "NIP",
+    "championLogo": "/assets/tournaments/teams/esl-one-cologne-2014/ninjas-in-pyjamas.webp",
+    "runnerUpShortName": "FNC",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "ems-one-katowice-2014",
@@ -872,7 +1276,24 @@
       "viewerPass": false,
       "pickEm": false,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/emblems/ems-one-katowice-2014.webp",
+      "label": "EMS One Katowice 2014 ESL Wolf Emblem",
+      "kind": "event_emblem"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/ems-one-katowice-2014.webp",
+      "label": "Champion at EMS One Katowice 2014 Trophy",
+      "kind": "championship_trophy"
+    },
+    "championShortName": "VP",
+    "championLogo": "/assets/tournaments/teams/ems-one-katowice-2014/virtus-pro.webp",
+    "runnerUpShortName": "NIP",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   },
   {
     "slug": "dreamhack-winter-2013",
@@ -907,6 +1328,23 @@
       "viewerPass": false,
       "pickEm": false,
       "souvenir": true
-    }
+    },
+    "emblem": {
+      "path": "/assets/tournaments/coins/dreamhack-winter-2013.webp",
+      "label": "DreamHack Winter 2013 Championship Trophy",
+      "kind": "championship_trophy"
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/dreamhack-winter-2013.webp",
+      "label": "Champion at DreamHack 2013 Trophy",
+      "kind": "championship_trophy"
+    },
+    "championShortName": "FNC",
+    "championLogo": null,
+    "runnerUpShortName": "NIP",
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceShortName": null,
+    "thirdPlaceLogo": null,
+    "thirdPlaceScore": null
   }
 ]

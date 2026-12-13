@@ -22,3 +22,7 @@ Realistic Source 2 Counter-Strike 2 `.glb` weapon meshes (`ak47.glb`, `awp.glb`,
 
 ## Weapon UI Silhouettes (`public/assets/weapons/*.svg`)
 - Used strictly for Buy Binds keyboard tiles and weapon selection badges.
+
+## Official Valve CS2 / CS:GO Tournament Coins, Trophies, Emblems & Era Team Stickers (`public/assets/tournaments/`, `public/assets/major/`, `public/assets/teams/`)
+- Authentic Counter-Strike: Global Offensive & Counter-Strike 2 in-game Event Coins, Pick’Em Trophies, Championship Trophies, Event Emblem Stickers, 2020 RMR Sticker Capsule, and edition-specific Team Stickers owned by Valve Corporation (`Steam Economy CDN` / `CS2 Panorama`, cataloged via MIT-licensed `ByMykel/CSGO-API` and `ByMykel/counter-strike-image-tracker`).
+- Optimized locally as WebP/SVG assets and displayed strictly on a non-commercial community archive basis under Valve’s Steam Subscriber Agreement Fan Content guidelines (CS2 Studio is an independent, non-commercial fan project with zero ads, paywalls, or resale, and is not affiliated with or endorsed by Valve Corporation). Every individual asset’s source URL and usage basis is recorded in `src/data/tournaments/*.json`.

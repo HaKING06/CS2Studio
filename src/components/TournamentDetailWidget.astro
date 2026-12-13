@@ -5,9 +5,12 @@ import {
   formatSingleDate,
   formatStageDates,
   getTournamentsHubHref,
-  groupStageMatches,
 } from '../utils/tournaments.js';
 import { fmtT, getTournamentsUi } from '../utils/tournamentsI18n.js';
+import { getTreeUi, localizeStageName } from '../utils/tournamentsTreeI18n.js';
+import SwissTreeBracket from './SwissTreeBracket.astro';
+import PlayoffsTreeBracket from './PlayoffsTreeBracket.astro';
+import GslGroupsBoard from './GslGroupsBoard.astro';
 
 interface Props {
   doc: any;
@@ -18,6 +21,7 @@ interface Props {
 
 const { doc, lang = 'en', isPrefixed = false, showSingaporeMyPicks = false } = Astro.props;
 const ui = getTournamentsUi(lang);
+const tui = getTreeUi(lang);
 
 const ev = doc.event;
 const stages = doc.stages || [];
@@ -33,28 +37,15 @@ const dateRange = formatDateRange(ev.startDate, ev.endDate, lang);
 const verifiedDate = formatSingleDate(ev.lastVerifiedAt, lang);
 const prizeText = ev.prizePoolUsd ? formatPrizePool(ev.prizePoolUsd, lang) : null;
 
-const teamNameById = new Map<string, string>(teams.map((t: any) => [t.id, t.name]));
-const stageNameById = new Map<string, string>(stages.map((s: any) => [s.id, s.name]));
+const teamById = new Map<string, any>(teams.map((t: any) => [t.id, t]));
+const stageById = new Map<string, any>(stages.map((s: any) => [s.id, s]));
 const elimByTeamId = new Map<string, any>(eliminations.map((e: any) => [e.teamId, e]));
 
-const playoffsStage = stages.find((s: any) => s.format === 'single_elim') || null;
-const playoffsGrouped = playoffsStage
-  ? groupStageMatches(
-      playoffsStage,
-      matches.filter((m: any) => m.stageId === playoffsStage.id),
-    )
-  : null;
+const champTeam = ev.championId ? teamById.get(ev.championId) : null;
+const runnerUpTeam = ev.runnerUpId ? teamById.get(ev.runnerUpId) : null;
+const thirdTeam = ev.thirdPlaceWinnerId ? teamById.get(ev.thirdPlaceWinnerId) : null;
 
-const stageSections = stages.map((st: any, idx: number) => {
-  const stMatches = matches.filter((m: any) => m.stageId === st.id);
-  return {
-    st,
-    idx,
-    stMatches,
-    grouped: groupStageMatches(st, stMatches),
-    isOpenByDefault: st.format === 'single_elim' || stages.length <= 2 || idx === stages.length - 1,
-  };
-});
+const hasUnverifiedTeamLogos = teams.some((t: any) => !t.logo);
 
 const stageFormatLabel = (fmt: string) => {
   if (fmt === 'swiss') return ui.stageFormatSwiss;
@@ -79,6 +70,41 @@ const itemKindBadge = (kind: string) => {
   return ui.badgeValveEvent;
 };
 
+const coinKindLabel = (kind: string) => {
+  if (kind === 'diamond_coin') return tui.coinKindDiamond;
+  if (kind === 'pickem_trophy') return tui.coinKindPickEm;
+  if (kind === 'championship_trophy') return tui.coinKindChamp;
+  return tui.emblemKindCapsule;
+};
+
+// Default active stage tab: Playoffs (so Champion + Connected Playoffs Bracket appear right at top!)
+const playoffsStage = stages.find((s: any) => s.format === 'single_elim') || null;
+const defaultStageId = playoffsStage?.id || stages[stages.length - 1]?.id || '';
+
+const stagePanels = stages.map((st: any) => ({
+  st,
+  localName: localizeStageName(st, lang),
+  stMatches: matches.filter((m: any) => m.stageId === st.id),
+}));
+
+// For 2020 RMR: group 24 teams cleanly by their authentic regional capsule tier
+const rmrTiers =
+  ev.slug === '2020-rmr'
+    ? ['Legends Capsule', 'Challengers Capsule', 'Contenders Capsule'].map((tier) => ({
+        tier,
+        teams: teams.filter((t: any) => t.tierLabel === tier),
+      }))
+    : [];
+
+// Show verified in-game collectible visual in the In-Game Items section (Coin/Trophy OR 2020 RMR Capsule)
+const showcaseVisual = ev.coin
+  ? { ...ev.coin, kindLabel: coinKindLabel(ev.coin.kind) }
+  : ev.emblem?.kind === 'sticker_capsule'
+    ? { ...ev.emblem, kindLabel: tui.emblemKindCapsule }
+    : null;
+
+const hasDistinctCoin = Boolean(ev.coin && ev.coin.path && ev.coin.path !== ev.emblem?.path);
+
 const myPicksUiPayload = showSingaporeMyPicks
   ? {
       myPicksEmpty: ui.myPicksEmpty,
@@ -93,11 +119,15 @@ const myPicksUiPayload = showSingaporeMyPicks
       myPicksCatQf: ui.myPicksCatQf,
       myPicksCatSf: ui.myPicksCatSf,
       myPicksCatGf: ui.myPicksCatGf,
+      stage1Label: tui.stage1Label,
+      stage2Label: tui.stage2Label,
+      stage3Label: tui.stage3Label,
+      playoffsLabel: tui.playoffsLabel,
     }
   : null;
 ---
 
-<article class="w-full max-w-6xl mx-auto flex flex-col gap-6 sm:gap-8">
+<article class="w-full max-w-[1320px] mx-auto flex flex-col gap-6 sm:gap-7">
   <!-- Breadcrumb -->
   <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-mono text-zinc-400">
     <a href={hubHref} class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-amber-300 transition-colors">
@@ -108,492 +138,334 @@ const myPicksUiPayload = showSingaporeMyPicks
     <span class="text-zinc-500 truncate">{ev.name}</span>
   </nav>
 
-  <!-- Event Header Banner -->
-  <header class="relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-950 shadow-2xl">
+  <!-- Event Header Card (Emblem-led, matching Lion Reference Card aesthetic!) -->
+  <header class="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111113] shadow-2xl">
     <img
       src={ev.coverImage}
-      alt={ev.name}
+      alt=""
       width="1200"
       height="630"
       loading="eager"
       decoding="async"
-      class="absolute inset-0 h-full w-full object-cover opacity-28 pointer-events-none select-none"
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover opacity-[0.12] pointer-events-none select-none"
     />
-    <div class="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/88 to-[#09090b]/55 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/90 to-[#09090b]/70 pointer-events-none"></div>
 
-    <div class="relative z-10 p-5 sm:p-8 flex flex-col gap-5">
-      <div class="flex flex-wrap items-center gap-2">
-        <span
-          class={`inline-flex items-center rounded-md px-2.5 py-0.5 text-[11px] font-mono font-semibold uppercase tracking-wider border ${
-            ev.isMajor
-              ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
-              : 'border-sky-500/40 bg-sky-500/15 text-sky-300'
-          }`}
-        >
-          {ev.isMajor ? ui.badgeMajor : ui.badgeValveEvent}
-        </span>
-        <span class="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900/85 px-2 py-0.5 text-[11px] font-mono font-semibold text-zinc-200">
-          {ev.game}
-        </span>
-        <span class="inline-flex items-center rounded-md border border-zinc-700/80 bg-zinc-900/75 px-2.5 py-0.5 text-[11px] font-mono text-zinc-300">
-          {ui.badgeCompleted}
-        </span>
-      </div>
+    <div class="relative z-10 p-5 sm:p-6 flex flex-col gap-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-start sm:items-center gap-4 min-w-0">
+          <!-- Official Event Emblem (White Lion for Singapore 2026, Valve Event Emblem for others) -->
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#09090b] border border-white/10 flex items-center justify-center p-2 shrink-0">
+            {ev.emblem?.path ? (
+              <img
+                src={ev.emblem.path}
+                alt={ev.emblem.label || ev.name}
+                width="48"
+                height="48"
+                loading="eager"
+                decoding="async"
+                class="w-full h-full object-contain"
+              />
+            ) : (
+              <span class="text-sm font-mono font-bold text-amber-300" dir="ltr">{ev.year}</span>
+            )}
+          </div>
 
-      <div class="flex flex-col gap-2">
-        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
-          {ev.name}
-        </h1>
-        <p class="text-sm text-zinc-300 flex flex-wrap items-center gap-x-2.5 gap-y-1">
-          <span>{ev.city}, {ev.country}</span>
-          {ev.venue && (
-            <>
+          <div class="min-w-0 flex flex-col gap-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${
+                  ev.isMajor
+                    ? 'border-amber-500/35 bg-amber-500/10 text-amber-300'
+                    : 'border-sky-500/35 bg-sky-500/10 text-sky-300'
+                }`}
+              >
+                {ev.isMajor ? ui.badgeMajor : ui.badgeValveEvent}
+              </span>
+              <span class="inline-flex items-center rounded-full border border-white/10 bg-zinc-900/90 px-2.5 py-0.5 text-[11px] font-mono text-zinc-200">
+                {ev.game}
+              </span>
+              <span class="inline-flex items-center rounded-full border border-white/10 bg-zinc-900/75 px-2.5 py-0.5 text-[11px] text-zinc-300">
+                {ui.badgeCompleted}
+              </span>
+            </div>
+
+            <h1 class="text-xl sm:text-3xl font-bold tracking-tight text-white leading-tight break-words">
+              {ev.name}
+            </h1>
+            <p class="text-xs sm:text-sm text-zinc-400 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <span>{ev.city}, {ev.country}</span>
+              {ev.venue && (
+                <>
+                  <span class="text-zinc-600">·</span>
+                  <span>{ev.venue}</span>
+                </>
+              )}
               <span class="text-zinc-600">·</span>
-              <span class="text-zinc-400">{ev.venue}</span>
-            </>
-          )}
-          <span class="text-zinc-600">·</span>
-          <span>{dateRange}</span>
-        </p>
+              <span>{dateRange}</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Separate Official In-Game Coin / Trophy Chip (when distinct from event emblem) -->
+        {hasDistinctCoin && (
+          <a
+            href="#sec-ingame-title"
+            class="inline-flex items-center gap-3 rounded-xl border border-amber-500/25 bg-[#09090b]/90 hover:border-amber-500/45 px-3.5 py-2.5 shrink-0 transition-colors self-start lg:self-center"
+          >
+            <img
+              src={ev.coin.path}
+              alt={ev.coin.label}
+              width="36"
+              height="36"
+              loading="eager"
+              decoding="async"
+              class="w-9 h-9 object-contain shrink-0"
+            />
+            <div class="flex flex-col text-start">
+              <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400">
+                {coinKindLabel(ev.coin.kind)}
+              </span>
+              <span class="text-xs font-medium text-zinc-200 max-w-[180px] truncate">{ev.coin.label}</span>
+            </div>
+          </a>
+        )}
       </div>
 
-      <!-- Event Metadata Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelOrganizer}</div>
+      <!-- Event Metadata Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-3 border-t border-white/[0.07]">
+        <div class="rounded-xl border border-white/[0.07] bg-[#09090b]/75 px-3.5 py-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelOrganizer}</div>
           <div class="text-sm font-semibold text-zinc-100 mt-0.5 truncate">{ev.organizer}</div>
         </div>
-        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelPrizePool}</div>
-          <div class="text-sm font-semibold font-mono text-zinc-100 mt-0.5" dir="ltr">{prizeText || '—'}</div>
+        <div class="rounded-xl border border-white/[0.07] bg-[#09090b]/75 px-3.5 py-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelPrizePool}</div>
+          <div class="text-sm font-semibold font-mono text-amber-300 mt-0.5" dir="ltr">{prizeText || '—'}</div>
         </div>
-        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+        <div class="rounded-xl border border-white/[0.07] bg-[#09090b]/75 px-3.5 py-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">
             {ui.labelTeamsCount} / {ui.labelMatchesCount}
           </div>
           <div class="text-sm font-semibold font-mono text-zinc-100 mt-0.5" dir="ltr">
             {teams.length} · {matches.length}
           </div>
         </div>
-        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelLastVerified}</div>
+        <div class="rounded-xl border border-white/[0.07] bg-[#09090b]/75 px-3.5 py-2">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelLastVerified}</div>
           <div class="text-sm font-semibold text-zinc-100 mt-0.5">{verifiedDate}</div>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- 1. Official Results Summary + Top Playoffs Bracket -->
-  <section aria-labelledby="sec-summary-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-5">
-    <h2 id="sec-summary-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
-      {ui.secSummary}
-    </h2>
+  <!-- 1. Official Champion & Grand Final Summary Banner -->
+  {ev.championName ? (
+    <section
+      aria-labelledby="sec-summary-title"
+      class="rounded-2xl border border-amber-500/30 bg-gradient-to-r from-amber-500/[0.09] via-[#111113] to-emerald-500/[0.06] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+    >
+      <div class="flex items-center gap-4 min-w-0">
+        {champTeam?.logo ? (
+          <img
+            src={champTeam.logo}
+            alt={champTeam.publishedName || ev.championName}
+            width="48"
+            height="48"
+            loading="eager"
+            class="w-11 h-11 sm:w-12 sm:h-12 object-contain shrink-0"
+          />
+        ) : (
+          <div class="w-12 h-12 rounded-xl border border-amber-500/35 bg-[#09090b] flex items-center justify-center font-mono text-sm font-bold text-amber-300 shrink-0">
+            {champTeam?.shortName || ev.championName.slice(0, 3).toUpperCase()}
+          </div>
+        )}
 
-    {ev.championName ? (
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-        <div class="md:col-span-6 rounded-xl border border-amber-500/35 bg-gradient-to-br from-amber-500/12 via-zinc-950 to-zinc-950 p-4 sm:p-5 flex flex-col gap-2">
-          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-400">
-            {ui.labelChampion}
-          </span>
-          <div class="flex flex-wrap items-baseline justify-between gap-2">
-            <span class="text-2xl sm:text-3xl font-bold text-white tracking-tight" dir="ltr">
-              {ev.championName}
-            </span>
+        <div class="min-w-0 flex flex-col gap-1">
+          <h2 id="sec-summary-title" class="text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-300">
+            {ui.labelChampion} · {ui.secSummary}
+          </h2>
+          <div class="flex flex-wrap items-baseline gap-2 text-xl sm:text-2xl font-bold text-white leading-tight" dir="ltr">
+            <span>{champTeam?.publishedName || ev.championName}</span>
             {ev.finalSeriesScore && (
-              <span class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-sm font-mono font-bold text-amber-200" dir="ltr">
+              <span class="font-mono text-amber-300 text-lg sm:text-xl">
                 {ev.finalSeriesScore}
               </span>
             )}
+            {ev.runnerUpName && (
+              <span class="text-sm sm:text-base font-medium text-zinc-300 inline-flex items-center gap-1.5">
+                <span class="text-zinc-500">vs</span>
+                {runnerUpTeam?.logo && (
+                  <img src={runnerUpTeam.logo} alt={ev.runnerUpName} width="16" height="16" class="w-4 h-4 object-contain" />
+                )}
+                <span>{runnerUpTeam?.publishedName || ev.runnerUpName}</span>
+              </span>
+            )}
           </div>
-          {ev.runnerUpName && (
-            <p class="text-sm text-zinc-300">
-              <span class="text-zinc-500">{ui.labelRunnerUp}: </span>
-              <span class="font-medium text-zinc-100" dir="ltr">{ev.runnerUpName}</span>
-            </p>
-          )}
           {ev.finalMaps && (
-            <p class="text-xs font-mono text-zinc-400 pt-1 border-t border-zinc-800/80" dir="ltr">
+            <p class="text-xs font-mono text-zinc-300 break-words" dir="ltr">
               {ev.finalMaps}
             </p>
           )}
         </div>
-
-        <div class="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {ev.thirdPlaceWinnerName && (
-            <div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 flex flex-col justify-between gap-1">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelThirdPlace}</span>
-              <span class="text-base font-semibold text-white" dir="ltr">{ev.thirdPlaceWinnerName}</span>
-              <span class="text-xs font-mono text-zinc-400" dir="ltr">{ev.thirdPlaceScore || ''}</span>
-            </div>
-          )}
-          {ev.mvp && (
-            <div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 flex flex-col justify-between gap-1">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelMvp}</span>
-              <span class="text-base font-semibold text-amber-200" dir="ltr">{ev.mvp}</span>
-              <span class="text-xs text-zinc-500">{ev.shortName}</span>
-            </div>
-          )}
-          {!ev.thirdPlaceWinnerName && !ev.mvp && (
-            <div class="sm:col-span-2 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 flex flex-col justify-center gap-1.5">
-              <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelFinalScore}</span>
-              <div class="text-base sm:text-lg font-semibold text-white flex flex-wrap items-center gap-2" dir="ltr">
-                <span>{ev.championName}</span>
-                <span class="text-amber-400 font-mono">{ev.finalSeriesScore}</span>
-                <span class="text-zinc-400">{ev.runnerUpName}</span>
-              </div>
-              <span class="text-xs text-zinc-400">{ev.venue || ev.city} · {dateRange}</span>
-            </div>
-          )}
-        </div>
       </div>
-    ) : (
-      <div class="rounded-xl border border-sky-500/30 bg-sky-500/8 p-4 sm:p-5 flex flex-col gap-2">
-        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-sky-300">
-          {ui.ticketNoChampion}
-        </span>
-        {stages[0]?.summaryNote && (
-          <p class="text-sm text-zinc-200 leading-relaxed">{stages[0].summaryNote}</p>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        {ev.thirdPlaceWinnerName && (
+          <div class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#09090b]/90 px-3 py-2 text-xs">
+            <span class="text-zinc-400">{ui.labelThirdPlace}:</span>
+            {thirdTeam?.logo && (
+              <img src={thirdTeam.logo} alt={ev.thirdPlaceWinnerName} width="16" height="16" class="w-4 h-4 object-contain shrink-0" />
+            )}
+            <span class="font-semibold text-zinc-100 font-mono" dir="ltr">
+              {thirdTeam?.shortName || ev.thirdPlaceWinnerName} ({ev.thirdPlaceScore})
+            </span>
+          </div>
+        )}
+        {ev.mvp && (
+          <div class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-[#09090b]/90 px-3 py-2 text-xs">
+            <span class="text-zinc-400">{ui.labelMvp}:</span>
+            <span class="font-semibold text-amber-200" dir="ltr">{ev.mvp}</span>
+          </div>
         )}
       </div>
-    )}
-
-    <!-- Top Playoffs Bracket Snapshot (immediately visible at top for every Major!) -->
-    {playoffsStage && playoffsGrouped && playoffsGrouped.kind === 'playoffs' && (
-      <div class="pt-3 border-t border-zinc-800/80 flex flex-col gap-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm sm:text-base font-semibold text-zinc-100">
-            {playoffsStage.name}
-          </h3>
-          <span class="text-xs font-mono text-zinc-500">
-            {formatStageDates(playoffsStage.dates, lang)}
-          </span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <!-- Quarterfinals -->
-          <div class="flex flex-col gap-2">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-1">
-              {ui.myPicksCatQf}
-            </div>
-            {playoffsGrouped.qf.map((m: any) => {
-              const nameA = teamNameById.get(m.teamA) || m.teamA;
-              const nameB = teamNameById.get(m.teamB) || m.teamB;
-              return (
-                <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/60 p-3 flex flex-col gap-1.5">
-                  <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
-                    <span class={m.winnerId === m.teamA ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
-                      {nameA}
-                    </span>
-                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamA ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
-                      {m.scoreA}
-                    </span>
-                  </div>
-                  <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
-                    <span class={m.winnerId === m.teamB ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
-                      {nameB}
-                    </span>
-                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamB ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
-                      {m.scoreB}
-                    </span>
-                  </div>
-                  {m.maps && m.maps.length > 0 && (
-                    <div class="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/70 truncate" dir="ltr">
-                      {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          <!-- Semifinals -->
-          <div class="flex flex-col gap-2">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-1">
-              {ui.myPicksCatSf}
-            </div>
-            {playoffsGrouped.sf.map((m: any) => {
-              const nameA = teamNameById.get(m.teamA) || m.teamA;
-              const nameB = teamNameById.get(m.teamB) || m.teamB;
-              return (
-                <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/60 p-3 flex flex-col gap-1.5">
-                  <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
-                    <span class={m.winnerId === m.teamA ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
-                      {nameA}
-                    </span>
-                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamA ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
-                      {m.scoreA}
-                    </span>
-                  </div>
-                  <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
-                    <span class={m.winnerId === m.teamB ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
-                      {nameB}
-                    </span>
-                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamB ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
-                      {m.scoreB}
-                    </span>
-                  </div>
-                  {m.maps && m.maps.length > 0 && (
-                    <div class="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/70 truncate" dir="ltr">
-                      {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          <!-- Grand Final (+ optional 3rd-Place Decider) -->
-          <div class="flex flex-col gap-2">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400 px-1">
-              {ui.labelFinalScore}
-            </div>
-            {playoffsGrouped.gf.map((m: any) => {
-              const nameA = teamNameById.get(m.teamA) || m.teamA;
-              const nameB = teamNameById.get(m.teamB) || m.teamB;
-              return (
-                <div class="rounded-xl border border-amber-500/40 bg-amber-500/8 p-3.5 flex flex-col gap-1.5">
-                  <div class="flex items-center justify-between gap-2 text-sm" dir="ltr">
-                    <span class={m.winnerId === m.teamA ? 'font-bold text-white truncate' : 'text-zinc-300 truncate'}>
-                      {nameA}
-                    </span>
-                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamA ? 'text-amber-300 font-bold' : 'text-zinc-400'}`}>
-                      {m.scoreA}
-                    </span>
-                  </div>
-                  <div class="flex items-center justify-between gap-2 text-sm" dir="ltr">
-                    <span class={m.winnerId === m.teamB ? 'font-bold text-white truncate' : 'text-zinc-300 truncate'}>
-                      {nameB}
-                    </span>
-                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamB ? 'text-amber-300 font-bold' : 'text-zinc-400'}`}>
-                      {m.scoreB}
-                    </span>
-                  </div>
-                  {m.maps && m.maps.length > 0 && (
-                    <div class="text-[11px] font-mono text-amber-200/80 pt-1.5 border-t border-amber-500/20 leading-relaxed" dir="ltr">
-                      {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-
-            {playoffsGrouped.tp.length > 0 && (
-              <div class="mt-1 flex flex-col gap-1.5">
-                <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-1">
-                  {ui.labelThirdPlace}
-                </div>
-                {playoffsGrouped.tp.map((m: any) => {
-                  const nameA = teamNameById.get(m.teamA) || m.teamA;
-                  const nameB = teamNameById.get(m.teamB) || m.teamB;
-                  return (
-                    <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/60 p-3 flex flex-col gap-1.5">
-                      <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
-                        <span class={m.winnerId === m.teamA ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
-                          {nameA}
-                        </span>
-                        <span class={`font-mono shrink-0 ${m.winnerId === m.teamA ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
-                          {m.scoreA}
-                        </span>
-                      </div>
-                      <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
-                        <span class={m.winnerId === m.teamB ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
-                          {nameB}
-                        </span>
-                        <span class={`font-mono shrink-0 ${m.winnerId === m.teamB ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
-                          {m.scoreB}
-                        </span>
-                      </div>
-                      {m.maps && m.maps.length > 0 && (
-                        <div class="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/70 truncate" dir="ltr">
-                          {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    )}
-  </section>
-
-  <!-- 2. Tournament Stages in Authentic Chronological Order & Names (100% static HTML, works without JS!) -->
-  {matches.length > 0 && (
-    <section aria-labelledby="sec-stages-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="sec-stages-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
-          {ui.secStages}
-        </h2>
-        <div class="flex flex-wrap gap-1.5">
-          {stages.map((st: any) => (
-            <a
-              href={`#stage-${st.id}`}
-              class="rounded-lg border border-zinc-800 bg-zinc-900/70 px-2.5 py-1 text-xs font-mono text-zinc-300 hover:border-amber-500/40 hover:text-amber-300 transition-colors"
-            >
-              {st.name}
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-3">
-        {stageSections.map(({ st, idx, stMatches, grouped, isOpenByDefault }) => (
-            <details
-              id={`stage-${st.id}`}
-              open={isOpenByDefault}
-              class="group rounded-xl border border-zinc-800/90 bg-zinc-900/35 overflow-hidden"
-            >
-              <summary class="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 cursor-pointer select-none list-none hover:bg-zinc-900/70 transition-colors">
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <span class="text-xs font-mono text-amber-400">0{idx + 1}</span>
-                  <h3 class="text-sm sm:text-base font-semibold text-white">{st.name}</h3>
-                  <span class="rounded border border-zinc-700/80 bg-zinc-900 px-2 py-0.5 text-[10px] font-mono text-zinc-400">
-                    {stageFormatLabel(st.format)}
-                  </span>
-                </div>
-                <div class="flex items-center gap-3 text-xs font-mono text-zinc-400">
-                  {st.dates && <span class="hidden sm:inline">{formatStageDates(st.dates, lang)}</span>}
-                  <span dir="ltr">{stMatches.length} {ui.ticketMatches}</span>
-                  <span aria-hidden="true" class="text-zinc-500 transition-transform group-open:rotate-180">▾</span>
-                </div>
-              </summary>
-
-              <div class="px-4 pb-4 pt-2 border-t border-zinc-800/70 flex flex-col gap-4">
-                {grouped.kind === 'swiss' && (
-                  <div class="flex flex-col gap-4">
-                    {grouped.rounds.map((rd: any) => (
-                      <div class="flex flex-col gap-2">
-                        <div class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">
-                          {fmtT(ui.labelRound, { n: rd.round })}
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                          {rd.matches.map((m: any) => {
-                            const nameA = teamNameById.get(m.teamA) || m.teamA;
-                            const nameB = teamNameById.get(m.teamB) || m.teamB;
-                            return (
-                              <div class="rounded-lg border border-zinc-800/80 bg-zinc-950/75 px-3 py-2.5 flex flex-col gap-1">
-                                <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
-                                  <span class={`truncate flex-1 ${m.winnerId === m.teamA ? 'font-semibold text-white' : 'text-zinc-400'}`}>
-                                    {nameA}
-                                  </span>
-                                  <span class="font-mono text-xs px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-amber-300 shrink-0">
-                                    {m.scoreA}–{m.scoreB}
-                                  </span>
-                                  <span class={`truncate flex-1 text-right ${m.winnerId === m.teamB ? 'font-semibold text-white' : 'text-zinc-400'}`}>
-                                    {nameB}
-                                  </span>
-                                </div>
-                                <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono text-zinc-500" dir="ltr">
-                                  <span>
-                                    {[m.pool ? `Pool ${m.pool}` : null, m.bo ? fmtT(ui.labelBo, { n: m.bo }) : null]
-                                      .filter(Boolean)
-                                      .join(' · ')}
-                                  </span>
-                                  {m.maps && m.maps.length > 0 && (
-                                    <span class="truncate max-w-[260px]">
-                                      {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(', ')}
-                                    </span>
-                                  )}
-                                </div>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {grouped.kind === 'gsl' && (
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {grouped.groups.map((grp: any) => (
-                      <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3 flex flex-col gap-2">
-                        <div class="text-xs font-mono font-semibold uppercase tracking-wider text-amber-400/90">
-                          {grp.group}
-                        </div>
-                        {grp.matches.map((m: any) => {
-                          const nameA = teamNameById.get(m.teamA) || m.teamA;
-                          const nameB = teamNameById.get(m.teamB) || m.teamB;
-                          return (
-                            <div class="rounded-lg border border-zinc-800/70 bg-zinc-900/50 px-2.5 py-2 flex flex-col gap-1">
-                              <div class="flex items-center justify-between gap-2 text-xs" dir="ltr">
-                                <span class={`truncate flex-1 ${m.winnerId === m.teamA ? 'font-semibold text-white' : 'text-zinc-400'}`}>
-                                  {nameA}
-                                </span>
-                                <span class="font-mono text-amber-300 shrink-0">
-                                  {m.scoreA}–{m.scoreB}
-                                </span>
-                                <span class={`truncate flex-1 text-right ${m.winnerId === m.teamB ? 'font-semibold text-white' : 'text-zinc-400'}`}>
-                                  {nameB}
-                                </span>
-                              </div>
-                              <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-500" dir="ltr">
-                                <span>{m.matchLabel}</span>
-                                {m.maps && m.maps.length > 0 && (
-                                  <span class="truncate">
-                                    {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(', ')}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {grouped.kind === 'playoffs' && (
-                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
-                    {[...grouped.qf, ...grouped.sf, ...grouped.tp, ...grouped.gf].map((m: any) => {
-                      const nameA = teamNameById.get(m.teamA) || m.teamA;
-                      const nameB = teamNameById.get(m.teamB) || m.teamB;
-                      return (
-                        <div class="rounded-lg border border-zinc-800/80 bg-zinc-950/75 px-3 py-2.5 flex flex-col gap-1">
-                          <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-500">
-                            <span>{m.matchLabel}</span>
-                            <span dir="ltr">{m.bo ? fmtT(ui.labelBo, { n: m.bo }) : ''}</span>
-                          </div>
-                          <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
-                            <span class={`truncate flex-1 ${m.winnerId === m.teamA ? 'font-semibold text-white' : 'text-zinc-400'}`}>
-                              {nameA}
-                            </span>
-                            <span class="font-mono text-xs px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-amber-300 shrink-0">
-                              {m.scoreA}–{m.scoreB}
-                            </span>
-                            <span class={`truncate flex-1 text-right ${m.winnerId === m.teamB ? 'font-semibold text-white' : 'text-zinc-400'}`}>
-                              {nameB}
-                            </span>
-                          </div>
-                          {m.maps && m.maps.length > 0 && (
-                            <div class="text-[10px] font-mono text-zinc-500 truncate" dir="ltr">
-                              {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
-                            </div>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </div>
-            </details>
-        ))}
-      </div>
+    </section>
+  ) : (
+    <section
+      aria-labelledby="sec-summary-title"
+      class="rounded-2xl border border-sky-500/30 bg-sky-500/[0.06] p-5 flex flex-col gap-3"
+    >
+      <h2 id="sec-summary-title" class="text-xs font-mono font-semibold uppercase tracking-wider text-sky-300">
+        {ui.ticketNoChampion}
+      </h2>
+      {stages[0]?.summaryNote && (
+        <p class="text-sm text-zinc-200 leading-relaxed">{stages[0].summaryNote}</p>
+      )}
     </section>
   )}
 
-  <!-- 3. Teams & Match-Proven Eliminations -->
-  <section aria-labelledby="sec-teams-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4">
-    <h2 id="sec-teams-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
-      {ui.secTeams}
-    </h2>
+  <!-- 2. Tournament Stages & Original Visual Trees (Playoffs / 6-Column PGL Swiss / Authentic GSL / 2020 RMR Regional Tiers) -->
+  <section
+    id="tournament-stages-root"
+    data-default-stage={defaultStageId}
+    aria-labelledby="sec-stages-title"
+    class="rounded-2xl border border-white/[0.08] bg-[#111113] p-4 sm:p-6 flex flex-col gap-5"
+  >
+    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+      <h2 id="sec-stages-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+        {ui.secStages}
+      </h2>
+
+      {stagePanels.length > 1 && (
+        <div
+          class="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#09090b] border border-white/[0.08]"
+          role="tablist"
+          aria-label={ui.secStages}
+        >
+          {stagePanels.map(({ st, localName }) => {
+            const isDef = st.id === defaultStageId;
+            return (
+              <button
+                type="button"
+                role="tab"
+                data-tourn-stage-tab={st.id}
+                aria-selected={isDef ? 'true' : 'false'}
+                class={`min-h-9 px-3 py-1.5 rounded-lg border text-xs font-medium cursor-pointer transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+                  isDef
+                    ? 'bg-zinc-800 text-zinc-50 border-white/15'
+                    : 'border-transparent text-zinc-400 hover:text-zinc-100'
+                }`}
+              >
+                {localName}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+
+    <!-- Stage Panels (all rendered statically in HTML for full no-JS & SEO readability!) -->
+    {stagePanels.map(({ st, localName, stMatches }) => (
+      <div
+        data-tourn-stage-panel={st.id}
+        role="tabpanel"
+        class="flex flex-col gap-4"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <h3 class="text-base sm:text-lg font-semibold text-zinc-100">{localName}</h3>
+            <span class="rounded border border-white/10 bg-[#09090b] px-2 py-0.5 text-[10px] font-mono text-zinc-400">
+              {stageFormatLabel(st.format)}
+            </span>
+          </div>
+          <div class="text-xs font-mono text-zinc-500 flex items-center gap-2">
+            {st.dates && <span>{formatStageDates(st.dates, lang)}</span>}
+            {stMatches.length > 0 && <span dir="ltr">· {stMatches.length} {ui.ticketMatches}</span>}
+          </div>
+        </div>
+
+        {st.format === 'single_elim' && stMatches.length > 0 && (
+          <PlayoffsTreeBracket stage={st} stageMatches={stMatches} teamById={teamById} lang={lang} />
+        )}
+
+        {st.format === 'swiss' && stMatches.length > 0 && (
+          <SwissTreeBracket stage={st} stageMatches={stMatches} teamById={teamById} lang={lang} />
+        )}
+
+        {st.format === 'gsl' && stMatches.length > 0 && (
+          <GslGroupsBoard stage={st} stageMatches={stMatches} teamById={teamById} lang={lang} />
+        )}
+
+        {st.format === 'regional_rmr' && rmrTiers.length > 0 && (
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {rmrTiers.map((group) => (
+              <div class="rounded-xl border border-white/[0.09] bg-[#0d0d10] overflow-hidden flex flex-col">
+                <div class="px-3.5 py-2.5 bg-[#16161b] border-b border-white/[0.08] flex items-center justify-between">
+                  <span class="text-xs font-mono font-bold uppercase tracking-wider text-sky-300">{group.tier}</span>
+                  <span class="text-[11px] font-mono text-zinc-500">{group.teams.length}</span>
+                </div>
+                <ul class="divide-y divide-white/[0.06]">
+                  {group.teams.map((t: any) => (
+                    <li class="px-3.5 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                      <span class="flex items-center gap-2.5 min-w-0">
+                        {t.logo ? (
+                          <img src={t.logo} alt={t.publishedName || t.name} width="22" height="22" loading="lazy" class="w-5.5 h-5.5 object-contain shrink-0" />
+                        ) : (
+                          <span class="rounded border border-white/15 bg-zinc-900 px-1.5 text-[10px] font-mono text-zinc-300">
+                            {t.shortName}
+                          </span>
+                        )}
+                        <span class="font-medium text-zinc-100 truncate">{t.publishedName || t.name}</span>
+                      </span>
+                      <span class="text-[10px] font-mono text-zinc-500 shrink-0">{t.shortName}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    ))}
+  </section>
+
+  <!-- 3. Teams & Match-Proven Eliminations (consistent team identity + era logos!) -->
+  <section aria-labelledby="sec-teams-title" class="rounded-2xl border border-white/[0.08] bg-[#111113] p-5 sm:p-6 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 id="sec-teams-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+        {ui.secTeams}
+      </h2>
+      {hasUnverifiedTeamLogos && (
+        <span class="text-[11px] font-mono text-zinc-400">
+          {tui.logoMissingNote}
+        </span>
+      )}
+    </div>
 
     <div class="overflow-x-auto -mx-2 px-2">
-      <table class="w-full min-w-[600px] text-start border-collapse text-xs sm:text-sm">
+      <table class="w-full min-w-[620px] text-start border-collapse text-xs sm:text-sm">
         <thead>
-          <tr class="border-b border-zinc-800 text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+          <tr class="border-b border-white/[0.08] text-[11px] font-mono uppercase tracking-wider text-zinc-500">
             <th class="py-2.5 pe-3 text-start font-medium">{ui.colTeam}</th>
             <th class="py-2.5 px-3 text-start font-medium">{ui.colEntry}</th>
             <th class="py-2.5 px-3 text-start font-medium">{ui.colOutcome}</th>
@@ -602,21 +474,24 @@ const myPicksUiPayload = showSingaporeMyPicks
             <th class="py-2.5 ps-3 text-end font-medium">{ui.colScore}</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-zinc-800/60">
+        <tbody class="divide-y divide-white/[0.06]">
           {teams.map((t: any) => {
             const el = elimByTeamId.get(t.id);
-            const entryStage = stageNameById.get(t.entryStageId) || '—';
+            const entryStageObj = stageById.get(t.entryStageId);
+            const entryStage = entryStageObj ? localizeStageName(entryStageObj, lang) : '—';
             const outcome = el?.outcome || t.outcome;
-            const oppName = el?.eliminatedBy ? teamNameById.get(el.eliminatedBy) || el.eliminatedBy : '—';
+            const oppTeam = el?.eliminatedBy ? teamById.get(el.eliminatedBy) : null;
+            const oppName = oppTeam?.publishedName || oppTeam?.name || el?.eliminatedBy || '—';
 
             let stageDetail = '—';
             if (el) {
+              const locElimStage = localizeStageName(el.stageName, lang);
               if (el.format === 'swiss' && el.round && el.record) {
-                stageDetail = `${el.stageName} · ${fmtT(ui.swissRoundRecord, { round: el.round, record: el.record })}`;
+                stageDetail = `${locElimStage} · ${fmtT(ui.swissRoundRecord, { round: el.round, record: el.record })}`;
               } else if (el.matchLabel) {
-                stageDetail = `${el.stageName} · ${el.matchLabel}`;
+                stageDetail = `${locElimStage} · ${el.matchLabel}`;
               } else {
-                stageDetail = el.stageName;
+                stageDetail = locElimStage;
               }
             } else if (t.tierLabel) {
               stageDetail = t.tierLabel;
@@ -641,9 +516,18 @@ const myPicksUiPayload = showSingaporeMyPicks
                     : ui.outcomeEliminated;
 
             return (
-              <tr class="hover:bg-zinc-900/40 transition-colors">
+              <tr class="hover:bg-white/[0.02] transition-colors">
                 <td class="py-2.5 pe-3 font-semibold text-zinc-100 whitespace-nowrap" dir="ltr">
-                  {t.name}
+                  <span class="inline-flex items-center gap-2">
+                    {t.logo ? (
+                      <img src={t.logo} alt={t.publishedName || t.name} width="18" height="18" loading="lazy" class="w-4.5 h-4.5 object-contain shrink-0" />
+                    ) : (
+                      <span class="inline-flex items-center justify-center rounded border border-white/15 bg-zinc-900 px-1 text-[9px] font-mono font-bold text-zinc-300 shrink-0">
+                        {t.shortName}
+                      </span>
+                    )}
+                    <span>{t.publishedName || t.name}</span>
+                  </span>
                 </td>
                 <td class="py-2.5 px-3 text-zinc-400 whitespace-nowrap">
                   {entryStage}
@@ -657,7 +541,16 @@ const myPicksUiPayload = showSingaporeMyPicks
                   {stageDetail}
                 </td>
                 <td class="py-2.5 px-3 text-zinc-300 whitespace-nowrap" dir="ltr">
-                  {oppName}
+                  {oppTeam ? (
+                    <span class="inline-flex items-center gap-1.5">
+                      {oppTeam.logo && (
+                        <img src={oppTeam.logo} alt={oppName} width="15" height="15" loading="lazy" class="w-3.5 h-3.5 object-contain shrink-0" />
+                      )}
+                      <span>{oppName}</span>
+                    </span>
+                  ) : (
+                    <span>{oppName}</span>
+                  )}
                 </td>
                 <td class="py-2.5 ps-3 text-end font-mono text-zinc-300 whitespace-nowrap" dir="ltr">
                   {el?.seriesScore || '—'}
@@ -670,9 +563,9 @@ const myPicksUiPayload = showSingaporeMyPicks
     </div>
   </section>
 
-  <!-- 4. Separate In-Game Items Section -->
+  <!-- 4. Separate In-Game Items Section (with verified real Valve Coin / Trophy / Capsule Visual!) -->
   {Array.isArray(inGameItems.items) && inGameItems.items.length > 0 && (
-    <section aria-labelledby="sec-ingame-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4">
+    <section aria-labelledby="sec-ingame-title" class="rounded-2xl border border-white/[0.08] bg-[#111113] p-5 sm:p-6 flex flex-col gap-4">
       <div class="flex flex-col gap-1.5">
         <h2 id="sec-ingame-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
           {ui.secInGame}
@@ -682,9 +575,47 @@ const myPicksUiPayload = showSingaporeMyPicks
         </p>
       </div>
 
+      {showcaseVisual && (
+        <div class="rounded-xl border border-amber-500/25 bg-[#09090b]/90 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl border border-white/10 bg-[#111113] flex items-center justify-center p-2 shrink-0">
+              <img
+                src={showcaseVisual.path}
+                alt={showcaseVisual.label}
+                width="72"
+                height="72"
+                loading="lazy"
+                decoding="async"
+                class="w-full h-full object-contain"
+              />
+            </div>
+            <div class="min-w-0 flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="rounded border border-amber-500/35 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-amber-300">
+                  {showcaseVisual.kindLabel}
+                </span>
+                <span class="text-[10px] font-mono text-zinc-500">{tui.verifiedInGameAsset}</span>
+              </div>
+              <h3 class="text-sm sm:text-base font-semibold text-white">{showcaseVisual.label}</h3>
+              <p class="text-[11px] text-zinc-400 leading-relaxed">{showcaseVisual.usageBasis}</p>
+            </div>
+          </div>
+          {showcaseVisual.sourceUrl && (
+            <a
+              href={showcaseVisual.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-mono text-amber-400 hover:text-amber-300 underline underline-offset-2 shrink-0"
+            >
+              Valve CDN ({showcaseVisual.itemId})
+            </a>
+          )}
+        </div>
+      )}
+
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         {inGameItems.items.map((item: any) => (
-          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/45 p-4 flex flex-col justify-between gap-3">
+          <div class="rounded-xl border border-white/[0.08] bg-[#0d0d10] p-4 flex flex-col justify-between gap-3">
             <div class="flex flex-col gap-1.5">
               <span class="inline-flex w-fit rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-amber-300">
                 {itemKindBadge(item.kind)}
@@ -692,7 +623,7 @@ const myPicksUiPayload = showSingaporeMyPicks
               <h3 class="text-sm font-semibold text-white">{item.title}</h3>
               <p class="text-xs text-zinc-400 leading-relaxed">{item.detail}</p>
             </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/70 text-[11px] font-mono">
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.07] text-[11px] font-mono">
               {item.valveReleaseDate && (
                 <span class="text-zinc-500">
                   {fmtT(ui.inGameReleaseDate, { date: formatSingleDate(item.valveReleaseDate, lang) })}
@@ -720,7 +651,7 @@ const myPicksUiPayload = showSingaporeMyPicks
     <section
       id="singapore-my-picks-readonly"
       aria-labelledby="sec-mypicks-title"
-      class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4"
+      class="rounded-2xl border border-white/[0.08] bg-[#111113] p-5 sm:p-6 flex flex-col gap-4"
     >
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h2 id="sec-mypicks-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
@@ -734,7 +665,7 @@ const myPicksUiPayload = showSingaporeMyPicks
         {ui.myPicksIntro}
       </p>
       <div id="singapore-my-picks-body" data-ui={JSON.stringify(myPicksUiPayload)}>
-        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/70 px-4 py-4 text-sm text-zinc-400">
+        <div class="rounded-xl border border-white/[0.08] bg-[#09090b] px-4 py-4 text-sm text-zinc-400">
           {ui.myPicksEmpty}
         </div>
       </div>
@@ -742,7 +673,7 @@ const myPicksUiPayload = showSingaporeMyPicks
   )}
 
   <!-- 6. Sources, Verification & Archive Notes -->
-  <section aria-labelledby="sec-sources-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4">
+  <section aria-labelledby="sec-sources-title" class="rounded-2xl border border-white/[0.08] bg-[#111113] p-5 sm:p-6 flex flex-col gap-4">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h2 id="sec-sources-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
         {ui.secSources}
@@ -754,7 +685,7 @@ const myPicksUiPayload = showSingaporeMyPicks
 
     <ul class="flex flex-col gap-2.5">
       {sources.map((src: any) => (
-        <li class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <li class="rounded-xl border border-white/[0.08] bg-[#0d0d10] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex flex-col gap-1 min-w-0">
             <a
               href={src.url}
@@ -780,7 +711,7 @@ const myPicksUiPayload = showSingaporeMyPicks
     </ul>
 
     {notes.length > 0 && (
-      <div class="pt-3 border-t border-zinc-800/80 flex flex-col gap-2">
+      <div class="pt-3 border-t border-white/[0.07] flex flex-col gap-2">
         <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-500">{ui.secNotes}</h3>
         <ul class="list-disc ps-5 flex flex-col gap-1.5 text-xs text-zinc-400 leading-relaxed">
           {notes.map((n: string) => (
@@ -792,9 +723,7 @@ const myPicksUiPayload = showSingaporeMyPicks
   </section>
 </article>
 
-{showSingaporeMyPicks && (
-  <script>
-    import { mountSingaporeArchivePicks } from '../scripts/singaporeArchivePicks.js';
-    mountSingaporeArchivePicks();
-  </script>
-)}
+<script>
+  import { mountTournamentTrees } from '../scripts/tournamentTreeConnectors.js';
+  mountTournamentTrees();
+</script>

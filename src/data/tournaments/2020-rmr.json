@@ -29,7 +29,17 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-modern.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-modern-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/2020-rmr.webp",
+      "label": "2020 RMR Legends Sticker Capsule",
+      "kind": "sticker_capsule",
+      "itemId": "crate-4743",
+      "itemName": "2020 RMR Legends",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XsnXwtmkJjSU91dh8bjn_lDkShjjoYbh_ilk_f-8OvQ_cM-fC2CVz-pl_uQxSy-2xRty5DiDmIugcSjBZ1RxXpdwQbML4Bnrx4fkY-Oz7wDZ3YpbjXKpyrC4iuY",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": null
   },
   "stages": [
     {
@@ -50,7 +60,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Legends Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/tournaments/teams/2020-rmr/team-vitality.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4701",
+        "itemName": "Sticker | Vitality | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY64o7g6xfjGEijmMfiqyZfvab7OvM5cafFW2bJxLwu4eNvTXu2zUl16j6EmNf6bzvJOSlLUf9f",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "heroic",
@@ -58,7 +78,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Legends Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "HEROIC",
+      "shortName": "HERO",
+      "logo": "/assets/tournaments/teams/2020-rmr/heroic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4705",
+        "itemName": "Sticker | Heroic | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY6_ILm5RewQE-gnM-2rnUD7PD6PaI1JPbHWTPCk-hzsrE8SXG3xxlwsm3Ry4uqbzvJOYNXKSyj",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
@@ -66,7 +96,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Legends Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/2020-rmr/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4709",
+        "itemName": "Sticker | Ninjas in Pyjamas | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY6-o7kpFu_GBvwy8PipSRZv6v4avM0cqPLCDLEkr4n5uM4Ti_jlBt-smjXno63MSXA6Ye6k2M",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-spirit",
@@ -74,7 +114,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Legends Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/tournaments/teams/2020-rmr/team-spirit.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4745",
+        "itemName": "Sticker | Spirit | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY655f9-BflRE2gx8HiqXcIufavMPQ7cvLKWTXIkegutrcxG3G1lEUj4GuBy9mrbzvJOQqRZONB",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
@@ -82,7 +132,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Legends Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/2020-rmr/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4749",
+        "itemName": "Sticker | Natus Vincere | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY6-obi4xezQk30mJDj_CADuKSrbP04cvWXDDDCmL8gseA9HSzmkxl25T7UnI39bzvJObD-njL-",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "evil-geniuses",
@@ -90,7 +150,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Legends Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Evil Geniuses",
+      "shortName": "EG",
+      "logo": "/assets/tournaments/teams/2020-rmr/evil-geniuses.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4765",
+        "itemName": "Sticker | Evil Geniuses | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY68ZH4pAvhRUykxpe3pCcDu6H7bvA5d6bLW2SRkuogtrRqTnqywBx0sGjTyYq3MSXAAYWS930",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "100-thieves",
@@ -98,7 +168,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Legends Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "100 Thieves",
+      "shortName": "100T",
+      "logo": "/assets/tournaments/teams/2020-rmr/100-thieves.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4769",
+        "itemName": "Sticker | 100 Thieves | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY64I_ipAnhE0T3zsXmrXYO7vD_P_BocfTFCDeTxewm4uQxGS-3kUV0427Vwta3MSXAEsDGSdo",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "furia",
@@ -106,7 +186,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Legends Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/tournaments/teams/2020-rmr/furia.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4773",
+        "itemName": "Sticker | FURIA | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY68pLm4xe3Fxikyca1ryEM7PCva_M-JfXLWjKTlr134-QwSXixzEpw5GSDntr_bzvJOZYsvsoL",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "astralis",
@@ -114,7 +204,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Challengers Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Astralis",
+      "shortName": "AST",
+      "logo": "/assets/tournaments/teams/2020-rmr/astralis.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4713",
+        "itemName": "Sticker | Astralis | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY69ZTg-BfkREWincC5rXACtqf7O_doeKHLWGHAxety6OM9Fyvgwhl-tmyGwt2ubzvJOQdNtbs4",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "big",
@@ -122,7 +222,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Challengers Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "BIG",
+      "shortName": "BIG",
+      "logo": "/assets/tournaments/teams/2020-rmr/big.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4717",
+        "itemName": "Sticker | BIG | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY69o7zpAnhFk-mzJW5pCddv_T4MKc_eaaVWWLGkeolteM9Hyi1xUVz4WWByd-3MSXAx2zsLpY",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
@@ -130,7 +240,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Challengers Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/2020-rmr/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4721",
+        "itemName": "Sticker | Fnatic | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY68ong6RexERnwzZOwpCcKuKeqOKI-IqHACmaSlLt35OdrH3nnkUwht22Hm4n6bzvJOT5tarFW",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
@@ -138,7 +258,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Challengers Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/2020-rmr/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4725",
+        "itemName": "Sticker | G2 | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY689W6vAu_RUShnJXmqHIKvav3OqU9JfGQDDTEkrxw4-JtGnqylEl2sDyDmcHpLyyJEQekZg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "og",
@@ -146,7 +276,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Challengers Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "OG",
+      "shortName": "OG",
+      "logo": "/assets/tournaments/teams/2020-rmr/og.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4729",
+        "itemName": "Sticker | OG | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY6-4C6s1iwRUmoxpDm_iMKufarOqc5dqSRVzHDl7ok5LhtTnzql0RxsG-EzcHpLyx1kFH3wg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "godsent",
@@ -154,7 +294,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Challengers Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "GODSENT",
+      "shortName": "GOD",
+      "logo": "/assets/tournaments/teams/2020-rmr/godsent.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4733",
+        "itemName": "Sticker | GODSENT | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY684jwpA-3QBn3zMXmr3dZtvGoavxpJaGQXDTJkL915rE6TnjkxUkm522Amdq3MSXA54uhEow",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
@@ -162,7 +312,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Challengers Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/2020-rmr/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4777",
+        "itemName": "Sticker | Liquid | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY6-I7lpFizEkX3ypfk-3dY7feva_NvcqmSCGPEx-gm4rlsTXnrwE1z522Eyti3MSXAVEIPgfE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "nemiga-gaming",
@@ -170,7 +330,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Challengers Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Nemiga Gaming",
+      "shortName": "NEM",
+      "logo": "/assets/tournaments/teams/2020-rmr/nemiga-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4753",
+        "itemName": "Sticker | Nemiga | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY6-oL54xexGB-kypOxqXsPuav3MPVsefGQXTLElOomteU8TXqxw01ytWyEwt_8bzvJOcE14szC",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
@@ -178,7 +348,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Contenders Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/2020-rmr/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4737",
+        "itemName": "Sticker | FaZe | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY68obu7xe-EkSmy5XkrHAKuPb6OvA_eKbDDDGSlrgv6LMxHCzkwxsltT_RzIyhbzvJOXk2IA1S",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "north",
@@ -186,7 +366,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Contenders Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "North",
+      "shortName": "NRTH",
+      "logo": "/assets/tournaments/teams/2020-rmr/north.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4741",
+        "itemName": "Sticker | North | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY6-ojmpFu3ERmnmMK2pXACvaWta_1reKDHCDWTmLgvtrA4HS_qk04itTjRwt-3MSXACpq8GDk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
@@ -194,7 +384,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Contenders Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/2020-rmr/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4757",
+        "itemName": "Sticker | Virtus.pro | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY64pe6uw6yFEuoysSw-CFauKWqMPQ1IaXHXjLAk7lwtbVtHXnglkki6mTXz8HpLyxHfFf13g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "espada",
@@ -202,7 +402,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Contenders Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "ESPADA",
+      "shortName": "ESP",
+      "logo": "/assets/tournaments/teams/2020-rmr/espada.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4761",
+        "itemName": "Sticker | ESPADA | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY68ZTkpFzjREShx8HlryRe6qD9OvRvI_THWj6VwOgi57g7Hi3gxBkjsTnUyti3MSXAMUTF_9Y",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gen-g",
@@ -210,7 +420,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Contenders Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Gen.G",
+      "shortName": "GenG",
+      "logo": "/assets/tournaments/teams/2020-rmr/gen-g.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4781",
+        "itemName": "Sticker | Gen.G | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY684L67RflExujyM64-XEKu6T7MaBucaaXWGaWkrwhtbVoFnjmxU0h426HyNj7bzvJOS0fTzDR",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "boom-esports",
@@ -218,7 +438,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Contenders Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "BOOM Esports",
+      "shortName": "BOOM",
+      "logo": "/assets/tournaments/teams/2020-rmr/boom-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4785",
+        "itemName": "Sticker | Boom | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY69oj75xfjQ0_3zMPiqiAMu6r4afw_cfTCXjeSkrYh6OQ5F3mwl0wi6jnVzN_4bzvJOctOujqn",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "renegades",
@@ -226,7 +456,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Contenders Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "Renegades",
+      "shortName": "RNG",
+      "logo": "/assets/tournaments/teams/2020-rmr/renegades.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4789",
+        "itemName": "Sticker | Renegades | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY65oL6pF-0EBypmpCx_3pauKGrPaA0eKnDDWGVmet34uAwTSrqwk1-5mncy9e3MSXAx7tTIGI",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "tyloo",
@@ -234,7 +474,17 @@
       "entryStageId": "rmr-2020-standings",
       "outcome": "qualified_tier",
       "tierLabel": "Contenders Capsule",
-      "eliminatedStageId": null
+      "eliminatedStageId": null,
+      "publishedName": "TYLOO",
+      "shortName": "TYLOO",
+      "logo": "/assets/tournaments/teams/2020-rmr/tyloo.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4793",
+        "itemName": "Sticker | TYLOO | 2020 RMR",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNisJynHtwY64J74pA63EEv3zJDhpXsNvqH-PPZsdPbAWz-Ux-t34LZtTS_jwkpw5mXcntm3MSXAPL9-YtQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [],

@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-modern.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-modern-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/pgl-major-stockholm-2021.webp",
+      "label": "PGL Stockholm 2021 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-5050",
+      "itemName": "Sticker | PGL | Stockholm 2021",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta7-l7rDxnwn8K2pHYPt6H4baE1IfHCWD7El78ksrE7HCviwh52tz7TntepcX-JLlh3qU4BafM",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/pgl-major-stockholm-2021.webp",
+      "label": "Stockholm 2021 Diamond Coin",
+      "kind": "diamond_coin",
+      "itemId": "collectible-4800",
+      "itemName": "Stockholm 2021 Diamond Coin",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSH4lpK5I734Vzqfk-hzMff_jBC_OavZOo6I6WSDWXAkOggtrc5Gi_rw01_tmnUmYmudC-SbFd0WJAkQ-4CthC7jJS5YOcVE9dL",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2021-10-26 – 2021-10-29",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "copenhagen-flames",
+          "faze-clan"
+        ],
+        "q31": [
+          "ence",
+          "entropiq",
+          "virtus-pro"
+        ],
+        "q32": [
+          "astralis",
+          "heroic",
+          "mouz"
+        ],
+        "e03": [
+          "godsent",
+          "sharks-esports"
+        ],
+        "e13": [
+          "pain-gaming",
+          "renegades",
+          "tyloo"
+        ],
+        "e23": [
+          "big",
+          "movistar-riders",
+          "team-spirit"
+        ]
+      }
     },
     {
       "id": "new-legends-stage",
@@ -49,7 +97,37 @@
       "dates": "2021-10-30 – 2021-11-02",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "g2-esports",
+          "natus-vincere"
+        ],
+        "q31": [
+          "furia",
+          "gambit-esports",
+          "heroic"
+        ],
+        "q32": [
+          "ninjas-in-pyjamas",
+          "team-vitality",
+          "virtus-pro"
+        ],
+        "e03": [
+          "ence",
+          "evil-geniuses"
+        ],
+        "e13": [
+          "astralis",
+          "mouz",
+          "team-liquid"
+        ],
+        "e23": [
+          "copenhagen-flames",
+          "entropiq",
+          "faze-clan"
+        ]
+      }
     },
     {
       "id": "new-champions-stage",
@@ -58,7 +136,21 @@
       "dates": "2021-11-04 – 2021-11-07",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "new-champions-stage-m1",
+          "new-champions-stage-m2",
+          "new-champions-stage-m3",
+          "new-champions-stage-m4"
+        ],
+        "sfIds": [
+          "new-champions-stage-m5",
+          "new-champions-stage-m6"
+        ],
+        "gfId": "new-champions-stage-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -67,168 +159,408 @@
       "name": "Natus Vincere",
       "entryStageId": "new-legends-stage",
       "outcome": "champion",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4962",
+        "itemName": "Sticker | Natus Vincere | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta75FjxSFOlz5fi-HAKv6D3O_U8dqDLXDTBmOpytrVvSi_jlhsk4j6Awt38dSqXcEZ-XQyj9d6U",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "new-legends-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4978",
+        "itemName": "Sticker | G2 Esports | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta77QupGEz3zsHirXVf7PSoPvM-JfGXCjDGxOwhsbEwSXy3w0V0tz6Bn4z6c2XXMFFZPtRU2A",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gambit-esports",
       "name": "Gambit Esports",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "Gambit Esports",
+      "shortName": "GMB",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/gambit-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4974",
+        "itemName": "Sticker | Gambit Gaming | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta77VjqQ1P0zce2pCYK7KGsMfZvcvbFXWXEwr8u5uRtGn3ixhsh4WTSw46ucHqScEZ-XZoi-bDr",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "heroic",
       "name": "HEROIC",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "HEROIC",
+      "shortName": "HERO",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/heroic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5010",
+        "itemName": "Sticker | Heroic | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta74lz1TlOgzcbj-XNfvvCqbqE5IqPEWD7Jlbl05rVoTi_nwBkktT7Tzon6JCiScEZ-Xfdf_mjn",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "furia",
       "name": "FURIA",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/furia.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4958",
+        "itemName": "Sticker | FURIA | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta77Ez1SFOnn8e3pXddvfb2baE4daHGWGPElusjtLk-Sn_lkRt16z_dzdqsJyqScEZ-XUZKj-OR",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4954",
+        "itemName": "Sticker | Ninjas in Pyjamas | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta75FD3D0ylnJfl_3da7fevPvVsdfbBCmLHkLl3s-U-GyrkxxsktzvQzY2tI3qJLlh3Ep3kYMA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-vitality",
       "name": "Team Vitality",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/team-vitality.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4966",
+        "itemName": "Sticker | Vitality | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta7_FDzQFOpmJWx_yAN6qarOqZvIqDBXTXAlbxw5LU9Gi3qlxh24TiHytr9eH2ScEZ-XVHrZAgI",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
       "name": "Virtus.pro",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-champions-stage"
+      "eliminatedStageId": "new-champions-stage",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5038",
+        "itemName": "Sticker | Virtus.Pro | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta7_EmpRE2mxsfm-XACt_D9badsIanKXT7BmOtz5LY8Gy_jlx8h42rSyI38JGXXMFFXdqAdWw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "copenhagen-flames",
       "name": "Copenhagen Flames",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Copenhagen Flames",
+      "shortName": "CPF",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/copenhagen-flames.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5042",
+        "itemName": "Sticker | Copenhagen Flames | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta76Vb3RFP1zJC5pHddt_P8O_NpeaeRDD6UxLYk5bE_TX2xxkkh4mnXytmgd3PEcEZ-XY4927x8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "entropiq",
       "name": "Entropiq",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Entropiq",
+      "shortName": "ENT",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/entropiq.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5030",
+        "itemName": "Sticker | Entropiq | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta771fzD06hnMWxrSQJvaP5PPRpePWVV2LHlL506eJvHCjhwBh3sGzdmduqeC-JLlh3uaHJEJQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5046",
+        "itemName": "Sticker | FaZe Clan | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta77Fj9RFPwmsK5qXEC7qSsbaE5JPLAX2SWmexwteI9S3rjlkVx6z-Dydigcn-TcEZ-XaUn3yeK",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "astralis",
       "name": "Astralis",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Astralis",
+      "shortName": "AST",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/astralis.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4990",
+        "itemName": "Sticker | Astralis | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta760rzU1OpxsG2r3YJvPT3a_M-c_TADzSSw7sk4LU4THnrzUx_4j6AntatJHvBcEZ-XcYfBh4p",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mouz",
       "name": "MOUZ",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/mouz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5014",
+        "itemName": "Sticker | MOUZ | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta751byW1P3ycCxq3YLt_H5bqBoJaKSWmPHkb934OdqGyy3kUwh5GWBy4qudn3FcEZ-XdzYChoK",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4970",
+        "itemName": "Sticker | Team Liquid | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta75lD2D06gyMHipCMKuqv7Pf1vI_LGXj7EwL0i57E-Hnjjw0kjsW7Smd-pcHOJLlh3liGmb0c",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ence",
       "name": "ENCE",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "ENCE",
+      "shortName": "ENCE",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/ence.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4998",
+        "itemName": "Sticker | ENCE | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta771fkRFOpzsK5_nBZ7KGqbac5I6TDD2WSk7h05eQwFnm2k01x5WyHnoutdCqQcEZ-XQbcdofM",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "evil-geniuses",
       "name": "Evil Geniuses",
       "entryStageId": "new-legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-legends-stage"
+      "eliminatedStageId": "new-legends-stage",
+      "publishedName": "Evil Geniuses",
+      "shortName": "EG",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/evil-geniuses.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4982",
+        "itemName": "Sticker | Evil Geniuses | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta770_rDxiny8PjpHZevvD-a_I9caPFCzHFl7ly6bVsHyiylkpx5mmEyYr7cCmJLlh3KkHYKIo",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "big",
       "name": "BIG",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "BIG",
+      "shortName": "BIG",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/big.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5002",
+        "itemName": "Sticker | BIG | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta76FDgDx73z5Dmr3YOt6f9OKE7JKnKW2bClOx04rcxFn7hzEVxt2rVz4yueH-JLlh39RyOoNY",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "movistar-riders",
       "name": "Movistar Riders",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Movistar Riders",
+      "shortName": "MRS",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/movistar-riders.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5006",
+        "itemName": "Sticker | Movistar Riders | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta7-FDjRFOnnJW3pXQI66H2Pf0-IamRWjLBkOx1seU4Syrmlxl0tm6Dyt38c3-TcEZ-Xc1NBXjW",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-spirit",
       "name": "Team Spirit",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/team-spirit.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4986",
+        "itemName": "Sticker | Team Spirit | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta7-UnuU1OhnMWzpHtf6vP5a_NrIvWWCjbCl-gi4OQ_Gn3hzERztz-DmNz9JCrCcEZ-XXQ1hUoU",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "pain-gaming",
       "name": "paiN Gaming",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "paiN Gaming",
+      "shortName": "paiN",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/pain-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-4994",
+        "itemName": "Sticker | paiN Gaming | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta7-ljuT1OhxpSxpXMKuaP4aaVscKXGVjaRmOwj4uVvHyq3kx8i4mqGyIyocH-WcEZ-XVWmUDDk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "renegades",
       "name": "Renegades",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Renegades",
+      "shortName": "RNG",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/renegades.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5026",
+        "itemName": "Sticker | Renegades | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta7-FzpDxvyxsbi_ndZvfatbPNvcqbACz_Flugh5rZvFizikBkj5G-HzYv4JX-JLlh3aWDrujk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "tyloo",
       "name": "TYLOO",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "TYLOO",
+      "shortName": "TYLOO",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/tyloo.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5022",
+        "itemName": "Sticker | Tyloo | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta7_kDrDximxsO4rHoO7KusOvE7IqfGXDbHkL8m5uVvHSzgwkh_tjvTzdn6J3qJLlh3PvHLRY0",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "godsent",
       "name": "GODSENT",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "GODSENT",
+      "shortName": "GOD",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/godsent.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5034",
+        "itemName": "Sticker | GODSENT | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta77VbjD0ihmJKxrXFY6_aoPPVpdafEDT7DlrYlsbA7TX61zEpw5WjRyIquJyiJLlh3OdrC0d4",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "sharks-esports",
       "name": "Sharks Esports",
       "entryStageId": "new-challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "new-challengers-stage"
+      "eliminatedStageId": "new-challengers-stage",
+      "publishedName": "Sharks Esports",
+      "shortName": "SHRK",
+      "logo": "/assets/tournaments/teams/pgl-major-stockholm-2021/sharks-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5018",
+        "itemName": "Sticker | Sharks Esports | Stockholm 2021",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNm1Onic7QQlpta7-VH1SlP1zcPjpXcM7qH4OKFpd_WWCDDFkr905rRqSXjmlk525DzdydupeSjFcEZ-XeJ9KEI9",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -237,7 +569,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "astralis",
@@ -260,7 +592,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-spirit",
@@ -283,7 +615,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "ence",
@@ -306,7 +638,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -329,7 +661,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "big",
@@ -352,7 +684,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "movistar-riders",
@@ -375,7 +707,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "heroic",
@@ -398,7 +730,7 @@
       "stageId": "new-challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "mouz",
@@ -421,7 +753,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "ence",
@@ -444,7 +776,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "big",
@@ -467,7 +799,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "movistar-riders",
@@ -490,7 +822,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "heroic",
@@ -513,7 +845,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-spirit",
@@ -536,7 +868,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "astralis",
@@ -559,7 +891,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -582,7 +914,7 @@
       "stageId": "new-challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "tyloo",
@@ -605,7 +937,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "virtus-pro",
@@ -633,7 +965,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "heroic",
@@ -666,7 +998,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-spirit",
@@ -689,7 +1021,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "big",
@@ -712,7 +1044,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "ence",
@@ -735,7 +1067,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "movistar-riders",
@@ -758,7 +1090,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "astralis",
@@ -786,7 +1118,7 @@
       "stageId": "new-challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "pain-gaming",
@@ -819,7 +1151,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "virtus-pro",
@@ -852,7 +1184,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "heroic",
@@ -885,7 +1217,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "big",
@@ -918,7 +1250,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "movistar-riders",
@@ -951,7 +1283,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "mouz",
@@ -984,7 +1316,7 @@
       "stageId": "new-challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "astralis",
@@ -1012,7 +1344,7 @@
       "stageId": "new-challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "heroic",
@@ -1040,7 +1372,7 @@
       "stageId": "new-challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "big",
@@ -1073,7 +1405,7 @@
       "stageId": "new-challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "team-spirit",
@@ -1101,7 +1433,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "evil-geniuses",
@@ -1124,7 +1456,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1147,7 +1479,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "gambit-esports",
@@ -1170,7 +1502,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1193,7 +1525,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1216,7 +1548,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1239,7 +1571,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -1262,7 +1594,7 @@
       "stageId": "new-legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "furia",
@@ -1285,7 +1617,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1308,7 +1640,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "gambit-esports",
@@ -1331,7 +1663,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1354,7 +1686,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -1377,7 +1709,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "evil-geniuses",
@@ -1400,7 +1732,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1423,7 +1755,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1446,7 +1778,7 @@
       "stageId": "new-legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "furia",
@@ -1469,7 +1801,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "g2-esports",
@@ -1497,7 +1829,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -1525,7 +1857,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1548,7 +1880,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "gambit-esports",
@@ -1571,7 +1903,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1594,7 +1926,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "astralis",
@@ -1617,7 +1949,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-vitality",
@@ -1650,7 +1982,7 @@
       "stageId": "new-legends-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "mouz",
@@ -1678,7 +2010,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "entropiq",
@@ -1711,7 +2043,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -1739,7 +2071,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "heroic",
@@ -1772,7 +2104,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1800,7 +2132,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "astralis",
@@ -1833,7 +2165,7 @@
       "stageId": "new-legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "virtus-pro",
@@ -1866,7 +2198,7 @@
       "stageId": "new-legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "entropiq",
@@ -1899,7 +2231,7 @@
       "stageId": "new-legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "virtus-pro",
@@ -1932,7 +2264,7 @@
       "stageId": "new-legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "copenhagen-flames",

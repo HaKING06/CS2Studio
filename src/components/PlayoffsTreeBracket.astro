@@ -1,0 +1,256 @@
+---
+import { fmtT, getTournamentsUi } from '../utils/tournamentsI18n.js';
+import { getTreeUi } from '../utils/tournamentsTreeI18n.js';
+
+interface Props {
+  stage: any;
+  stageMatches: any[];
+  teamById: Map<string, any>;
+  lang?: string;
+}
+
+const { stage, stageMatches, teamById, lang = 'en' } = Astro.props;
+const ui = getTournamentsUi(lang);
+const tui = getTreeUi(lang);
+
+const matchById = new Map<string, any>(stageMatches.map((m) => [m.id, m]));
+const pt = stage.playoffsTree || null;
+
+const qfMatches = pt?.qfIds?.length
+  ? pt.qfIds.map((id: string) => matchById.get(id)).filter(Boolean)
+  : stageMatches.filter((m) => m.matchLabel === 'Quarterfinals');
+const sfMatches = pt?.sfIds?.length
+  ? pt.sfIds.map((id: string) => matchById.get(id)).filter(Boolean)
+  : stageMatches.filter((m) => m.matchLabel === 'Semifinals');
+const gfMatch = pt?.gfId
+  ? matchById.get(pt.gfId)
+  : stageMatches.find((m) => m.matchLabel === 'Grand Final') || null;
+const tpMatch = pt?.thirdPlaceId
+  ? matchById.get(pt.thirdPlaceId)
+  : stageMatches.find((m) => m.matchLabel === 'Third-Place Decider') || null;
+
+const renderTeamRow = (teamId: string, score: number, isWin: boolean, isLose: boolean) => {
+  const t = teamById.get(teamId);
+  return {
+    name: t?.publishedName || t?.name || teamId,
+    short: t?.shortName || teamId.slice(0, 4).toUpperCase(),
+    logo: t?.logo || null,
+    score,
+    isWin,
+    isLose,
+  };
+};
+---
+
+<div class="flex flex-col gap-4" data-playoffs-widget>
+  <!-- Connected 3-Column Single-Elimination Playoffs Bracket (QF -> SF -> GF) -->
+  <div class="overflow-x-auto pb-2 max-w-full" dir="ltr">
+    <div
+      class="pgl-playoffs-tree relative grid grid-cols-3 gap-6 min-w-[740px] items-stretch"
+      dir="ltr"
+      data-pgl-playoffs-tree
+    >
+      <!-- Column 1: Quarterfinals (4 matches, ordered QF0+QF1 -> SF0, QF2+QF3 -> SF1) -->
+      <div class="flex flex-col relative z-[2]">
+        <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-zinc-400 text-center pb-2 mb-3 border-b border-white/[0.12]">
+          {ui.myPicksCatQf}
+        </div>
+        <div class="flex-1 flex flex-col justify-between gap-3">
+          {qfMatches.map((m: any, idx: number) => {
+            const rA = renderTeamRow(m.teamA, m.scoreA, m.winnerId === m.teamA, m.winnerId === m.teamB);
+            const rB = renderTeamRow(m.teamB, m.scoreB, m.winnerId === m.teamB, m.winnerId === m.teamA);
+            return (
+              <div
+                class="rounded-xl border border-white/[0.10] bg-[#0d0d10] p-3 flex flex-col gap-1.5 shadow-md"
+                data-po-node={`qf-${idx}`}
+              >
+                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                  <span>QF {idx + 1}</span>
+                  <span>{m.bo ? fmtT(ui.labelBo, { n: m.bo }) : 'Bo3'}</span>
+                </div>
+                {[rA, rB].map((side) => (
+                  <div
+                    class={`flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg border text-xs ${
+                      side.isWin
+                        ? 'bg-emerald-500/[0.09] border-emerald-500/35 text-zinc-50 font-semibold'
+                        : 'bg-[#121216] border-white/[0.06] text-zinc-400 opacity-70'
+                    }`}
+                  >
+                    <span class="flex items-center gap-2 min-w-0">
+                      {side.logo ? (
+                        <img src={side.logo} alt={side.name} width="18" height="18" loading="lazy" class="w-4.5 h-4.5 object-contain shrink-0" />
+                      ) : (
+                        <span class="inline-flex items-center justify-center rounded border border-white/15 bg-zinc-900 px-1 text-[9px] font-mono font-bold text-zinc-300 shrink-0">
+                          {side.short}
+                        </span>
+                      )}
+                      <span class="truncate">{side.name}</span>
+                    </span>
+                    <span class={`font-mono shrink-0 ${side.isWin ? 'text-emerald-300 font-bold' : 'text-zinc-500'}`}>
+                      {side.score}
+                    </span>
+                  </div>
+                ))}
+                {m.maps && m.maps.length > 0 && (
+                  <div class="text-[10px] font-mono text-zinc-500 pt-1 border-t border-white/[0.06] truncate" title={m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}>
+                    {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Column 2: Semifinals (2 matches vertically centered with feeding QFs) -->
+      <div class="flex flex-col relative z-[2]">
+        <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-zinc-400 text-center pb-2 mb-3 border-b border-white/[0.12]">
+          {ui.myPicksCatSf}
+        </div>
+        <div class="flex-1 flex flex-col justify-around gap-6 py-4">
+          {sfMatches.map((m: any, idx: number) => {
+            const rA = renderTeamRow(m.teamA, m.scoreA, m.winnerId === m.teamA, m.winnerId === m.teamB);
+            const rB = renderTeamRow(m.teamB, m.scoreB, m.winnerId === m.teamB, m.winnerId === m.teamA);
+            return (
+              <div
+                class="rounded-xl border border-white/[0.10] bg-[#0d0d10] p-3 flex flex-col gap-1.5 shadow-md"
+                data-po-node={`sf-${idx}`}
+              >
+                <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                  <span>SF {idx + 1}</span>
+                  <span>{m.bo ? fmtT(ui.labelBo, { n: m.bo }) : 'Bo3'}</span>
+                </div>
+                {[rA, rB].map((side) => (
+                  <div
+                    class={`flex items-center justify-between gap-2 px-2 py-1.5 rounded-lg border text-xs ${
+                      side.isWin
+                        ? 'bg-emerald-500/[0.09] border-emerald-500/35 text-zinc-50 font-semibold'
+                        : 'bg-[#121216] border-white/[0.06] text-zinc-400 opacity-70'
+                    }`}
+                  >
+                    <span class="flex items-center gap-2 min-w-0">
+                      {side.logo ? (
+                        <img src={side.logo} alt={side.name} width="18" height="18" loading="lazy" class="w-4.5 h-4.5 object-contain shrink-0" />
+                      ) : (
+                        <span class="inline-flex items-center justify-center rounded border border-white/15 bg-zinc-900 px-1 text-[9px] font-mono font-bold text-zinc-300 shrink-0">
+                          {side.short}
+                        </span>
+                      )}
+                      <span class="truncate">{side.name}</span>
+                    </span>
+                    <span class={`font-mono shrink-0 ${side.isWin ? 'text-emerald-300 font-bold' : 'text-zinc-500'}`}>
+                      {side.score}
+                    </span>
+                  </div>
+                ))}
+                {m.maps && m.maps.length > 0 && (
+                  <div class="text-[10px] font-mono text-zinc-500 pt-1 border-t border-white/[0.06] truncate" title={m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}>
+                    {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      <!-- Column 3: Grand Final (centered with amber championship accent) -->
+      <div class="flex flex-col relative z-[2]">
+        <div class="text-[10px] font-bold tracking-[0.14em] uppercase text-amber-400 text-center pb-2 mb-3 border-b border-amber-500/30">
+          {ui.labelFinalScore}
+        </div>
+        <div class="flex-1 flex flex-col justify-center gap-4">
+          {gfMatch && (() => {
+            const rA = renderTeamRow(gfMatch.teamA, gfMatch.scoreA, gfMatch.winnerId === gfMatch.teamA, gfMatch.winnerId === gfMatch.teamB);
+            const rB = renderTeamRow(gfMatch.teamB, gfMatch.scoreB, gfMatch.winnerId === gfMatch.teamB, gfMatch.winnerId === gfMatch.teamA);
+            return (
+              <div
+                class="rounded-xl border border-amber-500/40 bg-gradient-to-b from-amber-500/[0.08] to-[#0d0d10] p-3.5 flex flex-col gap-2 shadow-lg"
+                data-po-node="gf-0"
+              >
+                <div class="flex items-center justify-between text-[10px] font-mono text-amber-300">
+                  <span>{ui.labelFinalScore}</span>
+                  <span>{gfMatch.bo ? fmtT(ui.labelBo, { n: gfMatch.bo }) : 'Bo3'}</span>
+                </div>
+                {[rA, rB].map((side) => (
+                  <div
+                    class={`flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-xs sm:text-sm ${
+                      side.isWin
+                        ? 'bg-amber-500/15 border-amber-500/45 text-white font-bold'
+                        : 'bg-[#121216] border-white/[0.06] text-zinc-400 opacity-75'
+                    }`}
+                  >
+                    <span class="flex items-center gap-2 min-w-0">
+                      {side.logo ? (
+                        <img src={side.logo} alt={side.name} width="20" height="20" loading="lazy" class="w-5 h-5 object-contain shrink-0" />
+                      ) : (
+                        <span class="inline-flex items-center justify-center rounded border border-white/15 bg-zinc-900 px-1 text-[9px] font-mono font-bold text-zinc-300 shrink-0">
+                          {side.short}
+                        </span>
+                      )}
+                      <span class="truncate">{side.name}</span>
+                    </span>
+                    <span class={`font-mono shrink-0 ${side.isWin ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
+                      {side.score}
+                    </span>
+                  </div>
+                ))}
+                {gfMatch.maps && gfMatch.maps.length > 0 && (
+                  <div class="text-[11px] font-mono text-amber-200/85 pt-1.5 border-t border-amber-500/20 leading-relaxed">
+                    {gfMatch.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Separate Third-Place Decider Card (ONLY rendered when actually played in this tournament!) -->
+  {tpMatch && (() => {
+    const rA = renderTeamRow(tpMatch.teamA, tpMatch.scoreA, tpMatch.winnerId === tpMatch.teamA, tpMatch.winnerId === tpMatch.teamB);
+    const rB = renderTeamRow(tpMatch.teamB, tpMatch.scoreB, tpMatch.winnerId === tpMatch.teamB, tpMatch.winnerId === tpMatch.teamA);
+    return (
+      <div class="rounded-xl border border-white/[0.09] bg-[#0d0d10] p-3.5 max-w-md flex flex-col gap-2">
+        <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-zinc-400">
+          <span>{ui.labelThirdPlace}</span>
+          <span dir="ltr">{tpMatch.bo ? fmtT(ui.labelBo, { n: tpMatch.bo }) : 'Bo3'}</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" dir="ltr">
+          {[rA, rB].map((side) => (
+            <div
+              class={`flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg border text-xs ${
+                side.isWin
+                  ? 'bg-emerald-500/[0.09] border-emerald-500/35 text-white font-semibold'
+                  : 'bg-[#121216] border-white/[0.06] text-zinc-400 opacity-75'
+              }`}
+            >
+              <span class="flex items-center gap-2 min-w-0">
+                {side.logo ? (
+                  <img src={side.logo} alt={side.name} width="18" height="18" loading="lazy" class="w-4.5 h-4.5 object-contain shrink-0" />
+                ) : (
+                  <span class="inline-flex items-center justify-center rounded border border-white/15 bg-zinc-900 px-1 text-[9px] font-mono font-bold text-zinc-300 shrink-0">
+                    {side.short}
+                  </span>
+                )}
+                <span class="truncate">{side.name}</span>
+              </span>
+              <span class={`font-mono shrink-0 ${side.isWin ? 'text-emerald-300 font-bold' : 'text-zinc-500'}`}>
+                {side.score}
+              </span>
+            </div>
+          ))}
+        </div>
+        {tpMatch.maps && tpMatch.maps.length > 0 && (
+          <div class="text-[10px] font-mono text-zinc-500 pt-1 border-t border-white/[0.06]" dir="ltr">
+            {tpMatch.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+          </div>
+        )}
+      </div>
+    );
+  })()}
+
+  <p class="text-[11px] text-zinc-500 md:hidden">{tui.treeScrollHint}</p>
+</div>

@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-csgo-modern.webp",
     "coverThumb": "/assets/editorial/tournaments/era-csgo-modern-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/iem-rio-major-2022.webp",
+      "label": "IEM Rio 2022 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-6057",
+      "itemName": "Sticker | IEM | Rio 2022",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6_YL5pA6zE0r3yMblq3sI7KWva6VvJKnKXT_HmO134rI-Sn23lhglsj6By423MSXAm0MlFTs",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/iem-rio-major-2022.webp",
+      "label": "Rio 2022 Diamond Coin",
+      "kind": "diamond_coin",
+      "itemId": "collectible-4854",
+      "itemName": "Rio 2022 Diamond Coin",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSe4FtK5I734Vzqfk-hzMTf_jBC_OavZOo8daDFV2PHkLd3sbY_Fi-3kxt_5z-Hy9mpIyjBawZ0C5ohRuNesUaxjJS5YGg0dZ0y",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2022-10-31 – 2022-11-03",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "bad-news-eagles",
+          "mouz"
+        ],
+        "q31": [
+          "big",
+          "furia",
+          "outsiders"
+        ],
+        "q32": [
+          "cloud9",
+          "fnatic",
+          "team-vitality"
+        ],
+        "e03": [
+          "00-nation",
+          "imperial-esports"
+        ],
+        "e13": [
+          "evil-geniuses",
+          "grayhound-gaming",
+          "ihc-esports"
+        ],
+        "e23": [
+          "9z-team",
+          "gamerlegion",
+          "og"
+        ]
+      }
     },
     {
       "id": "legends-stage",
@@ -49,7 +97,37 @@
       "dates": "2022-11-05 – 2022-11-08",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "cloud9",
+          "furia"
+        ],
+        "q31": [
+          "fnatic",
+          "heroic",
+          "outsiders"
+        ],
+        "q32": [
+          "mouz",
+          "natus-vincere",
+          "team-spirit"
+        ],
+        "e03": [
+          "faze-clan",
+          "ninjas-in-pyjamas"
+        ],
+        "e13": [
+          "bad-news-eagles",
+          "sprout",
+          "team-vitality"
+        ],
+        "e23": [
+          "big",
+          "ence",
+          "team-liquid"
+        ]
+      }
     },
     {
       "id": "champions-stage",
@@ -58,7 +136,21 @@
       "dates": "2022-11-10 – 2022-11-13",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "champions-stage-m1",
+          "champions-stage-m2",
+          "champions-stage-m3",
+          "champions-stage-m4"
+        ],
+        "sfIds": [
+          "champions-stage-m5",
+          "champions-stage-m6"
+        ],
+        "gfId": "champions-stage-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -67,168 +159,408 @@
       "name": "Outsiders",
       "entryStageId": "challengers-stage",
       "outcome": "champion",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Outsiders",
+      "shortName": "OUT",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/outsiders.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6053",
+        "itemName": "Sticker | Outsiders | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6-5LgpF3mRUmlmpC0_nMNuqaraaA8IqbEDTGTxL8gsrUwGH2xwkgm5j_Uy9i3MSXAZWL-NDM",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "heroic",
       "name": "HEROIC",
       "entryStageId": "legends-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "HEROIC",
+      "shortName": "HERO",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/heroic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5969",
+        "itemName": "Sticker | Heroic | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6_ILm5ReyGR6myJDlqyNa6fP2afw5d6XFCj7Dk-8ns-U-GS-2wU525zmDn474bzvJOdh8foi2",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "furia",
       "name": "FURIA",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/furia.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6033",
+        "itemName": "Sticker | FURIA | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ68pLm4xfjQBnwxpLlpCNY6aSoMPE-cPPFDGaVl7ov6Oc_G3Dhl0p3522Dmd6ubzvJOTr7ctpf",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mouz",
       "name": "MOUZ",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/mouz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6013",
+        "itemName": "Sticker | MOUZ | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6-Yjh8BfmFUzzmsDkq3RYvKOrMaJrIfGSXTCUlOous-M5TnnhzB5z4WyEmdqsbzvJOdufuXpa",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "cloud9",
       "name": "Cloud9",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Cloud9",
+      "shortName": "C9",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/cloud9.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6005",
+        "itemName": "Sticker | Cloud9 | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ69966uQnhRBv0yZOzriECu6P-bvI7I6HBCmbBmLgv4LQ9TXi3wUVx4mnRmcHpLyxeunJfEQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
       "name": "Fnatic",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6029",
+        "itemName": "Sticker | Fnatic | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ68ong6ReyFh-iy87lrCYLuvH3OfNveaHDVmaVlugvs7IxTXznk0wjt2SEy9ihbzvJORuFaBLW",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5973",
+        "itemName": "Sticker | Natus Vincere | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6-obi4xexRE6lxsPiqSYDv_CqPPQ6IqLADTbJlL505-U7HHDkzRkitj_UyN2ubzvJOZ-3jWh5",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-spirit",
       "name": "Team Spirit",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "champions-stage"
+      "eliminatedStageId": "champions-stage",
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/team-spirit.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5989",
+        "itemName": "Sticker | Team Spirit | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ655f9-BfiGEykysPjqiNZvff5OfM8IaDGXT-RlLhwtLY6FnjjxB506z_Xn4mqbzvJOcAQbaiv",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "big",
       "name": "BIG",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "BIG",
+      "shortName": "BIG",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/big.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6001",
+        "itemName": "Sticker | BIG | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ69o7zpA-xE0j0zpLj_HACuPCrOP00d6TFDDHAmb4vsedrTnqykRx3sTjQztm3MSXAt7fN6C8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ence",
       "name": "ENCE",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "ENCE",
+      "shortName": "ENCE",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/ence.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5961",
+        "itemName": "Sticker | ENCE | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ68Yn37xfjGUmizcW2-yde66D3P_FscKWQX2aWk7ousrFrF3DkxE514m7VnIqvbzvJObEFwewt",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5985",
+        "itemName": "Sticker | Team Liquid | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6-I7lpF22EEX3mpS2rntdv6KqP_1pcPLECmSSwL4lteNoG3_mzU5x4m7Umde3MSXAfkn2xaQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "bad-news-eagles",
       "name": "Bad News Eagles",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "Bad News Eagles",
+      "shortName": "BNE",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/bad-news-eagles.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5997",
+        "itemName": "Sticker | Bad News Eagles | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ69onxpAjlEkujmMG3_iRfuqH9PPw5eKDAXWOVlu8itbA9H3DlxEV24Tndw9m3MSXATOCsmko",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "sprout",
       "name": "Sprout",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "Sprout",
+      "shortName": "SPRT",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/sprout.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5981",
+        "itemName": "Sticker | Sprout Esports | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ655fmpFjjFRujnMG5pSRdt_f9avc-cKTCVzWVmbxwsbltHiqxwEQitmqGnty3MSXAqajzn04",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-vitality",
       "name": "Team Vitality",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/team-vitality.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6021",
+        "itemName": "Sticker | Vitality | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ64o7g6xfmQk6nyc_hrnddvvarOvc1cfPDWmGSw-shtuQ8GnmywUpz6mvSy9f7bzvJOfCxhGKt",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5965",
+        "itemName": "Sticker | FaZe Clan | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ68obu7xe3R0ugycC0qHEJ7quoPfM6cqXDCD-UxLZ0tLdoF3nrxx9ytmmAzNn4bzvJOYxj4Xqo",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "legends-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "legends-stage"
+      "eliminatedStageId": "legends-stage",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/ninjas-in-pyjamas.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5977",
+        "itemName": "Sticker | Ninjas in Pyjamas | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6-o7kpAuxEE-hnM7iqnRY7vCtPac7cfKQXTPCk7x0srFrSivmxxgk5W2Hmd-3MSXA9w7dKtE",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "9z-team",
       "name": "9z Team",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "9z Team",
+      "shortName": "9z",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/9z-team.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-5993",
+        "itemName": "Sticker | 9z Team | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6-o767xezF0XyyM6wqHoLtvOqbPFoIaOVD2GVxO136LlvGH-3wxx_5jiAyY38bzvJOQjAe78C",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gamerlegion",
       "name": "GamerLegion",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "GamerLegion",
+      "shortName": "GL",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/gamerlegion.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6037",
+        "itemName": "Sticker | GamerLegion | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ684u6vl2yFR6knM7k_CAM7KesaqI7eKOXWjLHkbcu6LIxF3-wzRgitmqAm8HpLywvk5o_eQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "og",
       "name": "OG",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "OG",
+      "shortName": "OG",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/og.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6017",
+        "itemName": "Sticker | OG | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6-4C6v1i_RxjwmMSyqCZa6vSsMfM8c6bDXGKTwushtLdqTXHrkxxxsDmBy8HpLyxNe2fAXA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "evil-geniuses",
       "name": "Evil Geniuses",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "Evil Geniuses",
+      "shortName": "EG",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/evil-geniuses.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6009",
+        "itemName": "Sticker | Evil Geniuses | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ68ZH4pFuwR06oxpXi_iZZ6qCqOPdpefOSWDbEme9z5udrSny2xk1_sjyAw963MSXAQAa3XbM",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "grayhound-gaming",
       "name": "Grayhound Gaming",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "Grayhound Gaming",
+      "shortName": "GH",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/grayhound-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6041",
+        "itemName": "Sticker | Grayhound Gaming | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ685X18xfiGESlm862q3NavKL-PaU_JKHHXDPCmbgk5uc-HH23kU0isGqHzdb_bzvJOY-Z2SGa",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "ihc-esports",
       "name": "IHC Esports",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "IHC Esports",
+      "shortName": "IHC",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/ihc-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6045",
+        "itemName": "Sticker | IHC Esports | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6_Y_3pA3iQk6mmsCw-HECtqX9MaA4IaHLC2XEw7Zw5bZvHX7kxhh1tmrUnIm3MSXAZ4Xje8k",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "00-nation",
       "name": "00 Nation",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "00 Nation",
+      "shortName": "00N",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/00-nation.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6025",
+        "itemName": "Sticker | 00 Nation | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ67p36pAuzFxj1zsa2_3IMvvD8MPQ5efKSDT7JmL5zseUxH3G2zER0sWjRytu3MSXAlfyMHLc",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "imperial-esports",
       "name": "Imperial Esports",
       "entryStageId": "challengers-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "challengers-stage"
+      "eliminatedStageId": "challengers-stage",
+      "publishedName": "Imperial Esports",
+      "shortName": "IMP",
+      "logo": "/assets/tournaments/teams/iem-rio-major-2022/imperial-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-6049",
+        "itemName": "Sticker | Imperial Esports | Rio 2022",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNioOinHtwQ6_YrkpAzkRU6ny5Wz_CcM6_OobqZoePHBDzGUx7Yv5eNsG3-xlE8h52zRm463MSXA9t0Ap_8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -237,7 +569,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "og",
@@ -260,7 +592,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-vitality",
@@ -283,7 +615,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "evil-geniuses",
@@ -306,7 +638,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "cloud9",
@@ -329,7 +661,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "big",
@@ -352,7 +684,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "bad-news-eagles",
@@ -375,7 +707,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "mouz",
@@ -398,7 +730,7 @@
       "stageId": "challengers-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "9z-team",
@@ -421,7 +753,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "evil-geniuses",
@@ -444,7 +776,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-vitality",
@@ -467,7 +799,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "og",
@@ -490,7 +822,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "big",
@@ -513,7 +845,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "00-nation",
@@ -536,7 +868,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "9z-team",
@@ -559,7 +891,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "outsiders",
@@ -582,7 +914,7 @@
       "stageId": "challengers-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "cloud9",
@@ -605,7 +937,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -633,7 +965,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "mouz",
@@ -666,7 +998,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-vitality",
@@ -689,7 +1021,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "big",
@@ -712,7 +1044,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "og",
@@ -735,7 +1067,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "evil-geniuses",
@@ -758,7 +1090,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "00-nation",
@@ -791,7 +1123,7 @@
       "stageId": "challengers-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "cloud9",
@@ -819,7 +1151,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "big",
@@ -847,7 +1179,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -875,7 +1207,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "outsiders",
@@ -903,7 +1235,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "og",
@@ -931,7 +1263,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "team-vitality",
@@ -959,7 +1291,7 @@
       "stageId": "challengers-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "evil-geniuses",
@@ -987,7 +1319,7 @@
       "stageId": "challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "og",
@@ -1020,7 +1352,7 @@
       "stageId": "challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -1048,7 +1380,7 @@
       "stageId": "challengers-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "fnatic",
@@ -1076,7 +1408,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1099,7 +1431,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1122,7 +1454,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1145,7 +1477,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "sprout",
@@ -1168,7 +1500,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1191,7 +1523,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "heroic",
@@ -1214,7 +1546,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "ence",
@@ -1237,7 +1569,7 @@
       "stageId": "legends-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -1260,7 +1592,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "mouz",
@@ -1283,7 +1615,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1306,7 +1638,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1329,7 +1661,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "heroic",
@@ -1352,7 +1684,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "sprout",
@@ -1375,7 +1707,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1398,7 +1730,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "ence",
@@ -1421,7 +1753,7 @@
       "stageId": "legends-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -1444,7 +1776,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "heroic",
@@ -1472,7 +1804,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "furia",
@@ -1500,7 +1832,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1523,7 +1855,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "mouz",
@@ -1546,7 +1878,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1569,7 +1901,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "ence",
@@ -1592,7 +1924,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "faze-clan",
@@ -1625,7 +1957,7 @@
       "stageId": "legends-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "sprout",
@@ -1653,7 +1985,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "mouz",
@@ -1681,7 +2013,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "heroic",
@@ -1714,7 +2046,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "big",
@@ -1742,7 +2074,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -1770,7 +2102,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "ence",
@@ -1798,7 +2130,7 @@
       "stageId": "legends-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "team-spirit",
@@ -1826,7 +2158,7 @@
       "stageId": "legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "big",
@@ -1854,7 +2186,7 @@
       "stageId": "legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "team-spirit",
@@ -1887,7 +2219,7 @@
       "stageId": "legends-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "mouz",

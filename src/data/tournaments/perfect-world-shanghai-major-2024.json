@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
     "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/perfect-world-shanghai-major-2024.webp",
+      "label": "Perfect World Shanghai 2024 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-8024",
+      "itemName": "Sticker | Perfect World | Shanghai 2024",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI65JC6v1uzGEijxsWw-HUJtvD3O_U6dqTLWGbAkbZ14bZoGXDjwEh-4TiGzMHpLyyWzpKxLg",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/perfect-world-shanghai-major-2024.webp",
+      "label": "Shanghai 2024 Diamond Coin",
+      "kind": "diamond_coin",
+      "itemId": "collectible-4961",
+      "itemName": "Shanghai 2024 Diamond Coin",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai2l-lQ8ndwMWvJjSH8mll_YT_71TYE02jyqnj7ztI-_OiJvY0I6mRDD7AxLpy5rg8GXrrkE115W7Uyd6geHzFPwQjDZIhTLMIuxGm0oqwL1pz5fY",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2024-11-30 – 2024-12-03",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "team-liquid",
+          "the-mongolz"
+        ],
+        "q31": [
+          "furia",
+          "gamerlegion",
+          "pain-gaming"
+        ],
+        "q32": [
+          "big",
+          "mibr",
+          "wildcard"
+        ],
+        "e03": [
+          "fnatic",
+          "imperial-esports"
+        ],
+        "e13": [
+          "cloud9",
+          "rare-atom",
+          "virtus-pro"
+        ],
+        "e23": [
+          "complexity-gaming",
+          "flyquest",
+          "passion-ua"
+        ]
+      }
     },
     {
       "id": "elimination-stage",
@@ -49,7 +97,37 @@
       "dates": "2024-12-05 – 2024-12-08",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "team-vitality",
+          "the-mongolz"
+        ],
+        "q31": [
+          "g2-esports",
+          "team-liquid",
+          "team-spirit"
+        ],
+        "q32": [
+          "faze-clan",
+          "heroic",
+          "mouz"
+        ],
+        "e03": [
+          "big",
+          "wildcard"
+        ],
+        "e13": [
+          "3dmax",
+          "gamerlegion",
+          "pain-gaming"
+        ],
+        "e23": [
+          "furia",
+          "mibr",
+          "natus-vincere"
+        ]
+      }
     },
     {
       "id": "playoff-stage",
@@ -58,7 +136,21 @@
       "dates": "2024-12-12 – 2024-12-15",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoff-stage-m1",
+          "playoff-stage-m2",
+          "playoff-stage-m3",
+          "playoff-stage-m4"
+        ],
+        "sfIds": [
+          "playoff-stage-m5",
+          "playoff-stage-m6"
+        ],
+        "gfId": "playoff-stage-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -67,168 +159,408 @@
       "name": "Team Spirit",
       "entryStageId": "elimination-stage",
       "outcome": "champion",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/team-spirit.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7940",
+        "itemName": "Sticker | Team Spirit | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI655f9-BewEh_1xpWw_3UIuKarPvw-I_GXWjTCxe0i4OM9Ti22xE1-623Wzov8bzvJOVIM1Wg-",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "elimination-stage",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/faze-clan.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7948",
+        "itemName": "Sticker | FaZe Clan | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI68obu7xe2Ekqpy8bjqCBZvPf7aac8JaWQDzaUlbgl5bI6Gi-2x0t34zmAm46qbzvJOSt6pSzr",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7928",
+        "itemName": "Sticker | G2 Esports | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI689W67F_hEhijzJO1qXYIuvP2a_I4IvGXXj6SxLx0tbNsHii1lkkhsWuEysHpLyx0-_Pr6Q",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mouz",
       "name": "MOUZ",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/mouz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7944",
+        "itemName": "Sticker | MOUZ | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI6-Yjh8Be3Qk3wn5Di_3ZY6qT_bf1rIvPDXjbCx-om6bg9Hy23wB8jsWXWntegbzvJOWcpOjG-",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "heroic",
       "name": "HEROIC",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "HEROIC",
+      "shortName": "HERO",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/heroic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7952",
+        "itemName": "Sticker | HEROIC | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI6_ILm5Re1Rx6ozcDhqXQDvParOqVpJajHXjTCkbx15LZoSnnll0gktznRzt7_bzvJOSEsR7BO",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7968",
+        "itemName": "Sticker | Team Liquid | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI6-I7lpF-wEESlzZOx_CQO7aGvOfE4c6aWV2WWlegi4ec4TC_lw08h4jnVm9e3MSXABKjP4Js",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-vitality",
       "name": "Team Vitality",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/team-vitality.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7936",
+        "itemName": "Sticker | Vitality | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI64o7g6xe3EEXwzMS0q3AN7qP4aadocKjFXGaVlOgk5rg8Gnm3xEkhtjiDz4urbzvJOSE9Gdr3",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "the-mongolz",
       "name": "The MongolZ",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoff-stage"
+      "eliminatedStageId": "playoff-stage",
+      "publishedName": "The MongolZ",
+      "shortName": "MNGZ",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/the-mongolz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7984",
+        "itemName": "Sticker | The MongolZ | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI6-Ynz8Be0Q0ugm5K5ryQLuqD6MadrIaPHXmLBwrYktbA7SnnjxRxwsjvTzY37bzvJOWllCc-E",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "furia",
       "name": "FURIA",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/furia.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7960",
+        "itemName": "Sticker | FURIA | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI68pLm4xe1E0n0xs-yqSQCvvf3MPNpJaTFDTbDk751tOc7HnHrwhl34jvXmNv9bzvJOXu87WyL",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mibr",
       "name": "MIBR",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "MIBR",
+      "shortName": "MIBR",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/mibr.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7996",
+        "itemName": "Sticker | MIBR | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI6-Y72-Be-GEjzx5ThqCAJ7Kuqa_U9cafCWjfGkL8g57hqTXywxksh4jvTnN_8bzvJOYmtz4t9",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7932",
+        "itemName": "Sticker | Natus Vincere | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI6-obi4xfiF0-in8K3-3RY7vetavw-cqSSWWSTkOp1srE7GHC3k0py62jSzd6hbzvJOerQ6y3M",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "3dmax",
       "name": "3DMAX",
       "entryStageId": "elimination-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "3DMAX",
+      "shortName": "3DMAX",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/3dmax.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7956",
+        "itemName": "Sticker | 3DMAX | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI6p4P5pA62GEz3zMSxrnRduqaobvA6cqjECmGTxe0gtOM9GH3jzUhw4Wzdyty3MSXArlMyvks",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gamerlegion",
       "name": "GamerLegion",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "GamerLegion",
+      "shortName": "GL",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/gamerlegion.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7992",
+        "itemName": "Sticker | GamerLegion | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI684u6uwDhEUygzsfkpXddv_b-OvRpIaHCCDLJwL11trM5Sy-yzUpxtmmGycHpLyzoA4Jv2A",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "pain-gaming",
       "name": "paiN Gaming",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "paiN Gaming",
+      "shortName": "paiN",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/pain-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7988",
+        "itemName": "Sticker | paiN Gaming | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI65Ib95BexGU2lnMS4_3JYt6KqO_c_JaPBWDLHxLcm5eU8SiqxwhwitjzVnIn_bzvJOdsAbZyQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "big",
       "name": "BIG",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "BIG",
+      "shortName": "BIG",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/big.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7976",
+        "itemName": "Sticker | BIG | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI69o7zpAu3EUj1nMCz_nsPt6eoPPA1JPTFWj_Dx7Yhs7k8HnGwwkh-tziAyta3MSXAbpFM2s8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "wildcard",
       "name": "Wildcard",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "elimination-stage"
+      "eliminatedStageId": "elimination-stage",
+      "publishedName": "Wildcard",
+      "shortName": "WC",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/wildcard.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8012",
+        "itemName": "Sticker | Wildcard | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI644Tm7hfhRRj3yZCz-CRa7Pf4bvduJPLEDzTBwrZ34bgxS3C3w0xw4jzVyIr9bzvJOVMOiKwt",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "complexity-gaming",
       "name": "Complexity Gaming",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Complexity Gaming",
+      "shortName": "COL",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/complexity-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7972",
+        "itemName": "Sticker | Complexity Gaming | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI695f48hfkQEWoypO5pHYN6qL_OvY4cfHAC2PEme13tbhqGCzjxx5wtWzXwtytbzvJOf00BsT4",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "flyquest",
       "name": "FlyQuest",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "FlyQuest",
+      "shortName": "FQ",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/flyquest.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8004",
+        "itemName": "Sticker | FlyQuest | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI68pa6uVy-FUmnncK2-HQCv_b-OfFod_TDVjTIme134uU-Fi3nlxh14z-HmcHpLywi2L7H5g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "passion-ua",
       "name": "Passion UA",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Passion UA",
+      "shortName": "PUA",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/passion-ua.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8008",
+        "itemName": "Sticker | Passion UA | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI65JT6_xewQ0igzcG5_HYJvKGqP_U-I_GVDTDIxb8ntuI8Si3rwh8ltWzVyYqqbzvJOY0065lZ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "cloud9",
       "name": "Cloud9",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Cloud9",
+      "shortName": "C9",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/cloud9.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8000",
+        "itemName": "Sticker | Cloud9 | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI69966uQC1EET0msPm_nALuKr_PfU8JvKVW2bAl7l05uRtG3jhlhgh5mmEnsHpLyw8-hSjTg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "rare-atom",
       "name": "Rare Atom",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Rare Atom",
+      "shortName": "RA",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/rare-atom.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8016",
+        "itemName": "Sticker | Rare Atom | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI65obg5xeyEUukyMK5pXUNuqv6a_JrJqGSDDfBwOhz4OI8SSjnkE12523Vzd38bzvJOdVMeXRC",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "virtus-pro",
       "name": "Virtus.pro",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Virtus.pro",
+      "shortName": "VP",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/virtus-pro.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7964",
+        "itemName": "Sticker | Virtus.pro | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI64pe6sgu-F0Snx5S3rydfvKT4aqE0d6bBXGWUwusl6OA4Si-xkxlx6mjTnMHpLyyFvWM2bA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fnatic",
       "name": "Fnatic",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Fnatic",
+      "shortName": "FNC",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/fnatic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-7980",
+        "itemName": "Sticker | Fnatic | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI68ong6Re-EBz3mJLi_3oC6_GqbfU0JvPFCjTCl7wu5ec_SXjqlk8i4D_SyIuobzvJOQ3CCDj4",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "imperial-esports",
       "name": "Imperial Esports",
       "entryStageId": "opening-stage",
       "outcome": "eliminated",
-      "eliminatedStageId": "opening-stage"
+      "eliminatedStageId": "opening-stage",
+      "publishedName": "Imperial Esports",
+      "shortName": "IMP",
+      "logo": "/assets/tournaments/teams/perfect-world-shanghai-major-2024/imperial-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-8020",
+        "itemName": "Sticker | Imperial Esports | Shanghai 2024",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmpNCnHtwI6_YrkpFy1FR_wnJLjryAL7qv_OfE6d6XCWDHClLZw6LJqTH3ilBh25WTcy963MSXALKAWLaw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -237,7 +569,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "furia",
@@ -260,7 +592,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -283,7 +615,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-liquid",
@@ -306,7 +638,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -329,7 +661,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "big",
@@ -352,7 +684,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "fnatic",
@@ -375,7 +707,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "the-mongolz",
@@ -398,7 +730,7 @@
       "stageId": "opening-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -421,7 +753,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "big",
@@ -444,7 +776,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "the-mongolz",
@@ -467,7 +799,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-liquid",
@@ -490,7 +822,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -513,7 +845,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "fnatic",
@@ -536,7 +868,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "complexity-gaming",
@@ -559,7 +891,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "virtus-pro",
@@ -582,7 +914,7 @@
       "stageId": "opening-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "furia",
@@ -605,7 +937,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-liquid",
@@ -622,7 +954,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -639,7 +971,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "big",
@@ -662,7 +994,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "mibr",
@@ -685,7 +1017,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "furia",
@@ -708,7 +1040,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -731,7 +1063,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "rare-atom",
@@ -748,7 +1080,7 @@
       "stageId": "opening-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "complexity-gaming",
@@ -765,7 +1097,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "big",
@@ -782,7 +1114,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "flyquest",
@@ -799,7 +1131,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -816,7 +1148,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "mibr",
@@ -833,7 +1165,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "cloud9",
@@ -850,7 +1182,7 @@
       "stageId": "opening-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "wildcard",
@@ -867,7 +1199,7 @@
       "stageId": "opening-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "big",
@@ -884,7 +1216,7 @@
       "stageId": "opening-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "flyquest",
@@ -901,7 +1233,7 @@
       "stageId": "opening-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "passion-ua",
@@ -918,7 +1250,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "g2-esports",
@@ -941,7 +1273,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -964,7 +1296,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-vitality",
@@ -987,7 +1319,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1010,7 +1342,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "mouz",
@@ -1033,7 +1365,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1056,7 +1388,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "heroic",
@@ -1079,7 +1411,7 @@
       "stageId": "elimination-stage",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "3dmax",
@@ -1102,7 +1434,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-vitality",
@@ -1125,7 +1457,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "mouz",
@@ -1148,7 +1480,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1171,7 +1503,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "faze-clan",
@@ -1194,7 +1526,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1217,7 +1549,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1240,7 +1572,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1263,7 +1595,7 @@
       "stageId": "elimination-stage",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "3dmax",
@@ -1286,7 +1618,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "mibr",
@@ -1303,7 +1635,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "the-mongolz",
@@ -1320,7 +1652,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1343,7 +1675,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "furia",
@@ -1366,7 +1698,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1389,7 +1721,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "mouz",
@@ -1412,7 +1744,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -1429,7 +1761,7 @@
       "stageId": "elimination-stage",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "big",
@@ -1446,7 +1778,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "g2-esports",
@@ -1463,7 +1795,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "mibr",
@@ -1480,7 +1812,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "heroic",
@@ -1497,7 +1829,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "mouz",
@@ -1514,7 +1846,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -1531,7 +1863,7 @@
       "stageId": "elimination-stage",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "furia",
@@ -1548,7 +1880,7 @@
       "stageId": "elimination-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "mibr",
@@ -1565,7 +1897,7 @@
       "stageId": "elimination-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -1582,7 +1914,7 @@
       "stageId": "elimination-stage",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "furia",

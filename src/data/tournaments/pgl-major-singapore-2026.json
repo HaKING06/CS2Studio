@@ -30,7 +30,25 @@
     "mvp": "Danil \"molodoy\" Golubenko",
     "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
     "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/major/singapore2026_lion.svg",
+      "label": "PGL Major Singapore 2026 Lion Emblem",
+      "kind": "event_emblem",
+      "itemId": "local-singapore2026-lion",
+      "itemName": "PGL Major Singapore 2026 Lion Emblem",
+      "sourceUrl": "https://store.steampowered.com/news/app/730/view/1849827110421973",
+      "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/pgl-major-singapore-2026.webp",
+      "label": "Singapore 2026 Diamond Coin",
+      "kind": "diamond_coin",
+      "itemId": "collectible-5415",
+      "itemName": "Singapore 2026 Diamond Coin",
+      "sourceUrl": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/tournaments/singapore2026/singapore2026_coin_crystal_png.png",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2026-11-24 – 2026-11-27",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "flyquest",
+          "ninjas-in-pyjamas"
+        ],
+        "q31": [
+          "eternal-fire",
+          "parivision",
+          "team-liquid"
+        ],
+        "q32": [
+          "100-thieves",
+          "imperial-esports",
+          "lynn-vision-gaming"
+        ],
+        "e03": [
+          "dendele",
+          "gosh"
+        ],
+        "e13": [
+          "9z-team",
+          "chinggis-warriors",
+          "faze-clan"
+        ],
+        "e23": [
+          "heroic",
+          "m80",
+          "wildcard"
+        ]
+      }
     },
     {
       "id": "stage-2",
@@ -49,7 +97,37 @@
       "dates": "2026-11-28 – 2026-12-01",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "fut-esports",
+          "g2-esports"
+        ],
+        "q31": [
+          "astralis",
+          "ninjas-in-pyjamas",
+          "the-one"
+        ],
+        "q32": [
+          "100-thieves",
+          "natus-vincere",
+          "nemiga-gaming"
+        ],
+        "e03": [
+          "imperial-esports",
+          "lynn-vision-gaming"
+        ],
+        "e13": [
+          "eternal-fire",
+          "parivision",
+          "team-liquid"
+        ],
+        "e23": [
+          "flyquest",
+          "mibr",
+          "the-mongolz"
+        ]
+      }
     },
     {
       "id": "stage-3",
@@ -58,7 +136,37 @@
       "dates": "2026-12-02 – 2026-12-06",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "furia",
+          "fut-esports"
+        ],
+        "q31": [
+          "g2-esports",
+          "team-vitality",
+          "the-one"
+        ],
+        "q32": [
+          "natus-vincere",
+          "ninjas-in-pyjamas",
+          "team-spirit"
+        ],
+        "e03": [
+          "100-thieves",
+          "astralis"
+        ],
+        "e13": [
+          "betboom-team",
+          "nemiga-gaming",
+          "team-falcons"
+        ],
+        "e23": [
+          "aurora-gaming",
+          "legacy",
+          "mouz"
+        ]
+      }
     },
     {
       "id": "playoffs",
@@ -67,7 +175,21 @@
       "dates": "2026-12-10 – 2026-12-13",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m1",
+          "playoffs-m2",
+          "playoffs-m3",
+          "playoffs-m4"
+        ],
+        "sfIds": [
+          "playoffs-m5",
+          "playoffs-m6"
+        ],
+        "gfId": "playoffs-m8",
+        "thirdPlaceId": "playoffs-m7"
+      }
     }
   ],
   "teams": [
@@ -76,224 +198,544 @@
       "name": "FURIA",
       "entryStageId": "stage-3",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/teams/furia.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11822",
+        "itemName": "Sticker | FURIA | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oRwjjl9iz-XQMv6P3baFpc6jGWGaUx70v4eQ8SXnlwRhztT6Aw9b4JH2TawcgFNIuEkayRK6c",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "stage-2",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/teams/navi.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11862",
+        "itemName": "Sticker | Natus Vincere | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTxznl9i2rCFeu_b-OfM8cqCXDTaRwLwh4Lk6Ti_mzU12tWXdydz_In7BZwYlFNIuEpsytDWQ",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/teams/g2.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11854",
+        "itemName": "Sticker | G2 esports | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oRk-_x86xqCQJvvD-bP04I6OWX2KWkOx0s7QwGXq3lBsl42jWw9-gdyqUZhhgVMVoVvMILQ",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "the-one",
       "name": "THE ONE",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "THE ONE",
+      "shortName": "ONE",
+      "logo": "/assets/teams/theone.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11858",
+        "itemName": "Sticker | The One | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oThP00JSy-HELvKL3PfY6caWWC2GRwLdy4eM-Tn22wR516z7dz47_eS_BaQ4-Sswn5XL9LYE",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "fut-esports",
       "name": "FUT Esports",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "FUT Esports",
+      "shortName": "FUT",
+      "logo": "/assets/teams/fut.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11842",
+        "itemName": "Sticker | FUT | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oRwjl0JeypXMJuaX7afY6IaDACmaTlrhwsbc6Tnnhk04lsmqDyYv8eSrBPwM-SswnfohaXYw",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "ninjas-in-pyjamas",
       "name": "Ninjas in Pyjamas",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Ninjas in Pyjamas",
+      "shortName": "NIP",
+      "logo": "/assets/teams/nip.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11870",
+        "itemName": "Sticker | Ninjas in Pyjamas | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTxTh0JOzq3UP7vP8MKc6cKLLWz7ElL915rE4HnrmkBlxtWuDz9-sJ3vCb1A-Sswni0R7vy0",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "team-spirit",
       "name": "Team Spirit",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/teams/spirit.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11830",
+        "itemName": "Sticker | Team Spirit | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oUg34jNjjryRf6vP8bPc8cvWWCj6Wl7l35udtGnHqk0R06jvUmd2sci6TbQQiFNIuEsL-QvQ4",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "team-vitality",
       "name": "Team Vitality",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/teams/vitality.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11818",
+        "itemName": "Sticker | Vitality | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oVxTln9jmrnIOtqCoa6A1I_THCjLEx-wl5uRoG3jqzUQksGvQyd_4JyqSPVIiFNIuEh0_UnzW",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "aurora-gaming",
       "name": "Aurora Gaming",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Aurora Gaming",
+      "shortName": "AUR",
+      "logo": "/assets/teams/aurora.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11826",
+        "itemName": "Sticker | Aurora | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oQAjjn9ixrCMO7aOsaaBuI6nLWjeVk7kg4OUxHnDql0934GzQyd-vJ3jBb1JyFNIuErzoDQ4B",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "legacy",
       "name": "Legacy",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Legacy",
+      "shortName": "LGCY",
+      "logo": "/assets/teams/legacy.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11846",
+        "itemName": "Sticker | Legacy | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTRryh9i5riEOvaX3OPU8daTGV2aUl7Yj57FoTSjkxxt-5jzRno2gcH3BagQhFNIuEvw7WcgK",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "mouz",
       "name": "MOUZ",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "/assets/teams/mouz.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11814",
+        "itemName": "Sticker | MOUZ | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTBLkhNixr3JduKCsP_00I_HKWGLAme1157M4TirgwE8jt2_Xzo36dC2UaVQoFNIuEuuFVrlN",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "betboom-team",
       "name": "BetBoom Team",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "BetBoom Team",
+      "shortName": "BB",
+      "logo": "/assets/teams/betboom.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "local-sg26-betboom-team",
+        "itemName": "BetBoom Team (Singapore 2026)",
+        "sourceUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "nemiga-gaming",
       "name": "Nemiga Gaming",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Nemiga Gaming",
+      "shortName": "NEM",
+      "logo": "/assets/teams/nemiga.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11850",
+        "itemName": "Sticker | Nemiga | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTxj8l9jj_3Re7qStMPVrd_bCDTbIwr0h57U5Gn7nwRwktWzcnoqsJ3OWOwAjFNIuEjRO9stZ",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "team-falcons",
       "name": "Team Falcons",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Team Falcons",
+      "shortName": "FLC",
+      "logo": "/assets/teams/falcons.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11838",
+        "itemName": "Sticker | Falcons | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oRxz90MXlqHNevKqoOaVoJvHHCDDBkrohs7kxTHqwwUsh6mrRmY34diiePwE-Sswn80WLmGs",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "100-thieves",
       "name": "100 Thieves",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "100 Thieves",
+      "shortName": "100T",
+      "logo": "/assets/teams/100t.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11902",
+        "itemName": "Sticker | 100 Thieves | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oVRXn0MDk_nVa7av3Ovc_efPKV2XDw74ns7VqSivnkRgjsD7Wz9-pcXqQOwM-Sswn0OGzB2o",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "astralis",
       "name": "Astralis",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Astralis",
+      "shortName": "AST",
+      "logo": "/assets/teams/astralis.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11866",
+        "itemName": "Sticker | Astralis | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oQA7ljNi3rncCvPCqbqE7IvGVWzXHkbcu4bE_F3jhxht062XXmNb8cXrFZ1V2FNIuEgCUbLhl",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "flyquest",
       "name": "FlyQuest",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "FlyQuest",
+      "shortName": "FQ",
+      "logo": "/assets/teams/flyquest.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11930",
+        "itemName": "Sticker | FlyQuest | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oRwy_zsDlr3QL7qb6bfJudfPFDT7IxL0n5uI8HCq1zUUj52uDz9qoI32eahhgVMUJWLG1Vw",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "mibr",
       "name": "MIBR",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "MIBR",
+      "shortName": "MIBR",
+      "logo": "/assets/teams/mibr.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11886",
+        "itemName": "Sticker | MIBR | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTBTzjNi0ryBe7fevPfxpdKnCXzCSwO0mtbU6S3rizEklsTmEzIyueHmWbQ4pFNIuEnUWfiei",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "the-mongolz",
       "name": "The MongolZ",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "The MongolZ",
+      "shortName": "MNGZ",
+      "logo": "/assets/teams/mongolz.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11874",
+        "itemName": "Sticker | The Mongolz | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTBP2hNi1-3INuaH_OaVvdKORCzHDw-1z57RvTHjlx0Qm5D6Dm934Iy3Ga1MpFNIuEiXZU6Ya",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "eternal-fire",
       "name": "Eternal Fire",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Eternal Fire",
+      "shortName": "EF",
+      "logo": "/assets/teams/ef.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11898",
+        "itemName": "Sticker | Eternal Fire | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oRAn0jNi0_yANuvf2bKJrcvbFXmKRlbt35-RtFirnxUV14GnQyY6rI3ifPQYmFNIuEgETi4vl",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "parivision",
       "name": "PARIVISION",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "PARIVISION",
+      "shortName": "PVIS",
+      "logo": "/assets/teams/parivision.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "local-sg26-parivision",
+        "itemName": "PARIVISION (Singapore 2026)",
+        "sourceUrl": "https://liquipedia.net/counterstrike/PGL/2026/Singapore",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/teams/liquid.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11894",
+        "itemName": "Sticker | Team Liquid | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTRTg0JTk_HIO7qT2OvNsdaHHWjGUx7pzs7JoFivlkEoh5juAz4yqIy6Qbg4-SswndG6lJIs",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "imperial-esports",
       "name": "Imperial Esports",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Imperial Esports",
+      "shortName": "IMP",
+      "logo": "/assets/teams/imperial.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11918",
+        "itemName": "Sticker | Imperial Esports | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oSBDh0JC0pScJu6utP6VrJKnCVjHFl74gtLg_Fn7ikB9-tzyBw4n8eXOVOAM-SswnAjLK2hI",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "lynn-vision-gaming",
       "name": "Lynn Vision Gaming",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Lynn Vision Gaming",
+      "shortName": "LVG",
+      "logo": "/assets/teams/lynn.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11938",
+        "itemName": "Sticker | Lynn Vision | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTQT_kNjhrSdd6qT4bPU1cqSXWGPHlbok4LBoHXHnkEkk4D7Tn9-hInzBOwImFNIuEgaHyHeL",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "heroic",
       "name": "HEROIC",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "HEROIC",
+      "shortName": "HERO",
+      "logo": "/assets/teams/heroic.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11882",
+        "itemName": "Sticker | HEROIC | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oSRjjkdiy-3INvKf2OKU9IfOSV2HDmOgl4LNoG3-ylhl35zvXyt39eH7EbVNxFNIuEr1x3QdK",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "m80",
       "name": "M80",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "M80",
+      "shortName": "M80",
+      "logo": "/assets/teams/m80.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11910",
+        "itemName": "Sticker | M80 | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTEWh0MOx_3Zf6fT-avc8dKTGCDWRlL8m6bU9FnrnzBxytmzVytj8dnyXbgE-Sswnt9tO1EE",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "wildcard",
       "name": "Wildcard",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Wildcard",
+      "shortName": "WC",
+      "logo": "/assets/teams/wildcard.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11922",
+        "itemName": "Sticker | Wildcard | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oVh7jmtjirXILv6X6aaE-c6HBDWSTxLYg47I5HyzlwUVz6mnVyNugJXrEPAV2FNIuEiQOoqK9",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "9z-team",
       "name": "9z Team",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "9z Team",
+      "shortName": "9z",
+      "logo": "/assets/teams/9z.png",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11906",
+        "itemName": "Sticker | 9z Team | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oTxT_m9i1qyNdvqOqMfU5dPbHCjOSkeok6OVoGXqxl0Ryt2-GmI79IyrFPw4jFNIuEj4e_qYg",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "chinggis-warriors",
       "name": "Chinggis Warriors",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Chinggis Warriors",
+      "shortName": "CW",
+      "logo": "/assets/teams/chinggis.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11934",
+        "itemName": "Sticker | Chinggis Warriors | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oQhX4kNiw_yMIvqCqbaU0IvKQXmPAmOshsrg8FyvmlB4jsm-GyY2sIC_BOA9xFNIuEtIzmdTT",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "faze-clan",
       "name": "FaZe Clan",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "FaZe Clan",
+      "shortName": "FaZe",
+      "logo": "/assets/teams/faze.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11890",
+        "itemName": "Sticker | FaZe Clan | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oRxzrm9iw-XsIuaOoO6BrIvHKWD_HxOtz47hsTi-xlxgi6znWzIn6JSmSblQpFNIuEjzzwMM8",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "dendele",
       "name": "DENDELE",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "DENDELE",
+      "shortName": "DEND",
+      "logo": "/assets/teams/dendele.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11914",
+        "itemName": "Sticker | DENDELE | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oRRj_mtjhq3JavKKqOPI5c6PDWT7Bkbhz5rRsHyvgkEpxtmmDzI2sdXKQa1QpFNIuEk_hcOaF",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     },
     {
       "id": "gosh",
       "name": "GOSH",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "GOSH",
+      "shortName": "GOSH",
+      "logo": "/assets/teams/gosh.svg",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-11926",
+        "itemName": "Sticker | GOSH | Singapore 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjNmoO3yW9Vln8dWkuA-oRhLilti2q3MK6fetavJoIfHDDWTHkLgk5rI7THjrlB5_62rVzompcnuWbwchFNIuEurexsCM",
+        "usageBasis": "Verified PGL Major Singapore 2026 tournament emblem/team vector asset bundled locally in CS2Studio."
+      }
     }
   ],
   "matches": [
@@ -302,7 +744,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "heroic",
@@ -325,7 +767,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "9z-team",
@@ -348,7 +790,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -371,7 +813,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "100-thieves",
@@ -394,7 +836,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "parivision",
@@ -417,7 +859,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-liquid",
@@ -440,7 +882,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "faze-clan",
@@ -463,7 +905,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "eternal-fire",
@@ -486,7 +928,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -509,7 +951,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "100-thieves",
@@ -532,7 +974,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "parivision",
@@ -555,7 +997,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-liquid",
@@ -578,7 +1020,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "heroic",
@@ -601,7 +1043,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "9z-team",
@@ -624,7 +1066,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "eternal-fire",
@@ -647,7 +1089,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "faze-clan",
@@ -670,7 +1112,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -698,7 +1140,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -726,7 +1168,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "heroic",
@@ -749,7 +1191,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "eternal-fire",
@@ -772,7 +1214,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "wildcard",
@@ -795,7 +1237,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "parivision",
@@ -818,7 +1260,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "9z-team",
@@ -846,7 +1288,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "gosh",
@@ -879,7 +1321,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "m80",
@@ -912,7 +1354,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "lynn-vision-gaming",
@@ -940,7 +1382,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -968,7 +1410,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "heroic",
@@ -1001,7 +1443,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "100-thieves",
@@ -1034,7 +1476,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "wildcard",
@@ -1067,7 +1509,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "lynn-vision-gaming",
@@ -1095,7 +1537,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -1128,7 +1570,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "m80",
@@ -1161,7 +1603,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "fut-esports",
@@ -1184,7 +1626,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "the-mongolz",
@@ -1207,7 +1649,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "nemiga-gaming",
@@ -1230,7 +1672,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "astralis",
@@ -1253,7 +1695,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1276,7 +1718,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "the-one",
@@ -1299,7 +1741,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1322,7 +1764,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "mibr",
@@ -1345,7 +1787,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1368,7 +1810,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "the-one",
@@ -1391,7 +1833,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "fut-esports",
@@ -1414,7 +1856,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1437,7 +1879,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "nemiga-gaming",
@@ -1460,7 +1902,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-liquid",
@@ -1483,7 +1925,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "mibr",
@@ -1506,7 +1948,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "flyquest",
@@ -1529,7 +1971,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "g2-esports",
@@ -1557,7 +1999,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "fut-esports",
@@ -1585,7 +2027,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "ninjas-in-pyjamas",
@@ -1608,7 +2050,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "100-thieves",
@@ -1631,7 +2073,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "natus-vincere",
@@ -1654,7 +2096,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "the-mongolz",
@@ -1677,7 +2119,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "eternal-fire",
@@ -1705,7 +2147,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "imperial-esports",
@@ -1738,7 +2180,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "the-one",
@@ -1771,7 +2213,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "astralis",
@@ -1804,7 +2246,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -1837,7 +2279,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "team-liquid",
@@ -1865,7 +2307,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "flyquest",
@@ -1898,7 +2340,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "100-thieves",
@@ -1926,7 +2368,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "nemiga-gaming",
@@ -1954,7 +2396,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "100-thieves",
@@ -1987,7 +2429,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "the-mongolz",
@@ -2020,7 +2462,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "betboom-team",
@@ -2053,7 +2495,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "team-falcons",
@@ -2086,7 +2528,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "mouz",
@@ -2114,7 +2556,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "team-spirit",
@@ -2142,7 +2584,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "team-vitality",
@@ -2175,7 +2617,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "legacy",
@@ -2203,7 +2645,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "furia",
@@ -2231,7 +2673,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -2259,7 +2701,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "team-spirit",
@@ -2287,7 +2729,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "fut-esports",
@@ -2315,7 +2757,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "team-falcons",
@@ -2343,7 +2785,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "furia",
@@ -2376,7 +2818,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "mouz",
@@ -2409,7 +2851,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "betboom-team",
@@ -2442,7 +2884,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "team-vitality",
@@ -2470,7 +2912,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -2498,7 +2940,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "fut-esports",
@@ -2531,7 +2973,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "furia",
@@ -2559,7 +3001,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "g2-esports",
@@ -2592,7 +3034,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "mouz",
@@ -2625,7 +3067,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -2658,7 +3100,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-falcons",
@@ -2686,7 +3128,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "astralis",
@@ -2719,7 +3161,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -2747,7 +3189,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -2775,7 +3217,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "the-one",
@@ -2808,7 +3250,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "g2-esports",
@@ -2836,7 +3278,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "nemiga-gaming",
@@ -2864,7 +3306,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -2892,7 +3334,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -2925,7 +3367,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "ninjas-in-pyjamas",
@@ -2958,7 +3400,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -2986,7 +3428,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "mouz",

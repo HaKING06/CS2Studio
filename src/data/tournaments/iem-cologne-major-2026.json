@@ -30,7 +30,25 @@
     "mvp": null,
     "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
     "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
-    "lastVerifiedAt": "2026-12-13"
+    "lastVerifiedAt": "2026-12-13",
+    "emblem": {
+      "path": "/assets/tournaments/emblems/iem-cologne-major-2026.webp",
+      "label": "IEM Cologne 2026 Event Emblem",
+      "kind": "event_emblem",
+      "itemId": "sticker-10497",
+      "itemName": "Sticker | IEM | Cologne 2026",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVDiTFOmyZW5qyYPuaP_avBsJqDDWmPFxO8g6eQ4HHvgwh8jsW7SzNn4JCjFcEZ-XUOREBaf",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    },
+    "coin": {
+      "path": "/assets/tournaments/coins/iem-cologne-major-2026.webp",
+      "label": "Cologne 2026 Diamond Coin",
+      "kind": "diamond_coin",
+      "itemId": "collectible-5315",
+      "itemName": "Cologne 2026 Diamond Coin",
+      "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJG5zlm-UfvRzd6yeniY6Vly-oKmuguxDh7-kpnn8ycJv6D4V6diKf6sDXWJ0vp3vK86THmxxUQh5TiEzd_7eXrDPFR0A8F5FucPsUW_loKxNevi4AXX3Y9D02yg2e1j3Arb",
+      "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+    }
   },
   "stages": [
     {
@@ -40,7 +58,37 @@
       "dates": "2026-06-02 – 2026-06-05",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "b8",
+          "betboom-team"
+        ],
+        "q31": [
+          "gamerlegion",
+          "m80",
+          "mibr"
+        ],
+        "q32": [
+          "big",
+          "flyquest",
+          "tyloo"
+        ],
+        "e03": [
+          "gaimin-gladiators",
+          "sinners-esports"
+        ],
+        "e13": [
+          "heroic",
+          "sharks-esports",
+          "thunder-downunder"
+        ],
+        "e23": [
+          "lynn-vision-gaming",
+          "nrg",
+          "team-liquid"
+        ]
+      }
     },
     {
       "id": "stage-2",
@@ -49,7 +97,37 @@
       "dates": "2026-06-06 – 2026-06-09",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "fut-esports",
+          "team-spirit"
+        ],
+        "q31": [
+          "9z-team",
+          "betboom-team",
+          "g2-esports"
+        ],
+        "q32": [
+          "b8",
+          "legacy",
+          "monte"
+        ],
+        "e03": [
+          "flyquest",
+          "gamerlegion"
+        ],
+        "e13": [
+          "astralis",
+          "m80",
+          "mibr"
+        ],
+        "e23": [
+          "big",
+          "pain-gaming",
+          "tyloo"
+        ]
+      }
     },
     {
       "id": "stage-3",
@@ -58,7 +136,37 @@
       "dates": "2026-06-11 – 2026-06-14",
       "teamCount": 16,
       "advancingCount": 8,
-      "eliminatedCount": 8
+      "eliminatedCount": 8,
+      "swissOutcomes": {
+        "q30": [
+          "furia",
+          "team-spirit"
+        ],
+        "q31": [
+          "aurora-gaming",
+          "team-falcons",
+          "team-vitality"
+        ],
+        "q32": [
+          "9z-team",
+          "betboom-team",
+          "g2-esports"
+        ],
+        "e03": [
+          "b8",
+          "parivision"
+        ],
+        "e13": [
+          "legacy",
+          "monte",
+          "mouz"
+        ],
+        "e23": [
+          "fut-esports",
+          "natus-vincere",
+          "the-mongolz"
+        ]
+      }
     },
     {
       "id": "playoffs",
@@ -67,7 +175,21 @@
       "dates": "2026-06-18 – 2026-06-21",
       "teamCount": 8,
       "advancingCount": 1,
-      "eliminatedCount": 7
+      "eliminatedCount": 7,
+      "playoffsTree": {
+        "qfIds": [
+          "playoffs-m3",
+          "playoffs-m4",
+          "playoffs-m1",
+          "playoffs-m2"
+        ],
+        "sfIds": [
+          "playoffs-m6",
+          "playoffs-m5"
+        ],
+        "gfId": "playoffs-m7",
+        "thirdPlaceId": null
+      }
     }
   ],
   "teams": [
@@ -76,224 +198,544 @@
       "name": "Team Falcons",
       "entryStageId": "stage-3",
       "outcome": "champion",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Falcons",
+      "shortName": "FLC",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/team-falcons.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10377",
+        "itemName": "Sticker | Falcons | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipV_mTVOhyMPhrHsM7ff5PaY1dqnGCz_JmLoh4rBsGXq3kUUm5WyBn96sdSiXcEZ-Xf5YaOOq",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "furia",
       "name": "FURIA",
       "entryStageId": "stage-3",
       "outcome": "runner_up",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "FURIA",
+      "shortName": "FURIA",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/furia.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10393",
+        "itemName": "Sticker | FURIA | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipV_yUxS_ypLmpCYOvKX4OPM4I6aVXWaWkLYltLU4Syuwxh52sDyDnIyqdn-XbhhgVMVAAZFeaw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "aurora-gaming",
       "name": "Aurora Gaming",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Aurora Gaming",
+      "shortName": "AUR",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/aurora-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10389",
+        "itemName": "Sticker | Aurora | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVjyUxy_mM_irnJdt6b_MfI5c6mSDDTGmbwh4OQxTirmkE0j4GSBmYmgeCqXZxhgVMUxzE-_zA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-spirit",
       "name": "Team Spirit",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Spirit",
+      "shortName": "TS",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/team-spirit.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10405",
+        "itemName": "Sticker | Team Spirit | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipUr3SA-_ysfm_yYLvqH_PqZpJfOXWjTClOtz5OcwGi3mk0Ui62-GmdiueCmXaxhgVMV9DWOrqA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "9z-team",
       "name": "9z Team",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "9z Team",
+      "shortName": "9z",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/9z-team.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10429",
+        "itemName": "Sticker | 9z Team | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVfuTxi_m5Swr3UC7vD9aaA8JKCQCjPIkrcgtLU6GXzrxk0l4zyGztisdH2UbBhgVMWY30Fc8w",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "betboom-team",
       "name": "BetBoom Team",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "BetBoom Team",
+      "shortName": "BB",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/betboom-team.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10445",
+        "itemName": "Sticker | BetBoom | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVvlD0mnzZW0-XoCv6KvafE5JqTHDDWTk-9357Y8SX_llEQltWuBn9mueC-JLlh3jTSrANk",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "g2-esports",
       "name": "G2 Esports",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "G2 Esports",
+      "shortName": "G2",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/g2-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10413",
+        "itemName": "Sticker | G2 esports | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipV61DxnwnZCxpXcCuKqoP6U4c6HLWTDBkrkj4eNqG3u1wk5y4T-GmNv_dH2JLlh3LZ1Bsm8",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-vitality",
       "name": "Team Vitality",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "playoffs"
+      "eliminatedStageId": "playoffs",
+      "publishedName": "Team Vitality",
+      "shortName": "VIT",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/team-vitality.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10369",
+        "itemName": "Sticker | Vitality | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipU_uVRy_yMa1-CNevPD_bPE-JKSQX2XEk7Zw4uMwSnvhx0shtznRw92udy6UOBhgVMXFFNEOnw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "fut-esports",
       "name": "FUT Esports",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "FUT Esports",
+      "shortName": "FUT",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/fut-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10401",
+        "itemName": "Sticker | FUT | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipV_yVVOnxpDjpHcJtqD3OaY7JqaSXzaWkLwu5uRtSX3mkEtztjzdnt_9cH-fcEZ-XcunQ5j6",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "natus-vincere",
       "name": "Natus Vincere",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Natus Vincere",
+      "shortName": "NAVI",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/natus-vincere.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10373",
+        "itemName": "Sticker | Natus Vincere | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVfmVxS_ycOyqXVfuqesaqI1dqHLDDXHxLwm5-NoTi2xxh4jsGzczYmudyjDaBhgVMWwKW-ZJg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "the-mongolz",
       "name": "The MongolZ",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "The MongolZ",
+      "shortName": "MNGZ",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/the-mongolz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10381",
+        "itemName": "Sticker | The Mongolz | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVTpRge_nJS2pXAJuKv3bPw4IqeQCmPDw-tz57c8Hiq3wht2tzjVyditcHqRPRhgVMXjghP7kg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "legacy",
       "name": "Legacy",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Legacy",
+      "shortName": "LGCY",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/legacy.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10417",
+        "itemName": "Sticker | Legacy | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVXgQgS_zZW4rXADtqGraqI5I_GXW2LAw70k6ONoSy3lx0t_62iBzNj4eSqTbxhgVMVfQ59e-w",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "monte",
       "name": "Monte",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "Monte",
+      "shortName": "MNTE",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/monte.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10425",
+        "itemName": "Sticker | Monte | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVToTwm_z5C2-CYK7qH6O6I0IqfBDTaUwrwj4bA8GXrklx5ztj_Ty9-gdS6WaBhgVMUmQLoW1g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mouz",
       "name": "MOUZ",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "MOUZ",
+      "shortName": "MOUZ",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/mouz.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10397",
+        "itemName": "Sticker | MOUZ | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVToVAe_nMa5-HoO7aH3a_JrI6nGDDXJwL4j4LI_Fy3jzRhx4jmDmdmgdnKXPRhgVMXu5b9vwg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "b8",
       "name": "B8",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "B8",
+      "shortName": "B8",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/b8.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10437",
+        "itemName": "Sticker | B8 | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVu_D0vwmpWwqntfvKL2MPU7I6LDXzPDw7d357JvH3rnxRx_tz6DntaudHyJLlh3GlgROew",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "parivision",
       "name": "PARIVISION",
       "entryStageId": "stage-3",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-3"
+      "eliminatedStageId": "stage-3",
+      "publishedName": "PARIVISION",
+      "shortName": "PVIS",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/parivision.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10385",
+        "itemName": "Sticker | PARIVISION | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipUnmUxS_zMK5_HcMvqT-bPZoeaGVCzTGk7ghs7lsGy-wwRwmtWvWw4yrdn3GbBhgVMVqGMe0yQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "big",
       "name": "BIG",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "BIG",
+      "shortName": "BIG",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/big.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10449",
+        "itemName": "Sticker | BIG | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVvuRlOjnZewricCtqD5PqBvcKDHCDKUkrwj5bQ-Snmywksk4TzVyN2oc3-UcEZ-Xa6MemyA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "pain-gaming",
       "name": "paiN Gaming",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "paiN Gaming",
+      "shortName": "paiN",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/pain-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10421",
+        "itemName": "Sticker | paiN Gaming | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipUnmSBO_nZC5rXAL6av8PPw9I_bGWjPFkrkitrI8HH7nxE5_sm2Ay938IHrCPxhgVMV-DT0uLg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "tyloo",
       "name": "TYLOO",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "TYLOO",
+      "shortName": "TYLOO",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/tyloo.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10469",
+        "itemName": "Sticker | TYLOO | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipU3-TVOjy5LkrHNd7ab_bfM4d6KXXzLIkb1wtrA4SXGxzBh05DmEn4v7eCnDcEZ-XS4c0-O0",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "astralis",
       "name": "Astralis",
       "entryStageId": "stage-2",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "Astralis",
+      "shortName": "AST",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/astralis.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10409",
+        "itemName": "Sticker | Astralis | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVj0VQ-_mse2rCYPufP6OfU6I_OXXj-UmbZw4eQ5SnzlzE0k62-By9qqcH6XPRhgVMUdhwlxbg",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "m80",
       "name": "M80",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "M80",
+      "shortName": "M80",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/m80.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10453",
+        "itemName": "Sticker | M80 | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVS_EVOmmpThqHteuausbPA1cvXEXTSSlugl4rA_GHHilkxw5WTUyN78dy_DcEZ-XQoqK6Oe",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "mibr",
       "name": "MIBR",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "MIBR",
+      "shortName": "MIBR",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/mibr.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10457",
+        "itemName": "Sticker | MIBR | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVTuQw-_y8Hmq3cDvaT5MPw4IqXEXjTFx-xytrA8H322lk9w5jnWnNuvcH_DaxhgVMWFQhDvfw",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "flyquest",
       "name": "FlyQuest",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "FlyQuest",
+      "shortName": "FQ",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/flyquest.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10493",
+        "itemName": "Sticker | FlyQuest | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipV_2D0z3yZO2pCRfuKv5MfZvJKfDW2OUx-hz5uQ9Ti3mxBl14WzWzNn9c3qJLlh3qHI1Dus",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gamerlegion",
       "name": "GamerLegion",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-2"
+      "eliminatedStageId": "stage-2",
+      "publishedName": "GamerLegion",
+      "shortName": "GL",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/gamerlegion.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10433",
+        "itemName": "Sticker | GamerLegion | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipV7rDx7wyM-yrXpat_SqP6I9cqHBCGaWkuon4OBvSnG2lxtxsTiGzo77d36JLlh3CtRKAXA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "lynn-vision-gaming",
       "name": "Lynn Vision Gaming",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Lynn Vision Gaming",
+      "shortName": "LVG",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/lynn-vision-gaming.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10485",
+        "itemName": "Sticker | Lynn Vision | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVX-TxO_mMe0pHVe66qoPaA_dvaWCjDJlr4isuJoSirixUp042nRn9muJXrEPBhgVMXnhNyFKA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "nrg",
       "name": "NRG",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "NRG",
+      "shortName": "NRG",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/nrg.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10465",
+        "itemName": "Sticker | NRG | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVf1RlOhz8e0qScPuferavVsePXKVj_Iwr4h6LU4Fn7lxE1_t2iHztv9J3uTcEZ-XRTt_MCV",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "team-liquid",
       "name": "Team Liquid",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Team Liquid",
+      "shortName": "TL",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/team-liquid.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10481",
+        "itemName": "Sticker | Team Liquid | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVXuUFOixpS2qyBevauvbac7IvORXGPCmegvsblrSX21zR5-62mEzI79IHLGcEZ-XfzqmZk4",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "heroic",
       "name": "HEROIC",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "HEROIC",
+      "shortName": "HERO",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/heroic.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10441",
+        "itemName": "Sticker | HEROIC | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipVHiUxK_y8_hryNet6erPvc-IaPLDWLIw-11trBrTnHglx9z42jWmIz_cijDPxhgVMWul1UPIQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "sharks-esports",
       "name": "Sharks Esports",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Sharks Esports",
+      "shortName": "SHRK",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/sharks-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10473",
+        "itemName": "Sticker | Sharks Esports | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipUrvUxa_nc-yrXFfvqT-Pqc9eaKWCzfDwr1w6bI9Gnm3xB9y42_Tztn9JX3GaRhgVMWUqzgO0g",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "thunder-downunder",
       "name": "THUNDER dOWNUNDER",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "THUNDER dOWNUNDER",
+      "shortName": "TDU",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/thunder-downunder.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10489",
+        "itemName": "Sticker | THUNDERdOWNUNDER | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipU3vVBO_mpOzpSMOu6KtafM4eabEXGSSwOhy57cwHizqx05z5G7SntihcHqfOhhgVMU2zJoIZQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "gaimin-gladiators",
       "name": "Gaimin Gladiators",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "Gaimin Gladiators",
+      "shortName": "GG",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/gaimin-gladiators.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10477",
+        "itemName": "Sticker | Gaimin Gladiators | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipV7mSBC_yZW5_iMD7vetMPw9eaCXVzKRl7t34-QwHC22xRtx4TvSzoqrJ32RbhhgVMX3Wvc4VA",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     },
     {
       "id": "sinners-esports",
       "name": "SINNERS Esports",
       "entryStageId": "stage-1",
       "outcome": "eliminated",
-      "eliminatedStageId": "stage-1"
+      "eliminatedStageId": "stage-1",
+      "publishedName": "SINNERS Esports",
+      "shortName": "SIN",
+      "logo": "/assets/tournaments/teams/iem-cologne-major-2026/sinners-esports.webp",
+      "logoStatus": "verified_edition_asset",
+      "logoSource": {
+        "itemId": "sticker-10461",
+        "itemName": "Sticker | SINNERS | Cologne 2026",
+        "sourceUrl": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJai0ki7VeTHjMmuOXSQ61MnpNWipUruTxO_zM7lr3FYvaX-P6dsdfKQXDLIkLt06eI4SS_nl0sitjuAmY6qdHKWZxhgVMVxVjoUBQ",
+        "usageBasis": "Valve Corporation Counter-Strike in-game item artwork (Steam Economy CDN / CS2 Panorama), hosted locally as optimized WebP for non-commercial community archive reference under Valve Steam Subscriber Agreement Fan Content guidelines."
+      }
     }
   ],
   "matches": [
@@ -302,7 +744,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "m80",
@@ -325,7 +767,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "sinners-esports",
@@ -348,7 +790,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "b8",
@@ -371,7 +813,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "mibr",
@@ -394,7 +836,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "gamerlegion",
@@ -417,7 +859,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "heroic",
@@ -440,7 +882,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "betboom-team",
@@ -463,7 +905,7 @@
       "stageId": "stage-1",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "big",
@@ -486,7 +928,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "b8",
@@ -509,7 +951,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "gamerlegion",
@@ -532,7 +974,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "m80",
@@ -555,7 +997,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "betboom-team",
@@ -578,7 +1020,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "heroic",
@@ -601,7 +1043,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "mibr",
@@ -624,7 +1066,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "sinners-esports",
@@ -647,7 +1089,7 @@
       "stageId": "stage-1",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "big",
@@ -670,7 +1112,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -698,7 +1140,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "m80",
@@ -726,7 +1168,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "nrg",
@@ -749,7 +1191,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "sharks-esports",
@@ -772,7 +1214,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "team-liquid",
@@ -795,7 +1237,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "thunder-downunder",
@@ -818,7 +1260,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "tyloo",
@@ -846,7 +1288,7 @@
       "stageId": "stage-1",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "gaimin-gladiators",
@@ -874,7 +1316,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "gamerlegion",
@@ -902,7 +1344,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "mibr",
@@ -930,7 +1372,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "m80",
@@ -958,7 +1400,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "thunder-downunder",
@@ -986,7 +1428,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "tyloo",
@@ -1019,7 +1461,7 @@
       "stageId": "stage-1",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "team-liquid",
@@ -1047,7 +1489,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "tyloo",
@@ -1075,7 +1517,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "team-liquid",
@@ -1103,7 +1545,7 @@
       "stageId": "stage-1",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "nrg",
@@ -1136,7 +1578,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "astralis",
@@ -1159,7 +1601,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "9z-team",
@@ -1182,7 +1624,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "fut-esports",
@@ -1205,7 +1647,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -1228,7 +1670,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1251,7 +1693,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "monte",
@@ -1274,7 +1716,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1297,7 +1739,7 @@
       "stageId": "stage-2",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 1,
       "teamA": "legacy",
@@ -1320,7 +1762,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "fut-esports",
@@ -1343,7 +1785,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "astralis",
@@ -1366,7 +1808,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "g2-esports",
@@ -1389,7 +1831,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "team-spirit",
@@ -1412,7 +1854,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "pain-gaming",
@@ -1435,7 +1877,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "betboom-team",
@@ -1458,7 +1900,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "legacy",
@@ -1481,7 +1923,7 @@
       "stageId": "stage-2",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 1,
       "teamA": "b8",
@@ -1504,7 +1946,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "g2-esports",
@@ -1537,7 +1979,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-spirit",
@@ -1565,7 +2007,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "monte",
@@ -1588,7 +2030,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "astralis",
@@ -1611,7 +2053,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "betboom-team",
@@ -1634,7 +2076,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 1,
       "teamA": "mibr",
@@ -1657,7 +2099,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "b8",
@@ -1690,7 +2132,7 @@
       "stageId": "stage-2",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "flyquest",
@@ -1718,7 +2160,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "monte",
@@ -1751,7 +2193,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "tyloo",
@@ -1779,7 +2221,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "g2-esports",
@@ -1807,7 +2249,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "astralis",
@@ -1835,7 +2277,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "mibr",
@@ -1868,7 +2310,7 @@
       "stageId": "stage-2",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "m80",
@@ -1896,7 +2338,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "monte",
@@ -1924,7 +2366,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "legacy",
@@ -1952,7 +2394,7 @@
       "stageId": "stage-2",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "big",
@@ -1985,7 +2427,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "parivision",
@@ -2018,7 +2460,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "the-mongolz",
@@ -2051,7 +2493,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "team-vitality",
@@ -2084,7 +2526,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "mouz",
@@ -2112,7 +2554,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "team-falcons",
@@ -2145,7 +2587,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "furia",
@@ -2173,7 +2615,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -2201,7 +2643,7 @@
       "stageId": "stage-3",
       "round": 1,
       "group": null,
-      "pool": "0–0",
+      "pool": "0-0",
       "matchLabel": "Round 1",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -2229,7 +2671,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "furia",
@@ -2262,7 +2704,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "team-falcons",
@@ -2290,7 +2732,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -2323,7 +2765,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "1–0",
+      "pool": "1-0",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "team-vitality",
@@ -2356,7 +2798,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "the-mongolz",
@@ -2384,7 +2826,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "fut-esports",
@@ -2417,7 +2859,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "parivision",
@@ -2450,7 +2892,7 @@
       "stageId": "stage-3",
       "round": 2,
       "group": null,
-      "pool": "0–1",
+      "pool": "0-1",
       "matchLabel": "Round 2",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -2478,7 +2920,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "betboom-team",
@@ -2506,7 +2948,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "2–0",
+      "pool": "2-0",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-spirit",
@@ -2539,7 +2981,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -2572,7 +3014,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-falcons",
@@ -2605,7 +3047,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -2633,7 +3075,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "1–1",
+      "pool": "1-1",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "team-vitality",
@@ -2666,7 +3108,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "b8",
@@ -2699,7 +3141,7 @@
       "stageId": "stage-3",
       "round": 3,
       "group": null,
-      "pool": "0–2",
+      "pool": "0-2",
       "matchLabel": "Round 3",
       "bo": 3,
       "teamA": "parivision",
@@ -2727,7 +3169,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "betboom-team",
@@ -2755,7 +3197,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "aurora-gaming",
@@ -2783,7 +3225,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "2–1",
+      "pool": "2-1",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "natus-vincere",
@@ -2816,7 +3258,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "mouz",
@@ -2849,7 +3291,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "the-mongolz",
@@ -2882,7 +3324,7 @@
       "stageId": "stage-3",
       "round": 4,
       "group": null,
-      "pool": "1–2",
+      "pool": "1-2",
       "matchLabel": "Round 4",
       "bo": 3,
       "teamA": "g2-esports",
@@ -2910,7 +3352,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "9z-team",
@@ -2938,7 +3380,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "betboom-team",
@@ -2966,7 +3408,7 @@
       "stageId": "stage-3",
       "round": 5,
       "group": null,
-      "pool": "2–2",
+      "pool": "2-2",
       "matchLabel": "Round 5",
       "bo": 3,
       "teamA": "natus-vincere",
