@@ -1,6 +1,6 @@
 ---
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
-import { MAJOR_META, STAGE_3_OFFICIAL_MATCHES } from '../utils/singaporeMajorData.js';
+import { MAJOR_META, PLAYOFFS_OFFICIAL, SINGAPORE_TEAMS } from '../utils/singaporeMajorData.js';
 import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
@@ -12,17 +12,36 @@ const { lang, isPrefixed } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
 
-const finishedS3 = STAGE_3_OFFICIAL_MATCHES.filter((m) => m.winnerId).length;
-const round5Count = STAGE_3_OFFICIAL_MATCHES.filter((m) => m.round === 5).length;
+const gf = PLAYOFFS_OFFICIAL?.gf || null;
+const tp = PLAYOFFS_OFFICIAL?.thirdPlace || null;
+const isMajorArchived = Boolean(gf?.winnerId && gf?.status === 'finished');
+const isMajorLive = Boolean(
+  !isMajorArchived &&
+    [...(PLAYOFFS_OFFICIAL?.qf || []), ...(PLAYOFFS_OFFICIAL?.sf || []), tp, gf].some((m) => m && m.status === 'live'),
+);
+const champTeam = isMajorArchived && gf?.winnerId ? SINGAPORE_TEAMS[gf.winnerId] : null;
+const gfTeamA = gf?.teamA ? SINGAPORE_TEAMS[gf.teamA] : null;
+const gfTeamB = gf?.teamB ? SINGAPORE_TEAMS[gf.teamB] : null;
+const thirdTeam = tp?.winnerId ? SINGAPORE_TEAMS[tp.winnerId] : null;
+const thirdScoreText =
+  thirdTeam && tp
+    ? `${thirdTeam.short} (${tp.teamA === thirdTeam.id ? `${tp.scoreA}–${tp.scoreB}` : `${tp.scoreB}–${tp.scoreA}`})`
+    : 'Bo3';
+
+const majorCardSummary = isMajorArchived && champTeam
+  ? `${champTeam.short} · ${gf.scoreA ?? 0}–${gf.scoreB ?? 0}`
+  : gfTeamA && gfTeamB
+    ? `${gfTeamA.short} ${gf?.scoreA ?? 0}–${gf?.scoreB ?? 0} ${gfTeamB.short}`
+    : t('home.archiveStatus');
 
 const modules = [
   {
     key: 'singapore-major' as const,
     meta: t('home.badgeMajor'),
     title: t('nav.singaporeMajor'),
-    desc: t('pages.singaporeMajorDesc'),
+    desc: isMajorArchived ? t('singapore.archiveDesc') : t('pages.singaporeMajorDesc'),
     statusId: null,
-    statusText: `${finishedS3}/33 ${t('home.matchesSummary')}`,
+    statusText: majorCardSummary,
   },
   {
     key: 'crosshair' as const,
@@ -47,6 +66,14 @@ const modules = [
     desc: t('pages.perfCheckDesc'),
     statusId: null,
     statusText: t('home.perfCheckStatus'),
+  },
+  {
+    key: 'config-lab' as const,
+    meta: t('home.badgeConfigLab'),
+    title: t('nav.configLab'),
+    desc: t('pages.configLabDesc'),
+    statusId: null,
+    statusText: t('home.configLabStatus'),
   },
   {
     key: 'spray-arena' as const,
@@ -114,42 +141,70 @@ const modules = [
         {t('hero.subtitle')}
       </p>
 
-      <div class="flex flex-wrap items-center gap-3 pt-2">
+      <!-- Two Primary Troubleshooting & Config Workflows -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+        <a
+          href={getLocalizedPath(lang, 'performance-check', isPrefixed)}
+          class="group rounded-xl border border-amber-500/30 bg-amber-500/[0.06] hover:bg-amber-500/[0.12] p-4 transition-colors space-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-zinc-50 group-hover:text-amber-200 transition-colors">
+              {t('home.workflowStutterTitle')}
+            </span>
+            <span aria-hidden="true" class="text-amber-300 text-sm">→</span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">{t('home.workflowStutterDesc')}</p>
+        </a>
+        <a
+          href={getLocalizedPath(lang, 'config-lab', isPrefixed)}
+          class="group rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] hover:bg-emerald-500/[0.12] p-4 transition-colors space-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-zinc-50 group-hover:text-emerald-200 transition-colors">
+              {t('home.workflowConfigTitle')}
+            </span>
+            <span aria-hidden="true" class="text-emerald-300 text-sm">→</span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">{t('home.workflowConfigDesc')}</p>
+        </a>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 pt-1">
         <a
           href={getLocalizedPath(lang, 'singapore-major', isPrefixed)}
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors"
         >
           <span>{t('nav.singaporeMajor')}</span>
           <span aria-hidden="true">→</span>
         </a>
         <a
+          href={getLocalizedPath(lang, 'autoexec', isPrefixed)}
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-100 transition-colors"
+        >
+          {t('nav.autoexec')}
+        </a>
+        <a
           href={getLocalizedPath(lang, 'commands', isPrefixed)}
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-100 transition-colors"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 transition-colors"
         >
           {t('nav.commands')}
         </a>
         <a
           href={getLocalizedPath(lang, 'crosshair', isPrefixed)}
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-300 hover:text-zinc-100 bg-zinc-900/60 border border-white/10 transition-colors"
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-zinc-300 hover:text-zinc-100 bg-zinc-900/60 border border-white/10 transition-colors"
         >
           {t('nav.crosshair')}
         </a>
         <a
-          href={getLocalizedPath(lang, 'chickens', isPrefixed)}
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-amber-300 hover:text-amber-200 bg-amber-500/10 border border-amber-500/30 transition-colors"
-        >
-          {t('nav.chickens')}
-        </a>
-        <a
           href={getLocalizedPath(lang, 'articles', isPrefixed)}
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors"
+          class="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-medium text-zinc-400 hover:text-zinc-100 transition-colors"
         >
           {t('nav.articles')}
         </a>
       </div>
     </div>
 
-    <!-- Right Editorial Summary Panel -->
+    <!-- Right Editorial Summary Panel (Data-Driven Major Results Archive Card) -->
     <div class="lg:col-span-5 flex lg:pl-8 relative">
       <div class="dashed-divider-v hidden lg:block absolute left-0 top-0 bottom-0"></div>
       <div class="dashed-divider-h lg:hidden mb-6"></div>
@@ -159,37 +214,49 @@ const modules = [
         class="w-full rounded-xl bg-[#111113] border border-white/[0.08] hover:border-white/[0.18] p-5 space-y-4 transition-colors block"
       >
         <div class="flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-3 min-w-0">
             <img
               src={MAJOR_META.majorLion}
               alt="PGL Major Singapore 2026"
               width="32"
               height="32"
-              class="w-8 h-8 object-contain"
+              class="w-8 h-8 object-contain shrink-0"
             />
-            <div>
-              <div class="text-sm font-semibold text-zinc-100">{MAJOR_META.name}</div>
-              <div class="text-xs text-zinc-400">{MAJOR_META.dates} · {MAJOR_META.venue}</div>
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-zinc-100 truncate">{MAJOR_META.name}</div>
+              <div class="text-xs text-zinc-400 truncate" dir="ltr">{MAJOR_META.dates} · {MAJOR_META.venue}</div>
             </div>
           </div>
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-0.5 rounded-full shrink-0">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            {t('home.liveStatus')}
+          <span
+            class={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border shrink-0 ${
+              isMajorLive
+                ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
+                : 'text-amber-300 bg-amber-500/10 border-amber-500/25'
+            }`}
+          >
+            {isMajorLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
+            {isMajorLive ? t('singapore.liveBadge') : t('home.archiveStatus')}
           </span>
         </div>
 
         <div class="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.06] text-xs">
-          <div>
-            <div class="text-zinc-500">{t('home.qualifiedLabel')}</div>
-            <div class="font-medium text-zinc-100 mt-0.5">FUT, FURIA, VIT, G2, ONE</div>
+          <div class="min-w-0">
+            <div class="text-zinc-500 truncate">
+              {isMajorArchived ? t('singapore.officialChampionLabel') : t('home.majorFinalLabel')}
+            </div>
+            <div class="font-medium text-zinc-100 mt-0.5 truncate" dir="ltr">
+              {majorCardSummary}
+            </div>
           </div>
-          <div>
-            <div class="text-zinc-500">{t('home.r5Label')}</div>
-            <div class="font-medium text-zinc-100 mt-0.5">{round5Count || 3} {t('home.decidersText')}</div>
+          <div class="min-w-0">
+            <div class="text-zinc-500 truncate">{t('singapore.thirdPlaceResultLabel')}</div>
+            <div class="font-medium text-zinc-100 mt-0.5 truncate" dir="ltr">
+              {thirdScoreText}
+            </div>
           </div>
-          <div>
-            <div class="text-zinc-500">{t('home.syncSource')}</div>
-            <div class="font-medium text-amber-400 mt-0.5">Liquipedia API</div>
+          <div class="min-w-0">
+            <div class="text-zinc-500 truncate">{t('home.syncSource')}</div>
+            <div class="font-medium text-amber-400 mt-0.5 truncate">Liquipedia · PGL</div>
           </div>
         </div>
       </a>

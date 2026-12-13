@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ConfigLabWidget from '../../components/ConfigLabWidget.astro';
+import { getDictionary, getStaticLangPaths, translateKey } from '../../utils/i18n.js';
+
+export const getStaticPaths = getStaticLangPaths;
+
+const { lang } = Astro.params;
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('seoGuide.configLab.q1'), a: t('seoGuide.configLab.a1') },
+  { q: t('seoGuide.configLab.q2'), a: t('seoGuide.configLab.a2') },
+  { q: t('seoGuide.configLab.q3'), a: t('seoGuide.configLab.a3') },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="config-lab"
+  isPrefixed={true}
+  title={t('pages.configLabTitle')}
+  description={t('pages.configLabDesc')}
+  keywords={t('pages.configLabKeywords')}
+  faqs={faqs}
+>
+  <ConfigLabWidget lang={lang} isPrefixed={true} />
+</BaseLayout>

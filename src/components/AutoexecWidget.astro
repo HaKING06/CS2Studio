@@ -18,9 +18,14 @@ const t = (key: string) => translateKey(dict, key);
       <div class="text-xs font-medium text-zinc-500">Config Compiler</div>
       <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50 mt-1">{t('autoexec.title')}</h1>
       <p class="text-sm text-zinc-400 mt-1">{t('autoexec.subtitle')}</p>
-      <a class="mt-2 inline-flex min-h-11 items-center text-sm text-amber-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400" href={getLocalizedPath(lang, 'performance-check', isPrefixed)}>
-        {t('performanceCheck.autoexecCta')}
-      </a>
+      <div class="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <a class="inline-flex min-h-11 items-center text-sm text-amber-300 underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400" href={getLocalizedPath(lang, 'config-lab', isPrefixed)}>
+          {t('configLab.inspectExistingCta')}
+        </a>
+        <a class="inline-flex min-h-11 items-center text-sm text-zinc-300 underline hover:text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400" href={getLocalizedPath(lang, 'performance-check', isPrefixed)}>
+          {t('performanceCheck.autoexecCta')}
+        </a>
+      </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-2">

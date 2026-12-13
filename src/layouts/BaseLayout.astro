@@ -24,6 +24,7 @@ interface Props {
     | 'buy-binds'
     | 'commands'
     | 'performance-check'
+    | 'config-lab'
     | 'autoexec'
     | 'chickens'
     | 'articles';
@@ -96,28 +97,36 @@ const clientDict = {
     ...(dict?.singapore || {}),
   },
   performanceCheck: dict?.performanceCheck || {},
+  configLab: dict?.configLab || {},
   common: dict?.common || { yes: 'Yes', cancel: 'Cancel', reset: 'Reset', copy: 'Copy', savedLocal: 'Saved locally' },
 };
 
+const majorWinnerId =
+  PLAYOFFS_OFFICIAL?.gf?.status === 'finished' ? PLAYOFFS_OFFICIAL?.gf?.winnerId : null;
+const majorWinnerTeam = majorWinnerId ? SINGAPORE_TEAMS[majorWinnerId] : null;
+const isMajorLiveNav = Boolean(
+  !majorWinnerId &&
+    [...(PLAYOFFS_OFFICIAL?.qf || []), ...(PLAYOFFS_OFFICIAL?.sf || []), PLAYOFFS_OFFICIAL?.thirdPlace, PLAYOFFS_OFFICIAL?.gf].some(
+      (m) => m && m.status === 'live',
+    ),
+);
+
 const navLinks = [
   { key: 'home' as const, label: t('nav.home'), href: getLocalizedPath(lang, 'home', isPrefixed), isLive: false },
-  { key: 'singapore-major' as const, label: t('nav.singaporeMajor') || 'Singapore 2026', href: getLocalizedPath(lang, 'singapore-major', isPrefixed), isLive: true },
+  { key: 'singapore-major' as const, label: t('nav.singaporeMajor') || 'Singapore 2026', href: getLocalizedPath(lang, 'singapore-major', isPrefixed), isLive: isMajorLiveNav },
   { key: 'crosshair' as const, label: t('nav.crosshair'), href: getLocalizedPath(lang, 'crosshair', isPrefixed), isLive: false },
   { key: 'spray-arena' as const, label: t('nav.arena'), href: getLocalizedPath(lang, 'spray-arena', isPrefixed), isLive: false },
   { key: 'viewmodel' as const, label: t('nav.viewmodel'), href: getLocalizedPath(lang, 'viewmodel', isPrefixed), isLive: false },
   { key: 'buy-binds' as const, label: t('nav.buyBinds'), href: getLocalizedPath(lang, 'buy-binds', isPrefixed), isLive: false },
   { key: 'commands' as const, label: t('nav.commands') || 'Commands', href: getLocalizedPath(lang, 'commands', isPrefixed), isLive: false },
   { key: 'performance-check' as const, label: t('nav.performanceCheck') || 'Perf Check', href: getLocalizedPath(lang, 'performance-check', isPrefixed), isLive: false },
+  { key: 'config-lab' as const, label: t('nav.configLab') || 'Config Lab', href: getLocalizedPath(lang, 'config-lab', isPrefixed), isLive: false },
   { key: 'chickens' as const, label: t('nav.chickens') || 'Chickens', href: getLocalizedPath(lang, 'chickens', isPrefixed), isLive: false },
   { key: 'articles' as const, label: t('nav.articles') || 'Articles', href: getLocalizedPath(lang, 'articles', isPrefixed), isLive: false },
   { key: 'autoexec' as const, label: t('nav.autoexec'), href: getLocalizedPath(lang, 'autoexec', isPrefixed), isLive: false },
 ];
 
 const currentNavItem = navLinks.find((n) => n.key === pageKey);
-
-const majorWinnerId =
-  PLAYOFFS_OFFICIAL?.gf?.status === 'finished' ? PLAYOFFS_OFFICIAL?.gf?.winnerId : null;
-const majorWinnerTeam = majorWinnerId ? SINGAPORE_TEAMS[majorWinnerId] : null;
 
 const primarySchema =
   pageKey === 'singapore-major'
@@ -182,7 +191,7 @@ const primarySchema =
             name: 'CS2 Studio',
             applicationCategory: 'GameApplication',
             operatingSystem: 'Web Browser',
-            softwareVersion: '0.8.0',
+            softwareVersion: '0.9.0',
             url: canonicalUrl,
             inLanguage: lang,
             description: pageDescription,
@@ -290,7 +299,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="app-version" content="0.8.0" />
+    <meta name="app-version" content="0.9.0" />
     {pageKey === "home" && !isPrefixed && <meta name="msvalidate.01" content="E82AAF4D7208066EC038B7355E117B11" />}
     <meta name="theme-color" content="#09090b" />
 
@@ -382,7 +391,7 @@ const jsonLd = {
         </a>
 
         <!-- Desktop Single-Row Links Navigation -->
-        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0.5 text-[12px] font-medium min-w-0">
+        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0.5 text-[11.5px] font-medium min-w-0 overflow-x-auto">
           {navLinks.map((item) => {
             const active = item.key === pageKey;
             return (
@@ -451,7 +460,7 @@ const jsonLd = {
           <div class="text-xs text-zinc-400">
             <span class="font-medium text-zinc-200">CS2 Studio (CS2 Stüdyo)</span>
             <span class="text-zinc-600 mx-1.5">·</span>
-            <span>v0.8.0</span>
+            <span>v0.9.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>{t('footer.madeFor')}</span>
           </div>
@@ -476,6 +485,10 @@ const jsonLd = {
           <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'performance-check', isPrefixed)} class="hover:text-zinc-100 transition-colors">
             {t('nav.performanceCheck')}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'config-lab', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {t('nav.configLab')}
           </a>
           <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'crosshair', isPrefixed)} class="hover:text-zinc-100 transition-colors">

@@ -33,6 +33,7 @@ export const PAGE_SLUGS = {
   'buy-binds': 'buy-binds',
   commands: 'commands',
   'performance-check': 'performance-check',
+  'config-lab': 'config-lab',
   autoexec: 'autoexec',
   chickens: 'chickens',
   articles: 'articles',

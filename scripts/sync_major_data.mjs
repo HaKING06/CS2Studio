@@ -13,7 +13,7 @@ const OUT_FILE = path.join(ROOT, 'public', 'data', 'singapore2026.json');
 const OUT_MODULE = path.join(ROOT, 'src', 'utils', 'singaporeSnapshot.js');
 
 const HEADERS = {
-  'User-Agent': 'CS2Studio-Sync/0.8.0 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
+  'User-Agent': 'CS2Studio-Sync/0.9.0 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
   Accept: 'application/json',
   'Accept-Encoding': 'gzip, deflate',
 };

@@ -21,21 +21,22 @@
 | **Buy Binds** (`/buy-binds`) | `BuyBindsWidget.astro`, `buy-binds.astro` | `src/scripts/buyBindsStudio.js` | Mekanik klavye düzeni, sürükle-bırak atama, Pro Numpad & F-tuş paketleri |
 | **CS2 Komutları** (`/commands`) | `CommandsWidget.astro`, `PerformanceCheck.astro`, `commands.astro` | `src/scripts/commandsStudio.js`, `src/utils/cs2CommandsData.js` | `88` CS2 konsol komutu, `6` hazır paket, `#performance-check` hızlı telemetri yönlendirmesi, ekran/sunucu kapsamı, konsol açma rehberi ve `.cfg` kuyruğu |
 | **CS2 Performans Teşhisi** (`/performance-check`) | `PerformanceCheck.astro`, `performance-check.astro`, `[lang]/performance-check.astro` | `src/scripts/performanceCheckStudio.js`, `src/utils/performanceDiagnostic.js` | %100 istemci tarafı FPS/ping/paket kaybı (`0%` destekli, `.`/`,`) doğrulama, 5 teşhis akışı, Valve Telemetry HUD `0`/`1`/`2`, Önce/Sonra karşılaştırma ve paylaşılabilir özet |
+| **CS2 Config Lab** (`/config-lab`) | `ConfigLabWidget.astro`, `config-lab.astro`, `[lang]/config-lab.astro` | `src/scripts/configLabStudio.js`, `src/utils/configLabParser.js` | %100 yerel düz metin `.cfg` ayrıştırıcı (tırnak içi `;`, yorumlar, BOM/CRLF, `bind`/`unbind`/`alias`/`exec`), Önce/Sonra satır önerileri ve bayt-birebir `.cfg` indirme (`localStorage`’a yazılmaz) |
 | **Tavuk Rehberi** (`/chickens`) | `ChickenGuideWidget.astro`, `chickens.astro` | `src/scripts/chickenTierWidget.js`, `src/utils/chickensData.js` | `4` temel yaşam döngüsü öğesi, `34` Valve 3D tavuk ırkı render’ı ve katman listesi |
 | **Makaleler & Rehberler** (`/articles`, `/articles/[slug]`) | `ArticlesWidget.astro`, `ArticleDetailWidget.astro`, `articles.astro`, `articles/[slug].astro`, `[lang]/articles.astro`, `[lang]/articles/[slug].astro` | `src/scripts/articlesWidget.js`, `src/utils/articlesData.js`, `src/data/articles/*.json` | `12` bağımsız rehber makalesi (`20` dil × `12` + `12` kök = `252` makale HTML sayfası) ve stüdyo içi bağlantılar |
 | **Autoexec** (`/autoexec`) | `AutoexecWidget.astro`, `autoexec.astro` | `src/scripts/autoexecStudio.js`, `src/utils/autoexecCompiler.js` | Crosshair, viewmodel, buy bind, hassasiyet, FPS ve radar ayarlarını tek `autoexec.cfg` çıktısına derleme |
-| **Ortak Çekirdek & SEO** | `BaseLayout.astro`, `LanguageSwitcher.astro`, `ModuleSeoGuide.astro` | `src/scripts/clientBridge.js`, `src/styles/global.css`, `src/utils/i18n.js`, `src/utils/storage.js`, `src/pages/sitemap.xml.ts`, `public/robots.txt`, `public/llms.txt`, `public/_headers` | `20` dil sözlüğü (`src/locales/*.json`), JSON-LD, `hreflang`, `483` URL'li `sitemap.xml` |
+| **Ortak Çekirdek & SEO** | `BaseLayout.astro`, `LanguageSwitcher.astro`, `ModuleSeoGuide.astro` | `src/scripts/clientBridge.js`, `src/styles/global.css`, `src/utils/i18n.js`, `src/utils/storage.js`, `src/pages/sitemap.xml.ts`, `public/robots.txt`, `public/llms.txt`, `public/_headers` | `20` dil sözlüğü (`src/locales/*.json`), JSON-LD, `hreflang`, `504` URL'li `sitemap.xml` |
 
 ## 3. Dil ve Rota Yapısı
 
 - **Desteklenen 20 Dil (`src/utils/i18n.js`):** `en`, `tr`, `ru`, `de`, `pt`, `es`, `pl`, `fr`, `zh`, `uk`, `sv`, `da`, `fi`, `nl`, `it`, `ja`, `ko`, `ar` (`RTL`), `cs`, `ro`.
-- **11 Ana Sayfa Kimliği (`PAGE_SLUGS`):** `home`, `singapore-major`, `crosshair`, `spray-arena`, `viewmodel`, `buy-binds`, `commands`, `performance-check`, `autoexec`, `chickens`, `articles`.
+- **12 Ana Sayfa Kimliği (`PAGE_SLUGS`):** `home`, `singapore-major`, `crosshair`, `spray-arena`, `viewmodel`, `buy-binds`, `commands`, `performance-check`, `config-lab`, `autoexec`, `chickens`, `articles`.
 - **Statik Üretim Toplamı (`npm run build`):**
-  - `11` köksüz varsayılan rota (`/`, `/singapore-major/`, `/performance-check/`, vb.)
-  - `220` yerelleştirilmiş ana rota (`/[lang]/.../`)
+  - `12` köksüz varsayılan rota (`/`, `/singapore-major/`, `/performance-check/`, `/config-lab/`, vb.)
+  - `240` yerelleştirilmiş ana rota (`/[lang]/.../`)
   - `12` köksüz bağımsız makale (`/articles/[slug]/`)
   - `240` yerelleştirilmiş makale (`/[lang]/articles/[slug]/`)
-  - **Toplam:** `483` HTML sayfası ve `src/pages/sitemap.xml.ts` üzerinden `483` URL (`hreflang` + `<image:image>`).
+  - **Toplam:** `504` HTML sayfası ve `src/pages/sitemap.xml.ts` üzerinden `504` URL (`hreflang` + `<image:image>`).
 
 ## 4. Veri Senkronizasyonu ve Kaynakları
 
@@ -52,7 +53,7 @@
 
 | Anahtar | Tür | Dosya | Saklanan Veri |
 | :--- | :--- | :--- | :--- |
-| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.8.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena` |
+| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.9.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena` |
 | `cs2_perf_check_v1` | `localStorage` | `src/scripts/performanceCheckStudio.js` | Kaydedilen Önce (Before) telemetri baz çizgisi ve işaretlenen tek değişkenli test adımları |
 | `cs2studio_singapore2026_v1` | `localStorage` | `src/scripts/singaporeMajorStudio.js` | `uiPhase` (`playoffs_2026_v2`), `activeTab`, `pickemOpen`, `coinTasksOpen`, `coinTasks`, `sandboxUnlocked`, `pickems`, simülasyon seçimleri, `savedAt` |
 | `cs2_command_queue_v1` | `localStorage` | `src/scripts/commandsStudio.js` | Tek satır konsol komut kuyruğu |
@@ -98,3 +99,7 @@ EN/TR Commands içindeki PerformanceCheck, mevcut komut kataloğundan telemetri 
 ### v0.8.0
 
 Bağımsız `20` dilli `/performance-check/` ve `/[lang]/performance-check/` aracı (`483` sayfa), istemci tarafı sayısal telemetri doğrulaması (`0%` destekli, `.`/`,`), 5 teşhis akışı, Önce/Sonra karşılaştırma tablosu, kopyalanabilir yerelleştirilmiş destek özeti ve PGL Major Singapore 2026 gerilemesiz canlı senkronizasyon / sonuç arşivi eklendi.
+
+### v0.9.0
+
+PGL Major Singapore 2026 sayfası sonuç arşivi öncelikli yapıya dönüştürüldü (20 dilde temiz sekmeler, ikincil Pick’Em/Simülasyon alanı, resmi/simülasyon ayrımı); bağımsız `20` dilli **CS2 Config Lab** (`/config-lab/`, `504` sayfa) ve ana sayfa iki hızlı iş akışı (`Oyunum takılıyor` / `Config’imi kontrol et`) eklendi.

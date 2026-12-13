@@ -32,7 +32,7 @@ function buildAlternateLinks(pageKey: string, subSlug = ''): string {
 export function GET() {
   const urls: string[] = [];
 
-  // 1. Root unprefixed flagship routes (10 URLs)
+  // 1. Root unprefixed flagship routes (12 URLs)
   for (const pageKey of PAGE_KEYS) {
     const loc = `${SITE}${getLocalizedPath('en', pageKey, false)}`;
     urls.push(
@@ -45,7 +45,7 @@ export function GET() {
     );
   }
 
-  // 2. Localized /[lang]/... core routes (20 languages x 10 pages = 200 URLs)
+  // 2. Localized /[lang]/... core routes (20 languages x 12 pages = 240 URLs)
   for (const l of SUPPORTED_LANGUAGES) {
     for (const pageKey of PAGE_KEYS) {
       const loc = `${SITE}${getLocalizedPath(l.code, pageKey, true)}`;
@@ -78,7 +78,7 @@ export function GET() {
     );
   }
 
-  // 4. Localized /[lang]/articles/[slug] dedicated Article routes (20 x 12 = 240 URLs; total = 483 URLs)
+  // 4. Localized /[lang]/articles/[slug] dedicated Article routes (20 x 12 = 240 URLs; total = 504 URLs)
   for (const l of SUPPORTED_LANGUAGES) {
     for (const reg of ARTICLE_REGISTRY) {
       const loc = `${SITE}${getLocalizedPath(l.code, 'articles', true, reg.slug)}`;

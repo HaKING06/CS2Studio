@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.0
+
+- Launch **CS2 Config Lab** (`/config-lab/` and `/[lang]/config-lab/`, `21` routes across all 20 languages, `504` total static pages): 100% local plain-text `.cfg` analyzer (drag/drop, file picker, paste, realistic sample config) supporting quoted semicolons, `//` comments, CRLF/LF, UTF-8 BOM, `bind`/`unbind`/`unbindall`, `alias`, `exec` (never opened or executed), unclosed-quote detection, unreviewed-command preservation, verified removed CS:GO flags, per-line Before/After Accept/Undo diffs, and byte-exact untouched `.cfg` export.
+- Convert the **PGL Major Singapore 2026** page into an archive-first Results & Playoffs Bracket hub: cleaned stage tab labels (`Stage 1`, `Stage 2`, `Stage 3`, `Playoffs`) across all 20 languages, removed legacy `"Starts Dec 10"` / `"(Done)"` / `"(Dec 10)"` strings and fake live indicators, elevated Champion/Grand Final & map scores to the top, moved saved Pick’Em/Coin/Sandbox simulation to a clearly separated secondary area, and tied header/schema/nav live state strictly to verified data.
+- Upgrade Home page with two direct troubleshooting workflows (`My game is stuttering` → Performance Check, `Check my config` → Config Lab), cross-links between Autoexec and Config Lab, and data-driven Major Results Archive card across all 20 languages (`ar` RTL tested).
+
 ## 0.8.0
 
 - Promote the CS2 performance check to a dedicated standalone tool across `/` and all 20 languages (`/performance-check/` and `/[lang]/performance-check/`), linked from header/mobile nav, Home, Commands `#performance-check` teaser, and Autoexec.

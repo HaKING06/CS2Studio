@@ -2,9 +2,19 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SingaporeMajorWidget from '../components/SingaporeMajorWidget.astro';
 import { getDictionary, translateKey } from '../utils/i18n.js';
+import { PLAYOFFS_OFFICIAL } from '../utils/singaporeMajorData.js';
 
 const dict = getDictionary('en');
 const t = (key: string) => translateKey(dict, key);
+const isCompletedArchive = Boolean(
+  PLAYOFFS_OFFICIAL?.gf?.winnerId && PLAYOFFS_OFFICIAL?.gf?.status === 'finished',
+);
+const pageTitle = isCompletedArchive
+  ? `${t('singapore.archiveTitle')} — CS2 Studio`
+  : t('pages.singaporeMajorTitle');
+const pageDesc = isCompletedArchive
+  ? t('singapore.archiveDesc')
+  : t('pages.singaporeMajorDesc');
 const faqs = [
   { q: t('seoGuide.singapore.q1'), a: t('seoGuide.singapore.a1') },
   { q: t('seoGuide.singapore.q2'), a: t('seoGuide.singapore.a2') },
@@ -16,8 +26,8 @@ const faqs = [
   lang="en"
   pageKey="singapore-major"
   isPrefixed={false}
-  title={t('pages.singaporeMajorTitle')}
-  description={t('pages.singaporeMajorDesc')}
+  title={pageTitle}
+  description={pageDesc}
   keywords={t('pages.singaporeMajorKeywords')}
   faqs={faqs}
 >
