@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PerformanceCheck from '../components/PerformanceCheck.astro';
+import ModuleSeoGuide from '../components/ModuleSeoGuide.astro';
+import { getDictionary, translateKey } from '../utils/i18n.js';
+
+const dict = getDictionary('en');
+const t = (key: string) => translateKey(dict, key);
+const faqs = [
+  { q: t('seoGuide.performanceCheck.q1'), a: t('seoGuide.performanceCheck.a1') },
+  { q: t('seoGuide.performanceCheck.q2'), a: t('seoGuide.performanceCheck.a2') },
+  { q: t('seoGuide.performanceCheck.q3'), a: t('seoGuide.performanceCheck.a3') },
+];
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="performance-check"
+  isPrefixed={false}
+  title={t('pages.perfCheckTitle')}
+  description={t('pages.perfCheckDesc')}
+  keywords={t('pages.perfCheckKeywords')}
+  faqs={faqs}
+>
+  <PerformanceCheck lang="en" isPrefixed={false} mode="full" />
+  <ModuleSeoGuide lang="en" moduleKey="performanceCheck" />
+</BaseLayout>

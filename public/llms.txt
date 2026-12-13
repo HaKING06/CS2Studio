@@ -10,6 +10,8 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
   Official 6-column PGL Swiss progression tree (Stages 1–3), live Liquipedia sync, Bronze/Silver/Gold/Diamond Coin Pick'Em tracker vs live reality, "If X Wins -> Plays Y" Valve Buchholz Quarterfinals predictor, 2,000-run Monte Carlo probabilities, and Indoor Stadium Playoffs brackets.
 - **CS2 Console Commands & 1v1 Wallhack / Practice Library**: https://cs2studio.haking.tr/commands (TR: https://cs2studio.haking.tr/tr/commands)
   88+ Source 2 CVars covering 1v1 wallhack (`sv_cheats 1` + `ent_skeleton PLAYER` / `cl_ent_bbox`), screen-only vs server-wide impact explanations, beginner console walkthrough modal, chicken Food Expiration check (`connect 79.72.25.221:27015`), menu scaling (`cl_ent_scale 2 chicken`), smoke landing camera (`sv_grenade_trajectory_prac_pipreview 1`), live FPS/ping telemetry (`cl_hud_telemetry_*`), and custom `;`-separated one-line combiner + `.cfg` export.
+- **CS2 Performance, Frame-Time, Ping & Packet Loss Check**: https://cs2studio.haking.tr/performance-check (TR: https://cs2studio.haking.tr/tr/performance-check)
+  100% client-side numeric diagnostic for CS2 stutters (`fps`, `ping`, `0%+ packet loss`, optional frame-time/normal baselines & offline comparison), Valve Steam Telemetry HUD `0`/`1`/`2` copy snippets, same-condition Before/After delta table, and shareable support summaries across 20 languages.
 - **CS2 Crosshair Generator & Multi-Era Pro Crosshair Database**: https://cs2studio.haking.tr/crosshair (TR: https://cs2studio.haking.tr/tr/crosshair)
   Oct 2026 pixel-accurate crosshair generator (`cl_crosshair_recoil`), CS2 share code encode/decode, and 689+ verified current & historical pro crosshairs (`donk`, `m0NESY`, `ZywOo`, `NiKo`, `s1mple`, `ropz`, `XANTARES`) with Player, Year/Era, Team, Style & Color filters.
 - **CS2 Chicken Update Guide & Breed Tier List**: https://cs2studio.haking.tr/chickens (TR: https://cs2studio.haking.tr/tr/chickens)
@@ -34,6 +36,6 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
 - **Autoexec.cfg Generator & Exporter**: https://cs2studio.haking.tr/autoexec
 
 ## Sitemaps & Data
-- XML Sitemap (462 URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
+- XML Sitemap (483 URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
 - Robots Policy: https://cs2studio.haking.tr/robots.txt
 - Tournament JSON Snapshot: https://cs2studio.haking.tr/data/singapore2026.json

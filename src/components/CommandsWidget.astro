@@ -107,7 +107,7 @@ const chickensGuideHref = getLocalizedPath(lang, 'chickens', isPrefixed);
     </div>
   </div>
 
-  {(lang === 'en' || lang === 'tr') && <PerformanceCheck lang={lang} />}
+  <PerformanceCheck lang={lang} isPrefixed={isPrefixed} mode="teaser" />
 
   <!-- Collapsible Beginner Academy (Always Indexed by Search Engines + Clean Accordion UX) -->
   <div class="cs2-panel p-4 sm:p-5 space-y-3">

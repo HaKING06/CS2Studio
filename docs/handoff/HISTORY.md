@@ -4,6 +4,22 @@ En yeni kayıt en üstte tutulur. Otomatik `github-actions[bot]` veri senkroniza
 
 ---
 
+## 2026-12-13 — Bağımsız 20 Dilli CS2 Performans Teşhis Aracı ve Singapur Major Arşiv Sertleştirmesi
+
+- **Ajan ve sürüm:** Antigravity, `0.8.0`. Dayanak `origin/main @ 9f33890` (`github-actions[bot]` senkronizasyonu; ajana atfedilmez), geliştirme dalı `feat/v0.8.0` (yerel `main` `949c46d` değiştirilmeden korundu).
+- **Değişiklik Özeti:**
+  - `/performance-check/` ve `/[lang]/performance-check/` (`21` statik HTML sayfası) oluşturuldu; masaüstü/mobil ana menüye, ana sayfa paneline ve altbilgiye eklendi (`PAGE_SLUGS`, `BaseLayout.astro`, `LanguageSwitcher.astro`, `HomeDashboardWidget.astro`, `ModuleSeoGuide.astro`).
+  - Commands sayfasındaki `#performance-check` ankrajı 20 dilde korundu (kısa giriş + Telemetry HUD komut kopyalama + tam araca geçiş bağlantısı); Autoexec bağlantısı 20 dilde doğrudan performans teşhisi sayfasına yönlendirildi.
+  - `src/utils/performanceDiagnostic.js` ve `src/scripts/performanceCheckStudio.js` ile istemci tarafı teşhis motoru kuruldu: boş değer ile geçerli `%0` paket kaybı ayrımı, `.` ve `,` ondalık desteği, alan bazlı hata doğrulaması, 5 teşhis akışı (`frameTime`, `packetLoss`, `network`, `mixed`, `insufficient`), yüksek ortalama FPS / `%0` kayıpta kısa kare süresi/jitter uyarısı, yaklaşık eşik notu, aynı koşullarda Önce/Sonra kıyaslama tablosu (`cs2_perf_check_v1`), adım onay kutuları ve yerelleştirilmiş paylaşılabilir destek özeti.
+  - Tüm 20 dil sözlüğünde (`src/locales/*.json`) yeni/eski performans teşhisi, SEO rehberi ve Singapur arşiv anahtarları sıfır eksikle tamamladı (`ar` RTL + `<code dir="ltr">` dahil).
+  - PGL Major Singapore 2026 boru hattı (`liquipediaParser.js`, `swissEngine.js`, `sync_major_data.mjs`, `functions/api/singapore-live.js`, `SingaporeMajorWidget.astro`, `singaporeMajorStudio.js`, `BaseLayout.astro`) harita skorları, ayrı `Final` / `LIVE` / `Scheduled` durum etiketleri, gerilemeyen birleştirme, snapshot fallback uyarısı ve Pick’Em/Madalya korumalı sonuç arşivi ile güncellendi; son senkronizasyon `2026-12-13T12:00:18.809Z` (Playoffs revid `3480740`: ÇF/YF tamamlandı, 3.’lük `G2 2–1 1win (The One)`, Büyük Final Bo5 `FURIA vs Natus Vincere` `1–0` canlı, `Dust II 13–5`).
+  - Sürüm etiketleri `0.8.0` ve toplam rota sayısı `483` olarak hizalandı (`package.json`, `package-lock.json`, `BaseLayout.astro`, `storage.js`, `autoexecCompiler.js`, `README.md`, `CHANGELOG.md`, `public/llms.txt`, `sitemap.xml.ts`).
+- **Etkilenen Dosyalar:** `src/utils/performanceDiagnostic.js`, `src/scripts/performanceCheckStudio.js`, `src/components/PerformanceCheck.astro`, `src/pages/performance-check.astro`, `src/pages/[lang]/performance-check.astro`, `src/utils/i18n.js`, `src/layouts/BaseLayout.astro`, `src/components/LanguageSwitcher.astro`, `src/components/ModuleSeoGuide.astro`, `src/components/HomeDashboardWidget.astro`, `src/components/CommandsWidget.astro`, `src/pages/commands.astro`, `src/pages/[lang]/commands.astro`, `src/components/AutoexecWidget.astro`, `src/scripts/commandsStudio.js`, `src/locales/*.json` (20 dosya), `src/utils/liquipediaParser.js`, `src/utils/swissEngine.js`, `src/components/SingaporeMajorWidget.astro`, `src/scripts/singaporeMajorStudio.js`, `scripts/sync_major_data.mjs`, `functions/api/singapore-live.js`, `public/data/singapore2026.json`, `src/utils/singaporeSnapshot.js`, `src/utils/storage.js`, `src/utils/autoexecCompiler.js`, `src/pages/sitemap.xml.ts`, `package.json`, `package-lock.json`, `README.md`, `CHANGELOG.md`, `public/llms.txt`, `docs/handoff/*`.
+- **Yapılan Doğrulamalar:** `npm run build` (`483` sayfa, hatasız), 20 sözlük anahtar/çeviri parite kontrolü, birim testleri (`performanceDiagnostic.js` + `liquipediaParser.js`/`swissEngine.js` gerilemesiz birleştirme), `483` HTML/canonical/`hreflang`/sitemap ve `3D` yükleme izolasyon kontrolü, Python Playwright (`390px`/`768px`/`1440px`, klavye `Tab`, hata/ondalık/`0%` kayıp, Önce/Sonra, gerçek pano kopyalama, `ar` RTL, `#performance-check` & Autoexec & Major Playoff kartları). Canlı dağıtım yapılmadı; Webmaster araçları ve Reddit ChatGPT/Codex’e bırakıldı.
+- **Kalan İşler:** Büyük Final Bo5 (`FURIA vs Natus Vincere`) tamamlandığında bot veya manuel `sync_major_data.mjs` + `main` birleştirmesi / Cloudflare Pages yayını ve Search Console / Bing / Reddit takibi.
+
+---
+
 ## 2026-12-12 — CS2 performans teşhisi
 
 - **Ajan ve sürüm** ChatGPT/Codex, 0.7.0. Dayanak main @ aa47b62.

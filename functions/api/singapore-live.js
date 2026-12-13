@@ -4,8 +4,9 @@ import {
 } from '../../src/utils/liquipediaParser.js';
 
 const HEADERS = {
-  'User-Agent': 'CS2Studio-Edge/0.4.2 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
+  'User-Agent': 'CS2Studio-Edge/0.8.0 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
   Accept: 'application/json',
+  'Accept-Encoding': 'gzip, deflate',
 };
 
 async function fetchLiquipediaPage(pageTitle) {

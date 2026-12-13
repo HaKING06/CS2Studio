@@ -3,12 +3,12 @@ export default {
   "ok": true,
   "tournament": "PGL Major Singapore 2026",
   "source": "liquipedia-snapshot",
-  "syncedAt": "2026-12-13T03:04:45.648Z",
+  "syncedAt": "2026-12-13T12:00:18.809Z",
   "revisions": {
     "stage1": 3479208,
     "stage2": 3477634,
     "stage3": 3479329,
-    "playoffs": 3480518
+    "playoffs": 3480740
   },
   "stage1Matches": [
     {
@@ -22,6 +22,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Mirage 6–13",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 6,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 24 - 12:05 SGT",
       "status": "finished",
       "hltv": "2400494"
@@ -37,6 +46,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Inferno 11–13",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 24 - 12:05 SGT",
       "status": "finished",
       "hltv": "2400495"
@@ -52,6 +70,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Mirage 13–10",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 24 - 13:05 SGT",
       "status": "finished",
       "hltv": "2400496"
@@ -67,6 +94,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Dust II 13–6",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 24 - 13:25 SGT",
       "status": "finished",
       "hltv": "2400497"
@@ -82,6 +118,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Ancient 13–3",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 3,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 24 - 14:25 SGT",
       "status": "finished",
       "hltv": "2400499"
@@ -97,6 +142,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Nuke 13–1",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 13,
+          "s2": 1,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 24 - 14:10 SGT",
       "status": "finished",
       "hltv": "2400498"
@@ -112,6 +166,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Nuke 9–13",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 9,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 24 - 15:00 SGT",
       "status": "finished",
       "hltv": "2400500"
@@ -127,6 +190,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Dust II 7–13",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 7,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 24 - 15:20 SGT",
       "status": "finished",
       "hltv": "2400501"
@@ -142,6 +214,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Ancient 13–10",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 24 - 16:45 SGT",
       "status": "finished",
       "hltv": "2400557"
@@ -157,6 +238,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Nuke 11–13",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 24 - 17:50 SGT",
       "status": "finished",
       "hltv": "2400559"
@@ -172,6 +262,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Dust II 9–13",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 9,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 24 - 19:00 SGT",
       "status": "finished",
       "hltv": "2400561"
@@ -187,6 +286,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Mirage 13–8",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 24 - 19:55 SGT",
       "status": "finished",
       "hltv": "2400563"
@@ -202,6 +310,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Nuke 13–3",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 13,
+          "s2": 3,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 24 - 16:45 SGT",
       "status": "finished",
       "hltv": "2400558"
@@ -217,6 +334,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Mirage 8–13",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 8,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 24 - 17:40 SGT",
       "status": "finished",
       "hltv": "2400560"
@@ -232,6 +358,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Anubis 13–8",
+      "mapsList": [
+        {
+          "map": "Anubis",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 24 - 18:45 SGT",
       "status": "finished",
       "hltv": "2400562"
@@ -247,6 +382,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Mirage 13–3",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 3,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 24 - 20:10 SGT",
       "status": "finished",
       "hltv": "2400564"
@@ -262,6 +406,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Dust II 11–13, Cache 9–13",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Cache",
+          "s1": 9,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 25 - 16:30 SGT",
       "status": "finished",
       "hltv": "2400569"
@@ -277,6 +437,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Inferno 13–3, Ancient 13–8",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 3,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 25 - 19:00 SGT",
       "status": "finished",
       "hltv": "2400571"
@@ -292,6 +468,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Inferno 10–13",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 10,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 25 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400565"
@@ -307,6 +492,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Mirage 13–6",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 25 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400566"
@@ -322,6 +516,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Dust II 8–13",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 8,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 25 - 15:00 SGT",
       "status": "finished",
       "hltv": "2400568"
@@ -337,6 +540,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Anubis 13–10",
+      "mapsList": [
+        {
+          "map": "Anubis",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 25 - 15:10 SGT",
       "status": "finished",
       "hltv": "2400567"
@@ -352,6 +564,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Mirage 13–5, Cache 13–7",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 5,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 7,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 25 - 16:05 SGT",
       "status": "finished",
       "hltv": "2400570"
@@ -367,6 +595,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Ancient 11–13, Dust II 13–6, Nuke 10–13",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Nuke",
+          "s1": 10,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 25 - 18:00 SGT",
       "status": "finished",
       "hltv": "2400572"
@@ -382,6 +633,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Dust II 13–6, Anubis 3–13, Cache 4–13",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Anubis",
+          "s1": 3,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Cache",
+          "s1": 4,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 26 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400573"
@@ -397,6 +671,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Ancient 7–13, Dust II 10–13",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 7,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 10,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 26 - 16:50 SGT",
       "status": "finished",
       "hltv": "2400575"
@@ -412,6 +702,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Anubis 7–13, Cache 13–16",
+      "mapsList": [
+        {
+          "map": "Anubis",
+          "s1": 7,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 16,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 26 - 19:20 SGT",
       "status": "finished",
       "hltv": "2400577"
@@ -427,6 +733,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Mirage 13–3, Ancient 11–13, Nuke 13–3",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 3,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Nuke",
+          "s1": 13,
+          "s2": 3,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 26 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400574"
@@ -442,6 +771,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Nuke 5–13, Dust II 13–6, Ancient 13–5",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 5,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 5,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 26 - 17:00 SGT",
       "status": "finished",
       "hltv": "2400576"
@@ -457,6 +809,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Dust II 13–7, Cache 11–13, Nuke 19–16",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 7,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Cache",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Nuke",
+          "s1": 19,
+          "s2": 16,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 26 - 20:05 SGT",
       "status": "finished",
       "hltv": "2400578"
@@ -472,6 +847,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Nuke 13–11, Dust II 13–6",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 27 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400579"
@@ -487,6 +878,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Dust II 13–11, Mirage 11–13, Cache 13–8",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 27 - 16:30 SGT",
       "status": "finished",
       "hltv": "2400580"
@@ -502,6 +916,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Dust II 6–13, Inferno 13–10, Mirage 5–13",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 6,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 5,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 27 - 20:00 SGT",
       "status": "finished",
       "hltv": "2400581"
@@ -519,6 +956,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Cache 13–10",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 12:00 SGT",
       "status": "finished",
       "hltv": "2400582"
@@ -534,6 +980,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Inferno 13–9",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 12:00 SGT",
       "status": "finished",
       "hltv": "2400583"
@@ -549,6 +1004,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Mirage 7–13",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 7,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 28 - 13:10 SGT",
       "status": "finished",
       "hltv": "2400585"
@@ -564,6 +1028,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Inferno 13–9",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 13:10 SGT",
       "status": "finished",
       "hltv": "2400584"
@@ -579,6 +1052,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Mirage 13–8",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 14:15 SGT",
       "status": "finished",
       "hltv": "2400586"
@@ -594,6 +1076,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Cache 13–10",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 14:15 SGT",
       "status": "finished",
       "hltv": "2400587"
@@ -609,6 +1100,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Ancient 13–10",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 15:20 SGT",
       "status": "finished",
       "hltv": "2400588"
@@ -624,6 +1124,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Cache 11–13",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 28 - 15:25 SGT",
       "status": "finished",
       "hltv": "2400589"
@@ -639,6 +1148,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Ancient 13–10",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 17:25 SGT",
       "status": "finished",
       "hltv": "2400590"
@@ -654,6 +1172,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Mirage 13–10",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 18:30 SGT",
       "status": "finished",
       "hltv": "2400592"
@@ -669,6 +1196,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Cache 13–8",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 19:40 SGT",
       "status": "finished",
       "hltv": "2400594"
@@ -684,6 +1220,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Ancient 11–13",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 28 - 20:45 SGT",
       "status": "finished",
       "hltv": "2400596"
@@ -699,6 +1244,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Ancient 13–1",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 1,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 17:25 SGT",
       "status": "finished",
       "hltv": "2400591"
@@ -714,6 +1268,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Anubis 19–17",
+      "mapsList": [
+        {
+          "map": "Anubis",
+          "s1": 19,
+          "s2": 17,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 18:15 SGT",
       "status": "finished",
       "hltv": "2400593"
@@ -729,6 +1292,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Mirage 16–14",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 16,
+          "s2": 14,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 20:00 SGT",
       "status": "finished",
       "hltv": "2400595"
@@ -744,6 +1316,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Inferno 16–14",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 16,
+          "s2": 14,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 28 - 21:30 SGT",
       "status": "finished",
       "hltv": "2400597"
@@ -759,6 +1340,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Dust II 13–6, Inferno 13–9",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 29 - 16:00 SGT",
       "status": "finished",
       "hltv": "2400602"
@@ -774,6 +1371,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Dust II 13–11, Mirage 13–9",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 29 - 18:20 SGT",
       "status": "finished",
       "hltv": "2400604"
@@ -789,6 +1402,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Nuke 13–10",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 29 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400599"
@@ -804,6 +1426,15 @@ export default {
       "scoreA": 0,
       "scoreB": 1,
       "maps": "Nuke 11–13",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 29 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400598"
@@ -819,6 +1450,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Mirage 13–2",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 2,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 29 - 15:10 SGT",
       "status": "finished",
       "hltv": "2400600"
@@ -834,6 +1474,15 @@ export default {
       "scoreA": 1,
       "scoreB": 0,
       "maps": "Inferno 13–8",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 29 - 15:10 SGT",
       "status": "finished",
       "hltv": "2400601"
@@ -849,6 +1498,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Ancient 13–3, Dust II 13–2",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 3,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 2,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 29 - 16:20 SGT",
       "status": "finished",
       "hltv": "2400603"
@@ -864,6 +1529,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Dust II 13–7, Cache 7–13, Inferno 11–13",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 7,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Cache",
+          "s1": 7,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Inferno",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 29 - 18:10 SGT",
       "status": "finished",
       "hltv": "2400605"
@@ -879,6 +1567,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Ancient 9–13, Cache 13–8, Dust II 13–6",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 9,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 30 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400606"
@@ -894,6 +1605,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Inferno 13–10, Ancient 6–13, Cache 13–9",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 6,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 30 - 17:10 SGT",
       "status": "finished",
       "hltv": "2400608"
@@ -909,6 +1643,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Inferno 2–13, Mirage 13–11, Ancient 13–9",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 2,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 30 - 20:35 SGT",
       "status": "finished",
       "hltv": "2400610"
@@ -924,6 +1681,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Cache 6–13, Anubis 10–13",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 6,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Anubis",
+          "s1": 10,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Nov 30 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400607"
@@ -939,6 +1712,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Ancient 13–8, Inferno 9–13, Anubis 13–11",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Inferno",
+          "s1": 9,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Anubis",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 30 - 16:10 SGT",
       "status": "finished",
       "hltv": "2400609"
@@ -954,6 +1750,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Inferno 13–11, Dust II 16–14",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 16,
+          "s2": 14,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Nov 30 - 19:50 SGT",
       "status": "finished",
       "hltv": "2400611"
@@ -969,6 +1781,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Anubis 13–7, Ancient 16–14",
+      "mapsList": [
+        {
+          "map": "Anubis",
+          "s1": 13,
+          "s2": 7,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 16,
+          "s2": 14,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 1 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400612"
@@ -984,6 +1812,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Cache 13–5, Dust II 10–13, Ancient 13–1",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 5,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 10,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 1,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 1 - 16:20 SGT",
       "status": "finished",
       "hltv": "2400613"
@@ -999,6 +1850,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Cache 13–6, Nuke 17–19, Inferno 9–13",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Nuke",
+          "s1": 17,
+          "s2": 19,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Inferno",
+          "s1": 9,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 1 - 19:20 SGT",
       "status": "finished",
       "hltv": "2400614"
@@ -1016,6 +1890,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Inferno 13–6, Nuke 5–13, Dust II 8–13",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Nuke",
+          "s1": 5,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 8,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 2 - 12:00 SGT",
       "status": "finished",
       "hltv": "2400757"
@@ -1031,6 +1928,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Cache 13–4, Mirage 11–13, Nuke 13–6",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 4,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Nuke",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 2 - 12:00 SGT",
       "status": "finished",
       "hltv": "2400756"
@@ -1046,6 +1966,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Ancient 5–13, Mirage 9–13",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 5,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Mirage",
+          "s1": 9,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 2 - 15:15 SGT",
       "status": "finished",
       "hltv": "2400759"
@@ -1061,6 +1997,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Ancient 13–4, Mirage 13–11",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 4,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 2 - 15:20 SGT",
       "status": "finished",
       "hltv": "2400758"
@@ -1076,6 +2028,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Mirage 13–5, Dust II 7–13, Inferno 11–13",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 5,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 7,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Inferno",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 2 - 17:30 SGT",
       "status": "finished",
       "hltv": "2400760"
@@ -1091,6 +2066,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Ancient 13–16, Mirage 2–13",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 16,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Mirage",
+          "s1": 2,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 2 - 17:25 SGT",
       "status": "finished",
       "hltv": "2400761"
@@ -1106,6 +2097,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Ancient 13–11, Inferno 13–11",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 2 - 21:00 SGT",
       "status": "finished",
       "hltv": "2400762"
@@ -1121,6 +2128,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Cache 17–19, Anubis 11–13",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 17,
+          "s2": 19,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Anubis",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 2 - 19:40 SGT",
       "status": "finished",
       "hltv": "2400763"
@@ -1136,6 +2159,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Cache 13–8, Nuke 16–12",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Nuke",
+          "s1": 16,
+          "s2": 12,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 3 - 12:00 SGT",
       "status": "finished",
       "hltv": "2400764"
@@ -1151,6 +2190,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Dust II 13–4, Mirage 13–6",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 4,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 3 - 14:30 SGT",
       "status": "finished",
       "hltv": "2400766"
@@ -1166,6 +2221,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Mirage 11–13, Anubis 14–16",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Anubis",
+          "s1": 14,
+          "s2": 16,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 3 - 16:35 SGT",
       "status": "finished",
       "hltv": "2400768"
@@ -1181,6 +2252,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Ancient 11–13, Inferno 13–10, Mirage 13–2",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 2,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 3 - 19:25 SGT",
       "status": "finished",
       "hltv": "2400770"
@@ -1196,6 +2290,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Dust II 13–9, Mirage 5–13, Inferno 13–6",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 5,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Inferno",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 3 - 12:00 SGT",
       "status": "finished",
       "hltv": "2400765"
@@ -1211,6 +2328,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Cache 11–13, Nuke 13–9, Ancient 10–13",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Nuke",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 10,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 3 - 15:10 SGT",
       "status": "finished",
       "hltv": "2400767"
@@ -1226,6 +2366,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Cache 16–13, Dust II 16–13",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 16,
+          "s2": 13,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 16,
+          "s2": 13,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 3 - 18:45 SGT",
       "status": "finished",
       "hltv": "2400769"
@@ -1241,6 +2397,29 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Mirage 9–13, Dust II 13–7, Nuke 6–13",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 9,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 7,
+          "finished": false,
+          "winner": null
+        },
+        {
+          "map": "Nuke",
+          "s1": 6,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 3 - 21:35 SGT",
       "status": "finished",
       "hltv": "2400771"
@@ -1256,6 +2435,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Dust II 13–8, Cache 4–13, Anubis 13–9",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 8,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Cache",
+          "s1": 4,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Anubis",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 4 - 19:00 SGT",
       "status": "finished",
       "hltv": "2400776"
@@ -1271,6 +2473,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Cache 13–1, Dust II 13–6",
+      "mapsList": [
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 1,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 6,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 4 - 22:20 SGT",
       "status": "finished",
       "hltv": "2400778"
@@ -1286,6 +2504,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Mirage 11–13, Inferno 16–13, Dust II 13–7",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Inferno",
+          "s1": 16,
+          "s2": 13,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 7,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 4 - 12:00 SGT",
       "status": "finished",
       "hltv": "2400773"
@@ -1301,6 +2542,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Ancient 13–11, Nuke 4–13, Dust II 13–10",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Nuke",
+          "s1": 4,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 4 - 12:00 SGT",
       "status": "finished",
       "hltv": "2400772"
@@ -1316,6 +2580,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Inferno 10–13, Anubis 13–11, Cache 12–16",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 10,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Anubis",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Cache",
+          "s1": 12,
+          "s2": 16,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 4 - 14:30 SGT",
       "status": "finished",
       "hltv": "2400774"
@@ -1331,6 +2618,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Ancient 6–13, Dust II 7–13",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 6,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 7,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 4 - 14:30 SGT",
       "status": "finished",
       "hltv": "2400775"
@@ -1346,6 +2649,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Mirage 13–2, Cache 3–13, Dust II 11–13",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 2,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Cache",
+          "s1": 3,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 4 - 18:00 SGT",
       "status": "finished",
       "hltv": "2400777"
@@ -1361,6 +2687,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Nuke 13–11, Dust II 13–9",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 4 - 21:00 SGT",
       "status": "finished",
       "hltv": "2400779"
@@ -1376,6 +2718,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Dust II 6–13, Nuke 5–13",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 6,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Nuke",
+          "s1": 5,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 5 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400780"
@@ -1391,6 +2749,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Inferno 3–13, Cache 13–5, Dust II 13–11",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 3,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 5,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 5 - 16:00 SGT",
       "status": "finished",
       "hltv": "2400782"
@@ -1406,6 +2787,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Nuke 16–14, Ancient 13–11",
+      "mapsList": [
+        {
+          "map": "Nuke",
+          "s1": 16,
+          "s2": 14,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 5 - 19:25 SGT",
       "status": "finished",
       "hltv": "2400784"
@@ -1421,6 +2818,22 @@ export default {
       "scoreA": 0,
       "scoreB": 2,
       "maps": "Mirage 7–13, Ancient 11–13",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 7,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Ancient",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 5 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400781"
@@ -1436,6 +2849,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Mirage 13–11, Ancient 16–12",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 16,
+          "s2": 12,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 5 - 16:25 SGT",
       "status": "finished",
       "hltv": "2400783"
@@ -1451,6 +2880,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Dust II 13–11, Inferno 14–16, Cache 13–10",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 11,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Inferno",
+          "s1": 14,
+          "s2": 16,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Cache",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 5 - 18:50 SGT",
       "status": "finished",
       "hltv": "2400785"
@@ -1466,6 +2918,29 @@ export default {
       "scoreA": 2,
       "scoreB": 1,
       "maps": "Inferno 5–13, Ancient 13–10, Mirage 22–18",
+      "mapsList": [
+        {
+          "map": "Inferno",
+          "s1": 5,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 10,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 22,
+          "s2": 18,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 6 - 14:00 SGT",
       "status": "finished",
       "hltv": "2400786"
@@ -1481,6 +2956,22 @@ export default {
       "scoreA": 2,
       "scoreB": 0,
       "maps": "Dust II 13–5, Mirage 13–9",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 5,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        }
+      ],
       "date": "Dec 6 - 18:00 SGT",
       "status": "finished",
       "hltv": "2400787"
@@ -1496,6 +2987,29 @@ export default {
       "scoreA": 1,
       "scoreB": 2,
       "maps": "Ancient 13–9, Mirage 2–13, Dust II 9–13",
+      "mapsList": [
+        {
+          "map": "Ancient",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Mirage",
+          "s1": 2,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 9,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 6 - 20:20 SGT",
       "status": "finished",
       "hltv": "2400788"
@@ -1514,6 +3028,29 @@ export default {
         "scoreA": 2,
         "scoreB": 1,
         "maps": "Ancient 10–13, Dust II 16–14, Mirage 13–8",
+        "mapsList": [
+          {
+            "map": "Ancient",
+            "s1": 10,
+            "s2": 13,
+            "finished": true,
+            "winner": 2
+          },
+          {
+            "map": "Dust II",
+            "s1": 16,
+            "s2": 14,
+            "finished": true,
+            "winner": 1
+          },
+          {
+            "map": "Mirage",
+            "s1": 13,
+            "s2": 8,
+            "finished": true,
+            "winner": 1
+          }
+        ],
         "date": "Dec 11 - 20:40 SGT",
         "status": "finished",
         "hltv": "2400792"
@@ -1529,6 +3066,22 @@ export default {
         "scoreA": 2,
         "scoreB": 0,
         "maps": "Cache 13–11, Inferno 13–7",
+        "mapsList": [
+          {
+            "map": "Cache",
+            "s1": 13,
+            "s2": 11,
+            "finished": true,
+            "winner": 1
+          },
+          {
+            "map": "Inferno",
+            "s1": 13,
+            "s2": 7,
+            "finished": true,
+            "winner": 1
+          }
+        ],
         "date": "Dec 11 - 17:00 SGT",
         "status": "finished",
         "hltv": "2400791"
@@ -1544,6 +3097,22 @@ export default {
         "scoreA": 2,
         "scoreB": 0,
         "maps": "Nuke 13–10, Anubis 13–9",
+        "mapsList": [
+          {
+            "map": "Nuke",
+            "s1": 13,
+            "s2": 10,
+            "finished": true,
+            "winner": 1
+          },
+          {
+            "map": "Anubis",
+            "s1": 13,
+            "s2": 9,
+            "finished": true,
+            "winner": 1
+          }
+        ],
         "date": "Dec 10 - 17:00 SGT",
         "status": "finished",
         "hltv": "2400789"
@@ -1559,6 +3128,22 @@ export default {
         "scoreA": 2,
         "scoreB": 0,
         "maps": "Ancient 13–10, Dust II 13–11",
+        "mapsList": [
+          {
+            "map": "Ancient",
+            "s1": 13,
+            "s2": 10,
+            "finished": true,
+            "winner": 1
+          },
+          {
+            "map": "Dust II",
+            "s1": 13,
+            "s2": 11,
+            "finished": true,
+            "winner": 1
+          }
+        ],
         "date": "Dec 10 - 20:25 SGT",
         "status": "finished",
         "hltv": "2400790"
@@ -1576,6 +3161,22 @@ export default {
         "scoreA": 2,
         "scoreB": 0,
         "maps": "Cache 13–2, Dust II 13–9",
+        "mapsList": [
+          {
+            "map": "Cache",
+            "s1": 13,
+            "s2": 2,
+            "finished": true,
+            "winner": 1
+          },
+          {
+            "map": "Dust II",
+            "s1": 13,
+            "s2": 9,
+            "finished": true,
+            "winner": 1
+          }
+        ],
         "date": "Dec 12 - 20:00 SGT",
         "status": "finished",
         "hltv": "2400794"
@@ -1591,6 +3192,22 @@ export default {
         "scoreA": 0,
         "scoreB": 2,
         "maps": "Mirage 9–13, Dust II 4–13",
+        "mapsList": [
+          {
+            "map": "Mirage",
+            "s1": 9,
+            "s2": 13,
+            "finished": true,
+            "winner": 2
+          },
+          {
+            "map": "Dust II",
+            "s1": 4,
+            "s2": 13,
+            "finished": true,
+            "winner": 2
+          }
+        ],
         "date": "Dec 12 - 17:00 SGT",
         "status": "finished",
         "hltv": "2400793"
@@ -1604,11 +3221,48 @@ export default {
       "teamA": "furia",
       "teamB": "navi",
       "winnerId": null,
-      "scoreA": null,
-      "scoreB": null,
-      "maps": "",
-      "date": "Dec 13 - 18:00 SGT",
-      "status": "scheduled",
+      "scoreA": 1,
+      "scoreB": 0,
+      "maps": "Dust II 13–5",
+      "mapsList": [
+        {
+          "map": "Dust II",
+          "s1": 13,
+          "s2": 5,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 0,
+          "s2": 0,
+          "finished": false,
+          "winner": null
+        },
+        {
+          "map": "Inferno",
+          "s1": 0,
+          "s2": 0,
+          "finished": false,
+          "winner": null
+        },
+        {
+          "map": "Cache",
+          "s1": 0,
+          "s2": 0,
+          "finished": false,
+          "winner": null
+        },
+        {
+          "map": "Mirage",
+          "s1": 0,
+          "s2": 0,
+          "finished": false,
+          "winner": null
+        }
+      ],
+      "date": "Dec 13 - 18:45 SGT",
+      "status": "live",
       "hltv": "2400796"
     },
     "thirdPlace": {
@@ -1618,12 +3272,35 @@ export default {
       "bo": 3,
       "teamA": "theone",
       "teamB": "g2",
-      "winnerId": null,
-      "scoreA": null,
-      "scoreB": null,
-      "maps": "",
+      "winnerId": "g2",
+      "scoreA": 1,
+      "scoreB": 2,
+      "maps": "Mirage 13–9, Ancient 6–13, Dust II 11–13",
+      "mapsList": [
+        {
+          "map": "Mirage",
+          "s1": 13,
+          "s2": 9,
+          "finished": true,
+          "winner": 1
+        },
+        {
+          "map": "Ancient",
+          "s1": 6,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        },
+        {
+          "map": "Dust II",
+          "s1": 11,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
+        }
+      ],
       "date": "Dec 13 - 14:30 SGT",
-      "status": "scheduled",
+      "status": "finished",
       "hltv": "2400795"
     }
   }

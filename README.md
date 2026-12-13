@@ -2,11 +2,11 @@
 
 ![CS2 Studio promotional banner](./public/assets/promo-banner.png)
 
-# CS2 STUDIO `v0.7.0`
+# CS2 STUDIO `v0.8.0`
 
-**The 100% Client-Side Counter-Strike 2 Competitive Suite — PGL Major Singapore 2026 Pick’Em & Valve Buchholz Simulator, Oct 2026 Pixel Crosshair Engine + Grenade Line-up Reticle, 3D Spray Arena, Active Duty Maps (`de_cache`), Visual Mechanical Buy Binds & Autoexec Exporter.**
+**The 100% Client-Side Counter-Strike 2 Competitive Suite — PGL Major Singapore 2026 Pick’Em & Valve Buchholz Simulator, Standalone Frame-Time / Ping / Packet-Loss Performance Check, Oct 2026 Pixel Crosshair Engine + Grenade Line-up Reticle, 3D Spray Arena, Active Duty Maps (`de_cache`), Visual Mechanical Buy Binds & Autoexec Exporter.**
 
-[![Version](https://img.shields.io/badge/Version-0.7.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
+[![Version](https://img.shields.io/badge/Version-0.8.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](./LICENSE)
 [![Build](https://img.shields.io/badge/Astro-Static%20MPA-0ea5e9?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-f38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)
@@ -30,13 +30,17 @@ CS2 Studio runs entirely on static edge HTML + client-side browser storage (`loc
 | `/crosshair` | **CS2 Crosshair Generator (Oct 2026)** | Powered by `@setposgg/cs2-crosshair` + `csgo-sharecode` (`CS...` Oct 2026 pixel codes & legacy `CSGO-...`), **Dynamic Quad / Static Square / Half-Outline / Grenade Lineup Reticle**, 11 CS2 1080p map backdrops (`de_cache` included) & 689-entry Pro Database |
 | `/viewmodel` | **Live Viewmodel Simulator** | Real-time FOV and `offset_x` / `offset_y` / `offset_z` controls rendered in 3D on Dust2 Long A with Desktop / Couch / Classic presets |
 | `/buy-binds` | **Visual Buy Binds Studio** | Full mechanical keyboard layout with SortableJS drag-and-drop & Pro Numpad / F-Key presets |
+| `/commands` | **Console Commands Library** | 88+ Source 2 1v1, smoke practice, HUD telemetry & chicken console commands with screen-only vs server scope tags |
+| `/performance-check` | **Performance & Telemetry Check** | 100% client-side FPS, frame-time, ping & `0%+` packet-loss analyzer with Steam Telemetry HUD (`0`/`1`/`2`) commands, Before/After table & localized support summary |
+| `/chickens` | **CS2 Chicken Update Guide** | Prime Weekly Care Package 2-slot Egg & Feed mechanics, Food Expiration console check & 34 breed renders |
+| `/articles` | **CS2 Guides & News** | 12 dedicated CS2 tutorials & patch breakdowns across all 20 languages with direct tool links |
 | `/autoexec` | **Autoexec.cfg Exporter** | Compiles crosshair, viewmodel, buy binds, sensitivity, FPS tweaks, telemetry, radar & competitive audio into downloadable `autoexec.cfg` |
 
 ---
 
 ## Localized SEO Static MPA Architecture
 
-- **462 Static HTML Pages** generated ahead of time (`output: 'static'`): 10 core routes and 12 article routes across the default and 20 language prefixes (`/en/`, `/tr/`, `/ru/`, `/de/`, `/pt/`, `/es/`, `/pl/`, `/fr/`, `/zh/`, `/uk/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/ja/`, `/ko/`, `/ar/`, `/cs/`, `/ro/`).
+- **483 Static HTML Pages** generated ahead of time (`output: 'static'`): 11 core routes (`/` + 10 tools/hubs) and 12 article routes across the default and 20 language prefixes (`/en/`, `/tr/`, `/ru/`, `/de/`, `/pt/`, `/es/`, `/pl/`, `/fr/`, `/zh/`, `/uk/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/ja/`, `/ko/`, `/ar/`, `/cs/`, `/ro/`).
 - Full `<link rel="canonical">`, `21` `<link rel="alternate" hreflang="...">` entries, **Open Graph / Twitter Card** banners (`1200x630`), **Schema.org `SoftwareApplication` JSON-LD**, `robots.txt`, and multi-lingual `sitemap.xml` on every build.
 
 ---

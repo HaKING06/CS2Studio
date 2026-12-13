@@ -1,50 +1,447 @@
 ---
-import { CS2_COMMANDS } from '../utils/cs2CommandsData.js';
-import { getDictionary, translateKey } from '../utils/i18n.js';
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+import {
+  FIELD_RULES,
+  STEAM_TELEMETRY_FAQ_URL,
+  getTelemetryCatalogEntries,
+  getTelemetryPresetCommand,
+} from '../utils/performanceDiagnostic.js';
 
-const { lang } = Astro.props;
+interface Props {
+  lang: string;
+  isPrefixed?: boolean;
+  mode?: 'full' | 'teaser';
+}
+
+const { lang, isPrefixed = lang !== 'en', mode = 'full' } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, `performanceCheck.${key}`);
-const telemetry = CS2_COMMANDS.filter(({ id }) => [
-  'cl_hud_telemetry_frametime_show',
-  'cl_hud_telemetry_ping_show',
-  'cl_hud_telemetry_net_misdelivery_show',
-].includes(id)).map(({ variants }) => variants[0]).join('; ');
-const selectClass = 'mt-auto min-h-11 w-full rounded-lg bg-zinc-950 text-zinc-100 border border-zinc-700 px-3 py-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
+
+const telemetryEntries = getTelemetryCatalogEntries();
+const telemetryPreset = getTelemetryPresetCommand();
+const standaloneHref = getLocalizedPath(lang, 'performance-check', isPrefixed);
+
+const inputClass =
+  'min-h-11 w-full rounded-lg bg-zinc-950 text-zinc-100 border border-white/15 px-3 py-2 text-sm font-mono focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 aria-[invalid="true"]:border-rose-500';
+const labelClass = 'text-xs font-medium text-zinc-200';
+const btnSecondaryClass =
+  'min-h-11 inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-zinc-900 hover:bg-zinc-800 px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400';
+
+const optionalFields = [
+  { id: 'normalFps', label: t('labelNormalFps'), placeholder: '240', rule: FIELD_RULES.normalFps },
+  { id: 'stutterFps', label: t('labelStutterFps'), placeholder: '45', rule: FIELD_RULES.stutterFps },
+  { id: 'frameTimeMs', label: t('labelFrameTimeMs'), placeholder: '24.5', rule: FIELD_RULES.frameTimeMs },
+  { id: 'normalPing', label: t('labelNormalPing'), placeholder: '22', rule: FIELD_RULES.normalPing },
+  { id: 'monitorHz', label: t('labelMonitorHz'), placeholder: '144', rule: FIELD_RULES.monitorHz },
+];
 ---
 
-<section id="performance-check" class="cs2-panel p-4 sm:p-5 space-y-4 scroll-mt-28" aria-labelledby="performance-check-title">
-  <div>
-    <h2 id="performance-check-title" class="text-lg font-semibold text-zinc-100">{t('title')}</h2>
-    <p class="text-sm text-zinc-400 mt-1">{t('intro')}</p>
-  </div>
-  <details class="rounded-lg border border-zinc-700 p-3">
-    <summary class="min-h-8 cursor-pointer text-sm font-medium text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
-      {t('setup')}
-    </summary>
-    <p class="text-sm text-zinc-300 mb-3">{t('instructions')}</p>
-    <code id="performance-telemetry" class="block break-words rounded bg-zinc-950 p-2 text-xs text-zinc-200">{telemetry}</code>
-    <button type="button" data-copy-telemetry data-copied={t('copied')} class="mt-2 min-h-11 rounded-lg border border-zinc-700 px-3 text-sm font-medium text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">{t('copy')}</button>
-    <a class="ml-2 inline-block text-sm text-zinc-300 underline" href="https://help.steampowered.com/en/faqs/view/5E6F-5B36-5485-F6B9">{t('source')}</a>
-  </details>
-  <div class="grid gap-3 sm:grid-cols-2">
-    {['frame', 'network'].map((signal) => (
-      <label class="flex min-w-0 flex-col gap-1 text-sm text-zinc-200">
-        <span class="block">{t(signal)}</span>
-        <select id={`performance-${signal}`} class={selectClass}>
-          <option value="unknown">{t('unknown')}</option>
-          <option value="yes">{t('yes')}</option>
-          <option value="no">{t('no')}</option>
-        </select>
-      </label>
-    ))}
-  </div>
-  <div class="rounded-lg border border-amber-500/30 bg-zinc-950 p-3 text-sm" role="status">
-    {['unknown', 'frame', 'network', 'both', 'neither'].map((result) => (
-      <div data-performance-result={result} hidden={result !== 'unknown'}>
-        <h3 class="font-semibold text-amber-200">{t(`${result}Title`)}</h3>
-        <p class="mt-1 text-zinc-300">{t(`${result}Advice`)}</p>
+{mode === 'teaser' ? (
+  <section
+    id="performance-check"
+    class="cs2-panel p-4 sm:p-5 space-y-4 scroll-mt-28"
+    aria-labelledby="performance-check-title"
+  >
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 text-[11px] font-medium text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>{t('privacyBadge')}</span>
+        </div>
+        <h2 id="performance-check-title" class="text-lg font-semibold text-zinc-100">{t('title')}</h2>
+        <p class="text-sm text-zinc-400 max-w-3xl">{t('teaserIntro')}</p>
       </div>
-    ))}
-  </div>
-</section>
+      <a
+        href={standaloneHref}
+        class="min-h-11 shrink-0 inline-flex items-center justify-center gap-2 rounded-lg bg-zinc-50 hover:bg-zinc-200 px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-950 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+      >
+        <span>{t('openStandaloneCta')}</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <details class="rounded-lg border border-white/10 bg-[#09090b] p-3">
+      <summary class="min-h-8 cursor-pointer text-sm font-medium text-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+        {t('setup')}
+      </summary>
+      <div class="mt-3 space-y-2.5 text-xs">
+        <p class="text-zinc-300">{t('instructions')}</p>
+        <p class="text-zinc-400">{t('telemetryHudNote')}</p>
+        <code
+          id="performance-telemetry"
+          dir="ltr"
+          class="block overflow-x-auto break-words rounded border border-white/10 bg-zinc-950 p-2.5 text-xs font-mono text-amber-200 text-left"
+        >
+          {telemetryPreset}
+        </code>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            type="button"
+            data-copy-telemetry
+            data-copied={t('copied')}
+            class={btnSecondaryClass}
+          >
+            {t('copy')}
+          </button>
+          <a
+            class="min-h-11 inline-flex items-center text-xs sm:text-sm text-zinc-300 underline hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+            href={STEAM_TELEMETRY_FAQ_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {t('source')} ↗
+          </a>
+        </div>
+      </div>
+    </details>
+  </section>
+) : (
+  <section id="performance-check" class="space-y-6 studio-reveal" aria-labelledby="performance-check-title">
+    <!-- Hero Header -->
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 text-xs font-medium text-emerald-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          <span>{t('privacyBadge')}</span>
+        </div>
+        <h1 id="performance-check-title" class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50">
+          {t('pageHeading')}
+        </h1>
+        <p class="text-sm text-zinc-400 max-w-3xl leading-relaxed">{t('pageSubtitle')}</p>
+      </div>
+    </div>
+
+    <!-- Collapsible Valve Steam Telemetry HUD Reference -->
+    <details id="perf-telemetry-details" class="cs2-panel p-4 sm:p-5">
+      <summary class="min-h-8 cursor-pointer text-sm font-semibold text-amber-300 flex flex-wrap items-center justify-between gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+        <span>{t('setup')}</span>
+        <span class="text-xs font-normal text-zinc-400">{t('source')}</span>
+      </summary>
+      <div class="mt-4 space-y-4">
+        <div class="space-y-1.5 text-xs sm:text-sm">
+          <p class="text-zinc-300">{t('instructions')}</p>
+          <p class="text-zinc-400">{t('telemetryHudNote')}</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+          {telemetryEntries.map((entry) => {
+            const cmdLine = entry.variants?.find((v: string) => v.endsWith(' 2')) || entry.cmd;
+            return (
+              <div class="rounded-lg border border-white/[0.08] bg-[#09090b] p-3 flex items-center justify-between gap-2">
+                <div class="min-w-0 space-y-1">
+                  <code dir="ltr" class="block text-xs font-mono text-amber-300 break-all text-left">
+                    {cmdLine}
+                  </code>
+                  <div class="text-[11px] text-zinc-400 truncate">
+                    {lang === 'tr' ? entry.titleTr || entry.titleEn : entry.titleEn}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  data-perf-copy-cmd={cmdLine}
+                  class="min-h-11 shrink-0 rounded-lg border border-white/10 bg-zinc-900 hover:bg-zinc-800 px-3 text-xs font-medium text-zinc-200 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                >
+                  {translateKey(dict, 'common.copy')}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        <div class="space-y-2">
+          <code
+            id="performance-telemetry"
+            dir="ltr"
+            class="block overflow-x-auto break-words rounded-lg border border-white/10 bg-zinc-950 p-3 text-xs font-mono text-zinc-200 text-left"
+          >
+            {telemetryPreset}
+          </code>
+          <div class="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              id="perf-copy-telemetry-all"
+              data-copy-telemetry
+              data-copied={t('copied')}
+              class={btnSecondaryClass}
+            >
+              {t('copy')}
+            </button>
+            <a
+              class="min-h-11 inline-flex items-center text-xs sm:text-sm text-zinc-300 underline hover:text-zinc-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              href={STEAM_TELEMETRY_FAQ_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t('source')} ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Main Diagnostic Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left: Numeric Telemetry Form -->
+      <form id="perf-check-form" novalidate class="lg:col-span-5 cs2-panel p-4 sm:p-5 space-y-4">
+        <div class="space-y-1">
+          <h2 class="text-base font-semibold text-zinc-100">{t('basicSectionTitle')}</h2>
+          <p class="text-xs text-zinc-400 leading-relaxed">{t('intro')}</p>
+        </div>
+
+        <div
+          id="perf-form-alert"
+          role="alert"
+          hidden
+          class="rounded-lg border border-rose-500/40 bg-rose-500/10 px-3 py-2 text-xs text-rose-200"
+        >
+          {t('errFixFields')}
+        </div>
+
+        <!-- Basic Metrics (Visible on Initial Load) -->
+        <div class="space-y-3">
+          <div>
+            <label for="perf-input-fps" class={labelClass}>{t('labelFps')}</label>
+            <input
+              id="perf-input-fps"
+              name="fps"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              dir="ltr"
+              placeholder="180"
+              data-min={FIELD_RULES.fps.min}
+              data-max={FIELD_RULES.fps.max}
+              aria-describedby="perf-hint-fps perf-err-fps"
+              class={`${inputClass} mt-1`}
+            />
+            <p id="perf-hint-fps" class="text-[11px] text-zinc-500 mt-1">{t('hintFps')}</p>
+            <p id="perf-err-fps" role="alert" class="text-xs text-rose-400 mt-1" hidden></p>
+          </div>
+
+          <div>
+            <label for="perf-input-ping" class={labelClass}>{t('labelPing')}</label>
+            <input
+              id="perf-input-ping"
+              name="ping"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              dir="ltr"
+              placeholder="28"
+              data-min={FIELD_RULES.ping.min}
+              data-max={FIELD_RULES.ping.max}
+              aria-describedby="perf-hint-ping perf-err-ping"
+              class={`${inputClass} mt-1`}
+            />
+            <p id="perf-hint-ping" class="text-[11px] text-zinc-500 mt-1">{t('hintPing')}</p>
+            <p id="perf-err-ping" role="alert" class="text-xs text-rose-400 mt-1" hidden></p>
+          </div>
+
+          <div>
+            <label for="perf-input-packetLoss" class={labelClass}>{t('labelLoss')}</label>
+            <input
+              id="perf-input-packetLoss"
+              name="packetLoss"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              dir="ltr"
+              placeholder="0"
+              data-min={FIELD_RULES.packetLoss.min}
+              data-max={FIELD_RULES.packetLoss.max}
+              aria-describedby="perf-hint-packetLoss perf-err-packetLoss"
+              class={`${inputClass} mt-1`}
+            />
+            <p id="perf-hint-packetLoss" class="text-[11px] text-zinc-500 mt-1">{t('hintLoss')}</p>
+            <p id="perf-err-packetLoss" role="alert" class="text-xs text-rose-400 mt-1" hidden></p>
+          </div>
+        </div>
+
+        <!-- Optional Baseline Fields (Collapsed Initially) -->
+        <details id="perf-optional-details" class="rounded-lg border border-white/10 bg-[#09090b] p-3">
+          <summary class="min-h-8 cursor-pointer text-xs font-medium text-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400">
+            {t('optionalToggle')}
+          </summary>
+          <p class="text-[11px] text-zinc-500 mt-1.5">{t('optionalHint')}</p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+            {optionalFields.map((field) => (
+              <div>
+                <label for={`perf-input-${field.id}`} class={labelClass}>{field.label}</label>
+                <input
+                  id={`perf-input-${field.id}`}
+                  name={field.id}
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  dir="ltr"
+                  placeholder={field.placeholder}
+                  data-min={field.rule.min}
+                  data-max={field.rule.max}
+                  aria-describedby={`perf-err-${field.id}`}
+                  class={`${inputClass} mt-1`}
+                />
+                <p id={`perf-err-${field.id}`} role="alert" class="text-xs text-rose-400 mt-1" hidden></p>
+              </div>
+            ))}
+
+            <div class="sm:col-span-2">
+              <label for="perf-input-offlineIssue" class={labelClass}>{t('labelOffline')}</label>
+              <select
+                id="perf-input-offlineIssue"
+                name="offlineIssue"
+                class="mt-1 min-h-11 w-full rounded-lg bg-zinc-950 text-zinc-100 border border-white/15 px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              >
+                <option value="unknown">{t('unknown')}</option>
+                <option value="yes">{t('yes')}</option>
+                <option value="no">{t('no')}</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <p class="text-[11px] text-zinc-400 bg-zinc-950/80 border border-white/[0.06] rounded-lg px-3 py-2">
+          {t('oneVariableTip')}
+        </p>
+
+        <!-- Actions -->
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button
+            id="perf-analyze-btn"
+            type="submit"
+            class="min-h-11 inline-flex items-center justify-center rounded-lg bg-zinc-50 hover:bg-zinc-200 px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-950 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          >
+            {t('analyzeBtn')}
+          </button>
+          <button
+            id="perf-save-before-btn"
+            type="button"
+            class={btnSecondaryClass}
+          >
+            {t('saveBeforeBtn')}
+          </button>
+          <button
+            id="perf-reset-btn"
+            type="button"
+            class={btnSecondaryClass}
+          >
+            {t('resetBtn')}
+          </button>
+        </div>
+      </form>
+
+      <!-- Right: Results, Before/After & Copyable Summary -->
+      <div class="lg:col-span-7 space-y-5 min-w-0">
+        <!-- Assessment Output -->
+        <div
+          id="perf-result-card"
+          role="status"
+          aria-live="polite"
+          class="cs2-panel p-4 sm:p-5 space-y-4"
+        >
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span
+              id="perf-category-badge"
+              class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-medium bg-zinc-800 text-zinc-200 border border-white/10"
+            >
+              {t('badgeInsufficient')}
+            </span>
+          </div>
+
+          <div class="space-y-1.5">
+            <h2 id="perf-result-title" class="text-lg font-semibold text-zinc-100">
+              {t('insufficientNoMetricsTitle')}
+            </h2>
+            <p id="perf-result-cause" class="text-sm text-zinc-300 leading-relaxed">
+              {t('insufficientNoMetricsCause')}
+            </p>
+          </div>
+
+          <!-- Entered Supporting Evidence -->
+          <div id="perf-evidence-wrap" hidden class="space-y-2 pt-1">
+            <h3 class="text-xs font-semibold text-zinc-300 uppercase tracking-wide">{t('evidenceHeading')}</h3>
+            <ul id="perf-evidence-list" class="flex flex-wrap gap-2 text-xs"></ul>
+          </div>
+
+          <!-- Approximate Threshold Caveat -->
+          <div class="rounded-lg border border-white/[0.08] bg-[#09090b] p-3 space-y-1">
+            <div class="text-xs font-semibold text-zinc-200">{t('approxCaveatTitle')}</div>
+            <p class="text-xs text-zinc-400 leading-relaxed">{t('approxCaveatBody')}</p>
+          </div>
+
+          <!-- Ordered Single-Variable Steps -->
+          <div id="perf-steps-wrap" class="space-y-2.5 pt-1">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+              <h3 class="text-xs font-semibold text-zinc-200 uppercase tracking-wide">{t('stepsHeading')}</h3>
+              <span class="text-[11px] text-zinc-400">{t('singleVarReminder')}</span>
+            </div>
+            <ul id="perf-steps-list" class="space-y-2 text-xs sm:text-sm text-zinc-300"></ul>
+          </div>
+        </div>
+
+        <!-- Same-Condition Before / After Comparison -->
+        <div class="cs2-panel p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-zinc-100">{t('beforeAfterTitle')}</h2>
+            <button
+              id="perf-clear-before-btn"
+              type="button"
+              hidden
+              class="min-h-11 rounded-lg border border-white/10 bg-zinc-900 hover:bg-zinc-800 px-3 text-xs font-medium text-zinc-300 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+            >
+              {t('clearBeforeBtn')}
+            </button>
+          </div>
+
+          <p id="perf-before-empty" class="text-xs text-zinc-400">{t('noBeforeYet')}</p>
+
+          <div id="perf-before-table-wrap" hidden class="space-y-2">
+            <div id="perf-before-meta" class="text-[11px] text-zinc-400"></div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-white/10 text-zinc-400">
+                    <th class="py-2 pr-3 font-medium">{t('beforeCol')}</th>
+                    <th class="py-2 px-3 font-medium">{t('beforeSavedCol')}</th>
+                    <th class="py-2 px-3 font-medium">{t('afterCol')}</th>
+                    <th class="py-2 pl-3 font-medium">{t('deltaCol')}</th>
+                  </tr>
+                </thead>
+                <tbody id="perf-before-tbody" class="divide-y divide-white/[0.06] font-mono"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Localized Copyable Measurement Summary -->
+        <div class="cs2-panel p-4 sm:p-5 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-0.5">
+              <h2 class="text-sm font-semibold text-zinc-100">{t('summaryHeading')}</h2>
+              <p class="text-xs text-zinc-400">{t('summaryIntro')}</p>
+            </div>
+            <button
+              id="perf-copy-summary-btn"
+              type="button"
+              class={btnSecondaryClass}
+            >
+              {t('copySummaryBtn')}
+            </button>
+          </div>
+
+          <pre
+            id="perf-support-summary"
+            class="rounded-lg border border-white/10 bg-[#09090b] p-3 text-xs font-mono text-zinc-200 whitespace-pre-wrap break-words leading-relaxed"
+          ></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+{mode === 'full' && (
+  <script>
+    import { mountPerformanceCheckStudio } from '../scripts/performanceCheckStudio.js';
+    mountPerformanceCheckStudio();
+  </script>
+)}

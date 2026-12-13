@@ -32,6 +32,7 @@ export const PAGE_SLUGS = {
   viewmodel: 'viewmodel',
   'buy-binds': 'buy-binds',
   commands: 'commands',
+  'performance-check': 'performance-check',
   autoexec: 'autoexec',
   chickens: 'chickens',
   articles: 'articles',

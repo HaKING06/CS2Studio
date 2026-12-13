@@ -1,7 +1,9 @@
 import {
+  mergeMajorPayloadsNonRegressive,
   parseLiquipediaPlayoffs,
   parseLiquipediaSwissStage,
 } from '../utils/liquipediaParser.js';
+import liveSnapshot from '../utils/singaporeSnapshot.js';
 import {
   MAJOR_META,
   PLAYOFFS_OFFICIAL,
@@ -22,6 +24,7 @@ import {
   evaluateSwissPickem,
   evaluateViewerPassCoin,
   generateNextSwissMatches,
+  getPlayoffsArchiveSummary,
   runStageMonteCarlo,
 } from '../utils/swissEngine.js';
 import { notify, t } from './clientBridge.js';
@@ -169,6 +172,21 @@ function formatSyncTime(isoStr) {
   }
 }
 
+function formatSyncDateTime(isoStr) {
+  try {
+    const d = new Date(isoStr);
+    if (Number.isNaN(d.getTime())) return String(isoStr || 'Snapshot');
+    return d.toLocaleString(undefined, {
+      month: 'short',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  } catch {
+    return String(isoStr || 'Snapshot');
+  }
+}
+
 export function mountSingaporeMajorPage() {
   const rootEl = document.getElementById('singapore-major-root');
   if (!rootEl) return;
@@ -176,13 +194,15 @@ export function mountSingaporeMajorPage() {
   const state = loadMajorState();
   const persist = () => saveMajorState(state);
 
-  // Live reactive datasets initialized from static Liquipedia snapshot & auto-refreshed from Edge/JSON
+  // Live reactive datasets initialized from static Liquipedia snapshot & merged non-regressively
   let liveS1Matches = [...STAGE_1_OFFICIAL_MATCHES];
   let liveS2Matches = [...STAGE_2_OFFICIAL_MATCHES];
   let liveS3Matches = [...STAGE_3_OFFICIAL_MATCHES];
-  let livePlayoffs = PLAYOFFS_OFFICIAL || { qf: [], sf: [], gf: null };
-  let liveSyncSource = 'Snapshot';
+  let livePlayoffs = PLAYOFFS_OFFICIAL || { qf: [], sf: [], gf: null, thirdPlace: null };
+  let liveSyncSource = liveSnapshot?.source || 'liquipedia-snapshot';
   let liveSyncTime = MAJOR_META.snapshotDate;
+  let liveRevisions = { ...(liveSnapshot?.revisions || {}) };
+  let liveFetchWarning = false;
 
   let activePickSlot = 'advance';
   let activePoSlot = 'qf';
@@ -200,6 +220,10 @@ export function mountSingaporeMajorPage() {
   const sandboxToggle = document.getElementById('major-sandbox-toggle');
   const syncLiveBtn = document.getElementById('btn-sync-live');
   const liveStatusEl = document.getElementById('major-live-status');
+  const syncSourceNoteEl = document.getElementById('major-sync-source-note');
+  const archiveBannerEl = document.getElementById('major-archive-banner');
+  const playoffsPanelTitleEl = document.getElementById('major-playoffs-panel-title');
+  const playoffsPanelDescEl = document.getElementById('major-playoffs-panel-desc');
   const clearPicksBtn = document.getElementById('btn-clear-picks');
   const resetSimBtn = document.getElementById('btn-reset-sim');
   const autoFillBtn = document.getElementById('btn-autofill-picks');
@@ -372,13 +396,14 @@ export function mountSingaporeMajorPage() {
     }
     const s3 = getResolvedStage3();
     const isS3Done = s3.standings.filter((x) => x.status === 'qualified').length >= 8 && !state.sandboxUnlocked;
+    const poDone = Boolean(!state.sandboxUnlocked && livePlayoffs?.gf?.winnerId && livePlayoffs?.gf?.status === 'finished');
     return {
       key: state.activeTab === 'playoffs' ? 'playoffs' : 'stage3',
       title: state.activeTab === 'playoffs'
-        ? (t('singapore.playoffsTitle') || 'Champions Stage — Singapore Indoor Stadium (Dec 10–13)')
+        ? (poDone ? tr('singapore.archiveTitle', 'PGL Major Singapore 2026 — Official Results Archive') : (t('singapore.playoffsTitle') || 'Champions Stage — Singapore Indoor Stadium (Dec 10–13)'))
         : (t('singapore.stage3Title') || 'Stage 3 — Elimination Swiss (Dec 2–6)'),
       subtitle: state.activeTab === 'playoffs'
-        ? (t('singapore.playoffsDesc') || 'Official Quarterfinals (Bo3), Semifinals (Bo3) & Bo5 Grand Final.')
+        ? (poDone ? tr('singapore.archiveDesc', 'Tournament concluded — view verified Champion, map scores, 3rd Place result & your saved Pick’Em Coin.') : (t('singapore.playoffsDesc') || 'Official Quarterfinals (Bo3), Semifinals (Bo3) & Bo5 Grand Final.'))
         : isS3Done
           ? (t('singapore.stage3CompletedDesc') || 'Stage 3 concluded (Dec 2–6) — all 33 matches finished & top 8 teams qualified for Playoffs.')
           : (t('singapore.stage3Desc') || 'Official matches auto-synced from Liquipedia. Pick undecided Round 5 winners to preview Quarterfinals.'),
@@ -389,6 +414,7 @@ export function mountSingaporeMajorPage() {
       r5Pairings: s3.r5Pairings,
       isInteractiveSwiss: true,
       isS3Done,
+      poDone,
     };
   }
 
@@ -1441,7 +1467,90 @@ export function mountSingaporeMajorPage() {
     if (!bracketEl) return;
     const officialObj = state.sandboxUnlocked ? null : livePlayoffs;
     const { simBracket: bracket } = getPlayoffBracketsPair(standings);
+    const archiveSummary = getPlayoffsArchiveSummary(bracket);
     const picksPo = state.pickems.playoffs;
+
+    if (playoffsPanelTitleEl) {
+      playoffsPanelTitleEl.textContent = archiveSummary.isCompleted && !state.sandboxUnlocked
+        ? tr('singapore.archiveTitle', tr('singapore.playoffsTitle', 'Champions Stage Archive'))
+        : tr('singapore.playoffsTitle', 'Champions Stage — Singapore Indoor Stadium (Dec 10–13)');
+    }
+    if (playoffsPanelDescEl) {
+      playoffsPanelDescEl.textContent = archiveSummary.isCompleted && !state.sandboxUnlocked
+        ? tr('singapore.archiveDesc', tr('singapore.playoffsDesc', 'Official results archive with map scores and preserved Pick’Em history.'))
+        : tr('singapore.playoffsDesc', 'Official Quarterfinals (Bo3), Semifinals (Bo3) & Bo5 Grand Final.');
+    }
+
+    if (archiveBannerEl) {
+      if (!state.sandboxUnlocked && (archiveSummary.isCompleted || archiveSummary.isLive)) {
+        archiveBannerEl.classList.remove('hidden');
+        const gf = bracket.gf;
+        const tp = bracket.thirdPlace;
+        const ch = archiveSummary.championTeam ? (SINGAPORE_TEAMS[archiveSummary.championTeam.id] || archiveSummary.championTeam) : null;
+        const ru = archiveSummary.runnerUpTeam ? (SINGAPORE_TEAMS[archiveSummary.runnerUpTeam.id] || archiveSummary.runnerUpTeam) : null;
+        const tpTeam = archiveSummary.thirdPlaceTeam ? (SINGAPORE_TEAMS[archiveSummary.thirdPlaceTeam.id] || archiveSummary.thirdPlaceTeam) : null;
+
+        const card = el(
+          'div',
+          `rounded-xl border p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 ${
+            archiveSummary.isCompleted
+              ? 'bg-gradient-to-r from-amber-500/[0.10] via-[#09090b] to-emerald-500/[0.08] border-amber-500/35'
+              : 'bg-gradient-to-r from-emerald-500/[0.09] via-[#09090b] to-amber-500/[0.06] border-emerald-500/30'
+          }`,
+        );
+
+        const left = el('div', 'flex items-center gap-3.5 min-w-0');
+        if (ch) {
+          left.appendChild(createTeamLogoImg(ch, 'w-11 h-11'));
+        } else {
+          left.appendChild(el('span', 'text-2xl leading-none', '⚡'));
+        }
+        const meta = el('div', 'min-w-0 space-y-1');
+        meta.appendChild(
+          el(
+            'div',
+            `text-[11px] font-mono font-semibold uppercase tracking-wide ${archiveSummary.isCompleted ? 'text-amber-300' : 'text-emerald-300'}`,
+            archiveSummary.isCompleted
+              ? `🏆 ${tr('singapore.officialChampionLabel', 'Official Tournament Champion')}`
+              : `● ${tr('singapore.grandFinalLiveHeading', 'Grand Final Bo5 · Live Match')}`,
+          ),
+        );
+        const tA = gf?.teamA ? (SINGAPORE_TEAMS[gf.teamA.id] || gf.teamA) : null;
+        const tB = gf?.teamB ? (SINGAPORE_TEAMS[gf.teamB.id] || gf.teamB) : null;
+        const headlineTxt = archiveSummary.isCompleted && ch
+          ? `${ch.name} (${gf.scoreA ?? 0}–${gf.scoreB ?? 0}${ru ? ` vs ${ru.short}` : ''})`
+          : tA && tB
+            ? `${tA.name} ${gf.scoreA ?? 0}–${gf.scoreB ?? 0} ${tB.name}`
+            : tr('singapore.gfColTitle', 'Grand Final · Bo5');
+        meta.appendChild(el('div', 'text-lg sm:text-xl font-semibold text-zinc-50 leading-tight truncate', headlineTxt));
+        if (gf?.maps) {
+          meta.appendChild(el('div', 'text-xs font-mono text-zinc-300', `${tr('singapore.mapScoresLabel', 'Maps')}: ${gf.maps}`));
+        }
+        left.appendChild(meta);
+
+        const right = el('div', 'flex flex-wrap items-center gap-2 text-xs');
+        if (tpTeam && tp?.winnerId) {
+          const tpChip = el('div', 'inline-flex items-center gap-2 px-3 py-2 rounded-lg bg-[#09090b] border border-white/10');
+          tpChip.append(
+            el('span', 'text-zinc-400', `${tr('singapore.thirdPlaceResultLabel', '3rd Place')}:`),
+            createTeamLogoImg(tpTeam, 'w-4 h-4'),
+            el('span', 'font-semibold text-zinc-100', `${tpTeam.short} (${tp.scoreA ?? 0}–${tp.scoreB ?? 0})`),
+          );
+          right.appendChild(tpChip);
+        }
+        const coinNote = el(
+          'span',
+          'px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-white/10 text-[11px] text-zinc-300',
+          tr('singapore.pickemPreservedNote', 'Your Pick’Em & Coin medal are preserved above'),
+        );
+        right.appendChild(coinNote);
+        card.append(left, right);
+        archiveBannerEl.replaceChildren(card);
+      } else {
+        archiveBannerEl.classList.add('hidden');
+        archiveBannerEl.replaceChildren();
+      }
+    }
 
     const isUserPick = (matchId, teamId) => {
       if (matchId === 'gf') return picksPo.gf === teamId;
@@ -1453,18 +1562,38 @@ export function mountSingaporeMajorPage() {
     const makeMatchNode = (m, { isGrandFinal = false, isThirdPlace = false } = {}) => {
       const box = el(
         'div',
-        `p-3.5 rounded-xl border ${isGrandFinal ? 'bg-amber-500/[0.04] border-amber-500/25' : 'bg-[#09090b] border-white/[0.08]'} space-y-2`,
+        `p-3.5 rounded-xl border ${
+          m.status === 'live'
+            ? 'bg-emerald-500/[0.04] border-emerald-500/40'
+            : isGrandFinal
+              ? 'bg-amber-500/[0.04] border-amber-500/25'
+              : 'bg-[#09090b] border-white/[0.08]'
+        } space-y-2`,
       );
-      const topRow = el('div', 'flex items-center justify-between gap-2 text-[11px] font-mono text-zinc-500');
+      const topRow = el('div', 'flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500');
       topRow.appendChild(el('span', '', `${m.round}${m.bo ? ` · Bo${m.bo}` : ''}`));
-      const dateTxt = extractShortDateLabel(m.date, t('singapore.pendingDec10') || 'Dec 10–13');
-      const hasScore = m.scoreA != null && m.scoreB != null && (m.winnerId || m.scoreA > 0 || m.scoreB > 0);
-      topRow.appendChild(el('span', 'text-zinc-400', hasScore ? `${m.scoreA}–${m.scoreB} · ${dateTxt}` : dateTxt));
+
+      const dateTxt = extractShortDateLabel(m.date, tr('singapore.pendingDec10', 'Dec 10–13'));
+      const hasScore = m.scoreA != null && m.scoreB != null && (m.winnerId || m.status === 'live' || m.scoreA > 0 || m.scoreB > 0);
+      const statusRight = el('div', 'flex items-center gap-1.5');
+      if (m.status === 'live') {
+        statusRight.appendChild(el('span', 'px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold', `● ${tr('singapore.liveBadge', 'LIVE')}${hasScore ? ` ${m.scoreA}–${m.scoreB}` : ''}`));
+      } else if (m.status === 'finished' && m.winnerId) {
+        statusRight.appendChild(el('span', 'px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-200 font-semibold', `${tr('singapore.finishedBadge', 'Final')}${hasScore ? ` ${m.scoreA}–${m.scoreB}` : ''}`));
+        if (dateTxt) statusRight.appendChild(el('span', 'text-zinc-500', dateTxt));
+      } else if (m.status === 'simulated') {
+        statusRight.appendChild(el('span', 'px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300', tr('singapore.simMatchBadge', 'Simulated')));
+      } else {
+        statusRight.appendChild(el('span', 'text-zinc-400', `${tr('singapore.scheduledBadge', 'Scheduled')} · ${dateTxt}`));
+      }
+      topRow.appendChild(statusRight);
       box.appendChild(topRow);
 
-      for (const [, teamObj, seedLabel] of [
-        ['teamA', m.teamA, m.seedA ? `#${m.seedA}` : ''],
-        ['teamB', m.teamB, m.seedB ? `#${m.seedB}` : ''],
+      const lockedOfficial = !state.sandboxUnlocked && Boolean(m.officialWinnerId);
+
+      for (const [sideKey, teamObj, seedLabel, sideScore] of [
+        ['teamA', m.teamA, m.seedA ? `#${m.seedA}` : '', m.scoreA],
+        ['teamB', m.teamB, m.seedB ? `#${m.seedB}` : '', m.scoreB],
       ]) {
         if (!teamObj) {
           box.appendChild(el('div', 'px-2.5 py-2 rounded-lg border border-dashed border-white/10 text-xs font-mono text-zinc-500', `${seedLabel ? `${seedLabel} ` : ''}TBD`));
@@ -1474,44 +1603,48 @@ export function mountSingaporeMajorPage() {
         const isWin = m.winnerId === team.id;
         const userPickedThis = !isThirdPlace && isUserPick(m.id, team.id);
         const btn = el(
-          'button',
-          `w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-left cursor-pointer transition-colors ${
+          lockedOfficial ? 'div' : 'button',
+          `w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border text-left transition-colors ${
+            lockedOfficial ? '' : 'cursor-pointer '
+          }${
             isWin
               ? 'bg-emerald-500/10 border-emerald-500/35 text-zinc-50'
-              : 'bg-[#111113] border-white/[0.08] hover:border-white/25 text-zinc-200'
+              : 'bg-[#111113] border-white/[0.08] ' + (lockedOfficial ? 'text-zinc-400 opacity-75' : 'hover:border-white/25 text-zinc-200')
           }`,
         );
-        btn.type = 'button';
-        btn.addEventListener('click', () => {
-          state.simPlayoffWinners[m.id] = team.id;
-          if (!isThirdPlace) {
-            if (m.id.startsWith('qf')) {
-              const nextBr = buildPlayoffsBracket(standings, getMergedPlayoffWinners(), officialObj);
-              ['sf1', 'sf2'].forEach((sid, idx) => {
-                const sm = nextBr.sf[idx];
-                const sw = state.simPlayoffWinners[sid];
-                if (sw && sm.teamA?.id !== sw && sm.teamB?.id !== sw) {
-                  delete state.simPlayoffWinners[sid];
+        if (!lockedOfficial) {
+          btn.type = 'button';
+          btn.addEventListener('click', () => {
+            state.simPlayoffWinners[m.id] = team.id;
+            if (!isThirdPlace) {
+              if (m.id.startsWith('qf')) {
+                const nextBr = buildPlayoffsBracket(standings, getMergedPlayoffWinners(), officialObj);
+                ['sf1', 'sf2'].forEach((sid, idx) => {
+                  const sm = nextBr.sf[idx];
+                  const sw = state.simPlayoffWinners[sid];
+                  if (sw && sm.teamA?.id !== sw && sm.teamB?.id !== sw) {
+                    delete state.simPlayoffWinners[sid];
+                  }
+                });
+                const afterSf = buildPlayoffsBracket(standings, getMergedPlayoffWinners(), officialObj);
+                if (state.simPlayoffWinners.gf && afterSf.gf.teamA?.id !== state.simPlayoffWinners.gf && afterSf.gf.teamB?.id !== state.simPlayoffWinners.gf) {
+                  delete state.simPlayoffWinners.gf;
                 }
-              });
-              const afterSf = buildPlayoffsBracket(standings, getMergedPlayoffWinners(), officialObj);
-              if (state.simPlayoffWinners.gf && afterSf.gf.teamA?.id !== state.simPlayoffWinners.gf && afterSf.gf.teamB?.id !== state.simPlayoffWinners.gf) {
-                delete state.simPlayoffWinners.gf;
+                if (!picksPo.qf[m.id]) picksPo.qf[m.id] = team.id;
+              } else if (m.id.startsWith('sf')) {
+                const nextBr = buildPlayoffsBracket(standings, getMergedPlayoffWinners(), officialObj);
+                if (state.simPlayoffWinners.gf && nextBr.gf.teamA?.id !== state.simPlayoffWinners.gf && nextBr.gf.teamB?.id !== state.simPlayoffWinners.gf) {
+                  delete state.simPlayoffWinners.gf;
+                }
+                if (!picksPo.sf[m.id]) picksPo.sf[m.id] = team.id;
+              } else if (m.id === 'gf') {
+                if (!picksPo.gf) picksPo.gf = team.id;
               }
-              if (!picksPo.qf[m.id]) picksPo.qf[m.id] = team.id;
-            } else if (m.id.startsWith('sf')) {
-              const nextBr = buildPlayoffsBracket(standings, getMergedPlayoffWinners(), officialObj);
-              if (state.simPlayoffWinners.gf && nextBr.gf.teamA?.id !== state.simPlayoffWinners.gf && nextBr.gf.teamB?.id !== state.simPlayoffWinners.gf) {
-                delete state.simPlayoffWinners.gf;
-              }
-              if (!picksPo.sf[m.id]) picksPo.sf[m.id] = team.id;
-            } else if (m.id === 'gf') {
-              if (!picksPo.gf) picksPo.gf = team.id;
             }
-          }
-          persist();
-          renderAll();
-        });
+            persist();
+            renderAll();
+          });
+        }
 
         const left = el('div', 'flex items-center gap-2 min-w-0');
         if (seedLabel) left.appendChild(el('span', 'text-[11px] font-mono text-zinc-400', seedLabel));
@@ -1519,18 +1652,48 @@ export function mountSingaporeMajorPage() {
 
         const right = el('div', 'flex items-center gap-1.5 shrink-0');
         if (userPickedThis) {
-          right.appendChild(el('span', 'text-[10px] font-mono text-amber-300', t('singapore.pickStarBadge') || '★ Pick'));
+          right.appendChild(el('span', 'text-[10px] font-mono text-amber-300', tr('singapore.pickStarBadge', '★ Pick')));
+        }
+        if (hasScore && sideScore != null) {
+          right.appendChild(el('span', `text-xs font-mono font-bold px-1.5 py-0.5 rounded ${isWin ? 'bg-emerald-500/20 text-emerald-300' : 'bg-zinc-900 text-zinc-400'}`, String(sideScore)));
         }
         right.appendChild(
           el(
             'span',
             `text-[11px] font-mono ${isWin ? 'text-emerald-400' : 'text-zinc-500'}`,
-            isWin ? (t('singapore.advanceBtnLabel') || 'Advance') : (t('singapore.pickBtnLabel') || 'Pick'),
+            isWin ? tr('singapore.advanceBtnLabel', sideKey === 'teamA' || sideKey === 'teamB' ? 'Win' : 'Win') : lockedOfficial ? '' : tr('singapore.pickBtnLabel', 'Pick'),
           ),
         );
         btn.append(left, right);
         box.appendChild(btn);
       }
+
+      // Per-map score pills (show completed/live maps cleanly, and vetoed maps for Grand Final)
+      const mapRows = Array.isArray(m.mapsList) ? m.mapsList : [];
+      const shownMaps = mapRows.filter((mp) => mp.finished || mp.s1 > 0 || mp.s2 > 0 || (isGrandFinal && mp.map && mp.map !== 'TBD'));
+      if (shownMaps.length > 0) {
+        const mapsWrap = el('div', 'flex flex-wrap gap-1 pt-1 border-t border-white/[0.06]');
+        shownMaps.forEach((mp) => {
+          const scorePart = mp.finished || mp.s1 > 0 || mp.s2 > 0 ? ` ${mp.s1}–${mp.s2}` : '';
+          mapsWrap.appendChild(
+            el(
+              'span',
+              `px-1.5 py-0.5 rounded text-[10px] font-mono border ${
+                mp.finished
+                  ? 'bg-zinc-900 border-white/10 text-zinc-200'
+                  : mp.s1 > 0 || mp.s2 > 0
+                    ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                    : 'bg-[#111113] border-white/[0.06] text-zinc-500'
+              }`,
+              `${mp.map}${scorePart}`,
+            ),
+          );
+        });
+        box.appendChild(mapsWrap);
+      } else if (m.maps) {
+        box.appendChild(el('div', 'text-[10px] font-mono text-zinc-400 pt-1 border-t border-white/[0.06]', m.maps));
+      }
+
       return box;
     };
 
@@ -1569,7 +1732,25 @@ export function mountSingaporeMajorPage() {
     const ctx = getCurrentStageContext();
 
     if (liveStatusEl) {
-      liveStatusEl.textContent = `${liveSyncSource === 'liquipedia-live' ? 'Live · Liquipedia' : 'Synced'} · ${formatSyncTime(liveSyncTime)}`;
+      const prefix =
+        liveSyncSource === 'liquipedia-live'
+          ? tr('singapore.sourceLiveLabel', 'Live · Liquipedia')
+          : liveFetchWarning
+            ? tr('singapore.sourceRetainedLabel', 'Saved Snapshot')
+            : tr('singapore.sourceSnapshotLabel', 'Snapshot');
+      liveStatusEl.textContent = `${prefix} · ${formatSyncDateTime(liveSyncTime)}`;
+    }
+
+    if (syncSourceNoteEl) {
+      const revPo = liveRevisions?.playoffs ? `rev ${liveRevisions.playoffs}` : '';
+      const srcBase = `Liquipedia (CC-BY-SA) · PGL / HLTV${revPo ? ` · ${revPo}` : ''}`;
+      if (liveFetchWarning) {
+        syncSourceNoteEl.textContent = `${srcBase} · ${tr('singapore.fallbackNotice', 'Live refresh unavailable — last good snapshot preserved')}`;
+        syncSourceNoteEl.className = 'text-[11px] font-mono text-amber-300/90';
+      } else {
+        syncSourceNoteEl.textContent = srcBase;
+        syncSourceNoteEl.className = 'text-[11px] font-mono text-zinc-400';
+      }
     }
 
     stageTabs.forEach((btn) => {
@@ -1637,8 +1818,9 @@ export function mountSingaporeMajorPage() {
     if (typeof fetch !== 'function') return;
     if (syncLiveBtn) syncLiveBtn.textContent = `↻ ${t('singapore.syncingLabel') || 'Syncing...'}`;
     let payload = null;
+    let usedFallbackAfterError = false;
 
-    // 1. Direct CORS-enabled Liquipedia API (zero backend proxy needed, live real-time Stage 3 + Playoffs)
+    // 1. Direct CORS-enabled Liquipedia API (honoring 90s client cache unless forced manually)
     try {
       const cacheKey = 'cs2studio_lq_cache_v1';
       if (!manual && typeof sessionStorage !== 'undefined') {
@@ -1667,6 +1849,10 @@ export function mountSingaporeMajorPage() {
                 ok: true,
                 source: 'liquipedia-live',
                 syncedAt: new Date().toISOString(),
+                revisions: {
+                  stage3: jS3?.parse?.revid || null,
+                  playoffs: jPo?.parse?.revid || null,
+                },
                 stage3Matches: parsedS3,
                 playoffs: wtPo ? parseLiquipediaPlayoffs(wtPo) : undefined,
               };
@@ -1680,14 +1866,15 @@ export function mountSingaporeMajorPage() {
         }
       }
     } catch {
-      // Fallback to automated GitHub / static JSON snapshot below
+      usedFallbackAfterError = true;
     }
 
-    // 2. Fallback: GitHub Action auto-synced raw JSON (updated every 30 min) or local static JSON
+    // 2. Fallback: GitHub Actions auto-synced raw JSON or local static JSON (never overwriting newer results)
     if (!payload) {
+      usedFallbackAfterError = true;
       for (const url of [
-        'https://raw.githubusercontent.com/HaKING06/CS2Studio/main/public/data/singapore2026.json',
         `/data/singapore2026.json?t=${Date.now()}`,
+        'https://raw.githubusercontent.com/HaKING06/CS2Studio/main/public/data/singapore2026.json',
       ]) {
         try {
           const r2 = await fetch(url);
@@ -1705,17 +1892,44 @@ export function mountSingaporeMajorPage() {
     }
 
     if (payload) {
-      if (Array.isArray(payload.stage1Matches) && payload.stage1Matches.length > 0) liveS1Matches = payload.stage1Matches;
-      if (Array.isArray(payload.stage2Matches) && payload.stage2Matches.length > 0) liveS2Matches = payload.stage2Matches;
-      if (Array.isArray(payload.stage3Matches) && payload.stage3Matches.length > 0) liveS3Matches = payload.stage3Matches;
-      if (payload.playoffs) livePlayoffs = payload.playoffs;
-      liveSyncSource = payload.source || 'liquipedia-live';
-      liveSyncTime = payload.syncedAt || new Date().toISOString();
+      const prevSyncedAtBefore = liveSyncTime;
+      const merged = mergeMajorPayloadsNonRegressive(
+        {
+          syncedAt: prevSyncedAtBefore,
+          revisions: liveRevisions,
+          stage1Matches: liveS1Matches,
+          stage2Matches: liveS2Matches,
+          stage3Matches: liveS3Matches,
+          playoffs: livePlayoffs,
+        },
+        payload,
+      );
+      liveS1Matches = merged.stage1Matches;
+      liveS2Matches = merged.stage2Matches;
+      liveS3Matches = merged.stage3Matches;
+      livePlayoffs = merged.playoffs;
+      liveRevisions = { ...(merged.revisions || liveRevisions) };
+      liveSyncTime = merged.syncedAt || prevSyncedAtBefore;
+      const candidateTs = Date.parse(payload.syncedAt || 0) || 0;
+      const prevTs = Date.parse(prevSyncedAtBefore || 0) || 0;
+      if (!usedFallbackAfterError && candidateTs >= prevTs) {
+        liveSyncSource = payload.source || 'liquipedia-live';
+      }
+      liveFetchWarning = usedFallbackAfterError && payload.source !== 'liquipedia-live';
       mcCache = null;
       renderAll();
-      if (manual) notify('success', 'Synced latest official results from Liquipedia');
-    } else if (manual) {
-      notify('info', 'Using latest built-in official snapshot');
+      if (manual) {
+        notify(
+          liveFetchWarning ? 'info' : 'success',
+          liveFetchWarning
+            ? `${tr('singapore.fallbackNotice', 'Live fetch failed — keeping snapshot')} (${formatSyncDateTime(liveSyncTime)})`
+            : tr('singapore.syncSuccessToast', 'Synced latest official results from Liquipedia'),
+        );
+      }
+    } else {
+      liveFetchWarning = true;
+      renderAll();
+      if (manual) notify('info', `${tr('singapore.fallbackNotice', 'Live fetch failed — keeping snapshot')} (${formatSyncDateTime(liveSyncTime)})`);
     }
 
     if (syncLiveBtn) syncLiveBtn.textContent = `↻ ${t('singapore.refreshLive') || 'Refresh Live Data'}`;

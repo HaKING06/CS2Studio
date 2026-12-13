@@ -1,5 +1,5 @@
 ---
-import { MAJOR_META } from '../utils/singaporeMajorData.js';
+import { MAJOR_META, PLAYOFFS_OFFICIAL } from '../utils/singaporeMajorData.js';
 import { getDictionary, translateKey } from '../utils/i18n.js';
 import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
@@ -10,6 +10,11 @@ interface Props {
 const { lang } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
+const isCompletedArchive = Boolean(PLAYOFFS_OFFICIAL?.gf?.winnerId && PLAYOFFS_OFFICIAL?.gf?.status === 'finished');
+const safeTr = (key: string, fb: string) => {
+  const val = t(key);
+  return val && val !== key ? val : fb;
+};
 ---
 
 <section id="singapore-major-root" class="space-y-6 studio-reveal">
@@ -32,13 +37,14 @@ const t = (key: string) => translateKey(dict, key);
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               <span id="major-live-status">{t('singapore.liveSyncLabel')}</span>
             </span>
+            <span id="major-sync-source-note" class="text-[11px] font-mono text-zinc-400">Liquipedia (CC-BY-SA) · PGL / HLTV</span>
             <span>{MAJOR_META.dates} · {MAJOR_META.venue} · {MAJOR_META.prizePool}</span>
           </div>
           <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50 leading-tight">
-            {t('singapore.heroTitle')}
+            {isCompletedArchive ? safeTr('singapore.archiveTitle', t('singapore.heroTitle')) : t('singapore.heroTitle')}
           </h1>
           <p class="text-sm text-zinc-400 max-w-3xl">
-            {t('singapore.heroSubtitle')}
+            {isCompletedArchive ? safeTr('singapore.archiveDesc', t('singapore.heroSubtitle')) : t('singapore.heroSubtitle')}
           </p>
         </div>
       </div>
@@ -193,7 +199,7 @@ const t = (key: string) => translateKey(dict, key);
   <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 px-1">
     <div>
       <h2 id="major-stage-heading" class="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-100">
-        {t('singapore.playoffsTitle')}
+        {isCompletedArchive ? safeTr('singapore.archiveTitle', t('singapore.playoffsTitle')) : t('singapore.playoffsTitle')}
       </h2>
       <p id="major-stage-subheading" class="text-sm text-zinc-400 mt-0.5"></p>
     </div>
@@ -202,14 +208,16 @@ const t = (key: string) => translateKey(dict, key);
     </span>
   </div>
 
-  <!-- PLAYOFFS BRACKET -->
+  <!-- PLAYOFFS BRACKET & ARCHIVE -->
   <div id="major-playoffs-container" class="cs2-panel p-4 sm:p-6 space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3">
       <div>
-        <h3 class="text-xl font-semibold tracking-tight text-zinc-100">
-          {t('singapore.playoffsTitle')}
+        <h3 id="major-playoffs-panel-title" class="text-xl font-semibold tracking-tight text-zinc-100">
+          {isCompletedArchive ? safeTr('singapore.archiveTitle', t('singapore.playoffsTitle')) : t('singapore.playoffsTitle')}
         </h3>
-        <p class="text-xs text-zinc-400 mt-0.5">{t('singapore.playoffsDesc')}</p>
+        <p id="major-playoffs-panel-desc" class="text-xs text-zinc-400 mt-0.5">
+          {isCompletedArchive ? safeTr('singapore.archiveDesc', t('singapore.playoffsDesc')) : t('singapore.playoffsDesc')}
+        </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <button id="btn-apply-po-sim" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-200 text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap">
@@ -220,6 +228,7 @@ const t = (key: string) => translateKey(dict, key);
         </span>
       </div>
     </div>
+    <div id="major-archive-banner" class="hidden"></div>
     <div id="major-playoffs-bracket" class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch"></div>
   </div>
 

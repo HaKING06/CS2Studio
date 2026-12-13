@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
+  mergeMajorPayloadsNonRegressive,
   parseLiquipediaPlayoffs,
   parseLiquipediaSwissStage,
 } from '../src/utils/liquipediaParser.js';
@@ -12,7 +13,7 @@ const OUT_FILE = path.join(ROOT, 'public', 'data', 'singapore2026.json');
 const OUT_MODULE = path.join(ROOT, 'src', 'utils', 'singaporeSnapshot.js');
 
 const HEADERS = {
-  'User-Agent': 'CS2Studio-Sync/0.3.0 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
+  'User-Agent': 'CS2Studio-Sync/0.8.0 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
   Accept: 'application/json',
   'Accept-Encoding': 'gzip, deflate',
 };
@@ -32,6 +33,15 @@ async function fetchPageWikitext(pageTitle) {
 }
 
 async function main() {
+  let existingPayload = null;
+  if (fs.existsSync(OUT_FILE)) {
+    try {
+      existingPayload = JSON.parse(fs.readFileSync(OUT_FILE, 'utf8'));
+    } catch {
+      existingPayload = null;
+    }
+  }
+
   const [s1Raw, s2Raw, s3Raw, poRaw] = await Promise.all([
     fetchPageWikitext('PGL/2026/Singapore/Stage_1'),
     fetchPageWikitext('PGL/2026/Singapore/Stage_2'),
@@ -39,7 +49,7 @@ async function main() {
     fetchPageWikitext('PGL/2026/Singapore/Playoffs'),
   ]);
 
-  const payload = {
+  const freshPayload = {
     ok: true,
     tournament: 'PGL Major Singapore 2026',
     source: 'liquipedia-snapshot',
@@ -56,6 +66,8 @@ async function main() {
     playoffs: parseLiquipediaPlayoffs(poRaw.wikitext),
   };
 
+  const payload = mergeMajorPayloadsNonRegressive(existingPayload, freshPayload);
+
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
   const serialized = JSON.stringify(payload, null, 2);
   fs.writeFileSync(OUT_FILE, serialized + '\n', 'utf8');
@@ -65,7 +77,7 @@ async function main() {
     'utf8',
   );
   console.log(
-    `Synced Singapore Major 2026 -> s1:${payload.stage1Matches.length} s2:${payload.stage2Matches.length} s3:${payload.stage3Matches.length}`,
+    `Synced Singapore Major 2026 -> s1:${payload.stage1Matches.length} s2:${payload.stage2Matches.length} s3:${payload.stage3Matches.length} gfStatus:${payload.playoffs?.gf?.status}`,
   );
 }
 

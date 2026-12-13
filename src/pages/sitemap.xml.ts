@@ -78,7 +78,7 @@ export function GET() {
     );
   }
 
-  // 4. Localized /[lang]/articles/[slug] dedicated Article routes (20 x 12 = 240 URLs; total = 462 URLs)
+  // 4. Localized /[lang]/articles/[slug] dedicated Article routes (20 x 12 = 240 URLs; total = 483 URLs)
   for (const l of SUPPORTED_LANGUAGES) {
     for (const reg of ARTICLE_REGISTRY) {
       const loc = `${SITE}${getLocalizedPath(l.code, 'articles', true, reg.slug)}`;

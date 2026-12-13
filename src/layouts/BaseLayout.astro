@@ -11,6 +11,7 @@ import {
   getLocalizedPath,
   translateKey,
 } from '../utils/i18n.js';
+import { PLAYOFFS_OFFICIAL, SINGAPORE_TEAMS } from '../utils/singaporeMajorData.js';
 
 interface Props {
   lang?: string;
@@ -22,6 +23,7 @@ interface Props {
     | 'viewmodel'
     | 'buy-binds'
     | 'commands'
+    | 'performance-check'
     | 'autoexec'
     | 'chickens'
     | 'articles';
@@ -93,6 +95,7 @@ const clientDict = {
   singapore: {
     ...(dict?.singapore || {}),
   },
+  performanceCheck: dict?.performanceCheck || {},
   common: dict?.common || { yes: 'Yes', cancel: 'Cancel', reset: 'Reset', copy: 'Copy', savedLocal: 'Saved locally' },
 };
 
@@ -104,12 +107,17 @@ const navLinks = [
   { key: 'viewmodel' as const, label: t('nav.viewmodel'), href: getLocalizedPath(lang, 'viewmodel', isPrefixed), isLive: false },
   { key: 'buy-binds' as const, label: t('nav.buyBinds'), href: getLocalizedPath(lang, 'buy-binds', isPrefixed), isLive: false },
   { key: 'commands' as const, label: t('nav.commands') || 'Commands', href: getLocalizedPath(lang, 'commands', isPrefixed), isLive: false },
+  { key: 'performance-check' as const, label: t('nav.performanceCheck') || 'Perf Check', href: getLocalizedPath(lang, 'performance-check', isPrefixed), isLive: false },
   { key: 'chickens' as const, label: t('nav.chickens') || 'Chickens', href: getLocalizedPath(lang, 'chickens', isPrefixed), isLive: false },
   { key: 'articles' as const, label: t('nav.articles') || 'Articles', href: getLocalizedPath(lang, 'articles', isPrefixed), isLive: false },
   { key: 'autoexec' as const, label: t('nav.autoexec'), href: getLocalizedPath(lang, 'autoexec', isPrefixed), isLive: false },
 ];
 
 const currentNavItem = navLinks.find((n) => n.key === pageKey);
+
+const majorWinnerId =
+  PLAYOFFS_OFFICIAL?.gf?.status === 'finished' ? PLAYOFFS_OFFICIAL?.gf?.winnerId : null;
+const majorWinnerTeam = majorWinnerId ? SINGAPORE_TEAMS[majorWinnerId] : null;
 
 const primarySchema =
   pageKey === 'singapore-major'
@@ -124,8 +132,16 @@ const primarySchema =
           name: 'Singapore Indoor Stadium',
           address: { '@type': 'PostalAddress', addressLocality: 'Singapore', addressCountry: 'SG' },
         },
+        ...(majorWinnerTeam
+          ? {
+              winner: {
+                '@type': 'SportsTeam',
+                name: majorWinnerTeam.name,
+              },
+            }
+          : {}),
         url: canonicalUrl,
-        description: pageDescription,
+        description: majorWinnerTeam ? t('singapore.archiveDesc') : pageDescription,
       }
     : subSlug && pageKey === 'articles'
       ? {
@@ -166,7 +182,7 @@ const primarySchema =
             name: 'CS2 Studio',
             applicationCategory: 'GameApplication',
             operatingSystem: 'Web Browser',
-            softwareVersion: '0.7.0',
+            softwareVersion: '0.8.0',
             url: canonicalUrl,
             inLanguage: lang,
             description: pageDescription,
@@ -274,7 +290,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="app-version" content="0.7.0" />
+    <meta name="app-version" content="0.8.0" />
     {pageKey === "home" && !isPrefixed && <meta name="msvalidate.01" content="E82AAF4D7208066EC038B7355E117B11" />}
     <meta name="theme-color" content="#09090b" />
 
@@ -435,7 +451,7 @@ const jsonLd = {
           <div class="text-xs text-zinc-400">
             <span class="font-medium text-zinc-200">CS2 Studio (CS2 Stüdyo)</span>
             <span class="text-zinc-600 mx-1.5">·</span>
-            <span>v0.7.0</span>
+            <span>v0.8.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>{t('footer.madeFor')}</span>
           </div>
@@ -456,6 +472,10 @@ const jsonLd = {
           <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'commands', isPrefixed)} class="hover:text-zinc-100 transition-colors">
             {t('nav.commands')}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'performance-check', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {t('nav.performanceCheck')}
           </a>
           <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'crosshair', isPrefixed)} class="hover:text-zinc-100 transition-colors">

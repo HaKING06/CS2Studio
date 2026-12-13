@@ -59,32 +59,13 @@ export function mountCommandsStudio() {
 
   const performanceCheck = root.querySelector('#performance-check');
   if (performanceCheck) {
-    const frame = performanceCheck.querySelector('#performance-frame');
-    const network = performanceCheck.querySelector('#performance-network');
-    const results = performanceCheck.querySelectorAll('[data-performance-result]');
     const copyButton = performanceCheck.querySelector('[data-copy-telemetry]');
     const telemetry = performanceCheck.querySelector('#performance-telemetry');
-
-    function showPerformanceResult() {
-      const signals = [frame.value, network.value];
-      let result = 'unknown';
-      if (!signals.includes('unknown')) {
-        if (signals.every((signal) => signal === 'yes')) result = 'both';
-        else if (frame.value === 'yes') result = 'frame';
-        else if (network.value === 'yes') result = 'network';
-        else result = 'neither';
-      }
-      for (const panel of results) {
-        panel.hidden = panel.dataset.performanceResult !== result;
-      }
+    if (copyButton && telemetry) {
+      copyButton.addEventListener('click', () => {
+        copyTextToClipboard(telemetry.textContent, copyButton.dataset.copied || t('performanceCheck.copied'));
+      });
     }
-
-    frame.addEventListener('change', showPerformanceResult);
-    network.addEventListener('change', showPerformanceResult);
-    showPerformanceResult();
-    copyButton.addEventListener('click', () => {
-      copyTextToClipboard(telemetry.textContent, copyButton.dataset.copied);
-    });
   }
 
   const lang = (document.documentElement.lang || 'en').slice(0, 2);

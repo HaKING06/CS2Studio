@@ -255,7 +255,8 @@ function parseSingleMatch(matchRaw, prefix, index, roundNum = 1, boDefault = 3, 
         .join(', ')
     : '';
 
-  const isLive = !finishedFlag && !winnerId && maps.some((m) => !m.finished && (m.s1 > 0 || m.s2 > 0 || m.map !== 'TBD'));
+  const hasActiveRounds = maps.some((m) => m.s1 > 0 || m.s2 > 0);
+  const isLive = !finishedFlag && !winnerId && (completedMaps > 0 || hasActiveRounds);
 
   return {
     id: `${prefix}-${index}`,
@@ -265,9 +266,16 @@ function parseSingleMatch(matchRaw, prefix, index, roundNum = 1, boDefault = 3, 
     teamA,
     teamB,
     winnerId: winnerId || null,
-    scoreA: finishedFlag || completedMaps > 0 ? scoreA : null,
-    scoreB: finishedFlag || completedMaps > 0 ? scoreB : null,
+    scoreA: finishedFlag || completedMaps > 0 || hasActiveRounds ? scoreA : null,
+    scoreB: finishedFlag || completedMaps > 0 || hasActiveRounds ? scoreB : null,
     maps: mapsSummary || (finishedFlag ? `${scoreA}–${scoreB}` : ''),
+    mapsList: maps.map((m) => ({
+      map: m.map,
+      s1: m.s1,
+      s2: m.s2,
+      finished: m.finished,
+      winner: m.winner,
+    })),
     date: dateClean || '',
     status: winnerId ? 'finished' : isLive ? 'live' : 'scheduled',
     hltv: p.hltv ? String(p.hltv).trim() : null,
@@ -333,5 +341,91 @@ export function parseLiquipediaPlayoffs(rawWikitext) {
     sf: [parseSlot('r2m1', 3), parseSlot('r2m2', 3)],
     gf: parseSlot('r3m1', 5),
     thirdPlace: parseSlot('rxmtp', 3),
+  };
+}
+
+function matchProgressRank(m) {
+  if (!m) return 0;
+  if (m.status === 'finished' || m.winnerId) return 3;
+  if (m.status === 'live') return 2;
+  return 1;
+}
+
+function matchRoundTotal(m) {
+  if (!m) return 0;
+  const mapRounds = Array.isArray(m.mapsList)
+    ? m.mapsList.reduce((acc, mp) => acc + Number(mp?.s1 || 0) + Number(mp?.s2 || 0), 0)
+    : 0;
+  const seriesScore = Number(m.scoreA || 0) + Number(m.scoreB || 0);
+  return seriesScore * 100 + mapRounds;
+}
+
+/**
+ * Prevents older/incomplete fetches or fallbacks from downgrading finished or further-progressed match state.
+ */
+export function mergeMatchNonRegressive(prev, next) {
+  if (!prev) return next || null;
+  if (!next) return prev;
+  if (prev.teamA && next.teamA && prev.teamA !== next.teamA) return next;
+  if (prev.teamB && next.teamB && prev.teamB !== next.teamB) return next;
+
+  const prevRank = matchProgressRank(prev);
+  const nextRank = matchProgressRank(next);
+  if (nextRank < prevRank) return prev;
+  if (nextRank > prevRank) return next;
+
+  if (prevRank === 3) {
+    const prevMaps = Array.isArray(prev.mapsList) ? prev.mapsList.length : 0;
+    const nextMaps = Array.isArray(next.mapsList) ? next.mapsList.length : 0;
+    if (prevMaps > nextMaps && !next.maps) return prev;
+    if (matchRoundTotal(prev) > matchRoundTotal(next)) return prev;
+    return next;
+  }
+
+  return matchRoundTotal(next) >= matchRoundTotal(prev) ? next : prev;
+}
+
+export function mergePlayoffsNonRegressive(prevPo, nextPo) {
+  if (!prevPo) return nextPo || { qf: [], sf: [], gf: null, thirdPlace: null };
+  if (!nextPo) return prevPo;
+
+  const qf = [0, 1, 2, 3].map((idx) => mergeMatchNonRegressive(prevPo.qf?.[idx], nextPo.qf?.[idx]));
+  const sf = [0, 1].map((idx) => mergeMatchNonRegressive(prevPo.sf?.[idx], nextPo.sf?.[idx]));
+  const gf = mergeMatchNonRegressive(prevPo.gf, nextPo.gf);
+  const thirdPlace = mergeMatchNonRegressive(prevPo.thirdPlace, nextPo.thirdPlace);
+
+  return { qf, sf, gf, thirdPlace };
+}
+
+export function mergeStageMatchesNonRegressive(prevList, nextList) {
+  if (!Array.isArray(prevList) || prevList.length === 0) return Array.isArray(nextList) ? nextList : [];
+  if (!Array.isArray(nextList) || nextList.length === 0) return prevList;
+  const prevByPair = new Map(prevList.map((m) => [`${m.round}:${m.teamA}:${m.teamB}`, m]));
+  return nextList.map((nm) => mergeMatchNonRegressive(prevByPair.get(`${nm.round}:${nm.teamA}:${nm.teamB}`), nm));
+}
+
+export function mergeMajorPayloadsNonRegressive(prevPayload, nextPayload) {
+  if (!prevPayload) return nextPayload;
+  if (!nextPayload) return prevPayload;
+
+  const prevRevPo = Number(prevPayload.revisions?.playoffs || 0);
+  const nextRevPo = Number(nextPayload.revisions?.playoffs || 0);
+  const prevTs = Date.parse(prevPayload.syncedAt || 0) || 0;
+  const nextTs = Date.parse(nextPayload.syncedAt || 0) || 0;
+
+  return {
+    ...prevPayload,
+    ...nextPayload,
+    syncedAt: nextTs >= prevTs ? nextPayload.syncedAt : prevPayload.syncedAt,
+    revisions: {
+      stage1: Math.max(Number(prevPayload.revisions?.stage1 || 0), Number(nextPayload.revisions?.stage1 || 0)) || null,
+      stage2: Math.max(Number(prevPayload.revisions?.stage2 || 0), Number(nextPayload.revisions?.stage2 || 0)) || null,
+      stage3: Math.max(Number(prevPayload.revisions?.stage3 || 0), Number(nextPayload.revisions?.stage3 || 0)) || null,
+      playoffs: Math.max(prevRevPo, nextRevPo) || null,
+    },
+    stage1Matches: mergeStageMatchesNonRegressive(prevPayload.stage1Matches, nextPayload.stage1Matches),
+    stage2Matches: mergeStageMatchesNonRegressive(prevPayload.stage2Matches, nextPayload.stage2Matches),
+    stage3Matches: mergeStageMatchesNonRegressive(prevPayload.stage3Matches, nextPayload.stage3Matches),
+    playoffs: mergePlayoffsNonRegressive(prevPayload.playoffs, nextPayload.playoffs),
   };
 }
