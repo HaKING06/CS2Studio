@@ -29,14 +29,14 @@ const t = (key: string) => translateKey(dict, key);
       </span>
     </div>
 
-    <div class="flex items-center gap-2 w-full lg:w-auto">
+    <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
       <input
         id="crosshair-share-code"
         dir="ltr"
         type="text"
         placeholder="CSGO-... / CS..."
         aria-label={t('arena.shareCode')}
-        class="flex-1 lg:w-72 bg-[#09090b] border border-white/10 rounded-lg px-3 py-1.5 text-xs font-mono text-zinc-100 focus:border-white/30 focus:outline-none"
+        class="flex-1 min-w-[160px] lg:w-72 bg-[#09090b] border border-white/10 rounded-lg px-3 py-1.5 text-xs font-mono text-zinc-100 focus:border-white/30 focus:outline-none"
       />
       <button
         id="btn-import-crosshair"

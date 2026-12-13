@@ -378,7 +378,7 @@ const jsonLd = {
   <body class="min-h-screen flex flex-col selection:bg-amber-400/20 selection:text-zinc-50">
     <!-- Clean Single-Line Mainline Navigation Shell -->
     <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-xl">
-      <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-4 2xl:px-6 h-14 flex items-center justify-between gap-2 2xl:gap-3">
         <a href={getLocalizedPath(lang, 'home', isPrefixed)} class="flex items-center gap-2 shrink-0 whitespace-nowrap group">
           <img
             src="/assets/logo.png"
@@ -391,13 +391,13 @@ const jsonLd = {
         </a>
 
         <!-- Desktop Single-Row Links Navigation -->
-        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0.5 text-[11.5px] font-medium min-w-0 overflow-x-auto">
+        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0.5 text-[11px] 2xl:text-[11.5px] font-medium min-w-0 overflow-x-auto">
           {navLinks.map((item) => {
             const active = item.key === pageKey;
             return (
               <a
                 href={item.href}
-                class={`inline-flex items-center gap-1 px-2 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
+                class={`inline-flex items-center gap-1 px-1.5 2xl:px-2 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                   active
                     ? 'bg-zinc-800 text-zinc-50'
                     : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
@@ -418,10 +418,12 @@ const jsonLd = {
             href="https://www.buymeacoffee.com/haking"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors whitespace-nowrap shrink-0"
+            aria-label={t('nav.supportBmc')}
+            title={t('nav.supportBmc')}
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors whitespace-nowrap shrink-0"
           >
             <span aria-hidden="true">☕</span>
-            <span class="hidden sm:inline">{t('nav.supportBmc')}</span>
+            <span class="hidden sm:inline xl:hidden 2xl:inline">{t('nav.supportBmc')}</span>
           </a>
         </div>
       </div>

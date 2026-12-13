@@ -72,7 +72,7 @@ const t = (key: string) => translateKey(dict, key);
         <button type="button" data-arena-range="35" class="px-2 py-1.5 text-xs font-mono rounded-lg border transition-colors cursor-pointer">35m</button>
       </div>
 
-      <div class="flex items-center gap-1">
+      <div class="flex flex-wrap items-center gap-1">
         <button type="button" data-arena-mode="control" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
           {t('arena.modeSprayControl')}
         </button>
@@ -81,7 +81,7 @@ const t = (key: string) => translateKey(dict, key);
         </button>
       </div>
 
-      <div class="flex items-center gap-1">
+      <div class="flex flex-wrap items-center gap-1">
         <button type="button" data-arena-target="silhouette" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
           {t('arena.targetAgent')}
         </button>

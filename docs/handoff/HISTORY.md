@@ -4,6 +4,20 @@ En yeni kayıt en üstte tutulur. Otomatik `github-actions[bot]` veri senkroniza
 
 ---
 
+## 2026-12-13 — `v0.9.0` Canlı QA Düzeltmeleri ve Major `rev 3480746` Senkronizasyonu (`0.9.0`)
+
+- **Ajan ve sürüm:** Antigravity, `0.9.0`. Dayanak `main @ 1a343bf` (`https://cs2studio.haking.tr/` canlı yayında doğrulandı).
+- **Değişiklik Özeti:**
+  - Canlı `https://cs2studio.haking.tr/` tarayıcı denetiminde saptanan `1280px` (`xl`) masaüstü üst menü yatay kırpılması (`en` `28px`, `tr` `50px`) `BaseLayout.astro` ve `LanguageSwitcher.astro` ile giderildi (tüm `20` dilde `1280px` ve `1440px`’te sıfır taşma).
+  - Canlı `19` rota mobil (`390px`) taramasında yakalanan `/crosshair/` ve `/spray-arena/` `65px` yatay taşması (`ProDatabaseSection.astro` share-code satırı ve `SprayArenaWidget.astro` mod düğmeleri) `flex-wrap` + `min-w-[160px]` ile giderildi.
+  - Türkçe Singapur Major metinlerindeki `"3. Lük"` yazımları `"Üçüncülük"` olarak düzeltildi (`src/locales/tr.json`).
+  - PGL Major Singapore 2026 snapshot’ı `2026-12-13T12:34:05.536Z` (`Liquipedia rev 3480746`: Büyük Final Bo5 `FURIA Esports 2–0 Natus Vincere`, `Dust II 13–5, Ancient 13–7` canlı) olarak güncellendi.
+- **Etkilenen Dosyalar:** `src/layouts/BaseLayout.astro`, `src/components/LanguageSwitcher.astro`, `src/components/ProDatabaseSection.astro`, `src/components/SprayArenaWidget.astro`, `src/locales/tr.json`, `public/data/singapore2026.json`, `src/utils/singaporeSnapshot.js`, `docs/handoff/LATEST.md`, `docs/handoff/HISTORY.md`.
+- **Yapılan Doğrulamalar:** `npm run build` (`504` sayfa), `20` dil parite/temiz sekme denetimi, birim + `504` HTML/sitemap doğrulaması, yerel Playwright `1280px`/`1440px` (`20` dilin tamamında `nav.overflow === false`), `390px` `/tr/crosshair/`, `/tr/spray-arena/`, `/en/crosshair/`, `/ar/crosshair/` sıfır taşma ve `390px`/`768px` tam akış testi. Canlı yayın (`1a343bf` ve bu düzeltme commit’i) `https://cs2studio.haking.tr/` üzerinde Playwright ile doğrulandı.
+- **Kalan İşler:** Büyük Final Bo5 bitişi sonrası şampiyon güncellemesi (`.github/workflows/sync-major.yml` veya `sync_major_data.mjs`); Google Search Console, Bing Webmaster Tools ve Reddit işlemleri ChatGPT/Codex’e aittir.
+
+---
+
 ## 2026-12-13 — Singapur Major Sonuç Arşivi ve Bağımsız 20 Dilli CS2 Config Lab (`v0.9.0`)
 
 - **Ajan ve sürüm:** Antigravity, `0.9.0`. Dayanak `feat/v0.8.0 @ 5065057` (`origin/main @ 9f33890` üstünde), geliştirme dalı `feat/v0.9.0`.

@@ -3,12 +3,12 @@ export default {
   "ok": true,
   "tournament": "PGL Major Singapore 2026",
   "source": "liquipedia-snapshot",
-  "syncedAt": "2026-12-13T12:24:38.055Z",
+  "syncedAt": "2026-12-13T12:34:05.536Z",
   "revisions": {
     "stage1": 3479208,
     "stage2": 3477634,
     "stage3": 3479329,
-    "playoffs": 3480745
+    "playoffs": 3480746
   },
   "stage1Matches": [
     {
@@ -3221,9 +3221,9 @@ export default {
       "teamA": "furia",
       "teamB": "navi",
       "winnerId": null,
-      "scoreA": 1,
+      "scoreA": 2,
       "scoreB": 0,
-      "maps": "Dust II 13–5, Ancient 9–3",
+      "maps": "Dust II 13–5, Ancient 13–7",
       "mapsList": [
         {
           "map": "Dust II",
@@ -3234,10 +3234,10 @@ export default {
         },
         {
           "map": "Ancient",
-          "s1": 9,
-          "s2": 3,
-          "finished": false,
-          "winner": null
+          "s1": 13,
+          "s2": 7,
+          "finished": true,
+          "winner": 1
         },
         {
           "map": "Inferno",
