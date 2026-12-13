@@ -3,13 +3,15 @@ import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js'
 import { DUST2_VIEWPOINTS } from '../utils/dust2MapLoader.js';
 import { CS2_MAP_BACKDROPS } from '../utils/mapBackdrops.js';
 import ProDatabaseSection from './ProDatabaseSection.astro';
+import ProCrosshairGuides from './ProCrosshairGuides.astro';
 import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
   lang: string;
+  isPrefixed?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, isPrefixed = true } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
 ---
@@ -272,6 +274,7 @@ const t = (key: string) => translateKey(dict, key);
     </div>
   </div>
 
+  <ProCrosshairGuides lang={lang} isPrefixed={isPrefixed} />
   <ModuleSeoGuide lang={lang} moduleKey="crosshair" />
 </section>
 

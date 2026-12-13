@@ -1,0 +1,35 @@
+---
+import { buildCrosshairMiniSvg } from '../utils/crosshairCanvas.js';
+
+const { article, lang } = Astro.props;
+const tr = lang === 'tr';
+---
+
+<section aria-labelledby="archived-presets-title" class="space-y-3">
+  <h2 id="archived-presets-title" class="text-lg font-semibold text-zinc-100">
+    {tr ? 'Arşivdeki crosshair kodları' : 'Archived crosshair codes'}
+  </h2>
+  <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+    {article.presets.map((preset) => (
+      <div class="min-w-0 space-y-3 rounded-xl border border-white/10 p-4">
+        <div class="flex items-center gap-3">
+          <div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-zinc-900" aria-hidden="true" set:html={buildCrosshairMiniSvg(preset.settings)} />
+          <div>
+            <h3 class="text-sm font-semibold text-zinc-100">{preset.year}</h3>
+            <p class="text-xs text-zinc-400">{preset.team}</p>
+          </div>
+        </div>
+        <dl class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-300">
+          <div><dt class="inline text-zinc-400">{tr ? 'Uzunluk' : 'Length'}</dt> <dd class="inline">{preset.settings.length}</dd></div>
+          <div><dt class="inline text-zinc-400">{tr ? 'Kalınlık' : 'Thickness'}</dt> <dd class="inline">{preset.settings.thickness}</dd></div>
+          <div><dt class="inline text-zinc-400">{tr ? 'Boşluk' : 'Gap'}</dt> <dd class="inline">{preset.settings.gap}</dd></div>
+        </dl>
+        <code dir="ltr" class="block select-all break-all rounded-lg bg-zinc-950 p-2 text-xs text-amber-200">{preset.shareCode || preset.cs2Code}</code>
+        <button type="button" class="min-h-11 rounded-lg border border-white/15 px-3 text-sm font-medium text-zinc-100 hover:border-amber-400/60 focus-visible:outline-2 focus-visible:outline-amber-400"
+          data-copy-article-code={preset.shareCode || preset.cs2Code} data-copy-orig={tr ? 'Kodu kopyala' : 'Copy code'} data-copy-done={tr ? 'Kopyalandı' : 'Copied'}>
+          {tr ? 'Kodu kopyala' : 'Copy code'}
+        </button>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,4 +1,5 @@
 import { SUPPORTED_LANGUAGES } from './i18n.js';
+import { CROSSHAIR_ARCHIVE_SLUG, PRO_CROSSHAIR_ARTICLES, localizeProCrosshairArticle } from './proCrosshairArticles.js';
 
 export const ARTICLE_CATEGORIES = [
   { id: 'all', key: 'articles.catAll' },
@@ -9,6 +10,7 @@ export const ARTICLE_CATEGORIES = [
 ];
 
 export const ARTICLE_REGISTRY = [
+  ...PRO_CROSSHAIR_ARTICLES,
   {
     id: 'cs2-1v1-wallhack-console-commands',
     slug: 'cs2-1v1-wallhack-console-commands',
@@ -201,7 +203,8 @@ export function getLocalizedArticles(lang = 'en') {
   const artMap = pack.articles || {};
   const enMap = enPack.articles || {};
 
-  return ARTICLE_REGISTRY.map((meta) => {
+  return ARTICLE_REGISTRY.filter((article) => !article.languages || article.languages.includes(lang)).map((meta) => {
+    if (meta.presets) return localizeProCrosshairArticle(meta, lang);
     const tArt = artMap[meta.slug] || enMap[meta.slug] || {};
     return {
       ...meta,
@@ -221,8 +224,12 @@ export function getLocalizedArticles(lang = 'en') {
 export function getLocalizedArticle(slug, lang = 'en') {
   const all = getLocalizedArticles(lang);
   const article = all.find((a) => a.slug === slug) || all[0];
-  const related = all.filter((a) => a.slug !== article.slug).slice(0, 4);
-  return { article, related };
+  const related = all.filter((a) => a.slug !== article.slug);
+  const players = related.filter((a) => a.playerSlug);
+  const recommendations = article.playerSlug
+    ? [all.find((a) => a.slug === CROSSHAIR_ARCHIVE_SLUG), ...players].filter(Boolean)
+    : article.slug === CROSSHAIR_ARCHIVE_SLUG && players.length ? players : related.filter((a) => !a.playerSlug);
+  return { article, related: recommendations.slice(0, article.slug === CROSSHAIR_ARCHIVE_SLUG ? 7 : 4) };
 }
 
 export function getArticleRootPaths() {
@@ -232,7 +239,7 @@ export function getArticleRootPaths() {
 export function getArticleLangPaths() {
   const paths = [];
   for (const l of SUPPORTED_LANGUAGES) {
-    for (const a of ARTICLE_REGISTRY) {
+    for (const a of ARTICLE_REGISTRY.filter((article) => !article.languages || article.languages.includes(l.code))) {
       paths.push({ params: { lang: l.code, slug: a.slug } });
     }
   }

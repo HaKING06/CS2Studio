@@ -17,12 +17,13 @@ function escapeXml(str: string): string {
     .replace(/'/g, '&apos;');
 }
 
-function buildAlternateLinks(pageKey: string, subSlug = ''): string {
+function buildAlternateLinks(pageKey: string, subSlug = '', availableLanguages?: string[]): string {
   const xDefault = `${SITE}${getLocalizedPath('en', pageKey, false, subSlug)}`;
   const links = [
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefault}" />`,
   ];
   for (const l of SUPPORTED_LANGUAGES) {
+    if (availableLanguages && !availableLanguages.includes(l.code)) continue;
     const href = `${SITE}${getLocalizedPath(l.code, pageKey, true, subSlug)}`;
     links.push(`    <xhtml:link rel="alternate" hreflang="${l.code}" href="${href}" />`);
   }
@@ -69,7 +70,7 @@ export function GET() {
         '  <url>',
         `    <loc>${loc}</loc>`,
         `    <lastmod>${art.date}</lastmod>`,
-        buildAlternateLinks('articles', art.slug),
+        buildAlternateLinks('articles', art.slug, art.languages),
         '    <image:image>',
         `      <image:loc>${escapeXml(SITE + art.image)}</image:loc>`,
         '    </image:image>',
@@ -81,13 +82,14 @@ export function GET() {
   // 4. Localized /[lang]/articles/[slug] dedicated Article routes (20 x 12 = 240 URLs; total = 504 URLs)
   for (const l of SUPPORTED_LANGUAGES) {
     for (const reg of ARTICLE_REGISTRY) {
+      if (reg.languages && !reg.languages.includes(l.code)) continue;
       const loc = `${SITE}${getLocalizedPath(l.code, 'articles', true, reg.slug)}`;
       urls.push(
         [
           '  <url>',
           `    <loc>${loc}</loc>`,
           `    <lastmod>${reg.date}</lastmod>`,
-          buildAlternateLinks('articles', reg.slug),
+          buildAlternateLinks('articles', reg.slug, reg.languages),
           '    <image:image>',
           `      <image:loc>${escapeXml(SITE + reg.image)}</image:loc>`,
           '    </image:image>',

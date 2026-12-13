@@ -4,6 +4,16 @@ En yeni kayıt en üstte tutulur. Otomatik `github-actions[bot]` veri senkroniza
 
 ---
 
+## 2026-12-13 — Profesyonel CS2 crosshair rehberleri
+
+- **Ajan ve sürüm** ChatGPT/Codex, 0.10.0, main @ 1f0b7bd tabanlı.
+- **Teslim** donk, m0NESY, ZywOo, s1mple, NiKo, XANTARES ve ropz için EN/TR yazıları. Arşiv kodları ve retiküller statik HTML’de yer alıyor. Editör bağlantıları oyuncu filtresini açıyor.
+- **SEO** Makaleler ve Crosshair’den HTML bağlantıları. Uygun dil alternatifleri, iki özgün paylaşım kapağı ve 525 sitemap URL’si.
+- **Doğrulama** 525 sayfa derlendi. 390/768 px Playwright, gerçek pano, mobil taşma, filtre, sıfırlama ve klavye odağı kontrol edildi.
+- **Ölçüm** Google/Bing dizin ve oyuncu sorguları dağıtım sonrası ayrı takip edilir. Arşiv sürümleri güncel maç ayarı olarak etiketlenmez.
+
+---
+
 ## 2026-12-13 — `v0.9.0` Canlı QA Düzeltmeleri ve Major `rev 3480746` Senkronizasyonu (`0.9.0`)
 
 - **Ajan ve sürüm:** Antigravity, `0.9.0`. Dayanak `main @ 1a343bf` (`https://cs2studio.haking.tr/` canlı yayında doğrulandı).

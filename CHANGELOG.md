@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0
+
+- Publish seven English and Turkish CS2 pro crosshair guides with archive presets, copy buttons and exact-player editor links.
+- Add an editorial entry point to Crosshair and Articles and include player guide alternates and cover images in the sitemap.
+
 ## 0.9.0
 
 - Launch **CS2 Config Lab** (`/config-lab/` and `/[lang]/config-lab/`, `21` routes across all 20 languages, `504` total static pages): 100% local plain-text `.cfg` analyzer (drag/drop, file picker, paste, realistic sample config) supporting quoted semicolons, `//` comments, CRLF/LF, UTF-8 BOM, `bind`/`unbind`/`unbindall`, `alias`, `exec` (never opened or executed), unclosed-quote detection, unreviewed-command preservation, verified removed CS:GO flags, per-line Before/After Accept/Undo diffs, and byte-exact untouched `.cfg` export.

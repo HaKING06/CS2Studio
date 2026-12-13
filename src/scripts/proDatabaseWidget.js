@@ -91,7 +91,8 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
 
   let activeYear = 'all';
   let activeExactYear = 'all';
-  let activePlayer = 'all';
+  const requestedPlayer = new URLSearchParams(window.location.search).get('player');
+  let activePlayer = getPlayerCrosshairEras(requestedPlayer).length ? requestedPlayer.toLowerCase() : 'all';
   let activeTeam = 'all';
   let activeColor = 'all';
   let activeStyle = 'all';

@@ -20,6 +20,7 @@ const { article, related } = getLocalizedArticle(slug, 'en');
   articleTags={article.tags}
   articlePublished={article.date}
   articleImage={article.image}
+  availableLanguages={article.languages}
   faqs={article.faqs}
 >
   <ArticleDetailWidget lang="en" article={article} related={related} isPrefixed={false} />

@@ -1,6 +1,7 @@
 ---
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
 import { ARTICLE_CATEGORIES } from '../utils/articlesData.js';
+import ProCrosshairPresets from './ProCrosshairPresets.astro';
 
 interface Props {
   lang: string;
@@ -17,8 +18,8 @@ const catLabelMap = Object.fromEntries(ARTICLE_CATEGORIES.map((c) => [c.id, t(c.
 const homeHref = getLocalizedPath(lang, 'home', isPrefixed);
 const articlesHubHref = getLocalizedPath(lang, 'articles', isPrefixed);
 
-function ctaHref(pageKey: string, query = '') {
-  return `${getLocalizedPath(lang, pageKey, isPrefixed)}${query}`;
+function ctaHref(pageKey: string, query = '', slug = '') {
+  return `${getLocalizedPath(lang, pageKey, isPrefixed, slug)}${query}`;
 }
 
 function articleHref(slug: string) {
@@ -105,7 +106,7 @@ function readTimeText(raw: string) {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         {article.ctas.map((cta: any, i: number) => (
           <a
-            href={ctaHref(cta.targetPage, cta.query)}
+            href={ctaHref(cta.targetPage, cta.query, cta.slug)}
             class={`inline-flex items-center justify-between gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
               i === 0
                 ? 'bg-zinc-50 hover:bg-zinc-200 text-zinc-950'
@@ -118,6 +119,8 @@ function readTimeText(raw: string) {
         ))}
       </div>
     </div>
+
+    {article.presets && <ProCrosshairPresets article={article} lang={lang} />}
 
     <!-- Article Body Sections -->
     <div class="space-y-6 pt-2">

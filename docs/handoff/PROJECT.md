@@ -103,3 +103,7 @@ Bağımsız `20` dilli `/performance-check/` ve `/[lang]/performance-check/` ara
 ### v0.9.0
 
 PGL Major Singapore 2026 sayfası sonuç arşivi öncelikli yapıya dönüştürüldü (20 dilde temiz sekmeler, ikincil Pick’Em/Simülasyon alanı, resmi/simülasyon ayrımı); bağımsız `20` dilli **CS2 Config Lab** (`/config-lab/`, `504` sayfa) ve ana sayfa iki hızlı iş akışı (`Oyunum takılıyor` / `Config’imi kontrol et`) eklendi.
+
+### v0.10.0
+
+Oyuncu rehberleri proCrosshairArticles.js üzerinden mevcut pro veri arşivini kullanır. İngilizce ve Türkçe makale rotaları dışında hreflang üretilmez. Crosshair veritabanında ?player=slug kesin oyuncu filtresini etkinleştirir.

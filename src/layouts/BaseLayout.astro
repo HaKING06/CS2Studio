@@ -35,6 +35,7 @@ interface Props {
   articleTags?: string[];
   articlePublished?: string;
   articleImage?: string;
+  availableLanguages?: string[];
   faqs?: Array<{ q: string; a: string }>;
   isPrefixed?: boolean;
 }
@@ -49,6 +50,7 @@ const {
   articleTags = [],
   articlePublished = '',
   articleImage = '',
+  availableLanguages,
   faqs = [],
   isPrefixed = true,
 } = Astro.props;
@@ -64,6 +66,7 @@ const pageKeywords =
   'CS2 Studio, CS2 Stüdyo, CS2 crosshair generator, PGL Major Singapore 2026 PickEm, Singapur Major 2026 tahmin, CS2 Buchholz simulator, CS2 console commands, CS2 konsol komutları, CS2 1v1 wallhack command, ent_skeleton PLAYER, CS2 spray test, CS2 autoexec generator';
 
 const siteOrigin = 'https://cs2studio.haking.tr';
+const pageLanguages = SUPPORTED_LANGUAGES.filter(({ code }) => !availableLanguages || availableLanguages.includes(code));
 const canonicalPath = getLocalizedPath(lang, pageKey, isPrefixed, subSlug);
 const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const xDefaultUrl = `${siteOrigin}${getLocalizedPath('en', pageKey, false, subSlug)}`;
@@ -191,7 +194,7 @@ const primarySchema =
             name: 'CS2 Studio',
             applicationCategory: 'GameApplication',
             operatingSystem: 'Web Browser',
-            softwareVersion: '0.9.0',
+            softwareVersion: '0.10.0',
             url: canonicalUrl,
             inLanguage: lang,
             description: pageDescription,
@@ -299,7 +302,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="app-version" content="0.9.0" />
+    <meta name="app-version" content="0.10.0" />
     {pageKey === "home" && !isPrefixed && <meta name="msvalidate.01" content="E82AAF4D7208066EC038B7355E117B11" />}
     <meta name="theme-color" content="#09090b" />
 
@@ -317,7 +320,7 @@ const jsonLd = {
 
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
-    {SUPPORTED_LANGUAGES.map((l) => (
+    {pageLanguages.map((l) => (
       <link rel="alternate" hreflang={l.code} href={`${siteOrigin}${getLocalizedPath(l.code, pageKey, true, subSlug)}`} />
     ))}
 
@@ -343,7 +346,7 @@ const jsonLd = {
     <meta name="twitter:image" content={resolvedOgImage} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script is:inline define:vars={{ clientDict, pageLang: lang, isPrefixed, pageSlug: PAGE_SLUGS[pageKey] ?? '', subSlug, supportedCodes: LANGUAGE_CODES, langStorageKey: LANG_STORAGE_KEY }}>
+    <script is:inline define:vars={{ clientDict, pageLang: lang, isPrefixed, pageSlug: PAGE_SLUGS[pageKey] ?? '', subSlug, supportedCodes: availableLanguages || LANGUAGE_CODES, langStorageKey: LANG_STORAGE_KEY }}>
       window.__CS2_I18N__ = clientDict;
       (function () {
         try {
@@ -412,7 +415,7 @@ const jsonLd = {
 
         <!-- Language + Compact Support Button -->
         <div class="flex items-center gap-2 shrink-0">
-          <LanguageSwitcher lang={lang} pageKey={pageKey} subSlug={subSlug} />
+          <LanguageSwitcher lang={lang} pageKey={pageKey} subSlug={subSlug} availableLanguages={availableLanguages} />
 
           <a
             href="https://www.buymeacoffee.com/haking"
@@ -462,7 +465,7 @@ const jsonLd = {
           <div class="text-xs text-zinc-400">
             <span class="font-medium text-zinc-200">CS2 Studio (CS2 Stüdyo)</span>
             <span class="text-zinc-600 mx-1.5">·</span>
-            <span>v0.9.0</span>
+            <span>v0.10.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>{t('footer.madeFor')}</span>
           </div>
@@ -515,7 +518,7 @@ const jsonLd = {
       <!-- Localized SEO Discovery Row -->
       <div class="max-w-[1400px] mx-auto px-4 sm:px-6 pb-6 border-t border-white/[0.05] pt-4">
         <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-zinc-500">
-          {SUPPORTED_LANGUAGES.map((l) => (
+          {pageLanguages.map((l) => (
             <a
               href={getLocalizedPath(l.code, pageKey, true, subSlug)}
               data-lang-link={l.code}
