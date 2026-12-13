@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0
+
+- Remove the 64-card filter cutoff in the **Pro Player Directory** (`ProPlayerDirectory.astro`): replace `hits.slice(0, 64)` with full client-side pagination (`32` cards/page) over all filtered matches (showing range & total, First/Last and numbered page controls, zero duplicates/drops, automatic page-1 reset on filter change, zero-result reset state, and fetch-failure error with Retry) while keeping all static crawlable directory pages intact and excluding temporary filter states from sitemaps.
+- Make sourced vs unverified eras explicit on **Pro Player Profiles** (`ProCrosshairProfile.astro`): every era selector button displays text status (`Sourced` / `Awaiting source verification`, never color alone), the hero banner and default era describe the exact same default record (e.g. XANTARES `2024-03-01` `Eternal Fire` sourced vs `2026` `Aurora` awaiting source verification without clicking), and the active code block shows observation date, era team, and clickable source links right beside the share code while updating all fields, editor `?preset=` link, and compare link together on era switch.
+- Launch **Side-by-Side Crosshair Comparison** (`/crosshair/compare/` and `/[lang]/crosshair/compare/`, `noindex, follow`, excluded from sitemaps): reachable from player profiles, the pro directory, and the crosshair editor/database; compares two players or two eras of the same player on the same map backdrop and scale using `drawCrosshairOnCanvas`, highlights differing parameters with explicit text labels (plus an identical-settings banner when 0 parameters differ), shows per-side metadata, source status, independent copy code & exact-`?preset=` non-destructive editor links, Swap, Clear, shareable `?a=&b=` links, invalid-ID recovery, and 390px side-by-side layout without modifying saved `localStorage`.
+- Complete native **20-language** coverage (`src/utils/proV012I18n.js`, `42` new keys across all `SUPPORTED_LANGUAGES`, zero English fallbacks, verified Arabic RTL with LTR codes/dates).
+
 ## 0.11.0
 
 - Expand the 7 flagship CS2 pro crosshair guides (`donk`, `m0NESY`, `ZywOo`, `s1mple`, `NiKo`, `XANTARES`, `ropz`) and **507** Liquipedia CC-BY-SA source-verified active & classic pro player profiles to all **20 languages** (`10,647` verified player pages, preserving all `v0.10.0` URLs and adding permanent `301` redirects in `public/_redirects` for canonicalized aliases).

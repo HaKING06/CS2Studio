@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import CrosshairCompareWidget from '../../../components/CrosshairCompareWidget.astro';
+import { SUPPORTED_LANGUAGES } from '../../../utils/i18n.js';
+import { getProUiPack } from '../../../utils/proCrosshairI18n.js';
+
+export function getStaticPaths() {
+  return SUPPORTED_LANGUAGES.map((l) => ({ params: { lang: l.code } }));
+}
+
+const { lang } = Astro.params;
+const ui = getProUiPack(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="crosshair"
+  subSlug="compare"
+  isPrefixed={true}
+  robotsContent="noindex, follow"
+  title={ui.compareMetaTitle}
+  description={ui.compareDesc}
+  articleImage="/assets/editorial/pro-directory-arena.webp"
+>
+  <CrosshairCompareWidget lang={lang} isPrefixed={true} />
+</BaseLayout>

@@ -1,0 +1,310 @@
+---
+import { getLocalizedPath } from '../utils/i18n.js';
+import { CS2_MAP_BACKDROPS } from '../utils/mapBackdrops.js';
+import { getProUiPack } from '../utils/proCrosshairI18n.js';
+
+interface Props {
+  lang: string;
+  isPrefixed?: boolean;
+}
+
+const { lang, isPrefixed = true } = Astro.props;
+const ui = getProUiPack(lang);
+
+const editorBase = getLocalizedPath(lang, 'crosshair', isPrefixed);
+const directoryHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'players');
+const profileBase = getLocalizedPath(lang, 'articles', isPrefixed);
+
+const quickPairs = [
+  { a: 'donk-2025-12-04', b: 'xantares-2024-03-01', label: 'donk vs XANTARES' },
+  { a: 'donk-2025-12-04', b: 'donk-2024-major', label: 'donk (2025-12-04 vs 2024 Major)' },
+  { a: 'zywoo-2025-12-13', b: 'm0nesy-2024-01-27', label: 'ZywOo vs m0NESY' },
+  { a: 's1mple-2022-08-25', b: 's1mple-2024-major', label: 's1mple (CS:GO vs CS2)' },
+];
+---
+
+<section
+  id="crosshair-compare-root"
+  data-editor-base={editorBase}
+  data-profile-base={profileBase}
+  class="space-y-6 studio-reveal"
+>
+  <script id="cmp-ui-json" type="application/json" set:html={JSON.stringify(ui)} />
+
+  <!-- Header -->
+  <header class="cs2-panel p-5 sm:p-6 space-y-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-1.5 min-w-0">
+        <div class="text-xs font-mono text-amber-300">CS2 Studio · {ui.compareNavBtn}</div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50 leading-tight">
+          {ui.compareTitle}
+        </h1>
+        <p class="text-sm text-zinc-300 max-w-3xl leading-relaxed">
+          {ui.compareDesc}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <a
+          href={directoryHref}
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 font-medium text-xs transition-colors"
+        >
+          <span>{ui.backToDirectory}</span>
+        </a>
+        <a
+          href={editorBase}
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold text-xs transition-colors"
+        >
+          <span>Crosshair Studio</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.06]">
+      <span class="text-xs text-zinc-400 font-medium">{ui.quickCompareLabel}</span>
+      {quickPairs.map((pair) => (
+        <button
+          type="button"
+          data-quick-a={pair.a}
+          data-quick-b={pair.b}
+          class="px-2.5 py-1 rounded-lg bg-[#09090b] hover:bg-zinc-800 border border-white/10 hover:border-amber-400/40 text-xs text-zinc-200 font-medium cursor-pointer transition-colors"
+        >
+          {pair.label}
+        </button>
+      ))}
+    </div>
+
+    <p class="text-[11px] text-zinc-500">{ui.noSavedChangeNote}</p>
+  </header>
+
+  <!-- Invalid Preset Alert -->
+  <div
+    id="cmp-invalid-banner"
+    role="alert"
+    class="hidden rounded-xl border border-amber-400/45 bg-amber-500/10 p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-200"
+  >
+    <p id="cmp-invalid-text" class="font-medium"></p>
+  </div>
+
+  <!-- Shared Controls & Preset Pickers -->
+  <div class="cs2-panel p-4 sm:p-5 space-y-4">
+    <!-- Side A & Side B Selectors -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <fieldset class="rounded-xl border border-white/[0.08] bg-[#09090b] p-3.5 space-y-2.5 min-w-0">
+        <legend class="px-1 text-xs font-semibold text-amber-300">{ui.sideALabel}</legend>
+        <input
+          id="cmp-search-a"
+          type="search"
+          aria-label={`${ui.sideALabel} — ${ui.selectPlayerPlaceholder}`}
+          placeholder={ui.selectPlayerPlaceholder}
+          class="w-full bg-[#111113] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+        />
+        <div class="grid grid-cols-1 gap-2">
+          <select
+            id="cmp-player-a"
+            aria-label={`${ui.sideALabel} — ${ui.selectPlayerOption}`}
+            class="w-full bg-[#111113] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-zinc-100 focus:border-amber-400/60 focus:outline-none cursor-pointer"
+          >
+            <option value="">{ui.selectPlayerOption}</option>
+          </select>
+          <select
+            id="cmp-era-a"
+            aria-label={`${ui.sideALabel} — ${ui.selectEraOption}`}
+            disabled
+            class="w-full bg-[#111113] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-zinc-100 focus:border-amber-400/60 focus:outline-none cursor-pointer disabled:opacity-50"
+          >
+            <option value="">{ui.selectEraOption}</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="rounded-xl border border-white/[0.08] bg-[#09090b] p-3.5 space-y-2.5 min-w-0">
+        <legend class="px-1 text-xs font-semibold text-sky-300">{ui.sideBLabel}</legend>
+        <input
+          id="cmp-search-b"
+          type="search"
+          aria-label={`${ui.sideBLabel} — ${ui.selectPlayerPlaceholder}`}
+          placeholder={ui.selectPlayerPlaceholder}
+          class="w-full bg-[#111113] border border-white/10 rounded-lg px-3 py-1.5 text-xs text-zinc-100 placeholder-zinc-500 focus:border-amber-400/60 focus:outline-none"
+        />
+        <div class="grid grid-cols-1 gap-2">
+          <select
+            id="cmp-player-b"
+            aria-label={`${ui.sideBLabel} — ${ui.selectPlayerOption}`}
+            class="w-full bg-[#111113] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-zinc-100 focus:border-amber-400/60 focus:outline-none cursor-pointer"
+          >
+            <option value="">{ui.selectPlayerOption}</option>
+          </select>
+          <select
+            id="cmp-era-b"
+            aria-label={`${ui.sideBLabel} — ${ui.selectEraOption}`}
+            disabled
+            class="w-full bg-[#111113] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-zinc-100 focus:border-amber-400/60 focus:outline-none cursor-pointer disabled:opacity-50"
+          >
+            <option value="">{ui.selectEraOption}</option>
+          </select>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- Shared Preview Condition Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-white/[0.06]">
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300">
+          <span class="text-zinc-400">{ui.mapBackdropLabel}:</span>
+          <select
+            id="cmp-backdrop"
+            class="bg-[#09090b] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-100 focus:border-amber-400/60 focus:outline-none cursor-pointer"
+          >
+            {CS2_MAP_BACKDROPS.map((m) => (
+              <option value={m.id}>{m.label}</option>
+            ))}
+            <option value="dark-wall">{ui.darkWallLabel}</option>
+            <option value="bright-wall">{ui.brightWallLabel}</option>
+          </select>
+        </label>
+
+        <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300">
+          <span class="text-zinc-400">{ui.scaleLabel}:</span>
+          <select
+            id="cmp-scale"
+            class="bg-[#09090b] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs font-mono text-zinc-100 focus:border-amber-400/60 focus:outline-none cursor-pointer"
+          >
+            <option value="1">1×</option>
+            <option value="1.5" selected>1.5×</option>
+            <option value="2">2×</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="cmp-swap"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-medium cursor-pointer transition-colors"
+        >
+          ⇄ {ui.swapSides}
+        </button>
+        <button
+          id="cmp-clear"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-300 text-xs font-medium cursor-pointer transition-colors"
+        >
+          {ui.clearCompare}
+        </button>
+        <button
+          id="cmp-copy-link"
+          type="button"
+          class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-semibold cursor-pointer transition-colors"
+        >
+          {ui.copyShareLink}
+        </button>
+      </div>
+    </div>
+
+    <div id="cmp-status-live" role="status" aria-live="polite" class="sr-only"></div>
+
+    <!-- Side-by-Side Twin Reticle Viewports (Always 2 Columns Even at 390px) -->
+    <div class="grid grid-cols-2 gap-2.5 sm:gap-4">
+      <figure class="space-y-1.5 min-w-0">
+        <div
+          id="cmp-stage-a"
+          class="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-xl overflow-hidden border border-amber-400/30 bg-[#09090b]"
+        >
+          <img
+            id="cmp-bg-a"
+            src={CS2_MAP_BACKDROPS[0].src}
+            alt={CS2_MAP_BACKDROPS[0].label}
+            class="absolute inset-0 w-full h-full object-cover select-none"
+          />
+          <canvas id="cmp-canvas-a" width="480" height="320" class="relative z-10 w-full h-full block"></canvas>
+          <div
+            id="cmp-empty-overlay-a"
+            class="absolute inset-0 z-20 flex items-center justify-center bg-zinc-950/75 text-center p-2 text-[11px] sm:text-xs text-zinc-400"
+          >
+            {ui.sideALabel}
+          </div>
+          <span class="pointer-events-none absolute top-1.5 start-1.5 z-20 px-1.5 py-0.5 rounded bg-zinc-950/85 border border-amber-400/35 text-[10px] font-mono text-amber-200">
+            A
+          </span>
+        </div>
+        <figcaption id="cmp-caption-a" class="text-[11px] sm:text-xs text-zinc-300 truncate text-center">
+          {ui.sideALabel}
+        </figcaption>
+      </figure>
+
+      <figure class="space-y-1.5 min-w-0">
+        <div
+          id="cmp-stage-b"
+          class="relative w-full aspect-[4/3] sm:aspect-[16/10] rounded-xl overflow-hidden border border-sky-400/30 bg-[#09090b]"
+        >
+          <img
+            id="cmp-bg-b"
+            src={CS2_MAP_BACKDROPS[0].src}
+            alt={CS2_MAP_BACKDROPS[0].label}
+            class="absolute inset-0 w-full h-full object-cover select-none"
+          />
+          <canvas id="cmp-canvas-b" width="480" height="320" class="relative z-10 w-full h-full block"></canvas>
+          <div
+            id="cmp-empty-overlay-b"
+            class="absolute inset-0 z-20 flex items-center justify-center bg-zinc-950/75 text-center p-2 text-[11px] sm:text-xs text-zinc-400"
+          >
+            {ui.sideBLabel}
+          </div>
+          <span class="pointer-events-none absolute top-1.5 start-1.5 z-20 px-1.5 py-0.5 rounded bg-zinc-950/85 border border-sky-400/35 text-[10px] font-mono text-sky-200">
+            B
+          </span>
+        </div>
+        <figcaption id="cmp-caption-b" class="text-[11px] sm:text-xs text-zinc-300 truncate text-center">
+          {ui.sideBLabel}
+        </figcaption>
+      </figure>
+    </div>
+
+    <!-- Side A & Side B Metadata + Copy + Open-in-Editor Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      <div id="cmp-meta-a" class="min-w-0"></div>
+      <div id="cmp-meta-b" class="min-w-0"></div>
+    </div>
+  </div>
+
+  <!-- Empty Selection Hint -->
+  <div id="cmp-empty-hint" class="cs2-panel p-5 text-center text-xs sm:text-sm text-zinc-400">
+    {ui.emptyCompareHint}
+  </div>
+
+  <!-- Identical Reticle Notice -->
+  <div
+    id="cmp-identical-banner"
+    role="status"
+    class="hidden rounded-xl border border-emerald-400/40 bg-emerald-500/10 p-4 text-xs sm:text-sm font-medium text-emerald-200"
+  >
+    ✓ {ui.identicalNotice}
+  </div>
+
+  <!-- Compact Parameter Comparison Table -->
+  <section id="cmp-diff-section" class="hidden cs2-panel p-4 sm:p-5 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="text-base sm:text-lg font-semibold text-zinc-100">{ui.diffTableHeading}</h2>
+      <span id="cmp-diff-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold"></span>
+    </div>
+
+    <div class="overflow-x-auto rounded-xl border border-white/[0.08]">
+      <table class="w-full table-fixed text-xs border-collapse">
+        <thead class="bg-[#09090b] text-zinc-400 border-b border-white/[0.08]">
+          <tr>
+            <th scope="col" class="w-[36%] py-2.5 px-2.5 sm:px-3 text-start font-semibold">{ui.parameterCol}</th>
+            <th scope="col" id="cmp-diff-head-a" class="w-[32%] py-2.5 px-2.5 sm:px-3 text-start font-semibold text-amber-200">{ui.sideALabel}</th>
+            <th scope="col" id="cmp-diff-head-b" class="w-[32%] py-2.5 px-2.5 sm:px-3 text-start font-semibold text-sky-200">{ui.sideBLabel}</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-diff-tbody" class="divide-y divide-white/[0.06] bg-[#111113]"></tbody>
+      </table>
+    </div>
+  </section>
+</section>
+
+<script>
+  import '../scripts/crosshairCompareStudio.js';
+</script>

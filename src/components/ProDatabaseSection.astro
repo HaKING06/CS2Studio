@@ -20,14 +20,17 @@ const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
 const proUi = getProUiPack(lang);
 const profileBase = getLocalizedPath(lang, 'articles', isPrefixed);
+const compareBase = getLocalizedPath(lang, 'crosshair', isPrefixed, 'compare');
 ---
 
 <div
   id="pro-crosshair-db"
   data-profile-base={profileBase}
+  data-compare-base={compareBase}
+  data-compare-label={proUi.compareBtn}
   data-view-profile={proUi.viewProfile}
-  data-verified-badge={proUi.verifiedBadge}
-  data-unverified-badge={proUi.unverifiedBadge}
+  data-verified-badge={proUi.sourcedShort}
+  data-unverified-badge={proUi.awaitingSourceShort}
   class="cs2-panel p-5 space-y-4 scroll-mt-28"
 >
   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">

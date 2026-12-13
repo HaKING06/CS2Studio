@@ -15,7 +15,7 @@
 | :--- | :--- | :--- | :--- |
 | **Dashboard** (`/`) | `HomeDashboardWidget.astro`, `src/pages/index.astro`, `src/pages/[lang]/index.astro` | `src/scripts/homeDashboard.js` | Ana özet, canlı turnuva sayacı, kayıtlı özet kartları |
 | **Singapore Major** (`/singapore-major`) | `SingaporeMajorWidget.astro`, `src/pages/singapore-major.astro`, `src/pages/[lang]/singapore-major.astro` | `src/scripts/singaporeMajorStudio.js`, `src/utils/swissEngine.js`, `src/utils/liquipediaParser.js`, `src/utils/singaporeMajorData.js`, `src/utils/singaporeSnapshot.js` | 3 aşamalı 6 sütunlu PGL Swiss ağacı, Buchholz eşleşmeleri, 2.000 Monte Carlo, Playoff Pick’Em, 11 görevli Viewer Pass madalya hesaplayıcı, açılır-kapanır çekmece |
-| **Crosshair Studio & Pro Arşivi** (`/crosshair`, `/crosshair/players`) | `CrosshairStudioWidget.astro`, `ProDatabaseSection.astro`, `ProCrosshairGuides.astro`, `ProPlayerDirectory.astro`, `ProCrosshairProfile.astro` | `src/scripts/crosshairStudio.js`, `src/scripts/proDatabaseWidget.js`, `src/utils/proCrosshairs.js`, `src/utils/proPlayersServer.js`, `src/utils/proCrosshairI18n.js`, `src/utils/proDirectory.js`, `src/data/proCrosshairs.json`, `src/data/proPlayersMeta.json` | Ekim 2026 piksel crosshair çizimi, zararsız `?preset=` önizlemesi, `640` benzersiz oyuncu (`507` Liquipedia CC-BY-SA doğrulanmış 20 dilli profil + `16` sayfalı taranabilir dizin), `507` veri tabanlı OG kapak |
+| **Crosshair Studio, Pro Arşivi & Karşılaştırma** (`/crosshair`, `/crosshair/players`, `/crosshair/compare`) | `CrosshairStudioWidget.astro`, `ProDatabaseSection.astro`, `ProCrosshairGuides.astro`, `ProPlayerDirectory.astro`, `ProCrosshairProfile.astro`, `CrosshairCompareWidget.astro` | `src/scripts/crosshairStudio.js`, `src/scripts/proDatabaseWidget.js`, `src/scripts/crosshairCompareStudio.js`, `src/utils/proCrosshairs.js`, `src/utils/proPlayersServer.js`, `src/utils/proCrosshairI18n.js`, `src/utils/proV012I18n.js`, `src/utils/proDirectory.js`, `src/data/proCrosshairs.json`, `src/data/proPlayersMeta.json` | Ekim 2026 piksel crosshair çizimi, zararsız `?preset=` önizlemesi, `640` benzersiz oyuncu (`507` Liquipedia CC-BY-SA doğrulanmış 20 dilli profil, metinle kaynak durumu rozetleri, tam sayfalı filtrelenebilir `16` sayfalı dizin), `507` veri tabanlı OG kapak ve yan yana retikül karşılaştırma aracı (`noindex, follow`) |
 | **3D Spray Arena** (`/spray-arena`) | `SprayArenaWidget.astro`, `spray-arena.astro` | `src/scripts/sprayArena.js`, `src/utils/sprayPatterns.js`, `src/utils/dust2MapLoader.js`, `src/utils/weaponModelLoader.js`, `public/models/*.glb` | Dust2 Long A 3D poligon, bakılan noktaya ateş etme, prosedürel animasyonlar, FPS/WASD modu, kontrol & sprey duvarı |
 | **Viewmodel** (`/viewmodel`) | `ViewmodelWidget.astro`, `viewmodel.astro` | `src/scripts/viewmodelStudio.js` | Canlı FOV ve `x/y/z` offset 3D önizleme, hazır profiller |
 | **Buy Binds** (`/buy-binds`) | `BuyBindsWidget.astro`, `buy-binds.astro` | `src/scripts/buyBindsStudio.js` | Mekanik klavye düzeni, sürükle-bırak atama, Pro Numpad & F-tuş paketleri |
@@ -25,18 +25,19 @@
 | **Tavuk Rehberi** (`/chickens`) | `ChickenGuideWidget.astro`, `chickens.astro` | `src/scripts/chickenTierWidget.js`, `src/utils/chickensData.js` | `4` temel yaşam döngüsü öğesi, `34` Valve 3D tavuk ırkı render’ı ve katman listesi |
 | **Makaleler & Rehberler** (`/articles`, `/articles/[slug]`) | `ArticlesWidget.astro`, `ArticleDetailWidget.astro`, `articles.astro`, `articles/[slug].astro`, `[lang]/articles.astro`, `[lang]/articles/[slug].astro` | `src/scripts/articlesWidget.js`, `src/utils/articlesData.js`, `src/data/articles/*.json` | `12` bağımsız rehber makalesi (`20` dil × `12` + `12` kök = `252` makale HTML sayfası) ve stüdyo içi bağlantılar |
 | **Autoexec** (`/autoexec`) | `AutoexecWidget.astro`, `autoexec.astro` | `src/scripts/autoexecStudio.js`, `src/utils/autoexecCompiler.js` | Crosshair, viewmodel, buy bind, hassasiyet, FPS ve radar ayarlarını tek `autoexec.cfg` çıktısına derleme |
-| **Ortak Çekirdek & SEO** | `BaseLayout.astro`, `LanguageSwitcher.astro`, `ModuleSeoGuide.astro` | `src/scripts/clientBridge.js`, `src/styles/global.css`, `src/utils/i18n.js`, `src/utils/storage.js`, `src/pages/sitemap.xml.ts`, `public/robots.txt`, `public/llms.txt`, `public/_headers` | `20` dil sözlüğü (`src/locales/*.json`), JSON-LD, `hreflang`, `504` URL'li `sitemap.xml` |
+| **Ortak Çekirdek & SEO** | `BaseLayout.astro`, `LanguageSwitcher.astro`, `ModuleSeoGuide.astro` | `src/scripts/clientBridge.js`, `src/styles/global.css`, `src/utils/i18n.js`, `src/utils/storage.js`, `src/pages/sitemap.xml.ts`, `src/pages/sitemaps/*`, `public/robots.txt`, `public/llms.txt`, `public/_headers`, `public/_redirects` | `20` dil sözlüğü (`src/locales/*.json`), JSON-LD, `hreflang`, `23` alt sitemap ve `11.487` kanonik URL’li `/sitemap.xml` indeksi |
 
 ## 3. Dil ve Rota Yapısı
 
 - **Desteklenen 20 Dil (`src/utils/i18n.js`):** `en`, `tr`, `ru`, `de`, `pt`, `es`, `pl`, `fr`, `zh`, `uk`, `sv`, `da`, `fi`, `nl`, `it`, `ja`, `ko`, `ar` (`RTL`), `cs`, `ro`.
 - **12 Ana Sayfa Kimliği (`PAGE_SLUGS`):** `home`, `singapore-major`, `crosshair`, `spray-arena`, `viewmodel`, `buy-binds`, `commands`, `performance-check`, `config-lab`, `autoexec`, `chickens`, `articles`.
-- **Statik Üretim Toplamı (`npm run build`, `v0.11.0`):**
+- **Statik Üretim Toplamı (`npm run build`, `v0.12.0`):**
   - `12` köksüz + `240` yerelleştirilmiş çekirdek rota (`252`)
   - `336` sunucu tarafı sayfalı Pro Oyuncu Dizini sayfası (`21` yerel × `16` sayfa)
   - `252` editoryal makale sayfası (`21` yerel × `12` makale)
   - `10.647` kaynakla doğrulanmış Pro Crosshair oyuncu profili (`21` yerel × `507` oyuncu)
-  - **Toplam:** `11.487` statik HTML sayfası ve `/sitemap.xml` Sitemap Index altında `23` modüler alt sitemap (`core.xml`, `articles.xml`, `players-root.xml`, `players-[lang].xml` × `20`).
+  - `21` Yan Yana Crosshair Karşılaştırma sayfası (`/crosshair/compare/` ve `/[lang]/crosshair/compare/`, `noindex, follow`, sitemap dışında)
+  - **Toplam:** `11.508` statik HTML sayfası (`11.487` dizinlenebilir kanonik URL `/sitemap.xml` Sitemap Index altında `23` modüler alt sitemap: `core.xml`, `articles.xml`, `players-root.xml`, `players-[lang].xml` × `20`).
 
 ## 4. Veri Senkronizasyonu ve Kaynakları
 
@@ -53,7 +54,7 @@
 
 | Anahtar | Tür | Dosya | Saklanan Veri |
 | :--- | :--- | :--- | :--- |
-| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.9.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena` |
+| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.12.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena` |
 | `cs2_perf_check_v1` | `localStorage` | `src/scripts/performanceCheckStudio.js` | Kaydedilen Önce (Before) telemetri baz çizgisi ve işaretlenen tek değişkenli test adımları |
 | `cs2studio_singapore2026_v1` | `localStorage` | `src/scripts/singaporeMajorStudio.js` | `uiPhase` (`playoffs_2026_v2`), `activeTab`, `pickemOpen`, `coinTasksOpen`, `coinTasks`, `sandboxUnlocked`, `pickems`, simülasyon seçimleri, `savedAt` |
 | `cs2_command_queue_v1` | `localStorage` | `src/scripts/commandsStudio.js` | Tek satır konsol komut kuyruğu |
@@ -107,3 +108,11 @@ PGL Major Singapore 2026 sayfası sonuç arşivi öncelikli yapıya dönüştür
 ### v0.10.0
 
 Oyuncu rehberleri proCrosshairArticles.js üzerinden mevcut pro veri arşivini kullanır. İngilizce ve Türkçe makale rotaları dışında hreflang üretilmez. Crosshair veritabanında ?player=slug kesin oyuncu filtresini etkinleştirir.
+
+### v0.11.0
+
+`507` Liquipedia CC-BY-SA doğrulanmış oyuncu profili `20` dilin tamamına genişletildi (`10.647` profil sayfası), sunucu tarafı sayfalı Pro Oyuncu Dizini (`/crosshair/players/`, `336` sayfa), Google Banana afiş serisi + `507` veri tabanlı OG kapak, zararsız `?preset=` editör önizlemesi ve `23` alt sitemap’li `/sitemap.xml` indeksi (`11.487` kanonik URL) eklendi.
+
+### v0.12.0
+
+Pro Oyuncu Dizinindeki `64` sonuç kesintisi kaldırılarak tüm filtrelenmiş eşleşmelerde tam istemci tarafı sayfalama ve hata/yeniden dene akışı eklendi; oyuncu profillerinde tüm dönem düğmelerine metinle `Kaynaklı` / `Kaynak doğrulaması bekliyor` durumu ve kod yanında tarih/takım/doğrudan kaynak bağlantısı getirildi; `20` dilde Yan Yana Crosshair Karşılaştırma aracı (`/crosshair/compare/`, `noindex, follow`, sitemap dışı, kayıtlı `localStorage` ayarını değiştirmeden) yayımlandı.

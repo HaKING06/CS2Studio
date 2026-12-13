@@ -1,7 +1,7 @@
 ---
 import { getLocalizedPath, getLangInfo } from '../utils/i18n.js';
 import { buildCrosshairMiniSvg } from '../utils/crosshairCanvas.js';
-import { getDirectoryPageData, getDirectorySubSlug } from '../utils/proDirectory.js';
+import { DIRECTORY_PAGE_SIZE, getDirectoryPageData, getDirectorySubSlug } from '../utils/proDirectory.js';
 import { fmtPro, getProUiPack } from '../utils/proCrosshairI18n.js';
 
 interface Props {
@@ -17,6 +17,7 @@ const data = getDirectoryPageData(page);
 
 const homeHref = getLocalizedPath(lang, 'home', isPrefixed);
 const crosshairHref = getLocalizedPath(lang, 'crosshair', isPrefixed);
+const compareHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'compare');
 const profileBase = getLocalizedPath(lang, 'articles', isPrefixed);
 
 function pageHref(p: number) {
@@ -31,12 +32,19 @@ function editorHref(slug: string, recordId: string) {
   return `${crosshairHref}?player=${encodeURIComponent(slug)}&preset=${encodeURIComponent(recordId)}#crosshair-section`;
 }
 
+function comparePresetHref(recordId: string) {
+  return `${compareHref}?a=${encodeURIComponent(recordId)}`;
+}
+
 const statusLabels: Record<string, string> = {
   active: ui.activeStatus,
   retired: ui.retiredStatus,
   inactive: ui.inactiveStatus,
   archive: ui.archiveStatus,
 };
+
+const staticStart = (data.page - 1) * DIRECTORY_PAGE_SIZE + 1;
+const staticEnd = Math.min(data.page * DIRECTORY_PAGE_SIZE, data.totalVerified);
 
 // Compact pagination numbers (first, prev..next window, last)
 const pageNumbers: Array<number | '...'> = [];
@@ -47,22 +55,32 @@ for (let i = 1; i <= data.totalPages; i++) {
     pageNumbers.push('...');
   }
 }
+
+const dirClientConfig = {
+  pageSize: DIRECTORY_PAGE_SIZE,
+  profileBase,
+  crosshairHref,
+  compareHref,
+  labels: {
+    viewProfile: ui.viewProfile,
+    compareBtn: ui.compareBtn,
+    showingRange: ui.showingRange,
+    pageOf: ui.pageOf,
+    prevPage: ui.prevPage,
+    nextPage: ui.nextPage,
+    firstPage: ui.firstPage,
+    lastPage: ui.lastPage,
+    emptyFilterTitle: ui.emptyFilterTitle,
+    resetFilters: ui.resetFilters,
+    filterLoadError: ui.filterLoadError,
+    retryBtn: ui.retryBtn,
+    statusMap: statusLabels,
+  },
+};
 ---
 
-<section
-  id="pro-player-directory"
-  class="space-y-6"
-  data-profile-base={profileBase}
-  data-crosshair-href={crosshairHref}
-  data-open-editor-label={ui.openPresetEditor}
-  data-view-profile-label={ui.viewProfile}
-  data-verified-label={ui.verifiedBadge}
-  data-status-active={ui.activeStatus}
-  data-status-retired={ui.retiredStatus}
-  data-status-inactive={ui.inactiveStatus}
-  data-status-archive={ui.archiveStatus}
->
-  <!-- Breadcrumb -->
+<section id="pro-player-directory" class="space-y-6">
+  <!-- Breadcrumb & Top Actions -->
   <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
     <ol class="flex flex-wrap items-center gap-1.5">
       <li><a href={homeHref} class="hover:text-zinc-100 transition-colors">CS2 Studio</a></li>
@@ -71,12 +89,21 @@ for (let i = 1; i <= data.totalPages; i++) {
       <li aria-hidden="true">/</li>
       <li class="text-amber-300 font-medium" aria-current="page">{ui.dirTitle}</li>
     </ol>
-    <a
-      href={crosshairHref}
-      class="inline-flex min-h-9 items-center gap-1.5 px-3 py-1 rounded-lg bg-[#09090b] hover:bg-zinc-900 border border-white/10 text-zinc-200 font-medium transition-colors"
-    >
-      ← Crosshair Studio
-    </a>
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href={compareHref}
+        class="inline-flex min-h-9 items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/35 text-amber-200 font-semibold transition-colors"
+      >
+        <span>{ui.compareNavBtn}</span>
+        <span aria-hidden="true">⇄</span>
+      </a>
+      <a
+        href={crosshairHref}
+        class="inline-flex min-h-9 items-center gap-1.5 px-3 py-1 rounded-lg bg-[#09090b] hover:bg-zinc-900 border border-white/10 text-zinc-200 font-medium transition-colors"
+      >
+        ← Crosshair Studio
+      </a>
+    </div>
   </nav>
 
   <!-- Localized Google Banana Directory Hero Banner -->
@@ -114,16 +141,16 @@ for (let i = 1; i <= data.totalPages; i++) {
       </p>
       <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
         <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
-          {data.totalVerified} {ui.verifiedBadge}
+          {data.totalVerified} {ui.sourcedShort}
         </span>
         <span class="px-2.5 py-1 rounded-lg bg-zinc-900/90 border border-white/15 text-zinc-300">
-          {fmtPro(ui.pageOf, { page: data.page, total: data.totalPages })}
+          {fmtPro(ui.showingRange, { start: staticStart, end: staticEnd, total: data.totalVerified })}
         </span>
       </div>
     </div>
   </header>
 
-  <!-- In-Memory Filter Controls (Never generates crawlable parameterized URLs!) -->
+  <!-- In-Memory Filter Controls (Paginated across ALL matching results; never generates parameterized sitemap URLs) -->
   <div class="cs2-panel p-4 space-y-3">
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
       <div class="lg:col-span-4">
@@ -188,7 +215,38 @@ for (let i = 1; i <= data.totalPages; i++) {
       </div>
     </div>
 
-    <div id="dir-filter-status" class="hidden text-xs font-mono text-amber-300"></div>
+    <div
+      id="dir-filter-status"
+      aria-live="polite"
+      class="hidden flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-amber-300 pt-1 border-t border-white/[0.06]"
+    >
+      <span id="dir-filter-range"></span>
+      <span id="dir-filter-page-meta" class="text-zinc-400"></span>
+    </div>
+  </div>
+
+  <!-- Filter Fetch Error State (with Retry) -->
+  <div id="dir-filter-error" role="alert" class="hidden cs2-panel border-rose-500/35 bg-rose-950/20 p-5 text-sm text-rose-200 flex flex-wrap items-center justify-between gap-3">
+    <span id="dir-filter-error-msg">{ui.filterLoadError}</span>
+    <button
+      id="dir-retry-btn"
+      type="button"
+      class="min-h-10 px-4 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-semibold cursor-pointer transition-colors"
+    >
+      {ui.retryBtn}
+    </button>
+  </div>
+
+  <!-- Zero Results Empty State -->
+  <div id="dir-empty-state" class="hidden cs2-panel p-8 text-center space-y-3">
+    <p class="text-sm font-medium text-zinc-200">{ui.emptyFilterTitle}</p>
+    <button
+      id="dir-empty-reset"
+      type="button"
+      class="inline-flex min-h-10 items-center px-4 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-zinc-950 text-xs font-semibold cursor-pointer transition-colors"
+    >
+      {ui.resetFilters}
+    </button>
   </div>
 
   <!-- Server-Rendered Crawlable Player Cards Grid -->
@@ -227,7 +285,7 @@ for (let i = 1; i <= data.totalPages; i++) {
                 {primary.gameVersion}
               </span>
               <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/25 text-emerald-300">
-                {primary.observedDate || primary.year}
+                <bdi dir="ltr">{primary.observedDate || primary.year}</bdi>
               </span>
               <span class="px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-400">
                 {statusTxt}
@@ -239,27 +297,45 @@ for (let i = 1; i <= data.totalPages; i++) {
             </code>
           </div>
 
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-xs">
             <a
               href={profileHref(p.slug)}
               class="inline-flex min-h-9 items-center font-semibold text-amber-300 hover:text-amber-200 transition-colors"
             >
               {ui.viewProfile} →
             </a>
-            <a
-              href={editorHref(p.slug, primary.id)}
-              class="inline-flex min-h-9 items-center text-zinc-400 hover:text-zinc-100 transition-colors"
-            >
-              Editor
-            </a>
+            <div class="flex items-center gap-2.5">
+              <a
+                href={comparePresetHref(primary.id)}
+                class="inline-flex min-h-9 items-center text-zinc-300 hover:text-amber-200 transition-colors"
+              >
+                {ui.compareBtn}
+              </a>
+              <a
+                href={editorHref(p.slug, primary.id)}
+                class="inline-flex min-h-9 items-center text-zinc-400 hover:text-zinc-100 transition-colors"
+              >
+                Editor
+              </a>
+            </div>
           </div>
         </article>
       );
     })}
   </div>
 
-  <!-- Dynamic Filtered Grid (Shown only when filters are active, populated from /data/pro-directory-index.json) -->
+  <!-- Dynamic Filtered Grid (Paginated across ALL matches, zero 64-card cutoff) -->
   <div id="dir-filtered-grid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+  <!-- Dynamic Filtered Pagination Controls -->
+  <nav
+    id="dir-filtered-pagination"
+    aria-label="Filtered Results Pagination"
+    class="hidden flex-wrap items-center justify-between gap-3 pt-2"
+  >
+    <span id="dir-filtered-page-label" class="text-xs font-mono text-zinc-400"></span>
+    <div id="dir-filtered-page-btns" class="flex flex-wrap items-center gap-1.5 text-xs"></div>
+  </nav>
 
   <!-- Server-Rendered Static Pagination -->
   <nav id="dir-pagination" aria-label="Pagination" class="flex flex-wrap items-center justify-between gap-3 pt-2">
@@ -315,45 +391,70 @@ for (let i = 1; i <= data.totalPages; i++) {
   </nav>
 </section>
 
+<script type="application/json" id="pro-dir-client-config" set:html={JSON.stringify(dirClientConfig)}></script>
+
 <script is:inline>
   (function () {
     var root = document.getElementById('pro-player-directory');
-    if (!root) return;
+    var cfgEl = document.getElementById('pro-dir-client-config');
+    if (!root || !cfgEl) return;
+    var cfg;
+    try { cfg = JSON.parse(cfgEl.textContent || '{}'); } catch (e) { return; }
+
+    var PAGE_SIZE = Number(cfg.pageSize || 32);
+    var L = cfg.labels || {};
+    var profileBase = cfg.profileBase || '/articles/';
+    var crosshairHref = cfg.crosshairHref || '/crosshair/';
+    var compareHref = cfg.compareHref || '/crosshair/compare/';
+    var statusMap = L.statusMap || {};
+
     var searchEl = document.getElementById('dir-search');
     var gameEl = document.getElementById('dir-game');
     var statusEl = document.getElementById('dir-status');
     var teamEl = document.getElementById('dir-team');
     var yearEl = document.getElementById('dir-year');
     var resetEl = document.getElementById('dir-reset');
+    var emptyResetEl = document.getElementById('dir-empty-reset');
+    var retryBtnEl = document.getElementById('dir-retry-btn');
+
     var staticGrid = document.getElementById('dir-static-grid');
     var filteredGrid = document.getElementById('dir-filtered-grid');
-    var paginationEl = document.getElementById('dir-pagination');
+    var staticPaginationEl = document.getElementById('dir-pagination');
+    var filteredPaginationEl = document.getElementById('dir-filtered-pagination');
+    var filteredPageLabelEl = document.getElementById('dir-filtered-page-label');
+    var filteredPageBtnsEl = document.getElementById('dir-filtered-page-btns');
     var statusBanner = document.getElementById('dir-filter-status');
-
-    var profileBase = root.getAttribute('data-profile-base') || '/articles/';
-    var crosshairHref = root.getAttribute('data-crosshair-href') || '/crosshair/';
-    var viewLabel = root.getAttribute('data-view-profile-label') || 'Open profile';
-    var statusMap = {
-      active: root.getAttribute('data-status-active') || 'Active',
-      retired: root.getAttribute('data-status-retired') || 'Retired',
-      inactive: root.getAttribute('data-status-inactive') || 'Inactive',
-      archive: root.getAttribute('data-status-archive') || 'Archive',
-    };
+    var rangeEl = document.getElementById('dir-filter-range');
+    var pageMetaEl = document.getElementById('dir-filter-page-meta');
+    var emptyStateEl = document.getElementById('dir-empty-state');
+    var errorBoxEl = document.getElementById('dir-filter-error');
 
     var indexPromise = null;
-    function loadIndex() {
-      if (!indexPromise) {
-        indexPromise = fetch('/data/pro-directory-index.json').then(function (r) { return r.json(); });
-      }
-      return indexPromise;
+    var currentHits = [];
+    var filteredPage = 1;
+
+    function fmt(tpl, vars) {
+      return String(tpl || '').replace(/\{(\w+)\}/g, function (_, k) {
+        return vars && vars[k] !== undefined ? String(vars[k]) : '';
+      });
     }
 
     function esc(s) {
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
+    function loadIndex() {
+      if (!indexPromise) {
+        indexPromise = fetch('/data/pro-directory-index.json').then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        });
+      }
+      return indexPromise;
+    }
+
     function miniSvg(s) {
-      var size = 44, cx = 22, cy = 22, scale = 1.65;
+      var cx = 22, cy = 22, scale = 1.65;
       var style = s[0], len = Math.max(0, Math.min(14, s[1] * scale)), thick = Math.max(1.2, Math.min(6, s[2] * scale));
       var gap = Math.max(-2, Math.min(9, s[3] * scale)), halfT = thick / 2;
       var col = 'rgb(' + s[4] + ',' + s[5] + ',' + s[6] + ')';
@@ -372,7 +473,114 @@ for (let i = 1; i <= data.totalPages; i++) {
       return '<svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">' + rects.join('') + '</svg>';
     }
 
-    function applyFilter() {
+    function renderFilteredPage(scrollTop) {
+      var total = currentHits.length;
+      var totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+      if (filteredPage < 1) filteredPage = 1;
+      if (filteredPage > totalPages) filteredPage = totalPages;
+
+      errorBoxEl.classList.add('hidden');
+      staticGrid.classList.add('hidden');
+      staticPaginationEl.classList.add('hidden');
+      statusBanner.classList.remove('hidden');
+
+      if (total === 0) {
+        filteredGrid.classList.add('hidden');
+        filteredGrid.classList.remove('grid');
+        filteredPaginationEl.classList.add('hidden');
+        filteredPaginationEl.classList.remove('flex');
+        emptyStateEl.classList.remove('hidden');
+        if (rangeEl) rangeEl.textContent = fmt(L.showingRange, { start: 0, end: 0, total: 0 });
+        if (pageMetaEl) pageMetaEl.textContent = '';
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      var startIdx = (filteredPage - 1) * PAGE_SIZE;
+      var endIdx = Math.min(startIdx + PAGE_SIZE, total);
+      var slice = currentHits.slice(startIdx, endIdx);
+
+      var rangeText = fmt(L.showingRange, { start: startIdx + 1, end: endIdx, total: total });
+      var pageText = fmt(L.pageOf, { page: filteredPage, total: totalPages });
+      if (rangeEl) rangeEl.textContent = rangeText;
+      if (pageMetaEl) pageMetaEl.textContent = pageText;
+
+      filteredGrid.classList.remove('hidden');
+      filteredGrid.classList.add('grid');
+      filteredGrid.innerHTML = slice.map(function (p) {
+        var pHref = profileBase + encodeURIComponent(p.slug + '-cs2-crosshair') + '/';
+        var eHref = crosshairHref + '?player=' + encodeURIComponent(p.slug) + '&preset=' + encodeURIComponent(p.pid) + '#crosshair-section';
+        var cHref = compareHref + '?a=' + encodeURIComponent(p.pid);
+        var gCls = p.game === 'CS2'
+          ? 'bg-amber-500/15 border-amber-400/30 text-amber-300'
+          : 'bg-sky-500/15 border-sky-400/30 text-sky-300';
+        return '<article data-dir-slug="' + esc(p.slug) + '" class="cs2-panel p-4 flex flex-col justify-between gap-3 hover:border-amber-400/40 transition-colors">'
+          + '<div class="space-y-2.5">'
+          + '<div class="flex items-start gap-3">'
+          + '<div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[#09090b] border border-white/10" aria-hidden="true">' + miniSvg(p.s) + '</div>'
+          + '<div class="min-w-0 flex-1">'
+          + '<a href="' + pHref + '" class="block text-base font-bold text-zinc-50 hover:text-amber-300 truncate">' + esc(p.player) + '</a>'
+          + (p.realName && p.realName.toLowerCase() !== p.player.toLowerCase() ? '<p class="text-[11px] text-zinc-400 truncate">' + esc(p.realName) + '</p>' : '')
+          + (p.team ? '<p class="text-xs text-zinc-300 truncate">' + esc(p.team) + '</p>' : '')
+          + '</div></div>'
+          + '<div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">'
+          + '<span class="px-1.5 py-0.5 rounded border ' + gCls + '">' + esc(p.game) + '</span>'
+          + '<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/25 text-emerald-300"><bdi dir="ltr">' + esc(p.date) + '</bdi></span>'
+          + '<span class="px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-400">' + esc(statusMap[p.status] || p.status) + '</span>'
+          + '</div>'
+          + '<code dir="ltr" class="block truncate rounded bg-[#09090b] border border-white/[0.06] px-2 py-1 text-[11px] font-mono text-amber-200/90">' + esc(p.code) + '</code>'
+          + '</div>'
+          + '<div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-xs">'
+          + '<a href="' + pHref + '" class="inline-flex min-h-9 items-center font-semibold text-amber-300 hover:text-amber-200">' + esc(L.viewProfile || 'Open profile') + ' →</a>'
+          + '<div class="flex items-center gap-2.5">'
+          + '<a href="' + cHref + '" class="inline-flex min-h-9 items-center text-zinc-300 hover:text-amber-200">' + esc(L.compareBtn || 'Compare') + '</a>'
+          + '<a href="' + eHref + '" class="inline-flex min-h-9 items-center text-zinc-400 hover:text-zinc-100">Editor</a>'
+          + '</div></div></article>';
+      }).join('');
+
+      // Render complete filtered pagination controls (First / Prev / compact page window / Next / Last)
+      filteredPaginationEl.classList.remove('hidden');
+      filteredPaginationEl.classList.add('flex');
+      if (filteredPageLabelEl) filteredPageLabelEl.textContent = rangeText + ' · ' + pageText;
+
+      var nums = [];
+      for (var i = 1; i <= totalPages; i++) {
+        if (i === 1 || i === totalPages || Math.abs(i - filteredPage) <= 2) {
+          nums.push(i);
+        } else if (nums[nums.length - 1] !== '...') {
+          nums.push('...');
+        }
+      }
+
+      var btns = [];
+      btns.push(
+        '<button type="button" data-fp-nav="prev"' + (filteredPage <= 1 ? ' disabled' : '')
+          + ' class="inline-flex min-h-10 items-center px-3 rounded-lg border border-white/15 bg-[#09090b] hover:bg-zinc-900 text-zinc-200 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors">← '
+          + esc(L.prevPage || 'Previous') + '</button>'
+      );
+      for (var j = 0; j < nums.length; j++) {
+        var n = nums[j];
+        if (n === '...') {
+          btns.push('<span class="px-1.5 text-zinc-500">…</span>');
+        } else if (n === filteredPage) {
+          btns.push('<button type="button" aria-current="page" data-fp-page="' + n + '" class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg bg-amber-400 text-zinc-950 font-bold cursor-default">' + n + '</button>');
+        } else {
+          btns.push('<button type="button" data-fp-page="' + n + '" class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-white/10 bg-[#09090b] hover:border-amber-400/50 text-zinc-200 cursor-pointer transition-colors">' + n + '</button>');
+        }
+      }
+      btns.push(
+        '<button type="button" data-fp-nav="next"' + (filteredPage >= totalPages ? ' disabled' : '')
+          + ' class="inline-flex min-h-10 items-center px-3 rounded-lg border border-white/15 bg-[#09090b] hover:bg-zinc-900 text-zinc-200 disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors">'
+          + esc(L.nextPage || 'Next') + ' →</button>'
+      );
+      filteredPageBtnsEl.innerHTML = btns.join('');
+
+      if (scrollTop) {
+        filteredGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    function applyFilter(resetToFirstPage) {
       var q = (searchEl && searchEl.value || '').trim().toLowerCase();
       var game = gameEl ? gameEl.value : 'all';
       var st = statusEl ? statusEl.value : 'all';
@@ -381,78 +589,93 @@ for (let i = 1; i <= data.totalPages; i++) {
       var active = Boolean(q || game !== 'all' || st !== 'all' || team !== 'all' || yr !== 'all');
 
       if (!active) {
+        currentHits = [];
+        filteredPage = 1;
+        errorBoxEl.classList.add('hidden');
+        emptyStateEl.classList.add('hidden');
         staticGrid.classList.remove('hidden');
+        staticPaginationEl.classList.remove('hidden');
         filteredGrid.classList.add('hidden');
         filteredGrid.classList.remove('grid');
-        paginationEl.classList.remove('hidden');
+        filteredPaginationEl.classList.add('hidden');
+        filteredPaginationEl.classList.remove('flex');
         statusBanner.classList.add('hidden');
         return;
       }
 
-      loadIndex().then(function (all) {
-        var hits = all.filter(function (p) {
-          if (game !== 'all' && p.games.indexOf(game) === -1) return false;
-          if (st !== 'all' && p.status !== st) return false;
-          if (team !== 'all' && p.team !== team) return false;
-          if (yr !== 'all' && p.years.indexOf(yr) === -1) return false;
-          if (q) {
-            var hay = (p.player + ' ' + p.realName + ' ' + p.team + ' ' + p.slug + ' ' + p.code).toLowerCase();
-            if (hay.indexOf(q) === -1) return false;
-          }
-          return true;
+      if (resetToFirstPage !== false) {
+        filteredPage = 1;
+      }
+
+      loadIndex()
+        .then(function (all) {
+          currentHits = all.filter(function (p) {
+            if (game !== 'all' && p.games.indexOf(game) === -1) return false;
+            if (st !== 'all' && p.status !== st) return false;
+            if (team !== 'all' && p.team !== team) return false;
+            if (yr !== 'all' && p.years.indexOf(yr) === -1) return false;
+            if (q) {
+              var hay = (p.player + ' ' + p.realName + ' ' + p.team + ' ' + p.slug + ' ' + p.code).toLowerCase();
+              if (hay.indexOf(q) === -1) return false;
+            }
+            return true;
+          });
+          renderFilteredPage(false);
+        })
+        .catch(function () {
+          indexPromise = null;
+          staticGrid.classList.add('hidden');
+          staticPaginationEl.classList.add('hidden');
+          filteredGrid.classList.add('hidden');
+          filteredGrid.classList.remove('grid');
+          filteredPaginationEl.classList.add('hidden');
+          filteredPaginationEl.classList.remove('flex');
+          emptyStateEl.classList.add('hidden');
+          statusBanner.classList.add('hidden');
+          errorBoxEl.classList.remove('hidden');
         });
+    }
 
-        staticGrid.classList.add('hidden');
-        paginationEl.classList.add('hidden');
-        filteredGrid.classList.remove('hidden');
-        filteredGrid.classList.add('grid');
-        statusBanner.classList.remove('hidden');
-        statusBanner.textContent = hits.length + ' / ' + all.length;
+    function resetAll() {
+      if (searchEl) searchEl.value = '';
+      if (gameEl) gameEl.value = 'all';
+      if (statusEl) statusEl.value = 'all';
+      if (teamEl) teamEl.value = 'all';
+      if (yearEl) yearEl.value = 'all';
+      applyFilter(true);
+    }
 
-        var slice = hits.slice(0, 64);
-        filteredGrid.innerHTML = slice.map(function (p) {
-          var pHref = profileBase + encodeURIComponent(p.slug + '-cs2-crosshair') + '/';
-          var eHref = crosshairHref + '?player=' + encodeURIComponent(p.slug) + '&preset=' + encodeURIComponent(p.pid) + '#crosshair-section';
-          var gCls = p.game === 'CS2'
-            ? 'bg-amber-500/15 border-amber-400/30 text-amber-300'
-            : 'bg-sky-500/15 border-sky-400/30 text-sky-300';
-          return '<article class="cs2-panel p-4 flex flex-col justify-between gap-3 hover:border-amber-400/40 transition-colors">'
-            + '<div class="space-y-2.5">'
-            + '<div class="flex items-start gap-3">'
-            + '<div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[#09090b] border border-white/10" aria-hidden="true">' + miniSvg(p.s) + '</div>'
-            + '<div class="min-w-0 flex-1">'
-            + '<a href="' + pHref + '" class="block text-base font-bold text-zinc-50 hover:text-amber-300 truncate">' + esc(p.player) + '</a>'
-            + (p.realName && p.realName.toLowerCase() !== p.player.toLowerCase() ? '<p class="text-[11px] text-zinc-400 truncate">' + esc(p.realName) + '</p>' : '')
-            + (p.team ? '<p class="text-xs text-zinc-300 truncate">' + esc(p.team) + '</p>' : '')
-            + '</div></div>'
-            + '<div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">'
-            + '<span class="px-1.5 py-0.5 rounded border ' + gCls + '">' + esc(p.game) + '</span>'
-            + '<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/25 text-emerald-300">' + esc(p.date) + '</span>'
-            + '<span class="px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-400">' + esc(statusMap[p.status] || p.status) + '</span>'
-            + '</div>'
-            + '<code dir="ltr" class="block truncate rounded bg-[#09090b] border border-white/[0.06] px-2 py-1 text-[11px] font-mono text-amber-200/90">' + esc(p.code) + '</code>'
-            + '</div>'
-            + '<div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-xs">'
-            + '<a href="' + pHref + '" class="inline-flex min-h-9 items-center font-semibold text-amber-300 hover:text-amber-200">' + esc(viewLabel) + ' →</a>'
-            + '<a href="' + eHref + '" class="inline-flex min-h-9 items-center text-zinc-400 hover:text-zinc-100">Editor</a>'
-            + '</div></article>';
-        }).join('');
+    if (filteredPageBtnsEl) {
+      filteredPageBtnsEl.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('button') : null;
+        if (!btn || btn.disabled) return;
+        var nav = btn.getAttribute('data-fp-nav');
+        var pg = btn.getAttribute('data-fp-page');
+        if (nav === 'prev') {
+          filteredPage = Math.max(1, filteredPage - 1);
+          renderFilteredPage(true);
+        } else if (nav === 'next') {
+          var maxP = Math.max(1, Math.ceil(currentHits.length / PAGE_SIZE));
+          filteredPage = Math.min(maxP, filteredPage + 1);
+          renderFilteredPage(true);
+        } else if (pg) {
+          filteredPage = Number(pg) || 1;
+          renderFilteredPage(true);
+        }
       });
     }
 
-    if (searchEl) searchEl.addEventListener('input', applyFilter);
-    if (gameEl) gameEl.addEventListener('change', applyFilter);
-    if (statusEl) statusEl.addEventListener('change', applyFilter);
-    if (teamEl) teamEl.addEventListener('change', applyFilter);
-    if (yearEl) yearEl.addEventListener('change', applyFilter);
-    if (resetEl) {
-      resetEl.addEventListener('click', function () {
-        if (searchEl) searchEl.value = '';
-        if (gameEl) gameEl.value = 'all';
-        if (statusEl) statusEl.value = 'all';
-        if (teamEl) teamEl.value = 'all';
-        if (yearEl) yearEl.value = 'all';
-        applyFilter();
+    if (searchEl) searchEl.addEventListener('input', function () { applyFilter(true); });
+    if (gameEl) gameEl.addEventListener('change', function () { applyFilter(true); });
+    if (statusEl) statusEl.addEventListener('change', function () { applyFilter(true); });
+    if (teamEl) teamEl.addEventListener('change', function () { applyFilter(true); });
+    if (yearEl) yearEl.addEventListener('change', function () { applyFilter(true); });
+    if (resetEl) resetEl.addEventListener('click', resetAll);
+    if (emptyResetEl) emptyResetEl.addEventListener('click', resetAll);
+    if (retryBtnEl) {
+      retryBtnEl.addEventListener('click', function () {
+        indexPromise = null;
+        applyFilter(false);
       });
     }
   })();

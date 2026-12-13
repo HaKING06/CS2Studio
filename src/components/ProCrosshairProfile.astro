@@ -17,6 +17,7 @@ const isRtl = getLangInfo(lang).dir === 'rtl';
 const homeHref = getLocalizedPath(lang, 'home', isPrefixed);
 const crosshairHref = getLocalizedPath(lang, 'crosshair', isPrefixed);
 const directoryHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'players');
+const compareHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'compare');
 
 const presets = article.presets || [];
 const primary = presets[0];
@@ -35,6 +36,12 @@ function editorPresetHref(recordId: string) {
 
 function editorPlayerDbHref() {
   return `${crosshairHref}?player=${encodeURIComponent(article.playerSlug)}#pro-crosshair-db`;
+}
+
+function comparePresetHref(idA: string, idB = '') {
+  return idB
+    ? `${compareHref}?a=${encodeURIComponent(idA)}&b=${encodeURIComponent(idB)}`
+    : `${compareHref}?a=${encodeURIComponent(idA)}`;
 }
 
 function profileHref(slug: string) {
@@ -63,24 +70,27 @@ function formatDiffVal(v: any) {
 const mouseSnapshots = (article.equipmentSnapshots || []).filter((s: any) => s.type === 'mouse');
 const displaySnapshots = (article.equipmentSnapshots || []).filter((s: any) => s.type === 'display');
 
-// Build minimal JSON payload ONLY for this player's own 1..6 eras (keeps static HTML ultra-light)
+// Build minimal JSON payload ONLY for this player's own 1..6 eras (never inventing missing team/date/source!)
 const clientEras = presets.map((p: any) => ({
   id: p.id,
-  year: p.year,
+  year: p.year || null,
   observedDate: p.observedDate || null,
   gameVersion: p.gameVersion || 'CS2',
-  team: p.team || article.currentTeam || null,
+  team: p.team || null,
   tournament: p.tournament || null,
   shareCode: p.shareCode || p.cs2Code || '',
   verificationStatus: p.verificationStatus,
   sourceName: p.sourceName || null,
-  sourceUrl: p.sourceUrl || null,
-  liquipediaUrl: p.liquipediaUrl || null,
+  sourceUrl: p.verificationStatus === 'verified' ? (p.sourceUrl || null) : null,
+  primarySourceUrl: p.verificationStatus === 'verified' ? (p.primarySourceUrl || null) : null,
+  liquipediaUrl: p.verificationStatus === 'verified' ? (p.liquipediaUrl || null) : null,
+  refTitle: p.refTitle || null,
   settings: p.settings,
   commands: p.commands || '',
-  svgLarge: buildCrosshairMiniSvg(p.settings, 96),
+  svgLarge: buildCrosshairMiniSvg(p.settings, 64),
   svgHero: buildCrosshairMiniSvg(p.settings, 112),
   editorHref: editorPresetHref(p.id),
+  compareHref: comparePresetHref(p.id),
 }));
 
 // Collect unique external verification links
@@ -105,6 +115,7 @@ if (article.liquipediaUrl) addSource(ui.liquipediaSource, article.liquipediaUrl,
 
 const relatedPlayers = (related || []).filter((r: any) => r.isProProfile);
 const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
+const primaryIsVerified = primary.verificationStatus === 'verified';
 ---
 
 <article id="pro-crosshair-profile" class="space-y-6 max-w-5xl mx-auto">
@@ -128,7 +139,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
     </a>
   </nav>
 
-  <!-- 1. Localized Google Banana Hero Banner with Live Synchronized Data-Driven Reticle -->
+  <!-- 1. Localized Google Banana Hero Banner Synchronized With Default Selected Era -->
   <header class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#09090b]">
     <img
       src={article.coverImage}
@@ -157,8 +168,8 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
             {statusText}
           </span>
           {article.currentTeam && (
-            <span class="px-2 py-0.5 rounded-md bg-zinc-900/90 border border-white/15 text-zinc-200">
-              {article.currentTeam}
+            <span class="px-2 py-0.5 rounded-md bg-zinc-900/90 border border-white/15 text-zinc-300">
+              {ui.currentTeamLabel}: <strong class="text-zinc-100 font-semibold">{article.currentTeam}</strong>
             </span>
           )}
         </div>
@@ -168,8 +179,31 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
         </h1>
 
         <p class="text-sm sm:text-base text-zinc-200/90 leading-relaxed max-w-2xl">
-          {article.summary}
+          {String(article.summary || '')
+            .split(/(\d{4}-\d{2}-\d{2})/)
+            .map((part) =>
+              /^\d{4}-\d{2}-\d{2}$/.test(part) ? (
+                <bdi dir="ltr" class="whitespace-nowrap font-mono text-[0.95em]">{part}</bdi>
+              ) : (
+                part
+              ),
+            )}
         </p>
+
+        <!-- Explicit Active Era Summary Line (Matches Selected Era Below Without Clicking Anything) -->
+        <div id="pro-hero-source-pill" class="flex flex-wrap items-center gap-2 text-xs">
+          <span class={`inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold border ${
+            primaryIsVerified
+              ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+              : 'bg-zinc-900 border-white/15 text-zinc-300'
+          }`}>
+            {primaryIsVerified ? `✓ ${ui.sourcedShort}` : ui.awaitingSourceShort}
+          </span>
+          <span class="font-mono text-zinc-200">
+            {primary.gameVersion} · <bdi dir="ltr">{primary.observedDate || primary.year}</bdi>
+            {primary.team ? ` · ${primary.team}` : ''}
+          </span>
+        </div>
 
         {article.realName && article.realName.toLowerCase() !== name.toLowerCase() && (
           <p class="text-xs font-mono text-zinc-400">
@@ -178,7 +212,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
         )}
       </div>
 
-      <!-- Synchronized Live Data-Driven Reticle Panel (updates when user selects another era) -->
+      <!-- Synchronized Live Data-Driven Reticle Panel -->
       <div class="shrink-0 w-full md:w-52 rounded-2xl border border-amber-400/30 bg-[#09090b]/85 backdrop-blur-md p-4 flex flex-row md:flex-col items-center justify-between md:justify-center gap-3">
         <div
           id="pro-hero-reticle"
@@ -191,7 +225,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
         </div>
         <div class="text-xs font-mono text-center space-y-1">
           <div id="pro-hero-era-badge" class="text-amber-300 font-semibold">
-            {primary.gameVersion} · {primary.observedDate || primary.year}
+            {primary.gameVersion} · <bdi dir="ltr">{primary.observedDate || primary.year}</bdi>
           </div>
           <div id="pro-hero-dims" class="text-zinc-400">
             L:{primary.settings.length} · T:{primary.settings.thickness} · G:{primary.settings.gap}
@@ -201,7 +235,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
     </div>
   </header>
 
-  <!-- 2. Selected Era Preview, Share Code & Direct Editor Actions (First Interactive Section) -->
+  <!-- 2. Selected Era Preview, Share Code, Explicit Source Provenance & Actions -->
   <section aria-labelledby="selected-era-heading" class="cs2-panel p-5 sm:p-6 space-y-5">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
@@ -209,7 +243,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
           {ui.selectedEraHeading}
         </h2>
         <p id="pro-active-meta-line" class="text-xs text-zinc-400 mt-1">
-          {primary.gameVersion} · {primary.observedDate || primary.year}
+          {primary.gameVersion} · <bdi dir="ltr">{primary.observedDate || primary.year}</bdi>
           {primary.team ? ` · ${primary.team}` : ''}
           {primary.tournament ? ` · ${primary.tournament}` : ''}
         </p>
@@ -217,44 +251,55 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
 
       <span
         id="pro-active-verif-badge"
-        class={`inline-flex items-center self-start px-2.5 py-1 rounded-full text-xs font-medium border ${
-          primary.verificationStatus === 'verified'
-            ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
-            : 'bg-zinc-800 border-white/15 text-zinc-300'
+        class={`inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-semibold border ${
+          primaryIsVerified
+            ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+            : 'bg-zinc-900 border-white/15 text-zinc-300'
         }`}
       >
-        {primary.verificationStatus === 'verified' ? (
-          <span>{ui.verifiedBadge} (<bdi dir="ltr">{primary.observedDate}</bdi>)</span>
+        {primaryIsVerified ? (
+          <span>✓ {ui.sourcedShort} · <bdi dir="ltr">{primary.observedDate}</bdi></span>
         ) : (
-          ui.unverifiedBadge
+          <span>{ui.awaitingSourceShort}</span>
         )}
       </span>
     </div>
 
+    <!-- Era Selector Buttons — EVERY Button Explicitly Displays Text Status ("Kaynaklı" vs "Kaynak doğrulaması bekliyor") -->
     {presets.length > 1 && (
-      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label={ui.eraHistoryHeading}>
-        {presets.map((p: any, idx: number) => (
-          <button
-            type="button"
-            role="tab"
-            aria-selected={idx === 0 ? 'true' : 'false'}
-            data-era-select={p.id}
-            class={`min-h-10 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-              idx === 0
-                ? 'bg-amber-500/15 border-amber-400/50 text-amber-200'
-                : 'bg-[#09090b] border-white/10 text-zinc-300 hover:border-white/25 hover:text-zinc-100'
-            }`}
-          >
-            <span class="font-mono">{p.gameVersion}</span>
-            <span> · {p.observedDate || p.year}</span>
-            {p.verificationStatus === 'verified' && <span class="text-emerald-400"> ✓</span>}
-          </button>
-        ))}
+      <div class="flex flex-wrap items-stretch gap-2" role="tablist" aria-label={ui.eraHistoryHeading}>
+        {presets.map((p: any, idx: number) => {
+          const isV = p.verificationStatus === 'verified';
+          return (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-era-select={p.id}
+              data-era-verified={isV ? 'true' : 'false'}
+              class={`min-h-11 px-3 py-2 rounded-xl text-left border transition-colors cursor-pointer flex flex-col justify-center gap-0.5 ${
+                idx === 0
+                  ? 'bg-amber-500/15 border-amber-400/60 text-amber-100'
+                  : 'bg-[#09090b] border-white/10 text-zinc-200 hover:border-white/25 hover:text-zinc-50'
+              }`}
+            >
+              <span class="text-xs font-semibold flex flex-wrap items-center gap-1.5">
+                <span class="font-mono">{p.gameVersion}</span>
+                <span>·</span>
+                <bdi dir="ltr" class="font-mono">{p.observedDate || p.year}</bdi>
+                {p.team && <span class="font-normal text-zinc-400">· {p.team}</span>}
+              </span>
+              <span class={`text-[11px] font-medium ${isV ? 'text-emerald-300' : 'text-zinc-400'}`}>
+                {isV ? `✓ ${ui.sourcedShort}` : ui.awaitingSourceShort}
+              </span>
+            </button>
+          );
+        })}
       </div>
     )}
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      <!-- Code + Actions -->
+      <!-- Code + Adjacent Source Provenance + Editor & Compare Actions -->
       <div class="lg:col-span-8 space-y-4 min-w-0">
         <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -270,6 +315,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
               {ui.copyCode}
             </button>
           </div>
+
           <code
             id="pro-active-share-code"
             dir="ltr"
@@ -277,9 +323,60 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
           >
             {primary.shareCode || primary.cs2Code}
           </code>
+
+          <!-- Provenance Strip Right Next to the Code (Updates Dynamically on Era Switch, Never Invents Data) -->
+          <div id="pro-active-provenance" class="rounded-lg border border-white/[0.08] bg-zinc-950/90 p-3 space-y-2 text-xs">
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <span class={`font-semibold ${primaryIsVerified ? 'text-emerald-300' : 'text-zinc-300'}`}>
+                {primaryIsVerified ? `✓ ${ui.sourcedShort}` : ui.awaitingSourceShort}
+              </span>
+              {primary.observedDate && (
+                <span class="text-zinc-300">
+                  {ui.observedOn}: <strong class="font-mono text-zinc-100"><bdi dir="ltr">{primary.observedDate}</bdi></strong>
+                </span>
+              )}
+              {primary.team && (
+                <span class="text-zinc-300">
+                  {ui.eraTeamLabel}: <strong class="text-zinc-100">{primary.team}</strong>
+                </span>
+              )}
+              {primary.tournament && (
+                <span class="text-zinc-400">{primary.tournament}</span>
+              )}
+            </div>
+
+            {primaryIsVerified && (primary.primarySourceUrl || primary.sourceUrl || primary.liquipediaUrl) ? (
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                {primary.primarySourceUrl && (
+                  <a
+                    href={primary.primarySourceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    class="text-amber-300 hover:text-amber-200 underline font-medium"
+                  >
+                    {ui.primaryRef} ↗
+                  </a>
+                )}
+                {primary.liquipediaUrl && (
+                  <a
+                    href={primary.liquipediaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    class="text-amber-300 hover:text-amber-200 underline"
+                  >
+                    {ui.liquipediaSource} ↗
+                  </a>
+                )}
+              </div>
+            ) : (
+              <p class="text-[11px] text-zinc-400">{ui.noPrimarySourceNote}</p>
+            )}
+
+            <p class="text-[11px] text-zinc-500 leading-relaxed">{ui.sourceDisclaimer}</p>
+          </div>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
           <a
             id="pro-active-editor-link"
             href={editorPresetHref(primary.id)}
@@ -289,8 +386,24 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
             <span aria-hidden="true">→</span>
           </a>
           <a
+            id="pro-active-compare-link"
+            href={comparePresetHref(primary.id)}
+            class="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-amber-400/35 text-amber-200 text-sm font-semibold transition-colors"
+          >
+            <span>{ui.compareBtn}</span>
+            <span aria-hidden="true">⇄</span>
+          </a>
+          {presets.length > 1 && (
+            <a
+              href={comparePresetHref(presets[0].id, presets[1].id)}
+              class="inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-[#09090b] hover:bg-zinc-900 border border-white/15 text-zinc-200 text-xs sm:text-sm font-medium transition-colors"
+            >
+              <span>{ui.compareErasBtn}</span>
+            </a>
+          )}
+          <a
             href={editorPlayerDbHref()}
-            class="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-xl bg-[#09090b] hover:bg-zinc-900 border border-white/15 text-zinc-100 text-sm font-medium transition-colors"
+            class="inline-flex min-h-11 items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#09090b] hover:bg-zinc-900 border border-white/10 text-zinc-300 text-xs sm:text-sm font-medium transition-colors"
           >
             <span>{fmtPro(ui.openPlayerDb, { name })}</span>
           </a>
@@ -325,7 +438,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
     </div>
   </section>
 
-  <!-- 3. Full Era History Table (Server-Rendered in Initial HTML, CS2 vs CS:GO & Verified vs Archive Separated) -->
+  <!-- 3. Full Era History Table (Server-Rendered in Initial HTML, CS2 vs CS:GO & Sourced vs Awaiting Verification Separated) -->
   <section aria-labelledby="era-history-heading" class="cs2-panel p-5 sm:p-6 space-y-4">
     <div>
       <h2 id="era-history-heading" class="text-lg sm:text-xl font-bold text-zinc-50">{ui.eraHistoryHeading}</h2>
@@ -333,72 +446,81 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
     </div>
 
     <div class="space-y-3">
-      {presets.map((era: any) => (
-        <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div class="flex items-start gap-3 min-w-0 flex-1">
-            <div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-zinc-900 border border-white/10" aria-hidden="true" set:html={buildCrosshairMiniSvg(era.settings, 44)} />
-            <div class="min-w-0 space-y-1.5 flex-1">
-              <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class={`px-2 py-0.5 rounded font-mono font-semibold ${
-                  era.gameVersion === 'CS2'
-                    ? 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
-                    : 'bg-sky-500/15 text-sky-300 border border-sky-400/30'
-                }`}>
-                  {era.gameVersion}
-                </span>
-                <span class="font-semibold text-zinc-100">{era.observedDate || era.year}</span>
-                {era.team && <span class="text-zinc-300">· {era.team}</span>}
-                <span class={`px-2 py-0.5 rounded-full text-[11px] border ${
-                  era.verificationStatus === 'verified'
-                    ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300'
-                    : 'bg-zinc-900 border-white/10 text-zinc-400'
-                }`}>
-                  {era.verificationStatus === 'verified' ? ui.verifiedBadge : ui.unverifiedBadge}
-                </span>
-              </div>
+      {presets.map((era: any) => {
+        const isV = era.verificationStatus === 'verified';
+        return (
+          <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-start gap-3 min-w-0 flex-1">
+              <div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-zinc-900 border border-white/10" aria-hidden="true" set:html={buildCrosshairMiniSvg(era.settings, 44)} />
+              <div class="min-w-0 space-y-1.5 flex-1">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class={`px-2 py-0.5 rounded font-mono font-semibold ${
+                    era.gameVersion === 'CS2'
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
+                      : 'bg-sky-500/15 text-sky-300 border border-sky-400/30'
+                  }`}>
+                    {era.gameVersion}
+                  </span>
+                  <span class="font-semibold text-zinc-100"><bdi dir="ltr">{era.observedDate || era.year}</bdi></span>
+                  {era.team && <span class="text-zinc-300">· {era.team}</span>}
+                  <span class={`px-2 py-0.5 rounded-full text-[11px] font-medium border ${
+                    isV
+                      ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300'
+                      : 'bg-zinc-900 border-white/10 text-zinc-400'
+                  }`}>
+                    {isV ? `✓ ${ui.sourcedShort}` : ui.awaitingSourceShort}
+                  </span>
+                </div>
 
-              {era.tournament && (
-                <p class="text-xs text-zinc-400 break-words">{era.tournament}</p>
-              )}
-
-              <code dir="ltr" class="block select-all break-all text-xs font-mono text-amber-200/95 bg-zinc-950 rounded-md px-2.5 py-1.5 border border-white/[0.06]">
-                {era.shareCode || era.cs2Code}
-              </code>
-
-              <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-mono text-zinc-400">
-                <span>{ui.length}: {era.settings.length}</span>
-                <span>{ui.thickness}: {era.settings.thickness}</span>
-                <span>{ui.gap}: {era.settings.gap}</span>
-                <span>{ui.outline}: {Number(era.settings.outlineMode || 0) > 0 ? ui.onLabel : ui.offLabel}</span>
-                <span>{ui.centerDot}: {era.settings.centerDotEnabled ? ui.onLabel : ui.offLabel}</span>
-                {era.sourceUrl && (
-                  <a href={era.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 underline hover:text-amber-200">
-                    {ui.sourceLabel} ↗
-                  </a>
+                {era.tournament && (
+                  <p class="text-xs text-zinc-400 break-words">{era.tournament}</p>
                 )}
+
+                <code dir="ltr" class="block select-all break-all text-xs font-mono text-amber-200/95 bg-zinc-950 rounded-md px-2.5 py-1.5 border border-white/[0.06]">
+                  {era.shareCode || era.cs2Code}
+                </code>
+
+                <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-mono text-zinc-400">
+                  <span>{ui.length}: {era.settings.length}</span>
+                  <span>{ui.thickness}: {era.settings.thickness}</span>
+                  <span>{ui.gap}: {era.settings.gap}</span>
+                  <span>{ui.outline}: {Number(era.settings.outlineMode || 0) > 0 ? ui.onLabel : ui.offLabel}</span>
+                  <span>{ui.centerDot}: {era.settings.centerDotEnabled ? ui.onLabel : ui.offLabel}</span>
+                  {isV && era.sourceUrl && (
+                    <a href={era.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 underline hover:text-amber-200">
+                      {ui.sourceLabel} ↗
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button
-              type="button"
-              data-copy-article-code={era.shareCode || era.cs2Code}
-              data-copy-orig={ui.copyCode}
-              data-copy-done={ui.copied}
-              class="min-h-10 px-3 py-1.5 rounded-lg border border-white/15 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-100 cursor-pointer transition-colors"
-            >
-              {ui.copyCode}
-            </button>
-            <a
-              href={editorPresetHref(era.id)}
-              class="inline-flex min-h-10 items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-semibold transition-colors"
-            >
-              {ui.openPresetEditor} →
-            </a>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-copy-article-code={era.shareCode || era.cs2Code}
+                data-copy-orig={ui.copyCode}
+                data-copy-done={ui.copied}
+                class="min-h-10 px-3 py-1.5 rounded-lg border border-white/15 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-100 cursor-pointer transition-colors"
+              >
+                {ui.copyCode}
+              </button>
+              <a
+                href={comparePresetHref(era.id)}
+                class="inline-flex min-h-10 items-center gap-1 px-3 py-1.5 rounded-lg border border-amber-400/35 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 text-xs font-medium transition-colors"
+              >
+                {ui.compareBtn} ⇄
+              </a>
+              <a
+                href={editorPresetHref(era.id)}
+                class="inline-flex min-h-10 items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-semibold transition-colors"
+              >
+                {ui.openPresetEditor} →
+              </a>
+            </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   </section>
 
@@ -412,10 +534,18 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
         {article.eraDiffs.map((diff: any) => (
           <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 space-y-2.5">
-            <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono text-zinc-300">
-              <span class="px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10">{diff.fromGame} {diff.fromLabel}</span>
-              <span aria-hidden="true" class="text-amber-400">→</span>
-              <span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-200">{diff.toGame} {diff.toLabel}</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono text-zinc-300">
+                <span class="px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10">{diff.fromGame} <bdi dir="ltr">{diff.fromLabel}</bdi></span>
+                <span aria-hidden="true" class="text-amber-400">→</span>
+                <span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-200">{diff.toGame} <bdi dir="ltr">{diff.toLabel}</bdi></span>
+              </div>
+              <a
+                href={comparePresetHref(diff.toId, diff.fromId)}
+                class="text-[11px] font-medium text-amber-300 hover:text-amber-200 underline"
+              >
+                {ui.compareBtn} ⇄
+              </a>
             </div>
             {diff.changes.length === 0 ? (
               <p class="text-xs text-zinc-400">{ui.noDiffText}</p>
@@ -453,7 +583,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-semibold text-zinc-100">{ui.mouseSnapTitle}</h3>
               <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">
-                {ms.gameVersion} · {ui.observedOn}: {ms.observedDate}
+                {ms.gameVersion} · {ui.observedOn}: <bdi dir="ltr">{ms.observedDate}</bdi>
               </span>
             </div>
 
@@ -509,7 +639,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h3 class="text-sm font-semibold text-zinc-100">{ui.displaySnapTitle}</h3>
               <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">
-                {ds.gameVersion} · {ui.observedOn}: {ds.observedDate}
+                {ds.gameVersion} · {ui.observedOn}: <bdi dir="ltr">{ds.observedDate}</bdi>
               </span>
             </div>
 
@@ -571,7 +701,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
         <ul class="space-y-1.5 text-xs">
           {uniqueSources.map((src) => (
             <li class="flex flex-wrap items-center gap-2">
-              {src.date && <span class="font-mono text-zinc-500">{src.date}</span>}
+              {src.date && <span class="font-mono text-zinc-500"><bdi dir="ltr">{src.date}</bdi></span>}
               <a
                 href={src.url}
                 target="_blank"
@@ -611,7 +741,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
                 {rp.playerName}
               </div>
               <div class="text-[11px] font-mono text-zinc-400 truncate">
-                {rp.presets[0].gameVersion} · {rp.presets[0].observedDate || rp.presets[0].year}
+                {rp.presets[0].gameVersion} · <bdi dir="ltr">{rp.presets[0].observedDate || rp.presets[0].year}</bdi>
               </div>
             </div>
           </a>
@@ -632,8 +762,14 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
 <script type="application/json" id="pro-profile-eras-data" set:html={JSON.stringify({
   eras: clientEras,
   labels: {
-    verifiedBadge: ui.verifiedBadge,
-    unverifiedBadge: ui.unverifiedBadge,
+    sourcedShort: ui.sourcedShort,
+    awaitingSourceShort: ui.awaitingSourceShort,
+    observedOn: ui.observedOn,
+    eraTeamLabel: ui.eraTeamLabel,
+    primaryRef: ui.primaryRef,
+    liquipediaSource: ui.liquipediaSource,
+    noPrimarySourceNote: ui.noPrimarySourceNote,
+    sourceDisclaimer: ui.sourceDisclaimer,
     style: ui.style,
     length: ui.length,
     thickness: ui.thickness,
@@ -647,6 +783,9 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
 
 <script is:inline>
   (function () {
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
     function copyText(text) {
       if (!text) return Promise.resolve(false);
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -688,7 +827,7 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
     var payload;
     try { payload = JSON.parse(dataEl.textContent || '{}'); } catch (e) { return; }
     var eras = payload.eras || [];
-    var labels = payload.labels || {};
+    var L = payload.labels || {};
     var eraById = {};
     for (var i = 0; i < eras.length; i++) eraById[eras[i].id] = eras[i];
 
@@ -698,60 +837,106 @@ const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
         var id = btn.getAttribute('data-era-select');
         var era = eraById[id];
         if (!era) return;
+        var isV = era.verificationStatus === 'verified';
+        var dateLabel = era.observedDate || era.year || '';
 
         tabBtns.forEach(function (b) {
           var active = b === btn;
           b.setAttribute('aria-selected', String(active));
           b.className = active
-            ? 'min-h-10 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer bg-amber-500/15 border-amber-400/50 text-amber-200'
-            : 'min-h-10 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer bg-[#09090b] border-white/10 text-zinc-300 hover:border-white/25 hover:text-zinc-100';
+            ? 'min-h-11 px-3 py-2 rounded-xl text-left border transition-colors cursor-pointer flex flex-col justify-center gap-0.5 bg-amber-500/15 border-amber-400/60 text-amber-100'
+            : 'min-h-11 px-3 py-2 rounded-xl text-left border transition-colors cursor-pointer flex flex-col justify-center gap-0.5 bg-[#09090b] border-white/10 text-zinc-200 hover:border-white/25 hover:text-zinc-50';
         });
 
         var heroSvg = document.getElementById('pro-hero-reticle-svg');
         var heroEra = document.getElementById('pro-hero-era-badge');
         var heroDims = document.getElementById('pro-hero-dims');
+        var heroSourcePill = document.getElementById('pro-hero-source-pill');
         var activeSvg = document.getElementById('pro-active-svg');
         var codeEl = document.getElementById('pro-active-share-code');
         var copyBtn = document.getElementById('pro-active-copy-btn');
         var copyCvBtn = document.getElementById('pro-active-copy-convars');
         var editorLink = document.getElementById('pro-active-editor-link');
+        var compareLink = document.getElementById('pro-active-compare-link');
         var metaLine = document.getElementById('pro-active-meta-line');
         var verifBadge = document.getElementById('pro-active-verif-badge');
+        var provenanceEl = document.getElementById('pro-active-provenance');
         var paramsEl = document.getElementById('pro-active-params');
 
         if (heroSvg) heroSvg.innerHTML = era.svgHero;
-        if (heroEra) heroEra.textContent = era.gameVersion + ' · ' + (era.observedDate || era.year);
+        if (heroEra) heroEra.innerHTML = esc(era.gameVersion) + ' · <bdi dir="ltr">' + esc(dateLabel) + '</bdi>';
         if (heroDims) heroDims.textContent = 'L:' + era.settings.length + ' · T:' + era.settings.thickness + ' · G:' + era.settings.gap;
+        if (heroSourcePill) {
+          var badgeCls = isV
+            ? 'inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold border bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+            : 'inline-flex items-center px-2.5 py-0.5 rounded-full font-semibold border bg-zinc-900 border-white/15 text-zinc-300';
+          heroSourcePill.innerHTML =
+            '<span class="' + badgeCls + '">' + esc(isV ? ('✓ ' + L.sourcedShort) : L.awaitingSourceShort) + '</span>'
+            + '<span class="font-mono text-zinc-200">' + esc(era.gameVersion) + ' · <bdi dir="ltr">' + esc(dateLabel) + '</bdi>'
+            + (era.team ? ' · ' + esc(era.team) : '') + '</span>';
+        }
         if (activeSvg) activeSvg.innerHTML = era.svgLarge;
         if (codeEl) codeEl.textContent = era.shareCode;
         if (copyBtn) copyBtn.setAttribute('data-copy-article-code', era.shareCode);
         if (copyCvBtn) copyCvBtn.setAttribute('data-copy-article-code', era.commands || '');
         if (editorLink) editorLink.setAttribute('href', era.editorHref);
+        if (compareLink) compareLink.setAttribute('href', era.compareHref);
+
         if (metaLine) {
-          var parts = [era.gameVersion, era.observedDate || era.year];
-          if (era.team) parts.push(era.team);
-          if (era.tournament) parts.push(era.tournament);
-          metaLine.textContent = parts.join(' · ');
+          var parts = [esc(era.gameVersion), '<bdi dir="ltr">' + esc(dateLabel) + '</bdi>'];
+          if (era.team) parts.push(esc(era.team));
+          if (era.tournament) parts.push(esc(era.tournament));
+          metaLine.innerHTML = parts.join(' · ');
         }
+
         if (verifBadge) {
-          var isV = era.verificationStatus === 'verified';
-          verifBadge.textContent = isV ? (labels.verifiedBadge + ' (' + era.observedDate + ')') : labels.unverifiedBadge;
+          verifBadge.innerHTML = isV
+            ? '<span>✓ ' + esc(L.sourcedShort) + ' · <bdi dir="ltr">' + esc(era.observedDate || '') + '</bdi></span>'
+            : '<span>' + esc(L.awaitingSourceShort) + '</span>';
           verifBadge.className = isV
-            ? 'inline-flex items-center self-start px-2.5 py-1 rounded-full text-xs font-medium border bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
-            : 'inline-flex items-center self-start px-2.5 py-1 rounded-full text-xs font-medium border bg-zinc-800 border-white/15 text-zinc-300';
+            ? 'inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-semibold border bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
+            : 'inline-flex items-center self-start px-3 py-1 rounded-full text-xs font-semibold border bg-zinc-900 border-white/15 text-zinc-300';
         }
+
+        if (provenanceEl) {
+          var rowHtml = '<div class="flex flex-wrap items-center gap-x-3 gap-y-1.5">'
+            + '<span class="font-semibold ' + (isV ? 'text-emerald-300' : 'text-zinc-300') + '">'
+            + esc(isV ? ('✓ ' + L.sourcedShort) : L.awaitingSourceShort) + '</span>'
+            + (era.observedDate ? '<span class="text-zinc-300">' + esc(L.observedOn) + ': <strong class="font-mono text-zinc-100"><bdi dir="ltr">' + esc(era.observedDate) + '</bdi></strong></span>' : '')
+            + (era.team ? '<span class="text-zinc-300">' + esc(L.eraTeamLabel) + ': <strong class="text-zinc-100">' + esc(era.team) + '</strong></span>' : '')
+            + (era.tournament ? '<span class="text-zinc-400">' + esc(era.tournament) + '</span>' : '')
+            + '</div>';
+          var linkHtml = '';
+          if (isV && (era.primarySourceUrl || era.liquipediaUrl || era.sourceUrl)) {
+            var links = [];
+            if (era.primarySourceUrl) {
+              links.push('<a href="' + esc(era.primarySourceUrl) + '" target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 hover:text-amber-200 underline font-medium">' + esc(L.primaryRef) + ' ↗</a>');
+            }
+            if (era.liquipediaUrl) {
+              links.push('<a href="' + esc(era.liquipediaUrl) + '" target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 hover:text-amber-200 underline">' + esc(L.liquipediaSource) + ' ↗</a>');
+            }
+            if (!links.length && era.sourceUrl) {
+              links.push('<a href="' + esc(era.sourceUrl) + '" target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 hover:text-amber-200 underline">' + esc(L.primaryRef) + ' ↗</a>');
+            }
+            linkHtml = '<div class="flex flex-wrap items-center gap-3 text-xs">' + links.join('') + '</div>';
+          } else {
+            linkHtml = '<p class="text-[11px] text-zinc-400">' + esc(L.noPrimarySourceNote) + '</p>';
+          }
+          provenanceEl.innerHTML = rowHtml + linkHtml + '<p class="text-[11px] text-zinc-500 leading-relaxed">' + esc(L.sourceDisclaimer) + '</p>';
+        }
+
         if (paramsEl) {
           var s = era.settings || {};
           var rows = [
-            [labels.style, s.style],
-            [labels.length, s.length],
-            [labels.thickness, s.thickness],
-            [labels.gap, s.gap],
-            [labels.outline, Number(s.outlineMode || 0) > 0 ? labels.onLabel : labels.offLabel],
-            [labels.centerDot, s.centerDotEnabled ? labels.onLabel : labels.offLabel],
+            [L.style, s.style],
+            [L.length, s.length],
+            [L.thickness, s.thickness],
+            [L.gap, s.gap],
+            [L.outline, Number(s.outlineMode || 0) > 0 ? L.onLabel : L.offLabel],
+            [L.centerDot, s.centerDotEnabled ? L.onLabel : L.offLabel],
           ];
           paramsEl.innerHTML = rows.map(function (r) {
-            return '<div><dt class="text-zinc-500">' + r[0] + '</dt><dd class="font-mono text-zinc-100">' + r[1] + '</dd></div>';
+            return '<div><dt class="text-zinc-500">' + esc(r[0]) + '</dt><dd class="font-mono text-zinc-100">' + esc(r[1]) + '</dd></div>';
           }).join('');
         }
       });

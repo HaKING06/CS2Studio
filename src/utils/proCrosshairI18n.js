@@ -6,6 +6,8 @@
  * Strictly preserves player names, team names, tournament names, and share codes verbatim.
  */
 
+import { PRO_V012_PACKS } from './proV012I18n.js';
+
 export const PRO_UI_PACKS = {
   en: {
     eyebrow: 'Verified Pro Crosshair Archive',
@@ -1966,6 +1968,13 @@ const FEATURED_NOTES = {
     ro: 'Compară codul verificat al lui ropz la FaZe în BLAST Premier Spring Groups 2024 cu înregistrările din era Vitality, urmărind spațiul central la distanță mare în 1920×1080 nativ.',
   },
 };
+
+// Merge v0.12.0 localized keys directly into PRO_UI_PACKS for all 20 languages
+for (const [langCode, ext] of Object.entries(PRO_V012_PACKS)) {
+  if (PRO_UI_PACKS[langCode]) {
+    Object.assign(PRO_UI_PACKS[langCode], ext);
+  }
+}
 
 export function getProUiPack(lang = 'en') {
   return PRO_UI_PACKS[lang] || PRO_UI_PACKS.en;

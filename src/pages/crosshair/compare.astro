@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CrosshairCompareWidget from '../../components/CrosshairCompareWidget.astro';
+import { getProUiPack } from '../../utils/proCrosshairI18n.js';
+
+const ui = getProUiPack('en');
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="crosshair"
+  subSlug="compare"
+  isPrefixed={false}
+  robotsContent="noindex, follow"
+  title={ui.compareMetaTitle}
+  description={ui.compareDesc}
+  articleImage="/assets/editorial/pro-directory-arena.webp"
+>
+  <CrosshairCompareWidget lang="en" isPrefixed={false} />
+</BaseLayout>

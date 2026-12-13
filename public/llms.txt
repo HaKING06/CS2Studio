@@ -14,8 +14,8 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
   100% client-side numeric diagnostic for CS2 stutters (`fps`, `ping`, `0%+ packet loss`, optional frame-time/normal baselines & offline comparison), Valve Steam Telemetry HUD `0`/`1`/`2` copy snippets, same-condition Before/After delta table, and shareable support summaries across 20 languages.
 - **CS2 Config Lab (autoexec.cfg Conflict Inspector)**: https://cs2studio.haking.tr/config-lab/ (TR: https://cs2studio.haking.tr/tr/config-lab/)
   100% local plain-text `.cfg` parser for duplicate settings, shadowed key binds, redefined aliases, unclosed quotes, `exec` notices (never opened or executed), and verified removed CS:GO lines with per-line Accept/Undo diffs and untouched-content `.cfg` export across 20 languages.
-- **CS2 Crosshair Generator & Multi-Era Pro Crosshair Database**: https://cs2studio.haking.tr/crosshair (TR: https://cs2studio.haking.tr/tr/crosshair)
-  Oct 2026 pixel-accurate crosshair generator (`cl_crosshair_recoil`), CS2 share code encode/decode, and 507 Liquipedia CC-BY-SA source-verified pro player profiles across 20 languages (640 unique archive players, 1,196 multi-era CS2 & CS:GO records, server-rendered directory at /crosshair/players/) (`donk`, `m0NESY`, `ZywOo`, `NiKo`, `s1mple`, `ropz`, `XANTARES`) with Player, Year/Era, Team, Style & Color filters.
+- **CS2 Crosshair Generator, Side-by-Side Compare & Multi-Era Pro Crosshair Database**: https://cs2studio.haking.tr/crosshair/ (TR: https://cs2studio.haking.tr/tr/crosshair/)
+  Oct 2026 pixel-accurate crosshair generator (`cl_crosshair_recoil`), CS2 share code encode/decode, 507 Liquipedia CC-BY-SA source-verified pro player profiles across 20 languages (640 unique archive players, 1,196 multi-era CS2 & CS:GO records), fully paginated server-rendered directory at `/crosshair/players/`, and side-by-side crosshair comparison at `/crosshair/compare/` (`donk`, `m0NESY`, `ZywOo`, `NiKo`, `s1mple`, `ropz`, `XANTARES`).
 - **CS2 Chicken Update Guide & Breed Tier List**: https://cs2studio.haking.tr/chickens (TR: https://cs2studio.haking.tr/tr/chickens)
   Complete Rush Hour Pet Chicken & Egg guide: Prime Weekly Care Package 2-slot rules for Chicken Egg (4948) & Chicken Feed (4949), ~7d hatch & ~140d lifecycle, console Food Expiration check, and all 34 official Valve 3D renders across Catalana (S-Tier), Polish (A-Tier), and Silkie (B-Tier).
 - **CS2 Articles, Patch News & Dedicated Standalone Guides (20 Languages)**: https://cs2studio.haking.tr/articles (TR: https://cs2studio.haking.tr/tr/articles)
@@ -38,6 +38,6 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
 - **Autoexec.cfg Generator & Exporter**: https://cs2studio.haking.tr/autoexec
 
 ## Sitemaps & Data
-- XML Sitemap (504 URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
+- XML Sitemap Index (`23` sub-sitemaps, `11,487` canonical URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
 - Robots Policy: https://cs2studio.haking.tr/robots.txt
 - Tournament JSON Snapshot: https://cs2studio.haking.tr/data/singapore2026.json

@@ -82,8 +82,10 @@ export function drawCrosshairOnCanvas(
         struct.gap = Math.round(struct.gap + spreadGap * 0.45);
       }
       const frameH = Math.max(240, Math.round(height));
+      const effectiveScale = Math.max(0.5, Number(displayScale || 1.65));
+      const virtualScreenH = Math.max(60, Math.round(frameH / effectiveScale));
       const drawing = crosshairDrawing(
-        { ...struct, screenHeight: Math.round(struct.screenHeight * (960 / Math.max(540, frameH * 1.4))) },
+        { ...struct, screenHeight: virtualScreenH },
         { width: Math.round(width), height: frameH },
       );
       ctx.save();

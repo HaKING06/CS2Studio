@@ -72,8 +72,10 @@ function playerAvatarHtml(pro) {
 export function mountProDatabase({ state, onApplyCrosshair }) {
   const dbRootEl = document.getElementById('pro-crosshair-db');
   const profileBase = dbRootEl?.dataset.profileBase || '/articles/';
-  const verifiedBadgeLabel = dbRootEl?.dataset.verifiedBadge || 'Verified';
-  const unverifiedBadgeLabel = dbRootEl?.dataset.unverifiedBadge || 'Archive';
+  const compareBase = dbRootEl?.dataset.compareBase || '/crosshair/compare/';
+  const compareLabel = dbRootEl?.dataset.compareLabel || 'Compare';
+  const verifiedBadgeLabel = dbRootEl?.dataset.verifiedBadge || 'Sourced';
+  const unverifiedBadgeLabel = dbRootEl?.dataset.unverifiedBadge || 'Awaiting source verification';
 
   const tbodyEl = document.getElementById('pro-db-tbody');
   const searchEl = document.getElementById('pro-db-search');
@@ -272,6 +274,10 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
           </td>
           <td class="py-2.5 px-3 text-right whitespace-nowrap">
             <div class="inline-flex items-center gap-1.5">
+              <a href="${compareBase}?a=${encodeURIComponent(pro.id)}" data-profile-nav="1"
+                class="px-2 py-1 rounded-md border border-amber-400/30 bg-amber-500/10 hover:bg-amber-500/20 text-[11px] font-medium text-amber-200 transition-colors">
+                ${escapeHtml(compareLabel)}
+              </a>
               <button type="button" data-copy-cmds="${escapeHtml(pro.id)}"
                 class="px-2 py-1 rounded-md border border-white/10 bg-[#09090b] hover:bg-zinc-900 text-[11px] font-mono text-zinc-300 hover:text-zinc-100 cursor-pointer">
                 ${escapeHtml(t('arena.copyCmds') || 'ConVars')}

@@ -17,6 +17,7 @@ const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
 const proUi = getProUiPack(lang);
 const directoryHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'players');
+const compareHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'compare');
 ---
 
 <section id="crosshair-section" class="space-y-6 studio-reveal">
@@ -34,6 +35,13 @@ const directoryHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'players')
       >
         <span>{proUi.backToDirectory}</span>
         <span aria-hidden="true">→</span>
+      </a>
+      <a
+        href={compareHref}
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/15 text-zinc-100 font-medium text-xs transition-colors"
+      >
+        <span>{proUi.compareNavBtn}</span>
+        <span aria-hidden="true">⇄</span>
       </a>
       <a
         href={getLocalizedPath(lang, 'singapore-major', isPrefixed)}
