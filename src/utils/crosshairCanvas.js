@@ -181,31 +181,32 @@ export function drawCrosshairOnCanvas(
   }
 }
 
-export function buildCrosshairMiniSvg(ch) {
-  const size = 44;
+export function buildCrosshairMiniSvg(ch = {}, pixelSize = 44) {
+  const size = Number(pixelSize) || 44;
   const cx = size / 2;
   const cy = size / 2;
-  const scale = 1.65;
-  const len = Math.max(0, Math.min(14, (ch.length ?? 2) * scale));
-  const thick = Math.max(1.2, Math.min(6, (ch.thickness ?? 2) * scale));
-  const gap = Math.max(-2, Math.min(9, (ch.gap ?? 1) * scale));
+  const scale = 1.65 * (size / 44);
+  const len = Math.max(0, Math.min(size * 0.34, (ch.length ?? 2) * scale));
+  const thick = Math.max(1.2 * (size / 44), Math.min(size * 0.14, (ch.thickness ?? 2) * scale));
+  const gap = Math.max(-2 * (size / 44), Math.min(size * 0.22, (ch.gap ?? 1) * scale));
   const halfT = thick / 2;
-  const color = `rgba(${ch.red}, ${ch.green}, ${ch.blue}, ${(ch.alpha ?? 255) / 255})`;
+  const color = `rgba(${ch.red ?? 0}, ${ch.green ?? 255}, ${ch.blue ?? 0}, ${(ch.alpha ?? 255) / 255})`;
   const oCol = `rgba(${ch.outlineRed ?? 0}, ${ch.outlineGreen ?? 0}, ${ch.outlineBlue ?? 0}, ${(ch.outlineAlpha ?? 255) / 255})`;
-  const strokeAttr = ch.outlineMode > 0 ? `stroke="${oCol}" stroke-width="0.9"` : '';
+  const strokeW = (0.9 * (size / 44)).toFixed(2);
+  const strokeAttr = ch.outlineMode > 0 ? `stroke="${oCol}" stroke-width="${strokeW}"` : '';
 
   const rects = [];
   if (ch.style !== 6 && len > 0) {
-    rects.push(`<rect x="${cx - gap - len}" y="${cy - halfT}" width="${len}" height="${thick}" fill="${color}" ${strokeAttr} />`);
-    rects.push(`<rect x="${cx + gap}" y="${cy - halfT}" width="${len}" height="${thick}" fill="${color}" ${strokeAttr} />`);
-    rects.push(`<rect x="${cx - halfT}" y="${cy + gap}" width="${thick}" height="${len}" fill="${color}" ${strokeAttr} />`);
+    rects.push(`<rect x="${(cx - gap - len).toFixed(2)}" y="${(cy - halfT).toFixed(2)}" width="${len.toFixed(2)}" height="${thick.toFixed(2)}" fill="${color}" ${strokeAttr} />`);
+    rects.push(`<rect x="${(cx + gap).toFixed(2)}" y="${(cy - halfT).toFixed(2)}" width="${len.toFixed(2)}" height="${thick.toFixed(2)}" fill="${color}" ${strokeAttr} />`);
+    rects.push(`<rect x="${(cx - halfT).toFixed(2)}" y="${(cy + gap).toFixed(2)}" width="${thick.toFixed(2)}" height="${len.toFixed(2)}" fill="${color}" ${strokeAttr} />`);
     if (!ch.tStyleEnabled) {
-      rects.push(`<rect x="${cx - halfT}" y="${cy - gap - len}" width="${thick}" height="${len}" fill="${color}" ${strokeAttr} />`);
+      rects.push(`<rect x="${(cx - halfT).toFixed(2)}" y="${(cy - gap - len).toFixed(2)}" width="${thick.toFixed(2)}" height="${len.toFixed(2)}" fill="${color}" ${strokeAttr} />`);
     }
   }
   if (ch.centerDotEnabled || ch.style === 6) {
-    const d = Math.max(2, thick);
-    rects.push(`<rect x="${cx - d / 2}" y="${cy - d / 2}" width="${d}" height="${d}" fill="${color}" ${strokeAttr} />`);
+    const d = Math.max(2 * (size / 44), thick);
+    rects.push(`<rect x="${(cx - d / 2).toFixed(2)}" y="${(cy - d / 2).toFixed(2)}" width="${d.toFixed(2)}" height="${d.toFixed(2)}" fill="${color}" ${strokeAttr} />`);
   }
 
   return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">${rects.join('')}</svg>`;

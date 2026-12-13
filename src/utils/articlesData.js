@@ -1,5 +1,12 @@
 import { SUPPORTED_LANGUAGES } from './i18n.js';
-import { CROSSHAIR_ARCHIVE_SLUG, PRO_CROSSHAIR_ARTICLES, localizeProCrosshairArticle } from './proCrosshairArticles.js';
+import {
+  CROSSHAIR_ARCHIVE_SLUG,
+  FEATURED_PRO_ARTICLES,
+  PRO_ARTICLE_BY_SLUG,
+  PRO_CROSSHAIR_ARTICLES,
+  getRelatedProArticles,
+  localizeProCrosshairArticle,
+} from './proCrosshairArticles.js';
 
 export const ARTICLE_CATEGORIES = [
   { id: 'all', key: 'articles.catAll' },
@@ -9,8 +16,10 @@ export const ARTICLE_CATEGORIES = [
   { id: 'esports', key: 'articles.catEsports' },
 ];
 
-export const ARTICLE_REGISTRY = [
-  ...PRO_CROSSHAIR_ARTICLES,
+/**
+ * Editorial long-form CS2 Studio guides displayed on /articles/ hub.
+ */
+export const EDITORIAL_ARTICLE_REGISTRY = [
   {
     id: 'cs2-1v1-wallhack-console-commands',
     slug: 'cs2-1v1-wallhack-console-commands',
@@ -61,7 +70,7 @@ export const ARTICLE_REGISTRY = [
     category: 'crosshair',
     date: '2026-10-12',
     readTime: '5 min',
-    image: '/assets/maps/de_dust2_long.webp',
+    image: '/assets/editorial/pro-maps-tactical.webp',
     codeSnippet:
       'cl_crosshairstyle "4"\ncl_crosshair_length "2"\ncl_crosshair_gap "1"\ncl_crosshair_recoil "0"\ncl_crosshair_screen_height "1080"',
     ctas: [
@@ -73,14 +82,14 @@ export const ARTICLE_REGISTRY = [
     id: 'cs2-pro-players-crosshair-archive-2012-2026',
     slug: 'cs2-pro-players-crosshair-archive-2012-2026',
     category: 'crosshair',
-    date: '2026-12-01',
+    date: '2026-12-13',
     readTime: '6 min',
-    image: '/assets/maps/de_nuke_yard.webp',
+    image: '/assets/editorial/pro-archive-heritage.webp',
     codeSnippet:
-      'CSGO-HurWU-QvLHO-uJUkC-9DUU8-euzQN   // NiKo Falcons 2026\nCSGO-sS7Pm-Zqk4S-nh98s-QX4Xs-twuWK   // s1mple Stockholm Major 2021\nCS263KXGKDQJUCHNLnQmFR5eLWGS4uBQs8VRdLh7ZGpaGn  // donk Spirit CS2',
+      'CSGO-AkTYm-syAcf-UKom7-tGKdM-mOJvM   // donk (StarLadder Budapest Major 2025)\nCSGO-ad967-SKtHG-7vA3B-iUqpJ-wGnfO   // ZywOo (StarLadder Budapest Major 2025)\nCSGO-xbpe2-E24RJ-YXNuO-pQvt8-ppNAK   // XANTARES (2024-03-01 Verified)',
     ctas: [
-      { targetPage: 'crosshair', query: '#pro-crosshair-grid' },
-      { targetPage: 'spray-arena', query: '' },
+      { targetPage: 'crosshair', query: '', slug: 'players' },
+      { targetPage: 'crosshair', query: '#pro-crosshair-db' },
     ],
   },
   {
@@ -183,6 +192,16 @@ export const ARTICLE_REGISTRY = [
   },
 ];
 
+const EDITORIAL_BY_SLUG = new Map(EDITORIAL_ARTICLE_REGISTRY.map((a) => [a.slug, a]));
+
+/**
+ * Combined static route registry (12 editorial guides + 507 verified pro player crosshair profiles).
+ */
+export const ARTICLE_REGISTRY = [
+  ...EDITORIAL_ARTICLE_REGISTRY,
+  ...PRO_CROSSHAIR_ARTICLES,
+];
+
 const articleLocaleModules = import.meta.glob('../data/articles/*.json', { eager: true });
 const ARTICLE_TRANSLATIONS = {};
 
@@ -197,39 +216,67 @@ export function getArticlePack(lang = 'en') {
   return ARTICLE_TRANSLATIONS[lang] || ARTICLE_TRANSLATIONS.en || {};
 }
 
-export function getLocalizedArticles(lang = 'en') {
+function localizeEditorialMeta(meta, lang = 'en') {
   const pack = getArticlePack(lang);
   const enPack = ARTICLE_TRANSLATIONS.en || {};
-  const artMap = pack.articles || {};
-  const enMap = enPack.articles || {};
-
-  return ARTICLE_REGISTRY.filter((article) => !article.languages || article.languages.includes(lang)).map((meta) => {
-    if (meta.presets) return localizeProCrosshairArticle(meta, lang);
-    const tArt = artMap[meta.slug] || enMap[meta.slug] || {};
-    return {
-      ...meta,
-      title: tArt.title || meta.slug,
-      metaTitle: tArt.metaTitle || `${tArt.title || meta.slug} — CS2 Studio`,
-      metaDesc: tArt.metaDesc || tArt.summary || '',
-      keywords: Array.isArray(tArt.keywords) ? tArt.keywords : [],
-      tags: Array.isArray(tArt.tags) ? tArt.tags : [],
-      summary: tArt.summary || '',
-      sections: Array.isArray(tArt.sections) ? tArt.sections : [],
-      faqs: Array.isArray(tArt.faqs) ? tArt.faqs : [],
-      ctaLabels: Array.isArray(tArt.ctaLabels) ? tArt.ctaLabels : [],
-    };
-  });
+  const tArt = pack.articles?.[meta.slug] || enPack.articles?.[meta.slug] || {};
+  return {
+    ...meta,
+    title: tArt.title || meta.slug,
+    metaTitle: tArt.metaTitle || `${tArt.title || meta.slug} — CS2 Studio`,
+    metaDesc: tArt.metaDesc || tArt.summary || '',
+    keywords: Array.isArray(tArt.keywords) ? tArt.keywords : [],
+    tags: Array.isArray(tArt.tags) ? tArt.tags : [],
+    summary: tArt.summary || '',
+    sections: Array.isArray(tArt.sections) ? tArt.sections : [],
+    faqs: Array.isArray(tArt.faqs) ? tArt.faqs : [],
+    ctaLabels: Array.isArray(tArt.ctaLabels) ? tArt.ctaLabels : [],
+  };
 }
 
+/**
+ * Returns ONLY the 12 editorial articles for the /articles/ hub (never flooding /articles/ with 500+ player cards).
+ */
+export function getEditorialArticles(lang = 'en') {
+  return EDITORIAL_ARTICLE_REGISTRY.map((meta) => localizeEditorialMeta(meta, lang));
+}
+
+/**
+ * Backward-compatible alias returning editorial articles for the hub page.
+ */
+export function getLocalizedArticles(lang = 'en') {
+  return getEditorialArticles(lang);
+}
+
+/**
+ * Fast O(1) article/profile lookup for static route generation across 10,900+ pages.
+ */
 export function getLocalizedArticle(slug, lang = 'en') {
-  const all = getLocalizedArticles(lang);
-  const article = all.find((a) => a.slug === slug) || all[0];
-  const related = all.filter((a) => a.slug !== article.slug);
-  const players = related.filter((a) => a.playerSlug);
-  const recommendations = article.playerSlug
-    ? [all.find((a) => a.slug === CROSSHAIR_ARCHIVE_SLUG), ...players].filter(Boolean)
-    : article.slug === CROSSHAIR_ARCHIVE_SLUG && players.length ? players : related.filter((a) => !a.playerSlug);
-  return { article, related: recommendations.slice(0, article.slug === CROSSHAIR_ARCHIVE_SLUG ? 7 : 4) };
+  const proMeta = PRO_ARTICLE_BY_SLUG.get(slug);
+  if (proMeta) {
+    const article = localizeProCrosshairArticle(proMeta, lang);
+    const archiveGuide = EDITORIAL_BY_SLUG.get(CROSSHAIR_ARCHIVE_SLUG);
+    const relPros = getRelatedProArticles(proMeta.playerSlug, 8).map((p) => localizeProCrosshairArticle(p, lang));
+    const related = [
+      ...(archiveGuide ? [localizeEditorialMeta(archiveGuide, lang)] : []),
+      ...relPros,
+    ];
+    return { article, related };
+  }
+
+  const edMeta = EDITORIAL_BY_SLUG.get(slug) || EDITORIAL_ARTICLE_REGISTRY[0];
+  const article = localizeEditorialMeta(edMeta, lang);
+
+  if (edMeta.slug === CROSSHAIR_ARCHIVE_SLUG) {
+    const featuredLocalized = FEATURED_PRO_ARTICLES.map((p) => localizeProCrosshairArticle(p, lang));
+    return { article, related: featuredLocalized };
+  }
+
+  const related = EDITORIAL_ARTICLE_REGISTRY
+    .filter((a) => a.slug !== edMeta.slug)
+    .slice(0, 4)
+    .map((m) => localizeEditorialMeta(m, lang));
+  return { article, related };
 }
 
 export function getArticleRootPaths() {
@@ -239,7 +286,8 @@ export function getArticleRootPaths() {
 export function getArticleLangPaths() {
   const paths = [];
   for (const l of SUPPORTED_LANGUAGES) {
-    for (const a of ARTICLE_REGISTRY.filter((article) => !article.languages || article.languages.includes(l.code))) {
+    for (const a of ARTICLE_REGISTRY) {
+      if (a.languages && !a.languages.includes(l.code)) continue;
       paths.push({ params: { lang: l.code, slug: a.slug } });
     }
   }

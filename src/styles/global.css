@@ -55,7 +55,7 @@
     background-color: var(--background);
     background-image: radial-gradient(ellipse 75% 40% at 50% -15%, rgba(255, 255, 255, 0.035), transparent 70%);
     color: var(--foreground);
-    font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-family: "DM Sans", "Noto Sans Arabic", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", "Yu Gothic", "Microsoft YaHei", "Malgun Gothic", "Tahoma", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "ss02" on, "cv02" on;
@@ -63,7 +63,7 @@
 }
 
 .font-display {
-  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: "DM Sans", "Noto Sans Arabic", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
   letter-spacing: -0.025em;
 }
 
@@ -323,7 +323,7 @@ input[type="range"].cs2-slider.amber::-webkit-slider-thumb {
   border: 1px solid rgba(255, 255, 255, 0.12);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.55);
   color: #f4f4f5;
-  font-family: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  font-family: "DM Sans", "Noto Sans Arabic", "Noto Sans JP", "Noto Sans SC", "Noto Sans KR", ui-sans-serif, system-ui, sans-serif;
   font-size: 11px;
   font-weight: 500;
   line-height: 1.4;

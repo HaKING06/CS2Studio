@@ -2,6 +2,7 @@
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
 import { ARTICLE_CATEGORIES } from '../utils/articlesData.js';
 import ProCrosshairPresets from './ProCrosshairPresets.astro';
+import ProCrosshairProfile from './ProCrosshairProfile.astro';
 
 interface Props {
   lang: string;
@@ -32,6 +33,9 @@ function readTimeText(raw: string) {
 }
 ---
 
+{article.isProProfile ? (
+  <ProCrosshairProfile lang={lang} article={article} related={related} isPrefixed={isPrefixed} />
+) : (
 <article id="article-detail-page" class="space-y-8 max-w-5xl mx-auto">
   <!-- 3-Level Visible Breadcrumb + Back Nav -->
   <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
@@ -215,8 +219,11 @@ function readTimeText(raw: string) {
     </div>
   )}
 </article>
+)}
 
 <script>
   import { mountArticleDetail } from '../scripts/articlesWidget.js';
-  mountArticleDetail();
+  if (document.getElementById('article-detail-page')) {
+    mountArticleDetail();
+  }
 </script>

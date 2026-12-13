@@ -14,6 +14,7 @@ import { CS2_MAP_BACKDROPS, DEFAULT_FALLBACK_BACKDROP } from '../utils/mapBackdr
 import { FPS_POSES, loadNormalizedWeapon } from '../utils/weaponModelLoader.js';
 import { generateCrosshairConVars } from '../utils/shareCode.js';
 import { DEFAULT_CROSSHAIR, loadState, saveState } from '../utils/storage.js';
+import { getProCrosshairById } from '../utils/proCrosshairs.js';
 import { notify, t } from './clientBridge.js';
 import { mountProDatabase } from './proDatabaseWidget.js';
 
@@ -310,11 +311,64 @@ export function mountCrosshairPage() {
         proDbCtrl?.sync();
       }
 
+      const previewBannerEl = document.getElementById('ch-preset-preview-banner');
+      const previewTextEl = document.getElementById('ch-preset-preview-text');
+      const savePreviewBtnEl = document.getElementById('btn-ch-save-preview');
+      const restoreSavedBtnEl = document.getElementById('btn-ch-restore-saved');
+
+      const savedCrosshairSnapshot = { ...state.crosshair };
+      let activePreviewRecord = null;
+
+      function hidePreviewBanner() {
+        activePreviewRecord = null;
+        previewBannerEl?.classList.add('hidden');
+      }
+
       function updateCrosshair(patch) {
+        hidePreviewBanner();
         Object.assign(state.crosshair, patch);
         syncUi();
         persist();
       }
+
+      // Non-destructive preset deep link (?preset=<recordId>):
+      // Previews exact archived record in editor WITHOUT silently overwriting localStorage!
+      const urlParams = new URLSearchParams(window.location.search);
+      const requestedPresetId = urlParams.get('preset');
+      if (requestedPresetId) {
+        const presetRecord = getProCrosshairById(requestedPresetId);
+        if (presetRecord && presetRecord.settings) {
+          activePreviewRecord = presetRecord;
+          Object.assign(state.crosshair, { ...presetRecord.settings, activeProId: presetRecord.id });
+          if (previewBannerEl && previewTextEl) {
+            const tpl =
+              previewBannerEl.getAttribute('data-tpl-title') ||
+              'Previewing {player} ({era}) — your saved crosshair is untouched.';
+            previewTextEl.textContent = tpl
+              .replace('{player}', presetRecord.player)
+              .replace('{era}', presetRecord.observedDate || presetRecord.year);
+            previewBannerEl.classList.remove('hidden');
+          }
+        }
+      }
+
+      savePreviewBtnEl?.addEventListener('click', () => {
+        if (!activePreviewRecord) return;
+        const playerLabel = activePreviewRecord.player;
+        persist();
+        Object.assign(savedCrosshairSnapshot, state.crosshair);
+        hidePreviewBanner();
+        const tpl = previewBannerEl?.getAttribute('data-tpl-saved') || 'Saved {player} preset.';
+        notify('success', tpl.replace('{player}', playerLabel));
+      });
+
+      restoreSavedBtnEl?.addEventListener('click', () => {
+        Object.assign(state.crosshair, savedCrosshairSnapshot);
+        hidePreviewBanner();
+        syncUi();
+        const msg = previewBannerEl?.getAttribute('data-tpl-restored') || 'Restored your saved crosshair.';
+        notify('info', msg);
+      });
 
       proDbCtrl = mountProDatabase({
         state,

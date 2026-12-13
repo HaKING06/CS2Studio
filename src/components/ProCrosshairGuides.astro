@@ -1,35 +1,77 @@
 ---
-import { getLocalizedPath } from '../utils/i18n.js';
+import { getLocalizedPath, getLangInfo } from '../utils/i18n.js';
 import { buildCrosshairMiniSvg } from '../utils/crosshairCanvas.js';
-import { CROSSHAIR_ARCHIVE_SLUG, PRO_CROSSHAIR_ARTICLES, PRO_ARTICLE_LANGUAGES } from '../utils/proCrosshairArticles.js';
+import { PRO_ARCHIVE_AUDIT } from '../utils/proPlayersServer.js';
+import { FEATURED_PRO_ARTICLES } from '../utils/proCrosshairArticles.js';
+import { fmtPro, getProUiPack } from '../utils/proCrosshairI18n.js';
 
-const { lang, isPrefixed } = Astro.props;
-const tr = lang === 'tr';
-const showPlayers = PRO_ARTICLE_LANGUAGES.includes(lang);
+interface Props {
+  lang: string;
+  isPrefixed?: boolean;
+}
+
+const { lang, isPrefixed = true } = Astro.props;
+const ui = getProUiPack(lang);
+const isRtl = getLangInfo(lang).dir === 'rtl';
+const directoryHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'players');
+const verifiedCount = PRO_ARCHIVE_AUDIT.verifiedProfilePages;
+const totalCount = PRO_ARCHIVE_AUDIT.totalUniquePlayers;
+const awaitingCount = PRO_ARCHIVE_AUDIT.awaitingVerificationPlayers;
 ---
 
-{showPlayers && (
-  <section class="cs2-panel overflow-hidden" aria-labelledby="crosshair-player-guides">
-    <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-      <img src="/assets/editorial/pro-crosshair-arena.webp" alt="" width="1200" height="630" loading="lazy" class="h-36 w-full object-cover md:h-full" />
-      <div class="min-w-0 space-y-3 p-4 sm:p-5">
+<section class="cs2-panel overflow-hidden" aria-labelledby="crosshair-player-guides">
+  <div class="grid md:grid-cols-[minmax(0,1.05fr)_minmax(0,1.95fr)]">
+    <div class="relative min-h-[168px] overflow-hidden bg-[#09090b]">
+      <img
+        src="/assets/editorial/pro-guides-stage-sm.webp"
+        alt={ui.featuredHeading}
+        width="640"
+        height="336"
+        loading="lazy"
+        class="h-full w-full object-cover opacity-85"
+      />
+      <div
+        class={`absolute inset-0 ${
+          isRtl
+            ? 'bg-gradient-to-l from-[#09090b]/85 via-[#09090b]/45 to-transparent'
+            : 'bg-gradient-to-r from-[#09090b]/85 via-[#09090b]/45 to-transparent'
+        }`}
+      ></div>
+      <div class="absolute bottom-3 inset-x-4 text-[11px] font-mono text-amber-300/95">
+        {fmtPro(ui.coverageNote, { verified: verifiedCount, total: totalCount, awaiting: awaitingCount })}
+      </div>
+    </div>
+
+    <div class="min-w-0 space-y-3.5 p-4 sm:p-5">
+      <div>
         <h2 id="crosshair-player-guides" class="text-lg font-semibold text-zinc-100">
-          {tr ? 'Profesyonel oyuncuların CS2 crosshair kodları' : 'CS2 pro player crosshair codes'}
+          {ui.featuredHeading}
         </h2>
-        <div class="flex flex-wrap gap-2">
-          {PRO_CROSSHAIR_ARTICLES.map(({ slug, presets: [preset] }) => (
-            <a href={getLocalizedPath(lang, 'articles', isPrefixed, slug)}
-              aria-label={`${preset.player} CS2 crosshair`}
-              class="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-white/15 px-3 text-sm font-medium text-zinc-100 hover:border-amber-400/60 focus-visible:outline-2 focus-visible:outline-amber-400">
-              <span class="shrink-0" aria-hidden="true" set:html={buildCrosshairMiniSvg(preset.settings)} />
-              {preset.player}
-            </a>
-          ))}
-        </div>
-        <a class="inline-flex min-h-11 items-center text-sm font-medium text-amber-300 underline" href={getLocalizedPath(lang, 'articles', isPrefixed, CROSSHAIR_ARCHIVE_SLUG)}>
-          {tr ? 'Tüm oyuncu arşivini aç' : 'Browse the full player archive'}
+        <p class="text-xs text-zinc-400 mt-0.5">{ui.featuredSub}</p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        {FEATURED_PRO_ARTICLES.map(({ slug, playerName, presets: [preset] }) => (
+          <a
+            href={getLocalizedPath(lang, 'articles', isPrefixed, slug)}
+            aria-label={`${playerName} CS2 crosshair`}
+            class="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-white/15 bg-[#09090b] px-3 text-sm font-medium text-zinc-100 hover:border-amber-400/60 focus-visible:outline-2 focus-visible:outline-amber-400 transition-colors"
+          >
+            <span class="shrink-0" aria-hidden="true" set:html={buildCrosshairMiniSvg(preset.settings, 30)} />
+            <span>{playerName}</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 pt-1">
+        <a
+          class="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-amber-400/15 border border-amber-400/40 px-3.5 text-xs sm:text-sm font-semibold text-amber-200 hover:bg-amber-400/25 transition-colors"
+          href={directoryHref}
+        >
+          <span>{fmtPro(ui.dirCta, { verified: verifiedCount })}</span>
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </div>
-  </section>
-)}
+  </div>
+</section>

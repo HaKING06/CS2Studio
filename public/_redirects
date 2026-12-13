@@ -1,0 +1,40 @@
+# Permanent 301 redirects for canonicalized legacy pro player slugs (Cloudflare Pages)
+/articles/nbk--cs2-crosshair /articles/nbk-cs2-crosshair/ 301
+/articles/nbk--cs2-crosshair/ /articles/nbk-cs2-crosshair/ 301
+/:lang/articles/nbk--cs2-crosshair /:lang/articles/nbk-cs2-crosshair/ 301
+/:lang/articles/nbk--cs2-crosshair/ /:lang/articles/nbk-cs2-crosshair/ 301
+
+/articles/hunter--cs2-crosshair /articles/hunter-cs2-crosshair/ 301
+/articles/hunter--cs2-crosshair/ /articles/hunter-cs2-crosshair/ 301
+/:lang/articles/hunter--cs2-crosshair /:lang/articles/hunter-cs2-crosshair/ 301
+/:lang/articles/hunter--cs2-crosshair/ /:lang/articles/hunter-cs2-crosshair/ 301
+
+/articles/dev1ce-cs2-crosshair /articles/device-cs2-crosshair/ 301
+/articles/dev1ce-cs2-crosshair/ /articles/device-cs2-crosshair/ 301
+/:lang/articles/dev1ce-cs2-crosshair /:lang/articles/device-cs2-crosshair/ 301
+/:lang/articles/dev1ce-cs2-crosshair/ /:lang/articles/device-cs2-crosshair/ 301
+
+/articles/get_right-cs2-crosshair /articles/get-right-cs2-crosshair/ 301
+/articles/get_right-cs2-crosshair/ /articles/get-right-cs2-crosshair/ 301
+/:lang/articles/get_right-cs2-crosshair /:lang/articles/get-right-cs2-crosshair/ 301
+/:lang/articles/get_right-cs2-crosshair/ /:lang/articles/get-right-cs2-crosshair/ 301
+
+/articles/kair0n--cs2-crosshair /articles/kair0n-cs2-crosshair/ 301
+/articles/kair0n--cs2-crosshair/ /articles/kair0n-cs2-crosshair/ 301
+/:lang/articles/kair0n--cs2-crosshair /:lang/articles/kair0n-cs2-crosshair/ 301
+/:lang/articles/kair0n--cs2-crosshair/ /:lang/articles/kair0n-cs2-crosshair/ 301
+
+/articles/gxx--cs2-crosshair /articles/gxx-cs2-crosshair/ 301
+/articles/gxx--cs2-crosshair/ /articles/gxx-cs2-crosshair/ 301
+/:lang/articles/gxx--cs2-crosshair /:lang/articles/gxx-cs2-crosshair/ 301
+/:lang/articles/gxx--cs2-crosshair/ /:lang/articles/gxx-cs2-crosshair/ 301
+
+/articles/slaxz--cs2-crosshair /articles/slaxz-cs2-crosshair/ 301
+/articles/slaxz--cs2-crosshair/ /articles/slaxz-cs2-crosshair/ 301
+/:lang/articles/slaxz--cs2-crosshair /:lang/articles/slaxz-cs2-crosshair/ 301
+/:lang/articles/slaxz--cs2-crosshair/ /:lang/articles/slaxz-cs2-crosshair/ 301
+
+/articles/leo_drk-cs2-crosshair /articles/leo-drk-cs2-crosshair/ 301
+/articles/leo_drk-cs2-crosshair/ /articles/leo-drk-cs2-crosshair/ 301
+/:lang/articles/leo_drk-cs2-crosshair /:lang/articles/leo-drk-cs2-crosshair/ 301
+/:lang/articles/leo_drk-cs2-crosshair/ /:lang/articles/leo-drk-cs2-crosshair/ 301

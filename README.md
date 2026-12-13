@@ -2,11 +2,11 @@
 
 ![CS2 Studio promotional banner](./public/assets/promo-banner.png)
 
-# CS2 STUDIO `v0.10.0`
+# CS2 STUDIO `v0.11.0`
 
 **The 100% Client-Side Counter-Strike 2 Competitive Suite — PGL Major Singapore 2026 Results Archive & Playoffs Bracket, CS2 Config Lab (`.cfg` Conflict Inspector), Standalone Performance Check, Oct 2026 Pixel Crosshair Engine, 3D Spray Arena, Visual Mechanical Buy Binds & Autoexec Exporter.**
 
-[![Version](https://img.shields.io/badge/Version-0.10.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
+[![Version](https://img.shields.io/badge/Version-0.11.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](./LICENSE)
 [![Build](https://img.shields.io/badge/Astro-Static%20MPA-0ea5e9?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-f38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)
@@ -27,7 +27,7 @@ CS2 Studio runs entirely on static edge HTML + client-side browser storage (`loc
 | `/` | **Command Dashboard** | Live Obsidian hub with Singapore 2026 tracker banner & LocalStorage telemetry |
 | `/singapore-major` | **PGL Major Singapore 2026 Pick’Em** | Live Stage 1–3 & Playoffs tracker, `What-If / If X Wins → Plays Y` Valve Buchholz pairings, 32 official SVG/PNG team logos, 2,000-run Monte Carlo & LocalStorage Pick’Em diff |
 | `/spray-arena` | **3D Dust2 Spray Arena** | Authentic `de_dust2_slice.glb` A-Long range (with automatic real 1080p `de_dust2` WebGL fallback), Source 2 HD `.glb` weapons, interactive recoil compensation vs pattern wall, raycasted bullet decals & `10m/20m/35m` distances |
-| `/crosshair` | **CS2 Crosshair Generator (Oct 2026)** | Powered by `@setposgg/cs2-crosshair` + `csgo-sharecode` (`CS...` Oct 2026 pixel codes & legacy `CSGO-...`), **Dynamic Quad / Static Square / Half-Outline / Grenade Lineup Reticle**, 11 CS2 1080p map backdrops (`de_cache` included) & 689-entry Pro Database |
+| `/crosshair` | **CS2 Crosshair Generator (Oct 2026)** | Powered by `@setposgg/cs2-crosshair` + `csgo-sharecode` (`CS...` Oct 2026 pixel codes & legacy `CSGO-...`), **Dynamic Quad / Static Square / Half-Outline / Grenade Lineup Reticle**, 11 CS2 1080p map backdrops (`de_cache` included) & 507 source-verified Pro Profiles (640 unique archive players, 1,196 multi-era records) + Paginated Directory |
 | `/viewmodel` | **Live Viewmodel Simulator** | Real-time FOV and `offset_x` / `offset_y` / `offset_z` controls rendered in 3D on Dust2 Long A with Desktop / Couch / Classic presets |
 | `/buy-binds` | **Visual Buy Binds Studio** | Full mechanical keyboard layout with SortableJS drag-and-drop & Pro Numpad / F-Key presets |
 | `/commands` | **Console Commands Library** | 88+ Source 2 1v1, smoke practice, HUD telemetry & chicken console commands with screen-only vs server scope tags |

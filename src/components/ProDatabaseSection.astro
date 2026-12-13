@@ -1,5 +1,5 @@
 ---
-import { getDictionary, translateKey } from '../utils/i18n.js';
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
 import {
   PRO_CROSSHAIRS,
   PRO_YEAR_FILTERS,
@@ -8,17 +8,28 @@ import {
   PRO_PLAYERS,
   PRO_STAR_CHIPS,
 } from '../utils/proCrosshairs.js';
+import { getProUiPack } from '../utils/proCrosshairI18n.js';
 
 interface Props {
   lang: string;
+  isPrefixed?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, isPrefixed = true } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
+const proUi = getProUiPack(lang);
+const profileBase = getLocalizedPath(lang, 'articles', isPrefixed);
 ---
 
-<div id="pro-crosshair-db" class="cs2-panel p-5 space-y-4 scroll-mt-28">
+<div
+  id="pro-crosshair-db"
+  data-profile-base={profileBase}
+  data-view-profile={proUi.viewProfile}
+  data-verified-badge={proUi.verifiedBadge}
+  data-unverified-badge={proUi.unverifiedBadge}
+  class="cs2-panel p-5 space-y-4 scroll-mt-28"
+>
   <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
     <div class="flex flex-wrap items-center gap-2.5">
       <h2 class="text-lg font-semibold tracking-tight text-zinc-100">
@@ -150,6 +161,26 @@ const t = (key: string) => translateKey(dict, key);
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
+        <select
+          id="pro-db-game"
+          aria-label={proUi.gameLabel}
+          class="bg-[#111113] border border-white/10 rounded-lg px-2.5 py-1 text-[11px] text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+        >
+          <option value="all">{proUi.filterAllGames}</option>
+          <option value="CS2">CS2</option>
+          <option value="CS:GO">CS:GO</option>
+        </select>
+
+        <select
+          id="pro-db-verification"
+          aria-label={proUi.sourceLabel}
+          class="bg-[#111113] border border-white/10 rounded-lg px-2.5 py-1 text-[11px] text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+        >
+          <option value="all">{proUi.filterAllStatus}</option>
+          <option value="verified">{proUi.verifiedBadge}</option>
+          <option value="unverified_archive">{proUi.archiveStatus}</option>
+        </select>
+
         <select
           id="pro-db-style"
           aria-label={t('arena.style') || 'Crosshair Style'}

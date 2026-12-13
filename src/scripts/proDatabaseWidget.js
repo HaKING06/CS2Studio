@@ -1,8 +1,10 @@
 import { buildCrosshairMiniSvg } from '../utils/crosshairCanvas.js';
 import {
+  VERIFIED_PLAYER_SLUGS,
   filterProCrosshairs,
   getProCrosshairById,
   getPlayerCrosshairEras,
+  resolveCanonicalPlayerSlug,
 } from '../utils/proCrosshairs.js';
 import { decodeAnyShareCode, encodeCrosshairCode, encodeOct2026ShareCode } from '../utils/shareCode.js';
 import { notify, t } from './clientBridge.js';
@@ -68,6 +70,11 @@ function playerAvatarHtml(pro) {
  * Shared esports Pro Crosshair Database controller used cleanly on both /crosshair and /spray-arena.
  */
 export function mountProDatabase({ state, onApplyCrosshair }) {
+  const dbRootEl = document.getElementById('pro-crosshair-db');
+  const profileBase = dbRootEl?.dataset.profileBase || '/articles/';
+  const verifiedBadgeLabel = dbRootEl?.dataset.verifiedBadge || 'Verified';
+  const unverifiedBadgeLabel = dbRootEl?.dataset.unverifiedBadge || 'Archive';
+
   const tbodyEl = document.getElementById('pro-db-tbody');
   const searchEl = document.getElementById('pro-db-search');
   const playerSelectEl = document.getElementById('pro-db-player');
@@ -75,6 +82,8 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
   const teamSelectEl = document.getElementById('pro-db-team');
   const colorSelectEl = document.getElementById('pro-db-color');
   const styleSelectEl = document.getElementById('pro-db-style');
+  const gameSelectEl = document.getElementById('pro-db-game');
+  const verificationSelectEl = document.getElementById('pro-db-verification');
   const multiEraToggleEl = document.getElementById('pro-db-multiera');
   const resetBtnEl = document.getElementById('pro-db-reset');
 
@@ -91,15 +100,21 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
 
   let activeYear = 'all';
   let activeExactYear = 'all';
-  const requestedPlayer = new URLSearchParams(window.location.search).get('player');
-  let activePlayer = getPlayerCrosshairEras(requestedPlayer).length ? requestedPlayer.toLowerCase() : 'all';
+  const urlParams = new URLSearchParams(window.location.search);
+  const requestedPreset = urlParams.get('preset');
+  const presetRec = requestedPreset ? getProCrosshairById(requestedPreset) : null;
+  const requestedPlayer = urlParams.get('player') || presetRec?.slug || null;
+  const canonicalRequested = resolveCanonicalPlayerSlug(requestedPlayer);
+  let activePlayer = canonicalRequested && getPlayerCrosshairEras(canonicalRequested).length ? canonicalRequested : 'all';
   let activeTeam = 'all';
   let activeColor = 'all';
   let activeStyle = 'all';
+  let activeGame = 'all';
+  let activeVerification = 'all';
   let multiEraOnly = false;
   let searchQuery = '';
   let page = 1;
-  let expandedId = null;
+  let expandedId = presetRec ? presetRec.id : null;
 
   function syncFilterControls() {
     yearBtns.forEach((btn) => {
@@ -129,6 +144,8 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
     if (teamSelectEl) teamSelectEl.value = activeTeam;
     if (colorSelectEl) colorSelectEl.value = activeColor;
     if (styleSelectEl) styleSelectEl.value = activeStyle;
+    if (gameSelectEl) gameSelectEl.value = activeGame;
+    if (verificationSelectEl) verificationSelectEl.value = activeVerification;
     if (multiEraToggleEl) multiEraToggleEl.checked = multiEraOnly;
 
     const hasFilters =
@@ -138,6 +155,8 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
       activeTeam !== 'all' ||
       activeColor !== 'all' ||
       activeStyle !== 'all' ||
+      activeGame !== 'all' ||
+      activeVerification !== 'all' ||
       multiEraOnly ||
       Boolean(searchQuery.trim());
 
@@ -161,6 +180,8 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
       player: activePlayer,
       style: activeStyle,
       color: activeColor,
+      gameVersion: activeGame,
+      verification: activeVerification,
       multiEraOnly,
     });
     const total = filtered.length;
@@ -188,6 +209,12 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
       .map((pro) => {
         const isSelected = state.crosshair.activeProId === pro.id || state.crosshair.activeProId === pro.slug;
         const isExpanded = expandedId === pro.id;
+        const hasProfile = VERIFIED_PLAYER_SLUGS.has(pro.slug);
+        const profileUrl = `${profileBase}${encodeURIComponent(pro.slug + '-cs2-crosshair')}/`;
+        const isVerified = pro.verificationStatus === 'verified';
+        const dateLabel = pro.observedDate || pro.year;
+        const teamText = pro.team || '—';
+
         const specs = [
           pro.resolution,
           pro.edpi ? `${pro.edpi} eDPI` : null,
@@ -207,8 +234,9 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
               ${playerAvatarHtml(pro)}
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="font-semibold text-sm ${isSelected ? 'text-amber-400' : 'text-zinc-100'} group-hover:text-white truncate">${escapeHtml(pro.player)}</span>
-                  ${pro.hltvRank ? `<span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 border border-white/10">#${pro.hltvRank}</span>` : ''}
+                  ${hasProfile
+                    ? `<a href="${profileUrl}" data-profile-nav="1" class="font-semibold text-sm ${isSelected ? 'text-amber-400' : 'text-zinc-100'} hover:text-amber-300 underline decoration-white/20 hover:decoration-amber-400 truncate">${escapeHtml(pro.player)}</a>`
+                    : `<span class="font-semibold text-sm ${isSelected ? 'text-amber-400' : 'text-zinc-100'} group-hover:text-white truncate">${escapeHtml(pro.player)}</span>`}
                   ${Number(pro.eraCount || 1) > 1 ? `<button type="button" data-filter-slug="${escapeHtml(pro.slug)}" title="Show all eras for ${escapeHtml(pro.player)}" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/30 hover:bg-amber-500/20 cursor-pointer">${pro.eraCount} eras</button>` : ''}
                 </div>
                 <div class="text-[11px] font-mono text-zinc-500 truncate">${escapeHtml(specs)}</div>
@@ -217,12 +245,13 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
           </td>
           <td class="py-2.5 px-3">
             <div class="flex items-center gap-2">
-              ${teamBadgeHtml(pro)}
+              ${teamBadgeHtml({ ...pro, team: teamText })}
               <div class="min-w-0">
-                <div class="text-xs text-zinc-200 font-medium truncate">${escapeHtml(pro.team)}</div>
-                <div class="flex items-center gap-1.5 mt-0.5">
-                  <span class="inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-300">${escapeHtml(pro.year)}</span>
-                  <span class="text-[10px] text-zinc-500 truncate hidden lg:inline">${escapeHtml(pro.tag)}</span>
+                <div class="text-xs text-zinc-200 font-medium truncate">${escapeHtml(teamText)}</div>
+                <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                  <span class="inline-block text-[10px] font-mono px-1.5 py-0.5 rounded border ${pro.gameVersion === 'CS2' ? 'bg-amber-500/10 border-amber-400/25 text-amber-300' : 'bg-sky-500/10 border-sky-400/25 text-sky-300'}">${escapeHtml(pro.gameVersion || 'CS2')}</span>
+                  <span class="inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-300">${escapeHtml(dateLabel)}</span>
+                  <span class="inline-block text-[10px] px-1.5 py-0.5 rounded border ${isVerified ? 'bg-emerald-500/10 border-emerald-400/25 text-emerald-300' : 'bg-zinc-900 border-white/10 text-zinc-500'}">${escapeHtml(isVerified ? verifiedBadgeLabel : unverifiedBadgeLabel)}</span>
                 </div>
               </div>
             </div>
@@ -269,7 +298,7 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
                         era.id === pro.id
                           ? 'border-amber-400/60 bg-amber-500/15 text-amber-200'
                           : 'border-white/10 bg-[#111113] text-zinc-300 hover:text-white'
-                      }">${escapeHtml(era.year)} · ${escapeHtml(era.team)}</button>`,
+                      }">${escapeHtml(era.gameVersion || 'CS2')} · ${escapeHtml(era.observedDate || era.year)}${era.team ? ` · ${escapeHtml(era.team)}` : ''}</button>`,
                   )
                   .join('')}
               </div>`
@@ -281,10 +310,10 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
             <td colspan="5" class="p-3 border-t border-white/[0.08]">
               ${eraSwitcherHtml}
               <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                <span class="text-xs font-medium text-zinc-200">${escapeHtml(pro.player)} (${escapeHtml(pro.year)}) · Console Commands</span>
+                <span class="text-xs font-medium text-zinc-200">${escapeHtml(pro.player)} (${escapeHtml(dateLabel)}) · Console Commands</span>
                 <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-zinc-400">
-                  <span>Legacy: <code class="text-zinc-200">${escapeHtml(pro.shareCode)}</code></span>
-                  ${pro.cs2Code ? `<span>Oct-2026: <code class="text-amber-300">${escapeHtml(pro.cs2Code)}</code></span>` : ''}
+                  <span>Share: <code class="text-zinc-200">${escapeHtml(pro.shareCode)}</code></span>
+                  ${pro.sourceUrl ? `<a href="${escapeHtml(pro.sourceUrl)}" target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 underline">Source ↗</a>` : ''}
                 </div>
               </div>
               <pre dir="ltr" class="bg-[#111113] border border-white/[0.08] rounded-lg p-2.5 text-[11px] font-mono text-zinc-300 overflow-x-auto whitespace-pre-wrap">${escapeHtml(pro.commands)}</pre>
@@ -361,6 +390,18 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
     renderTable();
   });
 
+  gameSelectEl?.addEventListener('change', () => {
+    activeGame = gameSelectEl.value || 'all';
+    page = 1;
+    renderTable();
+  });
+
+  verificationSelectEl?.addEventListener('change', () => {
+    activeVerification = verificationSelectEl.value || 'all';
+    page = 1;
+    renderTable();
+  });
+
   multiEraToggleEl?.addEventListener('change', () => {
     multiEraOnly = Boolean(multiEraToggleEl.checked);
     page = 1;
@@ -374,6 +415,8 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
     activeTeam = 'all';
     activeColor = 'all';
     activeStyle = 'all';
+    activeGame = 'all';
+    activeVerification = 'all';
     multiEraOnly = false;
     searchQuery = '';
     if (searchEl) searchEl.value = '';
@@ -395,6 +438,10 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
   });
 
   tbodyEl?.addEventListener('click', async (e) => {
+    if (e.target.closest('a[data-profile-nav]') || e.target.closest('a[href]')) {
+      return;
+    }
+
     const filterSlugBtn = e.target.closest('[data-filter-slug]');
     if (filterSlugBtn) {
       e.stopPropagation();
@@ -414,7 +461,7 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
         expandedId = pro.id;
         onApplyCrosshair({ ...pro.settings, activeProId: pro.id });
         if (shareInputEl) shareInputEl.value = encodeOct2026ShareCode(pro.settings) || pro.shareCode;
-        notify('success', t('arena.proApplied', { player: `${pro.player} (${pro.year})` }));
+        notify('success', t('arena.proApplied', { player: `${pro.player} (${pro.observedDate || pro.year})` }));
       }
       return;
     }
@@ -454,7 +501,7 @@ export function mountProDatabase({ state, onApplyCrosshair }) {
     if (!pro) return;
     onApplyCrosshair({ ...pro.settings, activeProId: pro.id });
     if (shareInputEl) shareInputEl.value = encodeOct2026ShareCode(pro.settings) || pro.shareCode;
-    notify('success', t('arena.proApplied', { player: `${pro.player} (${pro.year})` }));
+    notify('success', t('arena.proApplied', { player: `${pro.player} (${pro.observedDate || pro.year})` }));
   });
 
   importBtnEl?.addEventListener('click', () => {

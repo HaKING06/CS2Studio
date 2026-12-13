@@ -38,6 +38,8 @@ interface Props {
   availableLanguages?: string[];
   faqs?: Array<{ q: string; a: string }>;
   isPrefixed?: boolean;
+  prevUrl?: string;
+  nextUrl?: string;
 }
 
 const {
@@ -53,7 +55,17 @@ const {
   availableLanguages,
   faqs = [],
   isPrefixed = true,
+  prevUrl = '',
+  nextUrl = '',
 } = Astro.props;
+
+const scriptFontHrefMap: Record<string, string> = {
+  ar: 'https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700&display=swap',
+  ja: 'https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;700&display=swap',
+  zh: 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600;700&display=swap',
+  ko: 'https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;700&display=swap',
+};
+const scriptFontHref = scriptFontHrefMap[lang] || '';
 
 const dict = getDictionary(lang);
 const langInfo = getLangInfo(lang);
@@ -302,7 +314,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="app-version" content="0.10.0" />
+    <meta name="app-version" content="0.11.0" />
     {pageKey === "home" && !isPrefixed && <meta name="msvalidate.01" content="E82AAF4D7208066EC038B7355E117B11" />}
     <meta name="theme-color" content="#09090b" />
 
@@ -312,6 +324,7 @@ const jsonLd = {
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    {scriptFontHref && <link href={scriptFontHref} rel="stylesheet" />}
 
     <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" href="/assets/logo.png" sizes="512x512" />
@@ -319,6 +332,8 @@ const jsonLd = {
     <link rel="manifest" href="/site.webmanifest" />
 
     <link rel="canonical" href={canonicalUrl} />
+    {prevUrl && <link rel="prev" href={prevUrl} />}
+    {nextUrl && <link rel="next" href={nextUrl} />}
     <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
     {pageLanguages.map((l) => (
       <link rel="alternate" hreflang={l.code} href={`${siteOrigin}${getLocalizedPath(l.code, pageKey, true, subSlug)}`} />
@@ -465,7 +480,7 @@ const jsonLd = {
           <div class="text-xs text-zinc-400">
             <span class="font-medium text-zinc-200">CS2 Studio (CS2 Stüdyo)</span>
             <span class="text-zinc-600 mx-1.5">·</span>
-            <span>v0.10.0</span>
+            <span>v0.11.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>{t('footer.madeFor')}</span>
           </div>
@@ -498,6 +513,10 @@ const jsonLd = {
           <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'crosshair', isPrefixed)} class="hover:text-zinc-100 transition-colors">
             {t('nav.crosshair')}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'crosshair', isPrefixed, 'players')} class="hover:text-zinc-100 transition-colors">
+            Pro Crosshairs
           </a>
           <span class="text-zinc-700">|</span>
           <a href="mailto:cs2studio@haking.tr" class="hover:text-zinc-100 transition-colors">

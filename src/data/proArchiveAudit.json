@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-13T13:08:14.661Z",
+  "totalRecords": 1196,
+  "totalUniquePlayers": 640,
+  "verifiedProfilePages": 507,
+  "awaitingVerificationPlayers": 133,
+  "verifiedCrosshairRecords": 507,
+  "unverifiedArchiveRecords": 689,
+  "playersWithMouseSnapshots": 526,
+  "playersWithDisplaySnapshots": 528,
+  "featuredVerified": [
+    {
+      "slug": "donk",
+      "player": "donk",
+      "hasProfilePage": true,
+      "observedDate": "2025-12-04",
+      "eraCount": 4,
+      "equipmentCount": 2
+    },
+    {
+      "slug": "m0nesy",
+      "player": "m0NESY",
+      "hasProfilePage": true,
+      "observedDate": "2024-01-27",
+      "eraCount": 5,
+      "equipmentCount": 2
+    },
+    {
+      "slug": "zywoo",
+      "player": "ZywOo",
+      "hasProfilePage": true,
+      "observedDate": "2025-12-13",
+      "eraCount": 5,
+      "equipmentCount": 2
+    },
+    {
+      "slug": "s1mple",
+      "player": "s1mple",
+      "hasProfilePage": true,
+      "observedDate": "2022-08-25",
+      "eraCount": 6,
+      "equipmentCount": 2
+    },
+    {
+      "slug": "niko",
+      "player": "NiKo",
+      "hasProfilePage": true,
+      "observedDate": "2024-07-18",
+      "eraCount": 3,
+      "equipmentCount": 2
+    },
+    {
+      "slug": "xantares",
+      "player": "XANTARES",
+      "hasProfilePage": true,
+      "observedDate": "2024-03-01",
+      "eraCount": 3,
+      "equipmentCount": 2
+    },
+    {
+      "slug": "ropz",
+      "player": "ropz",
+      "hasProfilePage": true,
+      "observedDate": "2024-01-27",
+      "eraCount": 5,
+      "equipmentCount": 2
+    }
+  ]
+}

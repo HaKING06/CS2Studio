@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import ProPlayerDirectory from '../../../../components/ProPlayerDirectory.astro';
+import { getLocalizedPath } from '../../../../utils/i18n.js';
+import { DIRECTORY_TOTAL_PAGES, getDirectoryPageData, getDirectorySubSlug } from '../../../../utils/proDirectory.js';
+import { fmtPro, getProUiPack } from '../../../../utils/proCrosshairI18n.js';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (let p = 2; p <= DIRECTORY_TOTAL_PAGES; p++) {
+    paths.push({ params: { page: String(p) } });
+  }
+  return paths;
+}
+
+const lang = 'en';
+const pageNum = Number(Astro.params.page || 2);
+const ui = getProUiPack(lang);
+const data = getDirectoryPageData(pageNum);
+const subSlug = getDirectorySubSlug(pageNum);
+const prevUrl = `https://cs2studio.haking.tr${getLocalizedPath(lang, 'crosshair', false, getDirectorySubSlug(pageNum - 1))}`;
+const nextUrl = pageNum < DIRECTORY_TOTAL_PAGES
+  ? `https://cs2studio.haking.tr${getLocalizedPath(lang, 'crosshair', false, getDirectorySubSlug(pageNum + 1))}`
+  : '';
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="crosshair"
+  subSlug={subSlug}
+  isPrefixed={false}
+  title={`${ui.dirTitle} (${fmtPro(ui.pageOf, { page: pageNum, total: DIRECTORY_TOTAL_PAGES })}) | CS2 Studio`}
+  description={fmtPro(ui.dirDesc, { verified: data.totalVerified })}
+  articleImage="/assets/editorial/pro-directory-arena.webp"
+  prevUrl={prevUrl}
+  nextUrl={nextUrl}
+>
+  <ProPlayerDirectory lang={lang} page={pageNum} isPrefixed={false} />
+</BaseLayout>

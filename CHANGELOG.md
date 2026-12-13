@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0
+
+- Expand the 7 flagship CS2 pro crosshair guides (`donk`, `m0NESY`, `ZywOo`, `s1mple`, `NiKo`, `XANTARES`, `ropz`) and **507** Liquipedia CC-BY-SA source-verified active & classic pro player profiles to all **20 languages** (`10,647` verified player pages, preserving all `v0.10.0` URLs and adding permanent `301` redirects in `public/_redirects` for canonicalized aliases).
+- Clean and audit all `640` unique archive players (`1,196` records: `507` verified profiles, `133` transparently awaiting source verification, `526` dated mouse snapshots, `528` dated display snapshots): separate CS2 vs CS:GO eras, display calculated `eDPI` (`DPI × Sens`) explicitly, never merge mismatched dates, and keep unverified archive records clearly distinguished from verified sources.
+- Launch a server-rendered, crawlable, paginated **Pro Player Directory** (`/crosshair/players/` and `/[lang]/crosshair/players/`, 16 pages per locale = `336` directory pages) with in-memory player/team/year/CS2-CS:GO/Active-Retired filtering, while keeping `/articles/` focused on editorial guides.
+- Upgrade Crosshair Studio deep linking with exact-record `?preset={recordId}` **non-destructive live previews** (saved `localStorage` crosshair stays untouched until explicitly saved) and era-to-era parameter diffs.
+- Add a 4-theme **Google Banana** editorial cover series (`1200×630` WebP masters + `640×336` lightweight thumbnails), `507` per-player data-driven `1200×630` WebP Open Graph share covers matching each player’s primary reticle, localized on-page RTL/CJK-ready banners, and a modular `/sitemap.xml` Sitemap Index (`23` sub-sitemaps: `core.xml`, `articles.xml`, `players-root.xml`, and `players-[lang].xml` for all 20 languages).
+
 ## 0.10.0
 
 - Publish seven English and Turkish CS2 pro crosshair guides with archive presets, copy buttons and exact-player editor links.

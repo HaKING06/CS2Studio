@@ -15,7 +15,7 @@
 | :--- | :--- | :--- | :--- |
 | **Dashboard** (`/`) | `HomeDashboardWidget.astro`, `src/pages/index.astro`, `src/pages/[lang]/index.astro` | `src/scripts/homeDashboard.js` | Ana özet, canlı turnuva sayacı, kayıtlı özet kartları |
 | **Singapore Major** (`/singapore-major`) | `SingaporeMajorWidget.astro`, `src/pages/singapore-major.astro`, `src/pages/[lang]/singapore-major.astro` | `src/scripts/singaporeMajorStudio.js`, `src/utils/swissEngine.js`, `src/utils/liquipediaParser.js`, `src/utils/singaporeMajorData.js`, `src/utils/singaporeSnapshot.js` | 3 aşamalı 6 sütunlu PGL Swiss ağacı, Buchholz eşleşmeleri, 2.000 Monte Carlo, Playoff Pick’Em, 11 görevli Viewer Pass madalya hesaplayıcı, açılır-kapanır çekmece |
-| **Crosshair Studio & Pro DB** (`/crosshair`) | `CrosshairStudioWidget.astro`, `ProDatabaseSection.astro`, `crosshair.astro` | `src/scripts/crosshairStudio.js`, `src/scripts/proDatabaseWidget.js`, `src/utils/crosshairCanvas.js`, `src/utils/shareCode.js`, `src/utils/proCrosshairs.js`, `src/data/proCrosshairs.json`, `src/utils/mapBackdrops.js` | Ekim 2026 piksel crosshair çizimi, CS2 share code encode/decode, `689` çok dönemli pro crosshair kaydı ve filtreleme |
+| **Crosshair Studio & Pro Arşivi** (`/crosshair`, `/crosshair/players`) | `CrosshairStudioWidget.astro`, `ProDatabaseSection.astro`, `ProCrosshairGuides.astro`, `ProPlayerDirectory.astro`, `ProCrosshairProfile.astro` | `src/scripts/crosshairStudio.js`, `src/scripts/proDatabaseWidget.js`, `src/utils/proCrosshairs.js`, `src/utils/proPlayersServer.js`, `src/utils/proCrosshairI18n.js`, `src/utils/proDirectory.js`, `src/data/proCrosshairs.json`, `src/data/proPlayersMeta.json` | Ekim 2026 piksel crosshair çizimi, zararsız `?preset=` önizlemesi, `640` benzersiz oyuncu (`507` Liquipedia CC-BY-SA doğrulanmış 20 dilli profil + `16` sayfalı taranabilir dizin), `507` veri tabanlı OG kapak |
 | **3D Spray Arena** (`/spray-arena`) | `SprayArenaWidget.astro`, `spray-arena.astro` | `src/scripts/sprayArena.js`, `src/utils/sprayPatterns.js`, `src/utils/dust2MapLoader.js`, `src/utils/weaponModelLoader.js`, `public/models/*.glb` | Dust2 Long A 3D poligon, bakılan noktaya ateş etme, prosedürel animasyonlar, FPS/WASD modu, kontrol & sprey duvarı |
 | **Viewmodel** (`/viewmodel`) | `ViewmodelWidget.astro`, `viewmodel.astro` | `src/scripts/viewmodelStudio.js` | Canlı FOV ve `x/y/z` offset 3D önizleme, hazır profiller |
 | **Buy Binds** (`/buy-binds`) | `BuyBindsWidget.astro`, `buy-binds.astro` | `src/scripts/buyBindsStudio.js` | Mekanik klavye düzeni, sürükle-bırak atama, Pro Numpad & F-tuş paketleri |
@@ -31,12 +31,12 @@
 
 - **Desteklenen 20 Dil (`src/utils/i18n.js`):** `en`, `tr`, `ru`, `de`, `pt`, `es`, `pl`, `fr`, `zh`, `uk`, `sv`, `da`, `fi`, `nl`, `it`, `ja`, `ko`, `ar` (`RTL`), `cs`, `ro`.
 - **12 Ana Sayfa Kimliği (`PAGE_SLUGS`):** `home`, `singapore-major`, `crosshair`, `spray-arena`, `viewmodel`, `buy-binds`, `commands`, `performance-check`, `config-lab`, `autoexec`, `chickens`, `articles`.
-- **Statik Üretim Toplamı (`npm run build`):**
-  - `12` köksüz varsayılan rota (`/`, `/singapore-major/`, `/performance-check/`, `/config-lab/`, vb.)
-  - `240` yerelleştirilmiş ana rota (`/[lang]/.../`)
-  - `12` köksüz bağımsız makale (`/articles/[slug]/`)
-  - `240` yerelleştirilmiş makale (`/[lang]/articles/[slug]/`)
-  - **Toplam:** `504` HTML sayfası ve `src/pages/sitemap.xml.ts` üzerinden `504` URL (`hreflang` + `<image:image>`).
+- **Statik Üretim Toplamı (`npm run build`, `v0.11.0`):**
+  - `12` köksüz + `240` yerelleştirilmiş çekirdek rota (`252`)
+  - `336` sunucu tarafı sayfalı Pro Oyuncu Dizini sayfası (`21` yerel × `16` sayfa)
+  - `252` editoryal makale sayfası (`21` yerel × `12` makale)
+  - `10.647` kaynakla doğrulanmış Pro Crosshair oyuncu profili (`21` yerel × `507` oyuncu)
+  - **Toplam:** `11.487` statik HTML sayfası ve `/sitemap.xml` Sitemap Index altında `23` modüler alt sitemap (`core.xml`, `articles.xml`, `players-root.xml`, `players-[lang].xml` × `20`).
 
 ## 4. Veri Senkronizasyonu ve Kaynakları
 

@@ -1,0 +1,760 @@
+---
+import { getLocalizedPath, getLangInfo } from '../utils/i18n.js';
+import { buildCrosshairMiniSvg } from '../utils/crosshairCanvas.js';
+import { fmtPro, getProUiPack } from '../utils/proCrosshairI18n.js';
+
+interface Props {
+  lang: string;
+  article: any;
+  related: any[];
+  isPrefixed?: boolean;
+}
+
+const { lang, article, related = [], isPrefixed = true } = Astro.props;
+const ui = getProUiPack(lang);
+const isRtl = getLangInfo(lang).dir === 'rtl';
+
+const homeHref = getLocalizedPath(lang, 'home', isPrefixed);
+const crosshairHref = getLocalizedPath(lang, 'crosshair', isPrefixed);
+const directoryHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'players');
+
+const presets = article.presets || [];
+const primary = presets[0];
+const name = article.playerName || primary.player;
+const statusMap: Record<string, string> = {
+  active: ui.activeStatus,
+  retired: ui.retiredStatus,
+  inactive: ui.inactiveStatus,
+  archive: ui.archiveStatus,
+};
+const statusText = statusMap[article.playerStatus] || ui.archiveStatus;
+
+function editorPresetHref(recordId: string) {
+  return `${crosshairHref}?player=${encodeURIComponent(article.playerSlug)}&preset=${encodeURIComponent(recordId)}#crosshair-section`;
+}
+
+function editorPlayerDbHref() {
+  return `${crosshairHref}?player=${encodeURIComponent(article.playerSlug)}#pro-crosshair-db`;
+}
+
+function profileHref(slug: string) {
+  return getLocalizedPath(lang, 'articles', isPrefixed, slug);
+}
+
+const fieldLabelMap: Record<string, string> = {
+  gameVersion: ui.gameLabel,
+  team: ui.teamLabel,
+  style: ui.style,
+  length: ui.length,
+  thickness: ui.thickness,
+  gap: ui.gap,
+  color: ui.color,
+  outline: ui.outline,
+  centerDot: ui.centerDot,
+  tStyle: ui.tStyle,
+  followRecoil: ui.followRecoil,
+};
+
+function formatDiffVal(v: any) {
+  if (typeof v === 'boolean') return v ? ui.onLabel : ui.offLabel;
+  return String(v ?? '—');
+}
+
+const mouseSnapshots = (article.equipmentSnapshots || []).filter((s: any) => s.type === 'mouse');
+const displaySnapshots = (article.equipmentSnapshots || []).filter((s: any) => s.type === 'display');
+
+// Build minimal JSON payload ONLY for this player's own 1..6 eras (keeps static HTML ultra-light)
+const clientEras = presets.map((p: any) => ({
+  id: p.id,
+  year: p.year,
+  observedDate: p.observedDate || null,
+  gameVersion: p.gameVersion || 'CS2',
+  team: p.team || article.currentTeam || null,
+  tournament: p.tournament || null,
+  shareCode: p.shareCode || p.cs2Code || '',
+  verificationStatus: p.verificationStatus,
+  sourceName: p.sourceName || null,
+  sourceUrl: p.sourceUrl || null,
+  liquipediaUrl: p.liquipediaUrl || null,
+  settings: p.settings,
+  commands: p.commands || '',
+  svgLarge: buildCrosshairMiniSvg(p.settings, 96),
+  svgHero: buildCrosshairMiniSvg(p.settings, 112),
+  editorHref: editorPresetHref(p.id),
+}));
+
+// Collect unique external verification links
+const uniqueSources: Array<{ label: string; url: string; date?: string | null }> = [];
+const seenUrls = new Set<string>();
+const addSource = (label: string, url?: string | null, date?: string | null) => {
+  if (!url || !/^https?:\/\//i.test(url) || seenUrls.has(url)) return;
+  seenUrls.add(url);
+  uniqueSources.push({ label, url, date });
+};
+for (const p of presets) {
+  if (p.verificationStatus === 'verified') {
+    if (p.primarySourceUrl) addSource(p.refTitle || p.tournament || ui.primaryRef, p.primarySourceUrl, p.observedDate);
+    if (p.liquipediaUrl) addSource(ui.liquipediaSource, p.liquipediaUrl, p.observedDate);
+  }
+}
+for (const eq of article.equipmentSnapshots || []) {
+  if (eq.primarySourceUrl) addSource(eq.refTitle || eq.sourceName || ui.primaryRef, eq.primarySourceUrl, eq.observedDate);
+  if (eq.liquipediaUrl) addSource(ui.liquipediaSource, eq.liquipediaUrl, eq.observedDate);
+}
+if (article.liquipediaUrl) addSource(ui.liquipediaSource, article.liquipediaUrl, article.date);
+
+const relatedPlayers = (related || []).filter((r: any) => r.isProProfile);
+const archiveGuide = (related || []).find((r: any) => !r.isProProfile);
+---
+
+<article id="pro-crosshair-profile" class="space-y-6 max-w-5xl mx-auto">
+  <!-- Breadcrumb Navigation -->
+  <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 text-xs text-zinc-400">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <li><a href={homeHref} class="hover:text-zinc-100 transition-colors">CS2 Studio</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={crosshairHref} class="hover:text-zinc-100 transition-colors">Crosshair</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={directoryHref} class="hover:text-zinc-100 transition-colors">{ui.backToDirectory}</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="text-amber-300 font-medium" aria-current="page">{name}</li>
+    </ol>
+
+    <a
+      href={directoryHref}
+      class="inline-flex min-h-9 items-center gap-1.5 px-3 py-1 rounded-lg bg-[#09090b] hover:bg-zinc-900 border border-white/10 text-zinc-200 font-medium transition-colors"
+    >
+      ← {ui.backToDirectory}
+    </a>
+  </nav>
+
+  <!-- 1. Localized Google Banana Hero Banner with Live Synchronized Data-Driven Reticle -->
+  <header class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#09090b]">
+    <img
+      src={article.coverImage}
+      alt={article.title}
+      width="1200"
+      height="630"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover opacity-80"
+    />
+    <div
+      class={`absolute inset-0 ${
+        isRtl
+          ? 'bg-gradient-to-l from-[#09090b]/95 via-[#09090b]/80 to-[#09090b]/35'
+          : 'bg-gradient-to-r from-[#09090b]/95 via-[#09090b]/80 to-[#09090b]/35'
+      }`}
+    ></div>
+
+    <div class="relative z-10 p-5 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="min-w-0 flex-1 space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/35 text-amber-300 font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+            {ui.eyebrow}
+          </span>
+          <span class="px-2 py-0.5 rounded-md bg-zinc-900/90 border border-white/15 text-zinc-200">
+            {statusText}
+          </span>
+          {article.currentTeam && (
+            <span class="px-2 py-0.5 rounded-md bg-zinc-900/90 border border-white/15 text-zinc-200">
+              {article.currentTeam}
+            </span>
+          )}
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-50 leading-tight break-words">
+          {article.title}
+        </h1>
+
+        <p class="text-sm sm:text-base text-zinc-200/90 leading-relaxed max-w-2xl">
+          {article.summary}
+        </p>
+
+        {article.realName && article.realName.toLowerCase() !== name.toLowerCase() && (
+          <p class="text-xs font-mono text-zinc-400">
+            {article.realName}{article.country ? ` · ${article.country}` : ''}{article.role ? ` · ${article.role}` : ''}
+          </p>
+        )}
+      </div>
+
+      <!-- Synchronized Live Data-Driven Reticle Panel (updates when user selects another era) -->
+      <div class="shrink-0 w-full md:w-52 rounded-2xl border border-amber-400/30 bg-[#09090b]/85 backdrop-blur-md p-4 flex flex-row md:flex-col items-center justify-between md:justify-center gap-3">
+        <div
+          id="pro-hero-reticle"
+          class="relative grid h-28 w-28 place-items-center rounded-xl border border-white/10 bg-[#0d0d10]"
+          aria-hidden="true"
+        >
+          <span class="pointer-events-none absolute inset-x-3 top-1/2 h-px bg-white/[0.06]"></span>
+          <span class="pointer-events-none absolute inset-y-3 left-1/2 w-px bg-white/[0.06]"></span>
+          <span id="pro-hero-reticle-svg" set:html={buildCrosshairMiniSvg(primary.settings, 112)} />
+        </div>
+        <div class="text-xs font-mono text-center space-y-1">
+          <div id="pro-hero-era-badge" class="text-amber-300 font-semibold">
+            {primary.gameVersion} · {primary.observedDate || primary.year}
+          </div>
+          <div id="pro-hero-dims" class="text-zinc-400">
+            L:{primary.settings.length} · T:{primary.settings.thickness} · G:{primary.settings.gap}
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Selected Era Preview, Share Code & Direct Editor Actions (First Interactive Section) -->
+  <section aria-labelledby="selected-era-heading" class="cs2-panel p-5 sm:p-6 space-y-5">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 id="selected-era-heading" class="text-lg sm:text-xl font-bold text-zinc-50">
+          {ui.selectedEraHeading}
+        </h2>
+        <p id="pro-active-meta-line" class="text-xs text-zinc-400 mt-1">
+          {primary.gameVersion} · {primary.observedDate || primary.year}
+          {primary.team ? ` · ${primary.team}` : ''}
+          {primary.tournament ? ` · ${primary.tournament}` : ''}
+        </p>
+      </div>
+
+      <span
+        id="pro-active-verif-badge"
+        class={`inline-flex items-center self-start px-2.5 py-1 rounded-full text-xs font-medium border ${
+          primary.verificationStatus === 'verified'
+            ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
+            : 'bg-zinc-800 border-white/15 text-zinc-300'
+        }`}
+      >
+        {primary.verificationStatus === 'verified' ? (
+          <span>{ui.verifiedBadge} (<bdi dir="ltr">{primary.observedDate}</bdi>)</span>
+        ) : (
+          ui.unverifiedBadge
+        )}
+      </span>
+    </div>
+
+    {presets.length > 1 && (
+      <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label={ui.eraHistoryHeading}>
+        {presets.map((p: any, idx: number) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-era-select={p.id}
+            class={`min-h-10 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+              idx === 0
+                ? 'bg-amber-500/15 border-amber-400/50 text-amber-200'
+                : 'bg-[#09090b] border-white/10 text-zinc-300 hover:border-white/25 hover:text-zinc-100'
+            }`}
+          >
+            <span class="font-mono">{p.gameVersion}</span>
+            <span> · {p.observedDate || p.year}</span>
+            {p.verificationStatus === 'verified' && <span class="text-emerald-400"> ✓</span>}
+          </button>
+        ))}
+      </div>
+    )}
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Code + Actions -->
+      <div class="lg:col-span-8 space-y-4 min-w-0">
+        <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-mono text-zinc-400">CS2 / CS:GO Share Code</span>
+            <button
+              id="pro-active-copy-btn"
+              type="button"
+              data-copy-article-code={primary.shareCode || primary.cs2Code}
+              data-copy-orig={ui.copyCode}
+              data-copy-done={ui.copied}
+              class="min-h-10 px-3.5 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-semibold cursor-pointer transition-colors"
+            >
+              {ui.copyCode}
+            </button>
+          </div>
+          <code
+            id="pro-active-share-code"
+            dir="ltr"
+            class="block select-all break-all rounded-lg bg-zinc-950 border border-white/[0.06] px-3 py-2.5 font-mono text-sm text-amber-200"
+          >
+            {primary.shareCode || primary.cs2Code}
+          </code>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            id="pro-active-editor-link"
+            href={editorPresetHref(primary.id)}
+            class="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 text-sm font-semibold transition-colors"
+          >
+            <span>{ui.openPresetEditor}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href={editorPlayerDbHref()}
+            class="inline-flex min-h-11 items-center gap-2 px-4 py-2.5 rounded-xl bg-[#09090b] hover:bg-zinc-900 border border-white/15 text-zinc-100 text-sm font-medium transition-colors"
+          >
+            <span>{fmtPro(ui.openPlayerDb, { name })}</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Core Reticle Specs -->
+      <div class="lg:col-span-4 rounded-xl border border-white/10 bg-[#09090b] p-4 space-y-3">
+        <div class="flex items-center gap-3">
+          <div id="pro-active-svg" class="grid h-16 w-16 shrink-0 place-items-center rounded-lg bg-zinc-900 border border-white/10" aria-hidden="true" set:html={buildCrosshairMiniSvg(primary.settings, 64)} />
+          <dl id="pro-active-params" class="grid grid-cols-2 gap-x-3 gap-y-1 text-xs flex-1 min-w-0">
+            <div><dt class="text-zinc-500">{ui.style}</dt><dd class="font-mono text-zinc-100">{primary.settings.style}</dd></div>
+            <div><dt class="text-zinc-500">{ui.length}</dt><dd class="font-mono text-zinc-100">{primary.settings.length}</dd></div>
+            <div><dt class="text-zinc-500">{ui.thickness}</dt><dd class="font-mono text-zinc-100">{primary.settings.thickness}</dd></div>
+            <div><dt class="text-zinc-500">{ui.gap}</dt><dd class="font-mono text-zinc-100">{primary.settings.gap}</dd></div>
+            <div><dt class="text-zinc-500">{ui.outline}</dt><dd class="font-mono text-zinc-100">{Number(primary.settings.outlineMode || 0) > 0 ? ui.onLabel : ui.offLabel}</dd></div>
+            <div><dt class="text-zinc-500">{ui.centerDot}</dt><dd class="font-mono text-zinc-100">{primary.settings.centerDotEnabled ? ui.onLabel : ui.offLabel}</dd></div>
+          </dl>
+        </div>
+
+        <button
+          id="pro-active-copy-convars"
+          type="button"
+          data-copy-article-code={primary.commands || ''}
+          data-copy-orig={ui.copyConVars}
+          data-copy-done={ui.copied}
+          class="w-full min-h-10 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 text-xs font-medium cursor-pointer transition-colors"
+        >
+          {ui.copyConVars}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Full Era History Table (Server-Rendered in Initial HTML, CS2 vs CS:GO & Verified vs Archive Separated) -->
+  <section aria-labelledby="era-history-heading" class="cs2-panel p-5 sm:p-6 space-y-4">
+    <div>
+      <h2 id="era-history-heading" class="text-lg sm:text-xl font-bold text-zinc-50">{ui.eraHistoryHeading}</h2>
+      <p class="text-xs sm:text-sm text-zinc-400 mt-1">{ui.eraHistorySub}</p>
+    </div>
+
+    <div class="space-y-3">
+      {presets.map((era: any) => (
+        <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="flex items-start gap-3 min-w-0 flex-1">
+            <div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-zinc-900 border border-white/10" aria-hidden="true" set:html={buildCrosshairMiniSvg(era.settings, 44)} />
+            <div class="min-w-0 space-y-1.5 flex-1">
+              <div class="flex flex-wrap items-center gap-2 text-xs">
+                <span class={`px-2 py-0.5 rounded font-mono font-semibold ${
+                  era.gameVersion === 'CS2'
+                    ? 'bg-amber-500/15 text-amber-300 border border-amber-400/30'
+                    : 'bg-sky-500/15 text-sky-300 border border-sky-400/30'
+                }`}>
+                  {era.gameVersion}
+                </span>
+                <span class="font-semibold text-zinc-100">{era.observedDate || era.year}</span>
+                {era.team && <span class="text-zinc-300">· {era.team}</span>}
+                <span class={`px-2 py-0.5 rounded-full text-[11px] border ${
+                  era.verificationStatus === 'verified'
+                    ? 'bg-emerald-500/15 border-emerald-400/30 text-emerald-300'
+                    : 'bg-zinc-900 border-white/10 text-zinc-400'
+                }`}>
+                  {era.verificationStatus === 'verified' ? ui.verifiedBadge : ui.unverifiedBadge}
+                </span>
+              </div>
+
+              {era.tournament && (
+                <p class="text-xs text-zinc-400 break-words">{era.tournament}</p>
+              )}
+
+              <code dir="ltr" class="block select-all break-all text-xs font-mono text-amber-200/95 bg-zinc-950 rounded-md px-2.5 py-1.5 border border-white/[0.06]">
+                {era.shareCode || era.cs2Code}
+              </code>
+
+              <div class="flex flex-wrap gap-x-4 gap-y-1 text-[11px] font-mono text-zinc-400">
+                <span>{ui.length}: {era.settings.length}</span>
+                <span>{ui.thickness}: {era.settings.thickness}</span>
+                <span>{ui.gap}: {era.settings.gap}</span>
+                <span>{ui.outline}: {Number(era.settings.outlineMode || 0) > 0 ? ui.onLabel : ui.offLabel}</span>
+                <span>{ui.centerDot}: {era.settings.centerDotEnabled ? ui.onLabel : ui.offLabel}</span>
+                {era.sourceUrl && (
+                  <a href={era.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 underline hover:text-amber-200">
+                    {ui.sourceLabel} ↗
+                  </a>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              data-copy-article-code={era.shareCode || era.cs2Code}
+              data-copy-orig={ui.copyCode}
+              data-copy-done={ui.copied}
+              class="min-h-10 px-3 py-1.5 rounded-lg border border-white/15 bg-zinc-900 hover:bg-zinc-800 text-xs font-medium text-zinc-100 cursor-pointer transition-colors"
+            >
+              {ui.copyCode}
+            </button>
+            <a
+              href={editorPresetHref(era.id)}
+              class="inline-flex min-h-10 items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-200 text-zinc-950 text-xs font-semibold transition-colors"
+            >
+              {ui.openPresetEditor} →
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. Era Comparison (What Changed Between Eras) -->
+  {article.eraDiffs && article.eraDiffs.length > 0 && (
+    <section aria-labelledby="era-diff-heading" class="cs2-panel p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 id="era-diff-heading" class="text-lg font-bold text-zinc-50">{ui.eraDiffHeading}</h2>
+        <p class="text-xs text-zinc-400 mt-1">{ui.eraDiffSub}</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {article.eraDiffs.map((diff: any) => (
+          <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono text-zinc-300">
+              <span class="px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10">{diff.fromGame} {diff.fromLabel}</span>
+              <span aria-hidden="true" class="text-amber-400">→</span>
+              <span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-200">{diff.toGame} {diff.toLabel}</span>
+            </div>
+            {diff.changes.length === 0 ? (
+              <p class="text-xs text-zinc-400">{ui.noDiffText}</p>
+            ) : (
+              <dl class="space-y-1.5 text-xs">
+                {diff.changes.map((c: any) => (
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-1.5">
+                    <dt class="text-zinc-400">{fieldLabelMap[c.field] || c.field}</dt>
+                    <dd class="font-mono text-zinc-100">
+                      <span class="text-zinc-500">{formatDiffVal(c.from)}</span>
+                      <span class="mx-1 text-amber-400">→</span>
+                      <span class="text-amber-200">{formatDiffVal(c.to)}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 5. Dated Mouse & Display Equipment Snapshots (Never Merged Across Different Dates!) -->
+  {(mouseSnapshots.length > 0 || displaySnapshots.length > 0) && (
+    <section aria-labelledby="equipment-heading" class="cs2-panel p-5 sm:p-6 space-y-4">
+      <div>
+        <h2 id="equipment-heading" class="text-lg font-bold text-zinc-50">{ui.equipmentHeading}</h2>
+        <p class="text-xs text-zinc-400 mt-1">{ui.equipmentSub}</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {mouseSnapshots.map((ms: any) => (
+          <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-zinc-100">{ui.mouseSnapTitle}</h3>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">
+                {ms.gameVersion} · {ui.observedOn}: {ms.observedDate}
+              </span>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-2.5 text-xs">
+              {ms.dpi !== null && ms.dpi !== undefined && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.dpiLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ms.dpi}</dd>
+                </div>
+              )}
+              {ms.sens !== null && ms.sens !== undefined && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.sensLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ms.sens}</dd>
+                </div>
+              )}
+              {ms.edpi !== null && ms.edpi !== undefined && (
+                <div class="rounded-lg bg-zinc-950 border border-amber-400/20 p-2.5 col-span-2">
+                  <dt class="text-zinc-400 flex flex-wrap items-center justify-between gap-1">
+                    <span>{ui.edpiLabel}</span>
+                    <span class="text-[10px] font-mono text-amber-300">{ui.edpiCalculated}</span>
+                  </dt>
+                  <dd class="font-mono text-base font-bold text-amber-200 mt-0.5">{ms.edpi}</dd>
+                </div>
+              )}
+              {ms.zoomSensitivity !== null && ms.zoomSensitivity !== undefined && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.zoomSensLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ms.zoomSensitivity}</dd>
+                </div>
+              )}
+              {ms.pollingRate !== null && ms.pollingRate !== undefined && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.pollingLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ms.pollingRate} Hz</dd>
+                </div>
+              )}
+            </dl>
+
+            <div class="text-[11px] text-zinc-400 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.06]">
+              <span>{ms.mouseModel || ms.sourceName}</span>
+              {ms.sourceUrl && (
+                <a href={ms.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 underline hover:text-amber-200">
+                  {ui.sourceLabel} ↗
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+
+        {displaySnapshots.map((ds: any) => (
+          <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-zinc-100">{ui.displaySnapTitle}</h3>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">
+                {ds.gameVersion} · {ui.observedOn}: {ds.observedDate}
+              </span>
+            </div>
+
+            <dl class="grid grid-cols-2 gap-2.5 text-xs">
+              {ds.resolution && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.resolutionLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ds.resolution}</dd>
+                </div>
+              )}
+              {ds.aspectRatio && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.aspectLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ds.aspectRatio}</dd>
+                </div>
+              )}
+              {ds.scaling && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.scalingLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ds.scaling}</dd>
+                </div>
+              )}
+              {ds.refreshRate && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.refreshLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ds.refreshRate} Hz</dd>
+                </div>
+              )}
+            </dl>
+
+            <div class="text-[11px] text-zinc-400 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.06]">
+              <span>{ds.monitor || ds.sourceName}</span>
+              {ds.sourceUrl && (
+                <a href={ds.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 underline hover:text-amber-200">
+                  {ui.sourceLabel} ↗
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 6. Player-Specific Insights & How to Import -->
+  <section class="cs2-panel p-5 sm:p-6 space-y-5">
+    {article.sections.map((sec: any) => (
+      <div class="space-y-1.5">
+        <h2 class="text-base sm:text-lg font-bold text-zinc-100">{sec.heading}</h2>
+        <p class="text-sm text-zinc-300 leading-relaxed">{sec.body}</p>
+      </div>
+    ))}
+
+    <!-- Sources & Honesty Disclaimer -->
+    <div class="pt-4 border-t border-white/[0.08] space-y-2.5">
+      <h2 class="text-sm font-semibold text-zinc-100">{ui.sourcesHeading}</h2>
+      <p class="text-xs text-zinc-400 leading-relaxed">{ui.sourceDisclaimer}</p>
+      {uniqueSources.length > 0 && (
+        <ul class="space-y-1.5 text-xs">
+          {uniqueSources.map((src) => (
+            <li class="flex flex-wrap items-center gap-2">
+              {src.date && <span class="font-mono text-zinc-500">{src.date}</span>}
+              <a
+                href={src.url}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                class="text-amber-300 hover:text-amber-200 underline break-all"
+              >
+                {src.label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <!-- 7. Crawlable Internal Links to Related Verified Pro Players -->
+  {relatedPlayers.length > 0 && (
+    <section aria-labelledby="related-pro-heading" class="cs2-panel p-5 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="related-pro-heading" class="text-base sm:text-lg font-bold text-zinc-100">
+          {ui.relatedPlayersHeading}
+        </h2>
+        <a href={directoryHref} class="text-xs font-medium text-amber-300 hover:text-amber-200 underline">
+          {ui.backToDirectory} →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {relatedPlayers.map((rp: any) => (
+          <a
+            href={profileHref(rp.slug)}
+            class="rounded-xl border border-white/10 hover:border-amber-400/45 bg-[#09090b] p-3.5 flex items-center gap-3 transition-colors group"
+          >
+            <div class="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-zinc-900 border border-white/10" aria-hidden="true" set:html={buildCrosshairMiniSvg(rp.presets[0].settings, 40)} />
+            <div class="min-w-0">
+              <div class="text-sm font-semibold text-zinc-100 group-hover:text-amber-200 truncate">
+                {rp.playerName}
+              </div>
+              <div class="text-[11px] font-mono text-zinc-400 truncate">
+                {rp.presets[0].gameVersion} · {rp.presets[0].observedDate || rp.presets[0].year}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {archiveGuide && (
+        <div class="pt-2 border-t border-white/[0.06]">
+          <a href={profileHref(archiveGuide.slug)} class="text-xs text-zinc-300 hover:text-amber-200 underline">
+            {archiveGuide.title} →
+          </a>
+        </div>
+      )}
+    </section>
+  )}
+</article>
+
+<script type="application/json" id="pro-profile-eras-data" set:html={JSON.stringify({
+  eras: clientEras,
+  labels: {
+    verifiedBadge: ui.verifiedBadge,
+    unverifiedBadge: ui.unverifiedBadge,
+    style: ui.style,
+    length: ui.length,
+    thickness: ui.thickness,
+    gap: ui.gap,
+    outline: ui.outline,
+    centerDot: ui.centerDot,
+    onLabel: ui.onLabel,
+    offLabel: ui.offLabel,
+  },
+})}></script>
+
+<script is:inline>
+  (function () {
+    function copyText(text) {
+      if (!text) return Promise.resolve(false);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallbackCopy(text); });
+      }
+      return Promise.resolve(fallbackCopy(text));
+    }
+    function fallbackCopy(text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        ta.remove();
+        return ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    document.querySelectorAll('[data-copy-article-code]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var code = btn.getAttribute('data-copy-article-code') || '';
+        var orig = btn.getAttribute('data-copy-orig') || btn.textContent;
+        var done = btn.getAttribute('data-copy-done') || 'Copied';
+        copyText(code).then(function (ok) {
+          if (!ok) return;
+          btn.textContent = done;
+          setTimeout(function () { btn.textContent = orig; }, 1600);
+        });
+      });
+    });
+
+    var dataEl = document.getElementById('pro-profile-eras-data');
+    if (!dataEl) return;
+    var payload;
+    try { payload = JSON.parse(dataEl.textContent || '{}'); } catch (e) { return; }
+    var eras = payload.eras || [];
+    var labels = payload.labels || {};
+    var eraById = {};
+    for (var i = 0; i < eras.length; i++) eraById[eras[i].id] = eras[i];
+
+    var tabBtns = document.querySelectorAll('[data-era-select]');
+    tabBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-era-select');
+        var era = eraById[id];
+        if (!era) return;
+
+        tabBtns.forEach(function (b) {
+          var active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.className = active
+            ? 'min-h-10 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer bg-amber-500/15 border-amber-400/50 text-amber-200'
+            : 'min-h-10 px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer bg-[#09090b] border-white/10 text-zinc-300 hover:border-white/25 hover:text-zinc-100';
+        });
+
+        var heroSvg = document.getElementById('pro-hero-reticle-svg');
+        var heroEra = document.getElementById('pro-hero-era-badge');
+        var heroDims = document.getElementById('pro-hero-dims');
+        var activeSvg = document.getElementById('pro-active-svg');
+        var codeEl = document.getElementById('pro-active-share-code');
+        var copyBtn = document.getElementById('pro-active-copy-btn');
+        var copyCvBtn = document.getElementById('pro-active-copy-convars');
+        var editorLink = document.getElementById('pro-active-editor-link');
+        var metaLine = document.getElementById('pro-active-meta-line');
+        var verifBadge = document.getElementById('pro-active-verif-badge');
+        var paramsEl = document.getElementById('pro-active-params');
+
+        if (heroSvg) heroSvg.innerHTML = era.svgHero;
+        if (heroEra) heroEra.textContent = era.gameVersion + ' · ' + (era.observedDate || era.year);
+        if (heroDims) heroDims.textContent = 'L:' + era.settings.length + ' · T:' + era.settings.thickness + ' · G:' + era.settings.gap;
+        if (activeSvg) activeSvg.innerHTML = era.svgLarge;
+        if (codeEl) codeEl.textContent = era.shareCode;
+        if (copyBtn) copyBtn.setAttribute('data-copy-article-code', era.shareCode);
+        if (copyCvBtn) copyCvBtn.setAttribute('data-copy-article-code', era.commands || '');
+        if (editorLink) editorLink.setAttribute('href', era.editorHref);
+        if (metaLine) {
+          var parts = [era.gameVersion, era.observedDate || era.year];
+          if (era.team) parts.push(era.team);
+          if (era.tournament) parts.push(era.tournament);
+          metaLine.textContent = parts.join(' · ');
+        }
+        if (verifBadge) {
+          var isV = era.verificationStatus === 'verified';
+          verifBadge.textContent = isV ? (labels.verifiedBadge + ' (' + era.observedDate + ')') : labels.unverifiedBadge;
+          verifBadge.className = isV
+            ? 'inline-flex items-center self-start px-2.5 py-1 rounded-full text-xs font-medium border bg-emerald-500/15 border-emerald-400/35 text-emerald-300'
+            : 'inline-flex items-center self-start px-2.5 py-1 rounded-full text-xs font-medium border bg-zinc-800 border-white/15 text-zinc-300';
+        }
+        if (paramsEl) {
+          var s = era.settings || {};
+          var rows = [
+            [labels.style, s.style],
+            [labels.length, s.length],
+            [labels.thickness, s.thickness],
+            [labels.gap, s.gap],
+            [labels.outline, Number(s.outlineMode || 0) > 0 ? labels.onLabel : labels.offLabel],
+            [labels.centerDot, s.centerDotEnabled ? labels.onLabel : labels.offLabel],
+          ];
+          paramsEl.innerHTML = rows.map(function (r) {
+            return '<div><dt class="text-zinc-500">' + r[0] + '</dt><dd class="font-mono text-zinc-100">' + r[1] + '</dd></div>';
+          }).join('');
+        }
+      });
+    });
+  })();
+</script>

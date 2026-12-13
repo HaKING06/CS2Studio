@@ -1,0 +1,459 @@
+---
+import { getLocalizedPath, getLangInfo } from '../utils/i18n.js';
+import { buildCrosshairMiniSvg } from '../utils/crosshairCanvas.js';
+import { getDirectoryPageData, getDirectorySubSlug } from '../utils/proDirectory.js';
+import { fmtPro, getProUiPack } from '../utils/proCrosshairI18n.js';
+
+interface Props {
+  lang: string;
+  page?: number;
+  isPrefixed?: boolean;
+}
+
+const { lang, page = 1, isPrefixed = true } = Astro.props;
+const ui = getProUiPack(lang);
+const isRtl = getLangInfo(lang).dir === 'rtl';
+const data = getDirectoryPageData(page);
+
+const homeHref = getLocalizedPath(lang, 'home', isPrefixed);
+const crosshairHref = getLocalizedPath(lang, 'crosshair', isPrefixed);
+const profileBase = getLocalizedPath(lang, 'articles', isPrefixed);
+
+function pageHref(p: number) {
+  return getLocalizedPath(lang, 'crosshair', isPrefixed, getDirectorySubSlug(p));
+}
+
+function profileHref(slug: string) {
+  return getLocalizedPath(lang, 'articles', isPrefixed, `${slug}-cs2-crosshair`);
+}
+
+function editorHref(slug: string, recordId: string) {
+  return `${crosshairHref}?player=${encodeURIComponent(slug)}&preset=${encodeURIComponent(recordId)}#crosshair-section`;
+}
+
+const statusLabels: Record<string, string> = {
+  active: ui.activeStatus,
+  retired: ui.retiredStatus,
+  inactive: ui.inactiveStatus,
+  archive: ui.archiveStatus,
+};
+
+// Compact pagination numbers (first, prev..next window, last)
+const pageNumbers: Array<number | '...'> = [];
+for (let i = 1; i <= data.totalPages; i++) {
+  if (i === 1 || i === data.totalPages || Math.abs(i - data.page) <= 2) {
+    pageNumbers.push(i);
+  } else if (pageNumbers[pageNumbers.length - 1] !== '...') {
+    pageNumbers.push('...');
+  }
+}
+---
+
+<section
+  id="pro-player-directory"
+  class="space-y-6"
+  data-profile-base={profileBase}
+  data-crosshair-href={crosshairHref}
+  data-open-editor-label={ui.openPresetEditor}
+  data-view-profile-label={ui.viewProfile}
+  data-verified-label={ui.verifiedBadge}
+  data-status-active={ui.activeStatus}
+  data-status-retired={ui.retiredStatus}
+  data-status-inactive={ui.inactiveStatus}
+  data-status-archive={ui.archiveStatus}
+>
+  <!-- Breadcrumb -->
+  <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
+    <ol class="flex flex-wrap items-center gap-1.5">
+      <li><a href={homeHref} class="hover:text-zinc-100 transition-colors">CS2 Studio</a></li>
+      <li aria-hidden="true">/</li>
+      <li><a href={crosshairHref} class="hover:text-zinc-100 transition-colors">Crosshair</a></li>
+      <li aria-hidden="true">/</li>
+      <li class="text-amber-300 font-medium" aria-current="page">{ui.dirTitle}</li>
+    </ol>
+    <a
+      href={crosshairHref}
+      class="inline-flex min-h-9 items-center gap-1.5 px-3 py-1 rounded-lg bg-[#09090b] hover:bg-zinc-900 border border-white/10 text-zinc-200 font-medium transition-colors"
+    >
+      ← Crosshair Studio
+    </a>
+  </nav>
+
+  <!-- Localized Google Banana Directory Hero Banner -->
+  <header class="relative overflow-hidden rounded-2xl border border-white/10 bg-[#09090b]">
+    <img
+      src="/assets/editorial/pro-directory-arena.webp"
+      alt={ui.dirTitle}
+      width="1200"
+      height="630"
+      fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover opacity-80"
+    />
+    <div
+      class={`absolute inset-0 ${
+        isRtl
+          ? 'bg-gradient-to-l from-[#09090b]/95 via-[#09090b]/80 to-[#09090b]/30'
+          : 'bg-gradient-to-r from-[#09090b]/95 via-[#09090b]/80 to-[#09090b]/30'
+      }`}
+    ></div>
+
+    <div class="relative z-10 p-6 sm:p-8 space-y-3 max-w-3xl">
+      <div class="inline-flex items-center gap-2 text-xs font-mono text-amber-300">
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        <span>CS2 Studio · {ui.eyebrow}</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-zinc-50 leading-tight">
+        {ui.dirTitle}
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-200/90 leading-relaxed">
+        {fmtPro(ui.dirHeroSub, {
+          verified: data.totalVerified,
+          total: data.totalArchive,
+          awaiting: data.awaitingVerification,
+        })}
+      </p>
+      <div class="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
+        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300">
+          {data.totalVerified} {ui.verifiedBadge}
+        </span>
+        <span class="px-2.5 py-1 rounded-lg bg-zinc-900/90 border border-white/15 text-zinc-300">
+          {fmtPro(ui.pageOf, { page: data.page, total: data.totalPages })}
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- In-Memory Filter Controls (Never generates crawlable parameterized URLs!) -->
+  <div class="cs2-panel p-4 space-y-3">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-center">
+      <div class="lg:col-span-4">
+        <label for="dir-search" class="sr-only">{ui.searchPlaceholder}</label>
+        <input
+          id="dir-search"
+          type="search"
+          placeholder={ui.searchPlaceholder}
+          class="w-full bg-[#09090b] border border-white/10 rounded-lg px-3 py-2 text-xs text-zinc-100 placeholder-zinc-500 focus:border-amber-400/50 focus:outline-none"
+        />
+      </div>
+
+      <select
+        id="dir-game"
+        aria-label={ui.gameLabel}
+        class="lg:col-span-2 bg-[#09090b] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+      >
+        <option value="all">{ui.filterAllGames}</option>
+        <option value="CS2">CS2</option>
+        <option value="CS:GO">CS:GO</option>
+      </select>
+
+      <select
+        id="dir-status"
+        aria-label={ui.statusLabel}
+        class="lg:col-span-2 bg-[#09090b] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+      >
+        <option value="all">{ui.filterAllStatus}</option>
+        <option value="active">{ui.activeStatus}</option>
+        <option value="retired">{ui.retiredStatus}</option>
+      </select>
+
+      <select
+        id="dir-team"
+        aria-label={ui.teamLabel}
+        class="lg:col-span-2 bg-[#09090b] border border-white/10 rounded-lg px-2.5 py-2 text-xs text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+      >
+        <option value="all">{ui.filterAllTeams}</option>
+        {data.teams.map((tm) => (
+          <option value={tm}>{tm}</option>
+        ))}
+      </select>
+
+      <div class="lg:col-span-2 flex items-center gap-1.5">
+        <select
+          id="dir-year"
+          aria-label={ui.eraLabel}
+          class="flex-1 min-w-0 bg-[#09090b] border border-white/10 rounded-lg px-2 py-2 text-xs text-zinc-200 focus:border-amber-400/50 focus:outline-none cursor-pointer"
+        >
+          <option value="all">{ui.filterAllYears}</option>
+          {data.years.map((y) => (
+            <option value={y}>{y}</option>
+          ))}
+        </select>
+        <button
+          id="dir-reset"
+          type="button"
+          class="min-h-9 px-2.5 py-1.5 rounded-lg border border-white/10 bg-[#09090b] hover:bg-zinc-900 text-xs text-zinc-300 hover:text-zinc-100 cursor-pointer shrink-0 transition-colors"
+        >
+          {ui.resetFilters}
+        </button>
+      </div>
+    </div>
+
+    <div id="dir-filter-status" class="hidden text-xs font-mono text-amber-300"></div>
+  </div>
+
+  <!-- Server-Rendered Crawlable Player Cards Grid -->
+  <div id="dir-static-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+    {data.items.map((p) => {
+      const primary = p.primary;
+      const teamLabel = p.team || primary?.team || '';
+      const statusTxt = statusLabels[p.status] || ui.archiveStatus;
+      return (
+        <article class="cs2-panel p-4 flex flex-col justify-between gap-3 hover:border-amber-400/40 transition-colors">
+          <div class="space-y-2.5">
+            <div class="flex items-start gap-3">
+              <div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[#09090b] border border-white/10" aria-hidden="true" set:html={buildCrosshairMiniSvg(primary.settings, 44)} />
+              <div class="min-w-0 flex-1">
+                <a
+                  href={profileHref(p.slug)}
+                  class="block text-base font-bold text-zinc-50 hover:text-amber-300 truncate transition-colors"
+                >
+                  {p.player}
+                </a>
+                {p.realName && p.realName.toLowerCase() !== p.player.toLowerCase() && (
+                  <p class="text-[11px] text-zinc-400 truncate">{p.realName}</p>
+                )}
+                {teamLabel && (
+                  <p class="text-xs text-zinc-300 truncate">{teamLabel}</p>
+                )}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">
+              <span class={`px-1.5 py-0.5 rounded border ${
+                primary.gameVersion === 'CS2'
+                  ? 'bg-amber-500/15 border-amber-400/30 text-amber-300'
+                  : 'bg-sky-500/15 border-sky-400/30 text-sky-300'
+              }`}>
+                {primary.gameVersion}
+              </span>
+              <span class="px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/25 text-emerald-300">
+                {primary.observedDate || primary.year}
+              </span>
+              <span class="px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-400">
+                {statusTxt}
+              </span>
+            </div>
+
+            <code dir="ltr" class="block truncate rounded bg-[#09090b] border border-white/[0.06] px-2 py-1 text-[11px] font-mono text-amber-200/90">
+              {primary.shareCode || primary.cs2Code}
+            </code>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-xs">
+            <a
+              href={profileHref(p.slug)}
+              class="inline-flex min-h-9 items-center font-semibold text-amber-300 hover:text-amber-200 transition-colors"
+            >
+              {ui.viewProfile} →
+            </a>
+            <a
+              href={editorHref(p.slug, primary.id)}
+              class="inline-flex min-h-9 items-center text-zinc-400 hover:text-zinc-100 transition-colors"
+            >
+              Editor
+            </a>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <!-- Dynamic Filtered Grid (Shown only when filters are active, populated from /data/pro-directory-index.json) -->
+  <div id="dir-filtered-grid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+
+  <!-- Server-Rendered Static Pagination -->
+  <nav id="dir-pagination" aria-label="Pagination" class="flex flex-wrap items-center justify-between gap-3 pt-2">
+    <span class="text-xs font-mono text-zinc-400">
+      {fmtPro(ui.pageOf, { page: data.page, total: data.totalPages })}
+    </span>
+    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+      {data.page > 1 ? (
+        <a
+          href={pageHref(data.page - 1)}
+          rel="prev"
+          class="inline-flex min-h-10 items-center px-3 rounded-lg border border-white/15 bg-[#09090b] hover:bg-zinc-900 text-zinc-200 transition-colors"
+        >
+          ← {ui.prevPage}
+        </a>
+      ) : (
+        <span class="inline-flex min-h-10 items-center px-3 rounded-lg border border-white/[0.06] text-zinc-600">
+          ← {ui.prevPage}
+        </span>
+      )}
+
+      {pageNumbers.map((n) =>
+        n === '...' ? (
+          <span class="px-2 text-zinc-500">…</span>
+        ) : n === data.page ? (
+          <span aria-current="page" class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg bg-amber-400 text-zinc-950 font-bold">
+            {n}
+          </span>
+        ) : (
+          <a
+            href={pageHref(n)}
+            class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-white/10 bg-[#09090b] hover:border-amber-400/50 text-zinc-200 transition-colors"
+          >
+            {n}
+          </a>
+        ),
+      )}
+
+      {data.page < data.totalPages ? (
+        <a
+          href={pageHref(data.page + 1)}
+          rel="next"
+          class="inline-flex min-h-10 items-center px-3 rounded-lg border border-white/15 bg-[#09090b] hover:bg-zinc-900 text-zinc-200 transition-colors"
+        >
+          {ui.nextPage} →
+        </a>
+      ) : (
+        <span class="inline-flex min-h-10 items-center px-3 rounded-lg border border-white/[0.06] text-zinc-600">
+          {ui.nextPage} →
+        </span>
+      )}
+    </div>
+  </nav>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.getElementById('pro-player-directory');
+    if (!root) return;
+    var searchEl = document.getElementById('dir-search');
+    var gameEl = document.getElementById('dir-game');
+    var statusEl = document.getElementById('dir-status');
+    var teamEl = document.getElementById('dir-team');
+    var yearEl = document.getElementById('dir-year');
+    var resetEl = document.getElementById('dir-reset');
+    var staticGrid = document.getElementById('dir-static-grid');
+    var filteredGrid = document.getElementById('dir-filtered-grid');
+    var paginationEl = document.getElementById('dir-pagination');
+    var statusBanner = document.getElementById('dir-filter-status');
+
+    var profileBase = root.getAttribute('data-profile-base') || '/articles/';
+    var crosshairHref = root.getAttribute('data-crosshair-href') || '/crosshair/';
+    var viewLabel = root.getAttribute('data-view-profile-label') || 'Open profile';
+    var statusMap = {
+      active: root.getAttribute('data-status-active') || 'Active',
+      retired: root.getAttribute('data-status-retired') || 'Retired',
+      inactive: root.getAttribute('data-status-inactive') || 'Inactive',
+      archive: root.getAttribute('data-status-archive') || 'Archive',
+    };
+
+    var indexPromise = null;
+    function loadIndex() {
+      if (!indexPromise) {
+        indexPromise = fetch('/data/pro-directory-index.json').then(function (r) { return r.json(); });
+      }
+      return indexPromise;
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function miniSvg(s) {
+      var size = 44, cx = 22, cy = 22, scale = 1.65;
+      var style = s[0], len = Math.max(0, Math.min(14, s[1] * scale)), thick = Math.max(1.2, Math.min(6, s[2] * scale));
+      var gap = Math.max(-2, Math.min(9, s[3] * scale)), halfT = thick / 2;
+      var col = 'rgb(' + s[4] + ',' + s[5] + ',' + s[6] + ')';
+      var stroke = s[7] > 0 ? ' stroke="#000" stroke-width="0.9"' : '';
+      var rects = [];
+      if (style !== 6 && len > 0) {
+        rects.push('<rect x="' + (cx - gap - len).toFixed(1) + '" y="' + (cy - halfT).toFixed(1) + '" width="' + len.toFixed(1) + '" height="' + thick.toFixed(1) + '" fill="' + col + '"' + stroke + '/>');
+        rects.push('<rect x="' + (cx + gap).toFixed(1) + '" y="' + (cy - halfT).toFixed(1) + '" width="' + len.toFixed(1) + '" height="' + thick.toFixed(1) + '" fill="' + col + '"' + stroke + '/>');
+        rects.push('<rect x="' + (cx - halfT).toFixed(1) + '" y="' + (cy + gap).toFixed(1) + '" width="' + thick.toFixed(1) + '" height="' + len.toFixed(1) + '" fill="' + col + '"' + stroke + '/>');
+        if (!s[9]) rects.push('<rect x="' + (cx - halfT).toFixed(1) + '" y="' + (cy - gap - len).toFixed(1) + '" width="' + thick.toFixed(1) + '" height="' + len.toFixed(1) + '" fill="' + col + '"' + stroke + '/>');
+      }
+      if (s[8] || style === 6) {
+        var d = Math.max(2, thick);
+        rects.push('<rect x="' + (cx - d / 2).toFixed(1) + '" y="' + (cy - d / 2).toFixed(1) + '" width="' + d.toFixed(1) + '" height="' + d.toFixed(1) + '" fill="' + col + '"' + stroke + '/>');
+      }
+      return '<svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">' + rects.join('') + '</svg>';
+    }
+
+    function applyFilter() {
+      var q = (searchEl && searchEl.value || '').trim().toLowerCase();
+      var game = gameEl ? gameEl.value : 'all';
+      var st = statusEl ? statusEl.value : 'all';
+      var team = teamEl ? teamEl.value : 'all';
+      var yr = yearEl ? yearEl.value : 'all';
+      var active = Boolean(q || game !== 'all' || st !== 'all' || team !== 'all' || yr !== 'all');
+
+      if (!active) {
+        staticGrid.classList.remove('hidden');
+        filteredGrid.classList.add('hidden');
+        filteredGrid.classList.remove('grid');
+        paginationEl.classList.remove('hidden');
+        statusBanner.classList.add('hidden');
+        return;
+      }
+
+      loadIndex().then(function (all) {
+        var hits = all.filter(function (p) {
+          if (game !== 'all' && p.games.indexOf(game) === -1) return false;
+          if (st !== 'all' && p.status !== st) return false;
+          if (team !== 'all' && p.team !== team) return false;
+          if (yr !== 'all' && p.years.indexOf(yr) === -1) return false;
+          if (q) {
+            var hay = (p.player + ' ' + p.realName + ' ' + p.team + ' ' + p.slug + ' ' + p.code).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        staticGrid.classList.add('hidden');
+        paginationEl.classList.add('hidden');
+        filteredGrid.classList.remove('hidden');
+        filteredGrid.classList.add('grid');
+        statusBanner.classList.remove('hidden');
+        statusBanner.textContent = hits.length + ' / ' + all.length;
+
+        var slice = hits.slice(0, 64);
+        filteredGrid.innerHTML = slice.map(function (p) {
+          var pHref = profileBase + encodeURIComponent(p.slug + '-cs2-crosshair') + '/';
+          var eHref = crosshairHref + '?player=' + encodeURIComponent(p.slug) + '&preset=' + encodeURIComponent(p.pid) + '#crosshair-section';
+          var gCls = p.game === 'CS2'
+            ? 'bg-amber-500/15 border-amber-400/30 text-amber-300'
+            : 'bg-sky-500/15 border-sky-400/30 text-sky-300';
+          return '<article class="cs2-panel p-4 flex flex-col justify-between gap-3 hover:border-amber-400/40 transition-colors">'
+            + '<div class="space-y-2.5">'
+            + '<div class="flex items-start gap-3">'
+            + '<div class="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[#09090b] border border-white/10" aria-hidden="true">' + miniSvg(p.s) + '</div>'
+            + '<div class="min-w-0 flex-1">'
+            + '<a href="' + pHref + '" class="block text-base font-bold text-zinc-50 hover:text-amber-300 truncate">' + esc(p.player) + '</a>'
+            + (p.realName && p.realName.toLowerCase() !== p.player.toLowerCase() ? '<p class="text-[11px] text-zinc-400 truncate">' + esc(p.realName) + '</p>' : '')
+            + (p.team ? '<p class="text-xs text-zinc-300 truncate">' + esc(p.team) + '</p>' : '')
+            + '</div></div>'
+            + '<div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono">'
+            + '<span class="px-1.5 py-0.5 rounded border ' + gCls + '">' + esc(p.game) + '</span>'
+            + '<span class="px-1.5 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/25 text-emerald-300">' + esc(p.date) + '</span>'
+            + '<span class="px-1.5 py-0.5 rounded bg-zinc-900 border border-white/10 text-zinc-400">' + esc(statusMap[p.status] || p.status) + '</span>'
+            + '</div>'
+            + '<code dir="ltr" class="block truncate rounded bg-[#09090b] border border-white/[0.06] px-2 py-1 text-[11px] font-mono text-amber-200/90">' + esc(p.code) + '</code>'
+            + '</div>'
+            + '<div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06] text-xs">'
+            + '<a href="' + pHref + '" class="inline-flex min-h-9 items-center font-semibold text-amber-300 hover:text-amber-200">' + esc(viewLabel) + ' →</a>'
+            + '<a href="' + eHref + '" class="inline-flex min-h-9 items-center text-zinc-400 hover:text-zinc-100">Editor</a>'
+            + '</div></article>';
+        }).join('');
+      });
+    }
+
+    if (searchEl) searchEl.addEventListener('input', applyFilter);
+    if (gameEl) gameEl.addEventListener('change', applyFilter);
+    if (statusEl) statusEl.addEventListener('change', applyFilter);
+    if (teamEl) teamEl.addEventListener('change', applyFilter);
+    if (yearEl) yearEl.addEventListener('change', applyFilter);
+    if (resetEl) {
+      resetEl.addEventListener('click', function () {
+        if (searchEl) searchEl.value = '';
+        if (gameEl) gameEl.value = 'all';
+        if (statusEl) statusEl.value = 'all';
+        if (teamEl) teamEl.value = 'all';
+        if (yearEl) yearEl.value = 'all';
+        applyFilter();
+      });
+    }
+  })();
+</script>
