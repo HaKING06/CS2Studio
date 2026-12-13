@@ -3,12 +3,12 @@ export default {
   "ok": true,
   "tournament": "PGL Major Singapore 2026",
   "source": "liquipedia-snapshot",
-  "syncedAt": "2026-12-13T12:34:05.536Z",
+  "syncedAt": "2026-12-13T18:08:44.090Z",
   "revisions": {
     "stage1": 3479208,
     "stage2": 3477634,
     "stage3": 3479329,
-    "playoffs": 3480746
+    "playoffs": 3480814
   },
   "stage1Matches": [
     {
@@ -3220,10 +3220,10 @@ export default {
       "bo": 5,
       "teamA": "furia",
       "teamB": "navi",
-      "winnerId": null,
-      "scoreA": 2,
-      "scoreB": 0,
-      "maps": "Dust II 13–5, Ancient 13–7",
+      "winnerId": "furia",
+      "scoreA": 3,
+      "scoreB": 1,
+      "maps": "Dust II 13–5, Ancient 13–7, Inferno 8–13, Cache 13–4",
       "mapsList": [
         {
           "map": "Dust II",
@@ -3241,28 +3241,21 @@ export default {
         },
         {
           "map": "Inferno",
-          "s1": 0,
-          "s2": 0,
-          "finished": false,
-          "winner": null
+          "s1": 8,
+          "s2": 13,
+          "finished": true,
+          "winner": 2
         },
         {
           "map": "Cache",
-          "s1": 0,
-          "s2": 0,
-          "finished": false,
-          "winner": null
-        },
-        {
-          "map": "Mirage",
-          "s1": 0,
-          "s2": 0,
-          "finished": false,
-          "winner": null
+          "s1": 13,
+          "s2": 4,
+          "finished": true,
+          "winner": 1
         }
       ],
       "date": "Dec 13 - 18:45 SGT",
-      "status": "live",
+      "status": "finished",
       "hltv": "2400796"
     },
     "thirdPlace": {
