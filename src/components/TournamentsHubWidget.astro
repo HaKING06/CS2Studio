@@ -1,0 +1,440 @@
+---
+import {
+  formatDateRange,
+  formatPrizePool,
+  getAllTournaments,
+  getArchiveStats,
+  getAvailableFilters,
+  getAvailableYears,
+  getTournamentHref,
+} from '../utils/tournaments.js';
+import { fmtT, getTournamentsUi } from '../utils/tournamentsI18n.js';
+
+interface Props {
+  lang?: string;
+  isPrefixed?: boolean;
+}
+
+const { lang = 'en', isPrefixed = false } = Astro.props;
+const ui = getTournamentsUi(lang);
+const events = getAllTournaments();
+const filters = getAvailableFilters(events);
+const years = getAvailableYears(events);
+const stats = getArchiveStats(events);
+
+const clientStrings = {
+  resultsCount: ui.resultsCount,
+  emptyTitle: ui.emptyTitle,
+};
+---
+
+<section
+  id="tournaments-hub"
+  class="w-full max-w-6xl mx-auto flex flex-col gap-6 sm:gap-8"
+  data-total={events.length}
+  data-ui={JSON.stringify(clientStrings)}
+>
+  <!-- Editorial Hero Banner -->
+  <header class="relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-950 shadow-2xl">
+    <img
+      src="/assets/editorial/tournaments/tournaments-hub.webp"
+      alt={ui.hubHeading}
+      width="1200"
+      height="630"
+      loading="eager"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover opacity-30 pointer-events-none select-none"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/88 to-[#09090b]/55 pointer-events-none"></div>
+    <div class="relative z-10 p-5 sm:p-8 flex flex-col gap-5">
+      <div class="flex flex-col gap-2.5 max-w-3xl">
+        <span class="inline-flex w-fit items-center gap-2 rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-300">
+          {ui.hubEyebrow}
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+          {ui.hubHeading}
+        </h1>
+        <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+          {ui.hubSub}
+        </p>
+      </div>
+
+      <!-- Archive Metrics Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5 backdrop-blur-sm">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.statsEvents}</div>
+          <div class="text-lg sm:text-xl font-bold font-mono text-white mt-0.5">{stats.totalEvents}</div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5 backdrop-blur-sm">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.statsMajors}</div>
+          <div class="text-lg sm:text-xl font-bold font-mono text-amber-400 mt-0.5">{stats.totalMajors}</div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5 backdrop-blur-sm">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.statsMatches}</div>
+          <div class="text-lg sm:text-xl font-bold font-mono text-zinc-100 mt-0.5">{stats.totalMatches.toLocaleString('en-US')}</div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5 backdrop-blur-sm">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.statsSpan}</div>
+          <div class="text-lg sm:text-xl font-bold font-mono text-zinc-100 mt-0.5" dir="ltr">{stats.span}</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Filter & Search Controls -->
+  <div class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-4 sm:p-5 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label={ui.hubHeading}>
+      {filters.map((f, idx) => (
+        <button
+          type="button"
+          data-filter-btn={f.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class={`tourn-filter-btn inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+            idx === 0
+              ? 'border-amber-500/60 bg-amber-500/15 text-amber-200'
+              : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700 hover:text-white'
+          }`}
+        >
+          <span>{ui[f.labelKey]}</span>
+          <span class="rounded bg-black/40 px-1.5 py-0.5 text-[11px] font-mono text-zinc-400">{f.count}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+      <div class="sm:col-span-6 relative">
+        <label for="tourn-search-input" class="sr-only">{ui.searchLabel}</label>
+        <input
+          id="tourn-search-input"
+          type="search"
+          placeholder={ui.searchPlaceholder}
+          autocomplete="off"
+          class="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 px-3.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-amber-500/60 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+        />
+      </div>
+
+      <div class="sm:col-span-3">
+        <label for="tourn-year-select" class="sr-only">{ui.filterYearLabel}</label>
+        <select
+          id="tourn-year-select"
+          class="w-full rounded-xl border border-zinc-800 bg-zinc-900/90 px-3 py-2 text-sm text-zinc-100 focus:border-amber-500/60 focus:outline-none focus:ring-2 focus:ring-amber-500/20 cursor-pointer"
+        >
+          <option value="all">{ui.filterYearAll}</option>
+          {years.map((yr) => (
+            <option value={String(yr)}>{yr}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="sm:col-span-3 flex items-center justify-between sm:justify-end gap-2">
+        <span id="tourn-results-count" class="text-xs font-mono text-zinc-400">
+          {fmtT(ui.resultsCount, { shown: events.length, total: events.length })}
+        </span>
+        <button
+          id="tourn-clear-btn"
+          type="button"
+          class="hidden rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:border-amber-500/50 hover:text-amber-300 transition-colors cursor-pointer"
+        >
+          {ui.clearFilters}
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket-Style Event Grid (100% static HTML — works without JavaScript!) -->
+  <div id="tournaments-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+    {events.map((ev) => {
+      const href = getTournamentHref(ev.slug, lang, isPrefixed);
+      const dateText = formatDateRange(ev.startDate, ev.endDate, lang);
+      const prizeText = ev.prizePoolUsd ? formatPrizePool(ev.prizePoolUsd, lang) : null;
+      const flags = ev.inGameFlags || {};
+      const searchBlob = `${ev.name} ${ev.shortName} ${ev.city} ${ev.country} ${ev.organizer} ${ev.championName || ''} ${ev.year}`.toLowerCase();
+
+      return (
+        <a
+          href={href}
+          class="tourn-ticket-card group relative flex flex-col sm:flex-row rounded-2xl border border-zinc-800/90 bg-[#111115] hover:border-amber-500/50 hover:bg-[#15151b] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 overflow-hidden"
+          data-slug={ev.slug}
+          data-major={ev.isMajor ? '1' : '0'}
+          data-sticker-capsule={flags.stickerCapsule ? '1' : '0'}
+          data-pickem={flags.pickEm ? '1' : '0'}
+          data-viewer-pass={flags.viewerPass ? '1' : '0'}
+          data-year={String(ev.year)}
+          data-search={searchBlob}
+        >
+          <!-- Left / Top Ticket Stub -->
+          <div class="relative sm:w-36 shrink-0 p-4 flex sm:flex-col justify-between items-center sm:items-start gap-2 bg-zinc-950/90 border-b sm:border-b-0 sm:border-e border-dashed border-zinc-700/80">
+            <span aria-hidden="true" class="hidden sm:block absolute -top-2 -end-2 w-4 h-4 rounded-full bg-[#09090b] border border-zinc-800/90 z-20"></span>
+            <span aria-hidden="true" class="hidden sm:block absolute -bottom-2 -end-2 w-4 h-4 rounded-full bg-[#09090b] border border-zinc-800/90 z-20"></span>
+            <img
+              src={ev.coverThumb}
+              alt=""
+              width="640"
+              height="336"
+              loading="lazy"
+              decoding="async"
+              aria-hidden="true"
+              class="absolute inset-0 h-full w-full object-cover opacity-20 group-hover:opacity-30 transition-opacity pointer-events-none"
+            />
+            <div class="relative z-10 flex sm:flex-col items-center sm:items-start gap-2">
+              <span class="text-2xl sm:text-3xl font-bold font-mono tracking-tight text-white leading-none" dir="ltr">
+                {ev.year}
+              </span>
+              <span
+                class={`inline-flex items-center rounded px-1.5 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider border ${
+                  ev.game === 'CS2'
+                    ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                    : 'border-zinc-700 bg-zinc-900/90 text-zinc-300'
+                }`}
+              >
+                {ev.game}
+              </span>
+            </div>
+
+            <div class="relative z-10 flex flex-col items-end sm:items-start gap-1 text-end sm:text-start">
+              <span
+                class={`inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wide border ${
+                  ev.isMajor
+                    ? 'border-amber-500/35 bg-amber-500/10 text-amber-200'
+                    : 'border-sky-500/35 bg-sky-500/10 text-sky-300'
+                }`}
+              >
+                {ev.isMajor ? ui.badgeMajor : ui.badgeValveEvent}
+              </span>
+              <span class="text-xs text-zinc-400 truncate max-w-[140px] sm:max-w-[112px]">{ev.city}</span>
+            </div>
+          </div>
+
+          <!-- Right / Main Ticket Body -->
+          <div class="flex-1 min-w-0 p-4 flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="text-base sm:text-[17px] font-bold text-white group-hover:text-amber-300 transition-colors leading-snug">
+                  {ev.name}
+                </h2>
+                <span class="shrink-0 text-xs font-mono text-zinc-500" dir="ltr">{ev.organizer}</span>
+              </div>
+              <p class="text-xs text-zinc-400">
+                <span>{dateText}</span>
+                {prizeText && (
+                  <>
+                    <span class="mx-1.5 text-zinc-600">·</span>
+                    <span dir="ltr" class="font-mono text-zinc-300">{prizeText}</span>
+                  </>
+                )}
+              </p>
+            </div>
+
+            <!-- Champion / Result Row -->
+            <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/70 px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+              {ev.championName ? (
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400/90 shrink-0">
+                    {ui.ticketChampion}
+                  </span>
+                  <span class="text-sm font-semibold text-white truncate" dir="ltr">
+                    {ev.championName}
+                  </span>
+                </div>
+              ) : (
+                <span class="text-xs text-sky-300/90">{ui.ticketNoChampion}</span>
+              )}
+
+              {ev.finalSeriesScore && (
+                <span class="text-xs font-mono text-zinc-300 shrink-0" dir="ltr">
+                  {ev.finalSeriesScore}
+                  {ev.runnerUpName ? ` vs ${ev.runnerUpName}` : ''}
+                </span>
+              )}
+            </div>
+
+            <!-- Verified In-Game Content Pills & Footer Meta -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                {flags.stickerCapsule && (
+                  <span class="rounded border border-zinc-700/80 bg-zinc-900/90 px-2 py-0.5 text-[10px] font-mono text-zinc-300">
+                    {ui.badgeStickerCapsule}
+                  </span>
+                )}
+                {flags.directShopStickers && (
+                  <span class="rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono text-amber-200">
+                    {ui.badgeDirectStickers}
+                  </span>
+                )}
+                {flags.pickEm && (
+                  <span class="rounded border border-zinc-700/80 bg-zinc-900/90 px-2 py-0.5 text-[10px] font-mono text-zinc-300">
+                    {ui.badgePickEm}
+                  </span>
+                )}
+                {flags.viewerPass && (
+                  <span class="rounded border border-zinc-700/80 bg-zinc-900/90 px-2 py-0.5 text-[10px] font-mono text-zinc-300">
+                    {ui.badgeViewerPass}
+                  </span>
+                )}
+                {flags.souvenir && (
+                  <span class="rounded border border-zinc-800 bg-zinc-900/60 px-2 py-0.5 text-[10px] font-mono text-zinc-400">
+                    {ui.badgeSouvenir}
+                  </span>
+                )}
+              </div>
+
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-amber-400 group-hover:text-amber-300 shrink-0 ms-auto">
+                <span>{ui.ticketOpen}</span>
+                <span aria-hidden="true" class="inline-block transition-transform group-hover:translate-x-0.5 rtl:rotate-180">→</span>
+              </span>
+            </div>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+
+  <!-- Empty Filter State -->
+  <div
+    id="tourn-empty-state"
+    class="hidden rounded-2xl border border-zinc-800 bg-zinc-950/80 p-8 text-center flex-col items-center gap-2"
+  >
+    <p class="text-base font-semibold text-zinc-100">{ui.emptyTitle}</p>
+    <p class="text-sm text-zinc-400">{ui.emptyBody}</p>
+    <button
+      id="tourn-empty-reset"
+      type="button"
+      class="mt-2 rounded-lg border border-amber-500/50 bg-amber-500/10 px-3.5 py-1.5 text-xs font-medium text-amber-200 hover:bg-amber-500/20 cursor-pointer"
+    >
+      {ui.clearFilters}
+    </button>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById('tournaments-hub');
+    if (!root) return;
+
+    const total = Number(root.dataset.total || '0');
+    let ui = { resultsCount: '{shown} / {total}' };
+    try {
+      ui = JSON.parse(root.dataset.ui || '{}');
+    } catch {
+      // ignore
+    }
+
+    const filterBtns = Array.from(root.querySelectorAll('[data-filter-btn]'));
+    const yearSelect = document.getElementById('tourn-year-select');
+    const searchInput = document.getElementById('tourn-search-input');
+    const clearBtn = document.getElementById('tourn-clear-btn');
+    const emptyResetBtn = document.getElementById('tourn-empty-reset');
+    const countEl = document.getElementById('tourn-results-count');
+    const emptyEl = document.getElementById('tourn-empty-state');
+    const cards = Array.from(root.querySelectorAll('.tourn-ticket-card'));
+
+    const validFilters = new Set(filterBtns.map((b) => b.getAttribute('data-filter-btn')));
+    const params = new URLSearchParams(window.location.search);
+
+    let activeFilter = params.get('filter') || 'all';
+    if (!validFilters.has(activeFilter)) activeFilter = 'all';
+
+    let activeYear = params.get('year') || 'all';
+    if (yearSelect && ![...yearSelect.options].some((o) => o.value === activeYear)) {
+      activeYear = 'all';
+    }
+    let activeQuery = (params.get('q') || '').trim();
+
+    if (yearSelect) yearSelect.value = activeYear;
+    if (searchInput) searchInput.value = activeQuery;
+
+    function syncUrl() {
+      const next = new URLSearchParams();
+      if (activeFilter !== 'all') next.set('filter', activeFilter);
+      if (activeYear !== 'all') next.set('year', activeYear);
+      if (activeQuery) next.set('q', activeQuery);
+      const qs = next.toString();
+      const target = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
+      try {
+        window.history.replaceState(null, '', target);
+      } catch {
+        // ignore history error
+      }
+    }
+
+    function applyFilters(updateUrl = true) {
+      const qLower = activeQuery.toLowerCase();
+      let shown = 0;
+
+      for (const card of cards) {
+        let match = true;
+        if (activeFilter === 'major' && card.dataset.major !== '1') match = false;
+        if (activeFilter === 'sticker_capsule' && card.dataset.stickerCapsule !== '1') match = false;
+        if (activeFilter === 'pickem' && card.dataset.pickem !== '1') match = false;
+        if (activeFilter === 'viewer_pass' && card.dataset.viewerPass !== '1') match = false;
+        if (activeYear !== 'all' && card.dataset.year !== activeYear) match = false;
+        if (qLower && !(card.dataset.search || '').includes(qLower)) match = false;
+
+        card.classList.toggle('hidden', !match);
+        if (match) shown++;
+      }
+
+      for (const btn of filterBtns) {
+        const isActive = btn.getAttribute('data-filter-btn') === activeFilter;
+        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        btn.classList.toggle('border-amber-500/60', isActive);
+        btn.classList.toggle('bg-amber-500/15', isActive);
+        btn.classList.toggle('text-amber-200', isActive);
+        btn.classList.toggle('border-zinc-800', !isActive);
+        btn.classList.toggle('bg-zinc-900/70', !isActive);
+        btn.classList.toggle('text-zinc-300', !isActive);
+      }
+
+      if (countEl) {
+        countEl.textContent = String(ui.resultsCount || '{shown}/{total}')
+          .replace('{shown}', String(shown))
+          .replace('{total}', String(total));
+      }
+
+      const hasFilters = activeFilter !== 'all' || activeYear !== 'all' || activeQuery !== '';
+      if (clearBtn) clearBtn.classList.toggle('hidden', !hasFilters);
+
+      if (emptyEl) {
+        emptyEl.classList.toggle('hidden', shown > 0);
+        emptyEl.classList.toggle('flex', shown === 0);
+      }
+
+      if (updateUrl) syncUrl();
+    }
+
+    for (const btn of filterBtns) {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.getAttribute('data-filter-btn') || 'all';
+        applyFilters(true);
+      });
+    }
+
+    if (yearSelect) {
+      yearSelect.addEventListener('change', () => {
+        activeYear = yearSelect.value || 'all';
+        applyFilters(true);
+      });
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        activeQuery = searchInput.value.trim();
+        applyFilters(true);
+      });
+    }
+
+    const resetAll = () => {
+      activeFilter = 'all';
+      activeYear = 'all';
+      activeQuery = '';
+      if (yearSelect) yearSelect.value = 'all';
+      if (searchInput) searchInput.value = '';
+      applyFilters(true);
+    };
+
+    if (clearBtn) clearBtn.addEventListener('click', resetAll);
+    if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAll);
+
+    applyFilters(false);
+  })();
+</script>

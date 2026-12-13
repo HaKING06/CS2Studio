@@ -1,0 +1,2200 @@
+{
+  "event": {
+    "slug": "iem-katowice-major-2019",
+    "canonicalPageKey": "tournaments",
+    "name": "IEM Katowice Major 2019",
+    "shortName": "Katowice 2019",
+    "game": "CS:GO",
+    "era": "csgo-modern",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "ESL",
+    "city": "Katowice",
+    "country": "Poland",
+    "venue": "ESL Arena, ICC & Spodek Arena",
+    "startDate": "2019-02-13",
+    "endDate": "2019-03-03",
+    "year": 2019,
+    "prizePoolUsd": 1000000,
+    "teamCount": 24,
+    "status": "completed",
+    "championId": "astralis",
+    "championName": "Astralis",
+    "runnerUpId": "ence",
+    "runnerUpName": "ENCE",
+    "finalSeriesScore": "2–0",
+    "finalMaps": "Map 1 16–11, Map 2 16–4",
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-csgo-modern.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-csgo-modern-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "new-challengers-stage",
+      "name": "New Challengers Stage",
+      "format": "swiss",
+      "dates": "2019-02-13 – 2019-02-17",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "new-legends-stage",
+      "name": "New Legends Stage",
+      "format": "swiss",
+      "dates": "2019-02-20 – 2019-02-24",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "new-champions-stage",
+      "name": "New Champions Stage",
+      "format": "single_elim",
+      "dates": "2019-02-28 – 2019-03-03",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "astralis",
+      "name": "Astralis",
+      "entryStageId": "new-legends-stage",
+      "outcome": "champion",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "ence",
+      "name": "ENCE",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "runner_up",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "mibr",
+      "name": "MIBR",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "ninjas-in-pyjamas",
+      "name": "Ninjas in Pyjamas",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "renegades",
+      "name": "Renegades",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "team-liquid",
+      "name": "Team Liquid",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "avangar",
+      "name": "AVANGAR",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "cloud9",
+      "name": "Cloud9",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "team-vitality",
+      "name": "Team Vitality",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "complexity-gaming",
+      "name": "Complexity Gaming",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "hellraisers",
+      "name": "HellRaisers",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "big",
+      "name": "BIG",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "nrg",
+      "name": "NRG",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "tyloo",
+      "name": "TYLOO",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "vici-gaming",
+      "name": "ViCi Gaming",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "winstrike-team",
+      "name": "Winstrike Team",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "furia",
+      "name": "FURIA",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "vega-squadron",
+      "name": "Vega Squadron",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "grayhound-gaming",
+      "name": "Grayhound Gaming",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "team-spirit",
+      "name": "Team Spirit",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    }
+  ],
+  "matches": [
+    {
+      "id": "new-challengers-stage-m1",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "nrg",
+      "teamB": "winstrike-team",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "nrg",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81384/winstrike-vs-nrg"
+    },
+    {
+      "id": "new-challengers-stage-m2",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "nrg",
+      "teamB": "vici-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "nrg",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81406/vici-vs-nrg"
+    },
+    {
+      "id": "new-challengers-stage-m3",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "nrg",
+      "teamB": "tyloo",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "nrg",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m4",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "renegades",
+      "teamB": "avangar",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "renegades",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81365/renegades-vs-avangar"
+    },
+    {
+      "id": "new-challengers-stage-m5",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "renegades",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "renegades",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81407/renegades-vs-nip"
+    },
+    {
+      "id": "new-challengers-stage-m6",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "renegades",
+      "teamB": "ence",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "renegades",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m7",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "tyloo",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 8,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81375/vitality-vs-tyloo"
+    },
+    {
+      "id": "new-challengers-stage-m8",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "grayhound-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 19,
+          "scoreB": 17
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81394/grayhound-vs-vitality"
+    },
+    {
+      "id": "new-challengers-stage-m9",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "vega-squadron",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 1
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81440/vitality-vs-vega-squadron"
+    },
+    {
+      "id": "new-challengers-stage-m10",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "vici-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m11",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "avangar",
+      "teamB": "furia",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "avangar",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81401/furia-vs-avangar"
+    },
+    {
+      "id": "new-challengers-stage-m12",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "avangar",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "avangar",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81441/g2-vs-avangar"
+    },
+    {
+      "id": "new-challengers-stage-m13",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "avangar",
+      "teamB": "tyloo",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "avangar",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m14",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "ence",
+      "teamB": "team-spirit",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81376/spirit-vs-ence"
+    },
+    {
+      "id": "new-challengers-stage-m15",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "ence",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81405/ence-vs-g2"
+    },
+    {
+      "id": "new-challengers-stage-m16",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "winstrike-team",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ence",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m17",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "furia",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81381/furia-vs-nip"
+    },
+    {
+      "id": "new-challengers-stage-m18",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "winstrike-team",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "winstrike-team",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 6,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81442/winstrike-vs-nip"
+    },
+    {
+      "id": "new-challengers-stage-m19",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "vega-squadron",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m20",
+      "stageId": "new-challengers-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "vici-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m21",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "vega-squadron",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2330802/g2-vs-vega-squadron-iem-katowice-2019-main-qualifier"
+    },
+    {
+      "id": "new-challengers-stage-m22",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "fnatic",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "g2-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m23",
+      "stageId": "new-challengers-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "tyloo",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "g2-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m24",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "grayhound-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81367/grayhound-vs-cloud9"
+    },
+    {
+      "id": "new-challengers-stage-m25",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "tyloo",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 3,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81404/tyloo-vs-cloud9"
+    },
+    {
+      "id": "new-challengers-stage-m26",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "vici-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "vici-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81443/vici-vs-cloud9"
+    },
+    {
+      "id": "new-challengers-stage-m27",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "cloud9",
+      "teamB": "furia",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "cloud9",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m28",
+      "stageId": "new-challengers-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "cloud9",
+      "teamB": "winstrike-team",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m29",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "winstrike-team",
+      "teamB": "fnatic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "winstrike-team",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81400/winstrike-vs-fnatic"
+    },
+    {
+      "id": "new-challengers-stage-m30",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "vici-gaming",
+      "teamB": "fnatic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "vici-gaming",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81364/vici-vs-fnatic"
+    },
+    {
+      "id": "new-challengers-stage-m31",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "team-spirit",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m32",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "grayhound-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-challengers-stage-m33",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "vega-squadron",
+      "teamB": "team-spirit",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "vega-squadron",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81392/spirit-vs-vega-squadron"
+    },
+    {
+      "id": "new-legends-stage-m1",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "complexity-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81670/complexity-vs-astralis"
+    },
+    {
+      "id": "new-legends-stage-m2",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 0
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81695/astralis-vs-cloud9"
+    },
+    {
+      "id": "new-legends-stage-m3",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "renegades",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "astralis",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m4",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "avangar",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81667/avangar-vs-liquid"
+    },
+    {
+      "id": "new-legends-stage-m5",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81702/liquid-vs-nip"
+    },
+    {
+      "id": "new-legends-stage-m6",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m7",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81665/natus-vincere-vs-g2"
+    },
+    {
+      "id": "new-legends-stage-m8",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "team-vitality",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 25,
+          "scoreB": 22
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81696/natus-vincere-vs-vitality"
+    },
+    {
+      "id": "new-legends-stage-m9",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "avangar",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m10",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "cloud9",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 3,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81671/cloud9-vs-mibr"
+    },
+    {
+      "id": "new-legends-stage-m11",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "complexity-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81684/mibr-vs-complexity"
+    },
+    {
+      "id": "new-legends-stage-m12",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81719/mibr-vs-g2"
+    },
+    {
+      "id": "new-legends-stage-m13",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m14",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "renegades",
+      "teamB": "ence",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "renegades",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81662/ence-vs-renegades"
+    },
+    {
+      "id": "new-legends-stage-m15",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "renegades",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "renegades",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81690/faze-vs-renegades"
+    },
+    {
+      "id": "new-legends-stage-m16",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "renegades",
+      "teamB": "team-vitality",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "renegades",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m17",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "hellraisers",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81663/hellraisers-vs-faze"
+    },
+    {
+      "id": "new-legends-stage-m18",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "avangar",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "avangar",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81720/faze-vs-avangar"
+    },
+    {
+      "id": "new-legends-stage-m19",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "complexity-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m20",
+      "stageId": "new-legends-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "cloud9",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m21",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "ence",
+      "teamB": "hellraisers",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "hellraisers",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81680/ence-vs-hellraisers"
+    },
+    {
+      "id": "new-legends-stage-m22",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "big",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ence",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m23",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "g2-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m24",
+      "stageId": "new-legends-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "avangar",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m25",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "nrg",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81669/nip-vs-nrg"
+    },
+    {
+      "id": "new-legends-stage-m26",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "hellraisers",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81721/nip-vs-hellraisers"
+    },
+    {
+      "id": "new-legends-stage-m27",
+      "stageId": "new-legends-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "team-vitality",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m28",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "team-vitality",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81722/vitality-vs-cloud9"
+    },
+    {
+      "id": "new-legends-stage-m29",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "cloud9",
+      "teamB": "hellraisers",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m30",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "big",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81661/big-vs-vitality"
+    },
+    {
+      "id": "new-legends-stage-m31",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "avangar",
+      "teamB": "nrg",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "avangar",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2331052/nrg-vs-avangar-iem-katowice-2019"
+    },
+    {
+      "id": "new-legends-stage-m32",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "complexity-gaming",
+      "teamB": "nrg",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "complexity-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-legends-stage-m33",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "big",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/81679/big-vs-g2"
+    },
+    {
+      "id": "new-champions-stage-m1",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 2
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m2",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "renegades",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 6
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m3",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "faze-clan",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m4",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "ence",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 11,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 19
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m5",
+      "stageId": "new-champions-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "mibr",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m6",
+      "stageId": "new-champions-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "ence",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 14,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 3
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m7",
+      "stageId": "new-champions-stage",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "ence",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 11
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "astralis",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–0",
+      "matchId": "new-champions-stage-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "ence",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "astralis",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "mibr",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "astralis",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "ence",
+      "seriesScore": "1–2",
+      "matchId": "new-champions-stage-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "faze-clan",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "ninjas-in-pyjamas",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "astralis",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "renegades",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "mibr",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-liquid",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "ence",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "avangar",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "ence",
+      "seriesScore": "0–2",
+      "matchId": "new-legends-stage-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "cloud9",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "new-legends-stage-m20",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-vitality",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "1–2",
+      "matchId": "new-legends-stage-m27",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "complexity-gaming",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "new-legends-stage-m19",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "ence",
+      "seriesScore": "0–2",
+      "matchId": "new-legends-stage-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "hellraisers",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "0–2",
+      "matchId": "new-legends-stage-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "big",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "ence",
+      "seriesScore": "1–2",
+      "matchId": "new-legends-stage-m22",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "nrg",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "complexity-gaming",
+      "seriesScore": "0–2",
+      "matchId": "new-legends-stage-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "tyloo",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "1–2",
+      "matchId": "new-challengers-stage-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "vici-gaming",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "1–2",
+      "matchId": "new-challengers-stage-m20",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "winstrike-team",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "0–2",
+      "matchId": "new-challengers-stage-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fnatic",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "1–2",
+      "matchId": "new-challengers-stage-m22",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "furia",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "1–2",
+      "matchId": "new-challengers-stage-m27",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "vega-squadron",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "1–2",
+      "matchId": "new-challengers-stage-m19",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "grayhound-gaming",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–2",
+      "matchId": "new-challengers-stage-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-spirit",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "furia",
+      "seriesScore": "0–2",
+      "matchId": "new-challengers-stage-m31",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": true,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "viewer_pass",
+        "title": "Katowice 2019 Viewer Pass",
+        "detail": "Upgradable Event Coin, active Pick’Em rewards, team graffiti during event, and Souvenir Token progression.",
+        "valveReleaseDate": "2019-02-06",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2019/02/22937/"
+      },
+      {
+        "kind": "pickem",
+        "title": "Katowice 2019 Pick’Em Challenge",
+        "detail": "Integrated Pick’Em predictions tied to the Viewer Pass Event Coin challenges.",
+        "valveReleaseDate": "2019-02-06",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2019/02/22937/"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Katowice 2019 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2019-02-06",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2019/02/22937/"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Katowice 2019 Souvenir Packages",
+        "detail": "Match-specific Souvenir Packages redeemable via Souvenir Tokens from completed Major matches.",
+        "valveReleaseDate": "2019-02-06",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2019/02/22937/"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve CS:GO Blog — Katowice 2019 Viewer Pass Debut",
+      "url": "https://blog.counter-strike.net/index.php/2019/02/22937/",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — IEM Katowice Major 2019 (rev 1301290645)",
+      "url": "https://en.wikipedia.org/wiki/IEM_Katowice_Major_2019",
+      "revid": 1301290645,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "First Valve Major to introduce the paid Viewer Pass and upgradable Event Coin."
+  ]
+}

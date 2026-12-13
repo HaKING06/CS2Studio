@@ -1,0 +1,2338 @@
+{
+  "event": {
+    "slug": "eleague-major-boston-2018",
+    "canonicalPageKey": "tournaments",
+    "name": "ELEAGUE Major: Boston 2018",
+    "shortName": "Boston 2018",
+    "game": "CS:GO",
+    "era": "csgo-modern",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "ELEAGUE",
+    "city": "Atlanta & Boston",
+    "country": "United States",
+    "venue": "ELEAGUE Arena & Agganis Arena",
+    "startDate": "2018-01-12",
+    "endDate": "2018-01-28",
+    "year": 2018,
+    "prizePoolUsd": 1000000,
+    "teamCount": 23,
+    "status": "completed",
+    "championId": "cloud9",
+    "championName": "Cloud9",
+    "runnerUpId": "faze-clan",
+    "runnerUpName": "FaZe Clan",
+    "finalSeriesScore": "2–1",
+    "finalMaps": "Map 1 16–14, Map 2 10–16, Map 3 19–22",
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-csgo-modern.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-csgo-modern-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "new-challengers-stage",
+      "name": "New Challengers Stage",
+      "format": "swiss",
+      "dates": "2018-01-12 – 2018-01-15",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 7
+    },
+    {
+      "id": "new-legends-stage",
+      "name": "New Legends Stage",
+      "format": "swiss",
+      "dates": "2018-01-19 – 2018-01-22",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "new-champions-stage",
+      "name": "New Champions Stage",
+      "format": "single_elim",
+      "dates": "2018-01-26 – 2018-01-28",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "cloud9",
+      "name": "Cloud9",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "champion",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "runner_up",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "sk-gaming",
+      "name": "SK Gaming",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "mousesports",
+      "name": "mousesports",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "quantum-bellator-fire",
+      "name": "Quantum Bellator Fire",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "gambit-esports",
+      "name": "Gambit Esports",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "space-soldiers",
+      "name": "Space Soldiers",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "vega-squadron",
+      "name": "Vega Squadron",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "astralis",
+      "name": "Astralis",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "big",
+      "name": "BIG",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "team-liquid",
+      "name": "Team Liquid",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "north",
+      "name": "North",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "virtus-pro",
+      "name": "Virtus.pro",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "avangar",
+      "name": "AVANGAR",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "renegades",
+      "name": "Renegades",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "misfits-gaming",
+      "name": "Misfits Gaming",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "sprout",
+      "name": "Sprout",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "team-envyus",
+      "name": "Team EnVyUs",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "flash-gaming",
+      "name": "Flash Gaming",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "flipsid3-tactics",
+      "name": "FlipSid3 Tactics",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    }
+  ],
+  "matches": [
+    {
+      "id": "new-challengers-stage-m1",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "team-envyus",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59738/cloud9-vs-envyus"
+    },
+    {
+      "id": "new-challengers-stage-m2",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "sprout",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59786/cloud9-vs-sprout"
+    },
+    {
+      "id": "new-challengers-stage-m3",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "mousesports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59819/cloud9-vs-mousesports"
+    },
+    {
+      "id": "new-challengers-stage-m4",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "flash-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59737/g2-vs-flash"
+    },
+    {
+      "id": "new-challengers-stage-m5",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "misfits-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59793/g2-vs-misfits"
+    },
+    {
+      "id": "new-challengers-stage-m6",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "vega-squadron",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 19,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59815/g2-vs-vega-squadron"
+    },
+    {
+      "id": "new-challengers-stage-m7",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59730/liquid-vs-faze"
+    },
+    {
+      "id": "new-challengers-stage-m8",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "vega-squadron",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "vega-squadron",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59790/vega-squadron-vs-faze"
+    },
+    {
+      "id": "new-challengers-stage-m9",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "quantum-bellator-fire",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59808/faze-vs-quantum-bellator-fire"
+    },
+    {
+      "id": "new-challengers-stage-m10",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59822/natus-vincere-vs-faze"
+    },
+    {
+      "id": "new-challengers-stage-m11",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "vega-squadron",
+      "teamB": "renegades",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "vega-squadron",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59706/vega-squadron-vs-renegades"
+    },
+    {
+      "id": "new-challengers-stage-m12",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "vega-squadron",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "vega-squadron",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59821/liquid-vs-vega-squadron"
+    },
+    {
+      "id": "new-challengers-stage-m13",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "space-soldiers",
+      "teamB": "sprout",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "sprout",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59734/sprout-vs-space-soldiers"
+    },
+    {
+      "id": "new-challengers-stage-m14",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "space-soldiers",
+      "teamB": "avangar",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "space-soldiers",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59777/avangar-vs-space-soldiers"
+    },
+    {
+      "id": "new-challengers-stage-m15",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "space-soldiers",
+      "teamB": "misfits-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "space-soldiers",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59813/space-soldiers-vs-misfits"
+    },
+    {
+      "id": "new-challengers-stage-m16",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "space-soldiers",
+      "teamB": "mousesports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "space-soldiers",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 19,
+          "scoreB": 17
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59823/mousesports-vs-space-soldiers"
+    },
+    {
+      "id": "new-challengers-stage-m17",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mousesports",
+      "teamB": "avangar",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mousesports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59723/avangar-vs-mousesports"
+    },
+    {
+      "id": "new-challengers-stage-m18",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mousesports",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mousesports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59774/mousesports-vs-natus-vincere"
+    },
+    {
+      "id": "new-challengers-stage-m19",
+      "stageId": "new-challengers-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 1,
+      "teamA": "mousesports",
+      "teamB": "renegades",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mousesports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59827/renegades-vs-mousesports"
+    },
+    {
+      "id": "new-challengers-stage-m20",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "quantum-bellator-fire",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59736/quantum-bellator-fire-vs-natus-vincere"
+    },
+    {
+      "id": "new-challengers-stage-m21",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "sprout",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59814/natus-vincere-vs-sprout"
+    },
+    {
+      "id": "new-challengers-stage-m22",
+      "stageId": "new-challengers-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59829/natus-vincere-vs-liquid"
+    },
+    {
+      "id": "new-challengers-stage-m23",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "quantum-bellator-fire",
+      "teamB": "flash-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "quantum-bellator-fire",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59784/flash-vs-quantum-bellator-fire"
+    },
+    {
+      "id": "new-challengers-stage-m24",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "quantum-bellator-fire",
+      "teamB": "team-envyus",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "quantum-bellator-fire",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59826/quantum-bellator-fire-vs-envyus"
+    },
+    {
+      "id": "new-challengers-stage-m25",
+      "stageId": "new-challengers-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 1,
+      "teamA": "quantum-bellator-fire",
+      "teamB": "avangar",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "quantum-bellator-fire",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59828/quantum-bellator-fire-vs-avangar"
+    },
+    {
+      "id": "new-challengers-stage-m26",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "renegades",
+      "teamB": "team-envyus",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "renegades",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59779/envyus-vs-renegades"
+    },
+    {
+      "id": "new-challengers-stage-m27",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "renegades",
+      "teamB": "team-liquid",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59817/liquid-vs-renegades"
+    },
+    {
+      "id": "new-challengers-stage-m28",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "renegades",
+      "teamB": "sprout",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "renegades",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59825/sprout-vs-renegades"
+    },
+    {
+      "id": "new-challengers-stage-m29",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "flipsid3-tactics",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59771/liquid-vs-flipsid3"
+    },
+    {
+      "id": "new-challengers-stage-m30",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "avangar",
+      "teamB": "flipsid3-tactics",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "avangar",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59818/avangar-vs-flipsid3"
+    },
+    {
+      "id": "new-challengers-stage-m31",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "avangar",
+      "teamB": "misfits-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "avangar",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59820/misfits-vs-avangar"
+    },
+    {
+      "id": "new-challengers-stage-m32",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "misfits-gaming",
+      "teamB": "flipsid3-tactics",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "misfits-gaming",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59731/flipsid3-vs-misfits"
+    },
+    {
+      "id": "new-challengers-stage-m33",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "team-envyus",
+      "teamB": "flash-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-envyus",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59812/flash-vs-envyus"
+    },
+    {
+      "id": "new-legends-stage-m1",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59934/g2-vs-cloud9"
+    },
+    {
+      "id": "new-legends-stage-m2",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59966/g2-vs-liquid"
+    },
+    {
+      "id": "new-legends-stage-m3",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "quantum-bellator-fire",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59993/quantum-bellator-fire-vs-g2"
+    },
+    {
+      "id": "new-legends-stage-m4",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "fnatic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59929/fnatic-vs-faze"
+    },
+    {
+      "id": "new-legends-stage-m5",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "vega-squadron",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59965/faze-vs-vega-squadron"
+    },
+    {
+      "id": "new-legends-stage-m6",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "sk-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60000/faze-vs-sk"
+    },
+    {
+      "id": "new-legends-stage-m7",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "gambit-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "gambit-esports",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59935/natus-vincere-vs-gambit"
+    },
+    {
+      "id": "new-legends-stage-m8",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "big",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 1
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59969/natus-vincere-vs-big"
+    },
+    {
+      "id": "new-legends-stage-m9",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59985/liquid-vs-natus-vincere"
+    },
+    {
+      "id": "new-legends-stage-m10",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "fnatic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60025/natus-vincere-vs-fnatic"
+    },
+    {
+      "id": "new-legends-stage-m11",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "sk-gaming",
+      "teamB": "space-soldiers",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "sk-gaming",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59936/space-soldiers-vs-sk"
+    },
+    {
+      "id": "new-legends-stage-m12",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "sk-gaming",
+      "teamB": "mousesports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "sk-gaming",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59967/mousesports-vs-sk"
+    },
+    {
+      "id": "new-legends-stage-m13",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "sk-gaming",
+      "teamB": "gambit-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "sk-gaming",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60023/sk-vs-gambit"
+    },
+    {
+      "id": "new-legends-stage-m14",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "quantum-bellator-fire",
+      "teamB": "virtus-pro",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "quantum-bellator-fire",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59926/virtuspro-vs-quantum-bellator-fire"
+    },
+    {
+      "id": "new-legends-stage-m15",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "quantum-bellator-fire",
+      "teamB": "gambit-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "quantum-bellator-fire",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 19,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59958/quantum-bellator-fire-vs-gambit"
+    },
+    {
+      "id": "new-legends-stage-m16",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "quantum-bellator-fire",
+      "teamB": "mousesports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "quantum-bellator-fire",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60016/mousesports-vs-quantum-bellator-fire"
+    },
+    {
+      "id": "new-legends-stage-m17",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mousesports",
+      "teamB": "astralis",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mousesports",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59932/astralis-vs-mousesports"
+    },
+    {
+      "id": "new-legends-stage-m18",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "mousesports",
+      "teamB": "vega-squadron",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mousesports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59977/mousesports-vs-vega-squadron"
+    },
+    {
+      "id": "new-legends-stage-m19",
+      "stageId": "new-legends-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 1,
+      "teamA": "mousesports",
+      "teamB": "space-soldiers",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mousesports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60032/mousesports-vs-space-soldiers"
+    },
+    {
+      "id": "new-legends-stage-m20",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "space-soldiers",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "space-soldiers",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59964/cloud9-vs-space-soldiers"
+    },
+    {
+      "id": "new-legends-stage-m21",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "virtus-pro",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60001/cloud9-vs-virtuspro"
+    },
+    {
+      "id": "new-legends-stage-m22",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "astralis",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60017/astralis-vs-cloud9"
+    },
+    {
+      "id": "new-legends-stage-m23",
+      "stageId": "new-legends-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "vega-squadron",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60031/cloud9-vs-vega-squadron"
+    },
+    {
+      "id": "new-legends-stage-m24",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "virtus-pro",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59968/virtuspro-vs-fnatic"
+    },
+    {
+      "id": "new-legends-stage-m25",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "astralis",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59997/fnatic-vs-astralis"
+    },
+    {
+      "id": "new-legends-stage-m26",
+      "stageId": "new-legends-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "gambit-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60026/gambit-vs-fnatic"
+    },
+    {
+      "id": "new-legends-stage-m27",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "space-soldiers",
+      "teamB": "gambit-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "gambit-esports",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60003/gambit-vs-space-soldiers"
+    },
+    {
+      "id": "new-legends-stage-m28",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "space-soldiers",
+      "teamB": "big",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "space-soldiers",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60015/big-vs-space-soldiers"
+    },
+    {
+      "id": "new-legends-stage-m29",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "vega-squadron",
+      "teamB": "north",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "vega-squadron",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59930/vega-squadron-vs-north"
+    },
+    {
+      "id": "new-legends-stage-m30",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "vega-squadron",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "vega-squadron",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/60021/liquid-vs-vega-squadron"
+    },
+    {
+      "id": "new-legends-stage-m31",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "big",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59927/liquid-vs-big"
+    },
+    {
+      "id": "new-legends-stage-m32",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "north",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59999/big-vs-north"
+    },
+    {
+      "id": "new-legends-stage-m33",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "north",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/59970/astralis-vs-north"
+    },
+    {
+      "id": "new-champions-stage-m1",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "mousesports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 19,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m2",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "quantum-bellator-fire",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 4
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m3",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "cloud9",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 8,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 7,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m4",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "sk-gaming",
+      "teamB": "fnatic",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "sk-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 19,
+          "scoreB": 22
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m5",
+      "stageId": "new-champions-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 9
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m6",
+      "stageId": "new-champions-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "cloud9",
+      "teamB": "sk-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 3
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 8,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m7",
+      "stageId": "new-champions-stage",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 10,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 19,
+          "scoreB": 22
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "cloud9",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–1",
+      "matchId": "new-champions-stage-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "faze-clan",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "1–2",
+      "matchId": "new-champions-stage-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "sk-gaming",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "1–2",
+      "matchId": "new-champions-stage-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fnatic",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "sk-gaming",
+      "seriesScore": "1–2",
+      "matchId": "new-champions-stage-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mousesports",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "quantum-bellator-fire",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "gambit-esports",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–1",
+      "matchId": "new-legends-stage-m26",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "space-soldiers",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "mousesports",
+      "seriesScore": "0–1",
+      "matchId": "new-legends-stage-m19",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "vega-squadron",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "0–1",
+      "matchId": "new-legends-stage-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "astralis",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "0–1",
+      "matchId": "new-legends-stage-m22",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "big",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "space-soldiers",
+      "seriesScore": "0–1",
+      "matchId": "new-legends-stage-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-liquid",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "vega-squadron",
+      "seriesScore": "0–1",
+      "matchId": "new-legends-stage-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "north",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "big",
+      "seriesScore": "0–1",
+      "matchId": "new-legends-stage-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "virtus-pro",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "0–1",
+      "matchId": "new-legends-stage-m21",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "avangar",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "quantum-bellator-fire",
+      "seriesScore": "0–1",
+      "matchId": "new-challengers-stage-m25",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "renegades",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "mousesports",
+      "seriesScore": "0–1",
+      "matchId": "new-challengers-stage-m19",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "misfits-gaming",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "avangar",
+      "seriesScore": "0–1",
+      "matchId": "new-challengers-stage-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "sprout",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "renegades",
+      "seriesScore": "0–1",
+      "matchId": "new-challengers-stage-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-envyus",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "quantum-bellator-fire",
+      "seriesScore": "0–1",
+      "matchId": "new-challengers-stage-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flash-gaming",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "team-envyus",
+      "seriesScore": "0–1",
+      "matchId": "new-challengers-stage-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flipsid3-tactics",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "avangar",
+      "seriesScore": "0–1",
+      "matchId": "new-challengers-stage-m30",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": false,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "pickem",
+        "title": "Boston 2018 Pick’Em Challenge",
+        "detail": "Sticker-based Pick’Em Challenge awarding Bronze, Silver, or Gold Pick’Em Trophies.",
+        "valveReleaseDate": "2017-12-19",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2017/12/19801/"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Boston 2018 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2017-12-19",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2017/12/19801/"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Boston 2018 Souvenir Packages",
+        "detail": "Map-collection Souvenir Packages dropped to GOTV and linked-Twitch spectators during live matches.",
+        "valveReleaseDate": "2017-12-19",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2017/12/19801/"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve CS:GO Blog — Boston 2018 Team & Autograph Stickers",
+      "url": "https://blog.counter-strike.net/index.php/2017/12/19801/",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — ELEAGUE Major: Boston 2018 (rev 1360774440)",
+      "url": "https://en.wikipedia.org/wiki/ELEAGUE_Major:_Boston_2018",
+      "revid": 1360774440,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "First 24-team Major integrating the former Offline Qualifier as the New Challengers Stage. After 100 Thieves withdrew due to visa issues, Team Liquid won the 9th-place decider among 2–3 Challengers teams to advance to the New Legends Stage."
+  ]
+}

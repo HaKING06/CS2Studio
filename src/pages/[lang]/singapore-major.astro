@@ -2,27 +2,30 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SingaporeMajorWidget from '../../components/SingaporeMajorWidget.astro';
 import { getDictionary, getStaticLangPaths, translateKey } from '../../utils/i18n.js';
-import { PLAYOFFS_OFFICIAL } from '../../utils/singaporeMajorData.js';
+import { formatDateRange, getTournamentBySlug, SINGAPORE_MAJOR_SLUG } from '../../utils/tournaments.js';
+import { fmtT, getTournamentsUi } from '../../utils/tournamentsI18n.js';
 
 export const getStaticPaths = getStaticLangPaths;
 
 const { lang } = Astro.params;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
-const isCompletedArchive = Boolean(
-  PLAYOFFS_OFFICIAL?.gf?.winnerId && PLAYOFFS_OFFICIAL?.gf?.status === 'finished',
-);
-const pageTitle = isCompletedArchive
-  ? `${t('singapore.archiveTitle')} — CS2 Studio`
-  : t('pages.singaporeMajorTitle');
-const pageDesc = isCompletedArchive
-  ? t('singapore.archiveDesc')
-  : t('pages.singaporeMajorDesc');
-const faqs = [
-  { q: t('seoGuide.singapore.q1'), a: t('seoGuide.singapore.a1') },
-  { q: t('seoGuide.singapore.q2'), a: t('seoGuide.singapore.a2') },
-  { q: t('seoGuide.singapore.q3'), a: t('seoGuide.singapore.a3') },
-];
+const ui = getTournamentsUi(lang);
+const doc = getTournamentBySlug(SINGAPORE_MAJOR_SLUG);
+const ev = doc?.event;
+const dates = ev ? formatDateRange(ev.startDate, ev.endDate, lang) : 'Nov 24 – Dec 13, 2026';
+
+const pageTitle = ev ? `${ev.name} — ${ui.detailTitleSuffix}` : `${t('singapore.archiveTitle')} — CS2 Studio`;
+const pageDesc = ev
+  ? fmtT(ui.detailDescMajor, {
+      name: ev.name,
+      city: ev.city,
+      dates,
+      champion: ev.championName || 'FURIA',
+      runnerUp: ev.runnerUpName || 'Natus Vincere',
+      score: ev.finalSeriesScore || '3–1',
+    })
+  : t('singapore.archiveDesc');
 ---
 
 <BaseLayout
@@ -32,7 +35,9 @@ const faqs = [
   title={pageTitle}
   description={pageDesc}
   keywords={t('pages.singaporeMajorKeywords')}
-  faqs={faqs}
+  articleImage={ev?.coverImage || '/assets/editorial/tournaments/era-cs2.webp'}
+  breadcrumbLabel={ev?.name || 'PGL Major Singapore 2026'}
+  tournamentEvent={ev}
 >
-  <SingaporeMajorWidget lang={lang} />
+  <SingaporeMajorWidget lang={lang} isPrefixed={true} />
 </BaseLayout>

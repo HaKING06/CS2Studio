@@ -1,6 +1,11 @@
 # LATEST Handoff Özeti
 
-- **Sürüm** 0.12.1, ChatGPT/Codex, 2026-12-13. Dayanak main @ 623b2f9.
-- **Teslim** Donk ve XANTARES için Singapur Major 2026 kaynaklı preset'ler ve EN/TR arama içeriği. Doğrulanmış maç tarihi ile makale tarihleri ayrıldı.
-- **Veri** src/data/proMatchCrosshairs.json bağımsız editoryal kayıtları içerir. XANTARES kodu yayımlanan nişangâh değerlerinden yeniden oluşturuldu. HLTV bağlantıları maç bağlamını doğrular.
-- **Ölçüm** Google ve Bing'de iki oyuncunun isim bazlı sorgularını takip et. Önceki 0.12.0 dizin ve karşılaştırma teslimi HISTORY.md'de.
+- **Son Güncelleme:** 2026-12-13 · **Ajan:** Antigravity
+- **Sürüm:** `0.13.0` · **Dal ve Dayanak:** `main` (`997ba71` üstünde; `v0.12.1` Codex teslimi + son otomatik `github-actions[bot]` Singapur final verisi korunmuştur)
+- **Canlı Yayın (`https://cs2studio.haking.tr/`):** Push sonrası Cloudflare üretim dağıtımı beklenip canlı doğrulama raporlanacaktır.
+- **Son Teslim:**
+  - **20 Dilli Turnuvalar Merkezi (`/tournaments/`, `/[lang]/tournaments/`, `/tournaments/[slug]/`, `/[lang]/tournaments/[slug]/`):** `25` resmî Valve Major (`2013–2026`) + `2020 RMR` (`26` etkinlik, `1.478` maç) yerel statik JSON arşivi (`src/data/tournaments/`), özgün bilet kartları, boş-seçeneksiz veri odaklı filtreler (`Tümü`, `Sadece Major`, `Sticker kapsülü`, `Pick’Em`, `İzleyici Bileti`, yıl, arama; paylaşılabilir URL), maç kanıtlı elenmeler, nötr `"Oyun içi içerikler"` bölümü ve birincil Valve Steam kaynakları.
+  - **Kapatılmış Singapur Major 2026 Arşivi (`/singapore-major/` ve `/[lang]/singapore-major/`):** Şampiyon **FURIA 3–1 Natus Vincere**, 3.’lük **G2 Esports 2–1 THE ONE**, MVP **molodoy**. Canlı rozet/yeşil nokta, yeni Pick’Em/madalya/simülasyon kontrolleri, istemci polling’i ve zamanlanmış `cron` (`.github/workflows/sync-major.yml`) kapatıldı; mevcut `localStorage['cs2studio_singapore2026_v1']` kayıtları salt okunur `"Tahminlerim"` alanında korunuyor. Manuel düzeltme yolu: `node scripts/sync_major_data.mjs --force`.
+  - **Teknik SEO & Sitemap:** `/sitemap.xml` (`24` alt sitemap, `12.033` benzersiz kanonik URL) içine `/sitemaps/tournaments.xml` (`546` kanonik URL) eklendi; `/tournaments/pgl-major-singapore-2026/` → `/singapore-major/` `301` yönlendirmesi eklendi.
+- **Yapılan Kontroller:** `node scripts/validate_tournaments.mjs` (`26/26` PASS, `0` hata), `node scripts/sync_major_data.mjs` (`0` ağ isteği atlama), `npm run build` (`12.054` sayfa), `20` dil + `24` sitemap + canonical/`hreflang`/no-JS statik denetimi, Playwright `390px`/`768px` (filtreler, paylaşılabilir URL, kart→detay, mobil menü, AR RTL, Singapur salt okunur `Tahminlerim` + `0` polling + dokunulmamış `localStorage`, `JS` kapalı okuma, ekran görüntüsü incelemesi).
+- **Sonraki Adım:** ChatGPT/Codex tarafında Google Search Console ve Bing Webmaster Tools üzerinden `/sitemap.xml` ve `/sitemaps/tournaments.xml` dizinlenmesini ve önceki `v0.12.1` Donk/XANTARES sorgularını takip etmek.

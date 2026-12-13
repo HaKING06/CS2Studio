@@ -26,6 +26,7 @@ export const LANG_STORAGE_KEY = 'cs2_lang';
 
 export const PAGE_SLUGS = {
   home: '',
+  tournaments: 'tournaments',
   'singapore-major': 'singapore-major',
   crosshair: 'crosshair',
   'spray-arena': 'spray-arena',

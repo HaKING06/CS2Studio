@@ -1,0 +1,1030 @@
+{
+  "event": {
+    "slug": "esl-one-katowice-2015",
+    "canonicalPageKey": "tournaments",
+    "name": "ESL One: Katowice 2015",
+    "shortName": "Katowice 2015",
+    "game": "CS:GO",
+    "era": "csgo-classic",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "ESL",
+    "city": "Katowice",
+    "country": "Poland",
+    "venue": "Spodek Arena",
+    "startDate": "2015-03-12",
+    "endDate": "2015-03-15",
+    "year": 2015,
+    "prizePoolUsd": 250000,
+    "teamCount": 16,
+    "status": "completed",
+    "championId": "fnatic",
+    "championName": "Fnatic",
+    "runnerUpId": "ninjas-in-pyjamas",
+    "runnerUpName": "Ninjas in Pyjamas",
+    "finalSeriesScore": "2–1",
+    "finalMaps": null,
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "group-stage",
+      "name": "Group Stage",
+      "format": "gsl",
+      "dates": "2015-03-12",
+      "teamCount": 16,
+      "eliminatedCount": 8,
+      "advancingCount": 8
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "format": "single_elim",
+      "dates": "2015-03-13 – 2015-03-15",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "group-stage",
+      "outcome": "champion",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "ninjas-in-pyjamas",
+      "name": "Ninjas in Pyjamas",
+      "entryStageId": "group-stage",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-envyus",
+      "name": "Team EnVyUs",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "virtus-pro",
+      "name": "Virtus.pro",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "keyd-stars",
+      "name": "Keyd Stars",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "penta-sports",
+      "name": "PENTA Sports",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-solomid",
+      "name": "Team SoloMid",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "cloud9",
+      "name": "Cloud9",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "counter-logic-gaming",
+      "name": "Counter Logic Gaming",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "lgb-esports",
+      "name": "LGB eSports",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "vox-eminor",
+      "name": "Vox Eminor",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "3dmax",
+      "name": "3DMAX",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "flipsid3-tactics",
+      "name": "FlipSid3 Tactics",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "hellraisers",
+      "name": "HellRaisers",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "titan",
+      "name": "Titan",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    }
+  ],
+  "matches": [
+    {
+      "id": "group-stage-m1",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "flipsid3-tactics",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19239/natus-vincere-vs-flipsid3"
+    },
+    {
+      "id": "group-stage-m2",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "vox-eminor",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19238/fnatic-vs-vox-eminor"
+    },
+    {
+      "id": "group-stage-m3",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "flipsid3-tactics",
+      "teamB": "vox-eminor",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "vox-eminor",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19242/vox-eminor-vs-flipsid3"
+    },
+    {
+      "id": "group-stage-m4",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "fnatic",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 7,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19243/natus-vincere-vs-fnatic"
+    },
+    {
+      "id": "group-stage-m5",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "vox-eminor",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19245/natus-vincere-vs-vox-eminor"
+    },
+    {
+      "id": "group-stage-m6",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "team-envyus",
+      "teamB": "titan",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-envyus",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19237/envyus-vs-titan"
+    },
+    {
+      "id": "group-stage-m7",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "penta-sports",
+      "teamB": "lgb-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lgb-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 3,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19236/lgb-vs-penta"
+    },
+    {
+      "id": "group-stage-m8",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "team-envyus",
+      "teamB": "lgb-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-envyus",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19240/envyus-vs-lgb"
+    },
+    {
+      "id": "group-stage-m9",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "penta-sports",
+      "teamB": "titan",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "penta-sports",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19241/penta-vs-titan"
+    },
+    {
+      "id": "group-stage-m10",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "lgb-esports",
+      "teamB": "penta-sports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "penta-sports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19244/penta-vs-lgb"
+    },
+    {
+      "id": "group-stage-m11",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "keyd-stars",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19247/keyd-stars-vs-nip"
+    },
+    {
+      "id": "group-stage-m12",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "hellraisers",
+      "teamB": "counter-logic-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "counter-logic-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19246/hellraisers-vs-clg"
+    },
+    {
+      "id": "group-stage-m13",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "counter-logic-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19251/clg-vs-nip"
+    },
+    {
+      "id": "group-stage-m14",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "hellraisers",
+      "teamB": "keyd-stars",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "keyd-stars",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19250/hellraisers-vs-keyd-stars"
+    },
+    {
+      "id": "group-stage-m15",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "counter-logic-gaming",
+      "teamB": "keyd-stars",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "keyd-stars",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 8,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19252/clg-vs-keyd-stars"
+    },
+    {
+      "id": "group-stage-m16",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "3dmax",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19248/virtuspro-vs-3dmax"
+    },
+    {
+      "id": "group-stage-m17",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "team-solomid",
+      "teamB": "cloud9",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19249/tsm-vs-cloud9"
+    },
+    {
+      "id": "group-stage-m18",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19253/virtuspro-vs-cloud9"
+    },
+    {
+      "id": "group-stage-m19",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "team-solomid",
+      "teamB": "3dmax",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-solomid",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19254/tsm-vs-3dmax"
+    },
+    {
+      "id": "group-stage-m20",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "team-solomid",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-solomid",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 8,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/19255/tsm-vs-cloud9"
+    },
+    {
+      "id": "playoffs-m1",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "penta-sports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m2",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "virtus-pro",
+      "teamB": "keyd-stars",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "virtus-pro",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m3",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-envyus",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-envyus",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m4",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "team-solomid",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m5",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "virtus-pro",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m6",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "team-envyus",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m7",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "fnatic",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–1",
+      "matchId": "playoffs-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "ninjas-in-pyjamas",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "team-envyus",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "virtus-pro",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "keyd-stars",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "virtus-pro",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-envyus",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "penta-sports",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-solomid",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "cloud9",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group D",
+      "record": "1–2",
+      "matchLabel": "Group D · Decider Match",
+      "eliminatedBy": "team-solomid",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m20",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "counter-logic-gaming",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group C",
+      "record": "1–2",
+      "matchLabel": "Group C · Decider Match",
+      "eliminatedBy": "keyd-stars",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m15",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "lgb-esports",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group B",
+      "record": "1–2",
+      "matchLabel": "Group B · Decider Match",
+      "eliminatedBy": "penta-sports",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m10",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "vox-eminor",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group A",
+      "record": "1–2",
+      "matchLabel": "Group A · Decider Match",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "3dmax",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group D",
+      "record": "0–2",
+      "matchLabel": "Group D · Elimination Match",
+      "eliminatedBy": "team-solomid",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m19",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flipsid3-tactics",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group A",
+      "record": "0–2",
+      "matchLabel": "Group A · Elimination Match",
+      "eliminatedBy": "vox-eminor",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "hellraisers",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group C",
+      "record": "0–2",
+      "matchLabel": "Group C · Elimination Match",
+      "eliminatedBy": "keyd-stars",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m14",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "titan",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group B",
+      "record": "0–2",
+      "matchLabel": "Group B · Elimination Match",
+      "eliminatedBy": "penta-sports",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m9",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": false,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "pickem",
+        "title": "Katowice 2015 Pick’Em Challenge",
+        "detail": "Sticker-based Pick’Em Challenge awarding Bronze, Silver, or Gold Pick’Em Trophies.",
+        "valveReleaseDate": "2015-02-26",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2015/02/11460/"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Katowice 2015 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2015-02-26",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2015/02/11460/"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Katowice 2015 Souvenir Packages",
+        "detail": "Map-collection Souvenir Packages dropped to GOTV and linked-Twitch spectators during live matches.",
+        "valveReleaseDate": "2015-02-26",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2015/02/11460/"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve CS:GO Blog — Katowice 2015 Stickers & Pick’Em Challenge",
+      "url": "https://blog.counter-strike.net/index.php/2015/02/11460/",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — ESL One: Katowice 2015 (rev 1372312764)",
+      "url": "https://en.wikipedia.org/wiki/ESL_One_Katowice_2015",
+      "revid": 1372312764,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": []
+}

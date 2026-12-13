@@ -19,7 +19,8 @@
     "chickens": "Poulets",
     "articles": "Articles",
     "performanceCheck": "Perf / Ping",
-    "configLab": "Config Lab"
+    "configLab": "Config Lab",
+    "tournaments": "Tournois"
   },
   "hero": {
     "badge": "100% Côté Client • Sans Connexion • Autoexec Instantané",

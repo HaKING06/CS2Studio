@@ -1,0 +1,3585 @@
+{
+  "event": {
+    "slug": "starladder-budapest-major-2025",
+    "canonicalPageKey": "tournaments",
+    "name": "StarLadder Budapest Major 2025",
+    "shortName": "Budapest 2025",
+    "game": "CS2",
+    "era": "cs2",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "StarLadder",
+    "city": "Budapest",
+    "country": "Hungary",
+    "venue": "MTK Sportpark & MVM Dome",
+    "startDate": "2025-11-24",
+    "endDate": "2025-12-14",
+    "year": 2025,
+    "prizePoolUsd": 1250000,
+    "teamCount": 32,
+    "status": "completed",
+    "championId": "team-vitality",
+    "championName": "Team Vitality",
+    "runnerUpId": "faze-clan",
+    "runnerUpName": "FaZe Clan",
+    "finalSeriesScore": "3–1",
+    "finalMaps": "Nuke 6–13, Dust II 13–3, Inferno 13–9, Overpass 13–2",
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Stage 1",
+      "format": "swiss",
+      "dates": "2025-11-24 – 2025-11-27",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "stage-2",
+      "name": "Stage 2",
+      "format": "swiss",
+      "dates": "2025-11-29 – 2025-12-02",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "stage-3",
+      "name": "Stage 3",
+      "format": "swiss",
+      "dates": "2025-12-04 – 2025-12-07",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "format": "single_elim",
+      "dates": "2025-12-11 – 2025-12-14",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "team-vitality",
+      "name": "Team Vitality",
+      "entryStageId": "stage-3",
+      "outcome": "champion",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "stage-1",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-spirit",
+      "name": "Team Spirit",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "furia",
+      "name": "FURIA",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "mouz",
+      "name": "MOUZ",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-falcons",
+      "name": "Team Falcons",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "the-mongolz",
+      "name": "The MongolZ",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "b8",
+      "name": "B8",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "passion-ua",
+      "name": "Passion UA",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "3dmax",
+      "name": "3DMAX",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "imperial-esports",
+      "name": "Imperial Esports",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "pain-gaming",
+      "name": "paiN Gaming",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "parivision",
+      "name": "PARIVISION",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "team-liquid",
+      "name": "Team Liquid",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "astralis",
+      "name": "Astralis",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "m80",
+      "name": "M80",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "ninjas-in-pyjamas",
+      "name": "Ninjas in Pyjamas",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "aurora-gaming",
+      "name": "Aurora Gaming",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "tyloo",
+      "name": "TYLOO",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "flyquest",
+      "name": "FlyQuest",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "mibr",
+      "name": "MIBR",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "fluxo",
+      "name": "Fluxo",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "legacy",
+      "name": "Legacy",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "nrg",
+      "name": "NRG",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "gamerlegion",
+      "name": "GamerLegion",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "red-canids",
+      "name": "RED Canids",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "the-huns-esports",
+      "name": "The Huns Esports",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "lynn-vision-gaming",
+      "name": "Lynn Vision Gaming",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "rare-atom",
+      "name": "Rare Atom",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    }
+  ],
+  "matches": [
+    {
+      "id": "stage-1-m1",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "m80",
+      "scoreA": 11,
+      "scoreB": 13,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2387855/b8-vs-m80-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m2",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "rare-atom",
+      "scoreA": 13,
+      "scoreB": 11,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2387858/imperial-vs-rare-atom-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m3",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "legacy",
+      "teamB": "flyquest",
+      "scoreA": 10,
+      "scoreB": 13,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2387851/legacy-vs-flyquest-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m4",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "the-huns-esports",
+      "scoreA": 13,
+      "scoreB": 8,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2387854/parivision-vs-the-huns-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m5",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "nrg",
+      "scoreA": 7,
+      "scoreB": 13,
+      "winnerId": "nrg",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2387856/ninjas-in-pyjamas-vs-nrg-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m6",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "gamerlegion",
+      "teamB": "fluxo",
+      "scoreA": 10,
+      "scoreB": 13,
+      "winnerId": "fluxo",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2387857/gamerlegion-vs-fluxo-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m7",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 13,
+      "scoreB": 5,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2387853/faze-vs-lynn-vision-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m8",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "red-canids",
+      "scoreA": 16,
+      "scoreB": 14,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2387852/fnatic-vs-red-canids-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m9",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "flyquest",
+      "scoreA": 6,
+      "scoreB": 13,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388033/imperial-vs-flyquest-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m10",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "m80",
+      "scoreA": 9,
+      "scoreB": 13,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388035/parivision-vs-m80-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m11",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "fluxo",
+      "scoreA": 9,
+      "scoreB": 13,
+      "winnerId": "fluxo",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388037/fnatic-vs-fluxo-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m12",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "nrg",
+      "scoreA": 10,
+      "scoreB": 13,
+      "winnerId": "nrg",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 25, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388039/faze-vs-nrg-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m13",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "legacy",
+      "teamB": "rare-atom",
+      "scoreA": 13,
+      "scoreB": 6,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388034/legacy-vs-rare-atom-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m14",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "the-huns-esports",
+      "scoreA": 13,
+      "scoreB": 11,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388036/b8-vs-the-huns-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m15",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "gamerlegion",
+      "teamB": "red-canids",
+      "scoreA": 6,
+      "scoreB": 13,
+      "winnerId": "red-canids",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388038/gamerlegion-vs-red-canids-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m16",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 13,
+      "scoreB": 2,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "November 24, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388040/ninjas-in-pyjamas-vs-lynn-vision-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m17",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "flyquest",
+      "teamB": "fluxo",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 1
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": "November 25, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388045/flyquest-vs-fluxo-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m18",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "m80",
+      "teamB": "nrg",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "November 25, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388047/m80-vs-nrg-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m19",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "legacy",
+      "teamB": "red-canids",
+      "scoreA": 13,
+      "scoreB": 6,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "November 25, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388041/legacy-vs-red-canids-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m20",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "parivision",
+      "scoreA": 13,
+      "scoreB": 11,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "November 25, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388042/b8-vs-parivision-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m21",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 8,
+      "scoreB": 13,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 25, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388043/faze-vs-ninjas-in-pyjamas-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m22",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "imperial-esports",
+      "scoreA": 13,
+      "scoreB": 3,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": "November 25, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388044/fnatic-vs-imperial-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m23",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "gamerlegion",
+      "teamB": "rare-atom",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "gamerlegion",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": "November 25, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388046/gamerlegion-vs-rare-atom-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m24",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "the-huns-esports",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "the-huns-esports",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "November 25, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388048/the-huns-vs-lynn-vision-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m25",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "fluxo",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Train",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 26, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388049/fluxo-vs-ninjas-in-pyjamas-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m26",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "legacy",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 12
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": "November 26, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388050/b8-vs-legacy-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m27",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "nrg",
+      "teamB": "fnatic",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 3
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 26, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388052/nrg-vs-fnatic-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m28",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "red-canids",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 17,
+          "scoreB": 19
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 26, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388051/red-canids-vs-faze-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m29",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "gamerlegion",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": "November 26, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388053/parivision-vs-gamerlegion-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m30",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "the-huns-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 12
+        }
+      ],
+      "date": "November 26, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388054/imperial-vs-the-huns-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m31",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "fluxo",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 27, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388055/fluxo-vs-faze-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m32",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "nrg",
+      "teamB": "imperial-esports",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Train",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 27, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388056/nrg-vs-imperial-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m33",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "legacy",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 19,
+          "scoreB": 16
+        }
+      ],
+      "date": "November 27, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388057/parivision-vs-legacy-starladder-budapest-major-2025-stage-1"
+    },
+    {
+      "id": "stage-2-m1",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 10,
+      "scoreB": 13,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388058/astralis-vs-ninjas-in-pyjamas-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m2",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "3dmax",
+      "teamB": "fnatic",
+      "scoreA": 6,
+      "scoreB": 13,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388059/3dmax-vs-fnatic-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m3",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "passion-ua",
+      "teamB": "faze-clan",
+      "scoreA": 10,
+      "scoreB": 13,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388060/passion-ua-vs-faze-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m4",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "tyloo",
+      "scoreA": 5,
+      "scoreB": 13,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388061/parivision-vs-tyloo-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m5",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "flyquest",
+      "scoreA": 13,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388062/natus-vincere-vs-flyquest-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m6",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "m80",
+      "scoreA": 13,
+      "scoreB": 6,
+      "winnerId": "aurora-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388063/aurora-vs-m80-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m7",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "imperial-esports",
+      "scoreA": 5,
+      "scoreB": 13,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388064/mibr-vs-imperial-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m8",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "b8",
+      "scoreA": 7,
+      "scoreB": 13,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388065/liquid-vs-b8-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m9",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "tyloo",
+      "scoreA": 13,
+      "scoreB": 8,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388066/ninjas-in-pyjamas-vs-tyloo-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m10",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "imperial-esports",
+      "scoreA": 13,
+      "scoreB": 10,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388068/natus-vincere-vs-imperial-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m11",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "faze-clan",
+      "scoreA": 10,
+      "scoreB": 13,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388070/aurora-vs-faze-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m12",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "b8",
+      "scoreA": 11,
+      "scoreB": 13,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388073/fnatic-vs-b8-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m13",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "flyquest",
+      "teamB": "3dmax",
+      "scoreA": 7,
+      "scoreB": 13,
+      "winnerId": "3dmax",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388067/flyquest-vs-3dmax-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m14",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "m80",
+      "teamB": "astralis",
+      "scoreA": 13,
+      "scoreB": 11,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388069/m80-vs-astralis-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m15",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "passion-ua",
+      "teamB": "mibr",
+      "scoreA": 13,
+      "scoreB": 10,
+      "winnerId": "passion-ua",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388071/passion-ua-vs-mibr-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m16",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "team-liquid",
+      "scoreA": 13,
+      "scoreB": 3,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": "November 29, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388072/parivision-vs-liquid-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m17",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 12
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": "November 30, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388078/faze-vs-ninjas-in-pyjamas-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m18",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "b8",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "November 30, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388080/natus-vincere-vs-b8-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m19",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "passion-ua",
+      "teamB": "3dmax",
+      "scoreA": 3,
+      "scoreB": 13,
+      "winnerId": "3dmax",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 3,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 30, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388074/passion-ua-vs-3dmax-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m20",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "m80",
+      "teamB": "tyloo",
+      "scoreA": 13,
+      "scoreB": 10,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "November 30, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388075/m80-vs-tyloo-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m21",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "aurora-gaming",
+      "scoreA": 13,
+      "scoreB": 11,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "November 30, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388077/parivision-vs-aurora-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m22",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "imperial-esports",
+      "scoreA": 10,
+      "scoreB": 13,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 30, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388076/fnatic-vs-imperial-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m23",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "team-liquid",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 17,
+          "scoreB": 19
+        }
+      ],
+      "date": "November 30, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388079/mibr-vs-liquid-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m24",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "flyquest",
+      "teamB": "astralis",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "November 30, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388081/flyquest-vs-astralis-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m25",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 19,
+          "scoreB": 16
+        },
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": "December 1, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388082/parivision-vs-ninjas-in-pyjamas-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m26",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "m80",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 2,
+          "scoreB": 13
+        },
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "December 1, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388084/imperial-vs-m80-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m27",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "3dmax",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 3,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "December 1, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388086/b8-vs-3dmax-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m28",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "passion-ua",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "passion-ua",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 1, 1",
+      "hltvUrl": "https://www.hltv.org/matches/2388083/fnatic-vs-passion-ua-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m29",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "astralis",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Train",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 1, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388085/aurora-vs-astralis-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m30",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "tyloo",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "December 1, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388087/liquid-vs-tyloo-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m31",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "passion-ua",
+      "teamB": "m80",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "passion-ua",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "December 2, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388088/passion-ua-vs-m80-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m32",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "astralis",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "December 2, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388089/liquid-vs-astralis-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m33",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "3dmax",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "3dmax",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 13
+        },
+        {
+          "map": "Train",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 2, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388090/ninjas-in-pyjamas-vs-3dmax-starladder-budapest-major-2025-stage-2"
+    },
+    {
+      "id": "stage-3-m1",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "parivision",
+      "scoreA": 16,
+      "scoreB": 14,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388091/mouz-vs-parivision-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m2",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "the-mongolz",
+      "scoreA": 16,
+      "scoreB": 14,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388092/imperial-vs-the-mongolz-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m3",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "team-liquid",
+      "scoreA": 13,
+      "scoreB": 8,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388093/spirit-vs-liquid-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m4",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "passion-ua",
+      "teamB": "g2-esports",
+      "scoreA": 8,
+      "scoreB": 13,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388094/passion-ua-vs-g2-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m5",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "faze-clan",
+      "scoreA": 7,
+      "scoreB": 13,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388095/vitality-vs-faze-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m6",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "pain-gaming",
+      "teamB": "3dmax",
+      "scoreA": 13,
+      "scoreB": 10,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388096/pain-vs-3dmax-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m7",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "natus-vincere",
+      "scoreA": 13,
+      "scoreB": 2,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388097/furia-vs-natus-vincere-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m8",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "team-falcons",
+      "scoreA": 13,
+      "scoreB": 10,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388098/b8-vs-falcons-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m9",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "pain-gaming",
+      "teamB": "g2-esports",
+      "scoreA": 7,
+      "scoreB": 13,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388099/pain-vs-g2-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m10",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "team-spirit",
+      "scoreA": 5,
+      "scoreB": 13,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388102/faze-vs-spirit-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m11",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "b8",
+      "scoreA": 13,
+      "scoreB": 6,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388103/mouz-vs-b8-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m12",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "imperial-esports",
+      "scoreA": 13,
+      "scoreB": 5,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388105/furia-vs-imperial-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m13",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "3dmax",
+      "teamB": "team-vitality",
+      "scoreA": 4,
+      "scoreB": 13,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388100/3dmax-vs-vitality-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m14",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "passion-ua",
+      "teamB": "team-falcons",
+      "scoreA": 5,
+      "scoreB": 13,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388101/passion-ua-vs-falcons-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m15",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "the-mongolz",
+      "scoreA": 9,
+      "scoreB": 13,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388104/liquid-vs-the-mongolz-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m16",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "natus-vincere",
+      "scoreA": 6,
+      "scoreB": 13,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 4, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388106/parivision-vs-natus-vincere-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m17",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "team-spirit",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 5, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388111/mouz-vs-spirit-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m18",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "g2-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "December 5, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388113/furia-vs-g2-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m19",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "the-mongolz",
+      "scoreA": 7,
+      "scoreB": 13,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 5, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388107/faze-vs-the-mongolz-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m20",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "team-vitality",
+      "scoreA": 2,
+      "scoreB": 13,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 2,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 5, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388108/b8-vs-vitality-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m21",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "pain-gaming",
+      "teamB": "natus-vincere",
+      "scoreA": 8,
+      "scoreB": 13,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 5, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388109/pain-vs-natus-vincere-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m22",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "team-falcons",
+      "scoreA": 1,
+      "scoreB": 13,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 1,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 5, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388110/imperial-vs-falcons-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m23",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "passion-ua",
+      "teamB": "team-liquid",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "passion-ua",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "December 5, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388112/passion-ua-vs-liquid-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m24",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "3dmax",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "3dmax",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 12
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 5, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388114/parivision-vs-3dmax-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m25",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "team-vitality",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Train",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 6, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388115/natus-vincere-vs-vitality-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m26",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "team-falcons",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "December 6, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388117/mouz-vs-falcons-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m27",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "the-mongolz",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 6, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388119/g2-vs-the-mongolz-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m28",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "pain-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 19,
+          "scoreB": 16
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": "December 6, 1",
+      "hltvUrl": "https://www.hltv.org/matches/2388116/b8-vs-pain-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m29",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "passion-ua",
+      "teamB": "imperial-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "passion-ua",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "December 6, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388118/passion-ua-vs-imperial-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m30",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "3dmax",
+      "teamB": "faze-clan",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 6, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388120/3dmax-vs-faze-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m31",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "natus-vincere",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "Train",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": "December 7, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388121/b8-vs-natus-vincere-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m32",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "passion-ua",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "December 7, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388122/faze-vs-passion-ua-starladder-budapest-major-2025"
+    },
+    {
+      "id": "stage-3-m33",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "team-falcons",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 7, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388123/g2-vs-falcons-starladder-budapest-major-2025"
+    },
+    {
+      "id": "playoffs-m1",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "team-falcons",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": "December 11, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388125/spirit-vs-falcons-starladder-budapest-major-2025"
+    },
+    {
+      "id": "playoffs-m2",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "the-mongolz",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": "December 11, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388124/vitality-vs-the-mongolz-starladder-budapest-major-2025"
+    },
+    {
+      "id": "playoffs-m3",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "faze-clan",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 2,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 12, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388126/mouz-vs-faze-starladder-budapest-major-2025"
+    },
+    {
+      "id": "playoffs-m4",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        },
+        {
+          "map": "Train",
+          "scoreA": 3,
+          "scoreB": 13
+        }
+      ],
+      "date": "December 12, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388127/furia-vs-natus-vincere-starladder-budapest-major-2025"
+    },
+    {
+      "id": "playoffs-m5",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "team-spirit",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 19,
+          "scoreB": 17
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "December 13, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388128/starladder-budapest-major-2025-semi-final-1-starladder-budapest-major-2025"
+    },
+    {
+      "id": "playoffs-m6",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "December 13, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388129/starladder-budapest-major-2025-semi-final-2-starladder-budapest-major-2025"
+    },
+    {
+      "id": "playoffs-m7",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 5,
+      "teamA": "team-vitality",
+      "teamB": "faze-clan",
+      "scoreA": 3,
+      "scoreB": 1,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 3
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "December 14, 2025",
+      "hltvUrl": "https://www.hltv.org/matches/2388130/starladder-budapest-major-2025-grand-final-starladder-budapest-major-2025"
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "team-vitality",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "3–1",
+      "matchId": "playoffs-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "faze-clan",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "team-vitality",
+      "seriesScore": "1–3",
+      "matchId": "playoffs-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-spirit",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "team-vitality",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "furia",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mouz",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-falcons",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-spirit",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "the-mongolz",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-vitality",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "b8",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "team-falcons",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "passion-ua",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "3dmax",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "imperial-esports",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "passion-ua",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "pain-gaming",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "b8",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "parivision",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "3dmax",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-liquid",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "passion-ua",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "astralis",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "team-liquid",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "m80",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "passion-ua",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "ninjas-in-pyjamas",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "3dmax",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "aurora-gaming",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "astralis",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fnatic",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "passion-ua",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "tyloo",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "team-liquid",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flyquest",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "astralis",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mibr",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "team-liquid",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fluxo",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "legacy",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "parivision",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "nrg",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "imperial-esports",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "gamerlegion",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "parivision",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "red-canids",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "the-huns-esports",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "imperial-esports",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "lynn-vision-gaming",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "the-huns-esports",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "rare-atom",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "gamerlegion",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m23",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": true,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "viewer_pass",
+        "title": "Budapest 2025 Viewer Pass",
+        "detail": "Upgradable Event Coin, active Pick’Em rewards, team graffiti during event, and Souvenir Token progression.",
+        "valveReleaseDate": "2025-11-12",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1816215235365195"
+      },
+      {
+        "kind": "pickem",
+        "title": "Budapest 2025 Pick’Em Challenge",
+        "detail": "Stage-by-stage tournament predictions inside the in-game Major Hub (free Prime picks; Viewer Pass required for coin upgrades).",
+        "valveReleaseDate": "2025-11-12",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1816215235365195"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Budapest 2025 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2025-11-12",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1816215235365195"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Budapest 2025 Souvenir Packages",
+        "detail": "Match-specific Souvenir Packages redeemable via Souvenir Tokens from completed Major matches.",
+        "valveReleaseDate": "2025-11-12",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1816215235365195"
+      },
+      {
+        "kind": "extra",
+        "title": "Budapest 2025 Sticker Slabs & Playoff Souvenir Charms",
+        "detail": "Introduced removable Sticker Slab weapon charms alongside Budapest Champions Autograph Capsule and Playoff Highlight Souvenir Charms.",
+        "valveReleaseDate": "2025-11-12",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1816215235365196"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — The StarLadder Budapest Major 2025",
+      "url": "https://store.steampowered.com/news/app/730/view/1816215235365195",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — The Year of the Bees",
+      "url": "https://store.steampowered.com/news/app/730/view/1819386365092528",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items",
+        "cross_check"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — StarLadder Budapest Major 2025 (rev 1388665972)",
+      "url": "https://en.wikipedia.org/wiki/StarLadder_Budapest_Major_2025",
+      "revid": 1388665972,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "First Counter-Strike Major Championship to feature a Best-of-Five (Bo5) Grand Final."
+  ]
+}

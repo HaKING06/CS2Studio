@@ -13,8 +13,9 @@
 
 | Modül / Rota | Astro Bileşeni & Sayfalar | İstemci Scripti & Yardımcılar | Doğrulanmış Kapsam |
 | :--- | :--- | :--- | :--- |
-| **Dashboard** (`/`) | `HomeDashboardWidget.astro`, `src/pages/index.astro`, `src/pages/[lang]/index.astro` | `src/scripts/homeDashboard.js` | Ana özet, canlı turnuva sayacı, kayıtlı özet kartları |
-| **Singapore Major** (`/singapore-major`) | `SingaporeMajorWidget.astro`, `src/pages/singapore-major.astro`, `src/pages/[lang]/singapore-major.astro` | `src/scripts/singaporeMajorStudio.js`, `src/utils/swissEngine.js`, `src/utils/liquipediaParser.js`, `src/utils/singaporeMajorData.js`, `src/utils/singaporeSnapshot.js` | 3 aşamalı 6 sütunlu PGL Swiss ağacı, Buchholz eşleşmeleri, 2.000 Monte Carlo, Playoff Pick’Em, 11 görevli Viewer Pass madalya hesaplayıcı, açılır-kapanır çekmece |
+| **Dashboard** (`/`) | `HomeDashboardWidget.astro`, `src/pages/index.astro`, `src/pages/[lang]/index.astro` | `src/scripts/homeDashboard.js` | Ana özet, Turnuvalar Merkezi & tamamlanmış Singapur 2026 arşiv kartı, kayıtlı özet kartları |
+| **Turnuvalar Merkezi & Detay Arşivleri** (`/tournaments`, `/tournaments/[slug]`) | `TournamentsHubWidget.astro`, `TournamentDetailWidget.astro`, `src/pages/tournaments/*`, `src/pages/[lang]/tournaments/*` | `src/utils/tournaments.js`, `src/utils/tournamentsI18n.js`, `src/data/tournaments/*.json` (`26` etkinlik + `index.json`), `scripts/build_tournaments_archive.mjs`, `scripts/validate_tournaments.mjs` | `25` resmî Valve Major (`2013–2026`) + `2020 RMR` (`26` etkinlik, `1.478` doğrulanmış maç); özgün bilet kartları, boş seçenek üretmeyen doğrulanmış filtreler (`Tümü`, `Sadece Major`, `Sticker kapsülü`, `Pick’Em`, `İzleyici Bileti`, yıl, arama) ve paylaşılabilir URL’ler; gerçek tarihî aşama adları, maç kanıtlı elenmeler, oyun içi içerikler ve kaynak doğrulaması (`JS` kapalıyken de okunabilir) |
+| **Singapore Major (Kapatılmış Arşiv)** (`/singapore-major`) | `SingaporeMajorWidget.astro`, `TournamentDetailWidget.astro`, `src/pages/singapore-major.astro`, `src/pages/[lang]/singapore-major.astro` | `src/scripts/singaporeArchivePicks.js`, `src/utils/swissEngine.js`, `src/utils/singaporeMajorData.js`, `src/utils/singaporeSnapshot.js` | Tamamlanmış resmî sonuç arşivi (Şampiyon **FURIA 3–1 Natus Vincere**, 3.’lük **G2 Esports 2–1 THE ONE**), canlı polling/yeni Pick’Em/simülasyon kapalı; mevcut `localStorage['cs2studio_singapore2026_v1']` tahminleri salt okunur `"Tahminlerim"` alanında gösterilir |
 | **Crosshair Studio, Pro Arşivi & Karşılaştırma** (`/crosshair`, `/crosshair/players`, `/crosshair/compare`) | `CrosshairStudioWidget.astro`, `ProDatabaseSection.astro`, `ProCrosshairGuides.astro`, `ProPlayerDirectory.astro`, `ProCrosshairProfile.astro`, `CrosshairCompareWidget.astro` | `src/scripts/crosshairStudio.js`, `src/scripts/proDatabaseWidget.js`, `src/scripts/crosshairCompareStudio.js`, `src/utils/proCrosshairs.js`, `src/utils/proPlayersServer.js`, `src/utils/proCrosshairI18n.js`, `src/utils/proV012I18n.js`, `src/utils/proDirectory.js`, `src/data/proCrosshairs.json`, `src/data/proPlayersMeta.json` | Ekim 2026 piksel crosshair çizimi, zararsız `?preset=` önizlemesi, `640` benzersiz oyuncu (`507` Liquipedia CC-BY-SA doğrulanmış 20 dilli profil, metinle kaynak durumu rozetleri, tam sayfalı filtrelenebilir `16` sayfalı dizin), `507` veri tabanlı OG kapak ve yan yana retikül karşılaştırma aracı (`noindex, follow`) |
 | **3D Spray Arena** (`/spray-arena`) | `SprayArenaWidget.astro`, `spray-arena.astro` | `src/scripts/sprayArena.js`, `src/utils/sprayPatterns.js`, `src/utils/dust2MapLoader.js`, `src/utils/weaponModelLoader.js`, `public/models/*.glb` | Dust2 Long A 3D poligon, bakılan noktaya ateş etme, prosedürel animasyonlar, FPS/WASD modu, kontrol & sprey duvarı |
 | **Viewmodel** (`/viewmodel`) | `ViewmodelWidget.astro`, `viewmodel.astro` | `src/scripts/viewmodelStudio.js` | Canlı FOV ve `x/y/z` offset 3D önizleme, hazır profiller |
@@ -25,41 +26,38 @@
 | **Tavuk Rehberi** (`/chickens`) | `ChickenGuideWidget.astro`, `chickens.astro` | `src/scripts/chickenTierWidget.js`, `src/utils/chickensData.js` | `4` temel yaşam döngüsü öğesi, `34` Valve 3D tavuk ırkı render’ı ve katman listesi |
 | **Makaleler & Rehberler** (`/articles`, `/articles/[slug]`) | `ArticlesWidget.astro`, `ArticleDetailWidget.astro`, `articles.astro`, `articles/[slug].astro`, `[lang]/articles.astro`, `[lang]/articles/[slug].astro` | `src/scripts/articlesWidget.js`, `src/utils/articlesData.js`, `src/data/articles/*.json` | `12` bağımsız rehber makalesi (`20` dil × `12` + `12` kök = `252` makale HTML sayfası) ve stüdyo içi bağlantılar |
 | **Autoexec** (`/autoexec`) | `AutoexecWidget.astro`, `autoexec.astro` | `src/scripts/autoexecStudio.js`, `src/utils/autoexecCompiler.js` | Crosshair, viewmodel, buy bind, hassasiyet, FPS ve radar ayarlarını tek `autoexec.cfg` çıktısına derleme |
-| **Ortak Çekirdek & SEO** | `BaseLayout.astro`, `LanguageSwitcher.astro`, `ModuleSeoGuide.astro` | `src/scripts/clientBridge.js`, `src/styles/global.css`, `src/utils/i18n.js`, `src/utils/storage.js`, `src/pages/sitemap.xml.ts`, `src/pages/sitemaps/*`, `public/robots.txt`, `public/llms.txt`, `public/_headers`, `public/_redirects` | `20` dil sözlüğü (`src/locales/*.json`), JSON-LD, `hreflang`, `23` alt sitemap ve `11.487` kanonik URL’li `/sitemap.xml` indeksi |
+| **Ortak Çekirdek & SEO** | `BaseLayout.astro`, `LanguageSwitcher.astro`, `ModuleSeoGuide.astro` | `src/scripts/clientBridge.js`, `src/styles/global.css`, `src/utils/i18n.js`, `src/utils/storage.js`, `src/pages/sitemap.xml.ts`, `src/pages/sitemaps/*`, `public/robots.txt`, `public/llms.txt`, `public/_headers`, `public/_redirects` | `20` dil sözlüğü (`src/locales/*.json`), JSON-LD (`SportsEvent` `EventCompleted`, `BreadcrumbList`), `hreflang`, `24` alt sitemap ve `12.033` kanonik URL’li `/sitemap.xml` indeksi |
 
 ## 3. Dil ve Rota Yapısı
 
 - **Desteklenen 20 Dil (`src/utils/i18n.js`):** `en`, `tr`, `ru`, `de`, `pt`, `es`, `pl`, `fr`, `zh`, `uk`, `sv`, `da`, `fi`, `nl`, `it`, `ja`, `ko`, `ar` (`RTL`), `cs`, `ro`.
-- **12 Ana Sayfa Kimliği (`PAGE_SLUGS`):** `home`, `singapore-major`, `crosshair`, `spray-arena`, `viewmodel`, `buy-binds`, `commands`, `performance-check`, `config-lab`, `autoexec`, `chickens`, `articles`.
-- **Statik Üretim Toplamı (`npm run build`, `v0.12.0`):**
-  - `12` köksüz + `240` yerelleştirilmiş çekirdek rota (`252`)
+- **13 Ana Sayfa Kimliği (`PAGE_SLUGS`):** `home`, `tournaments`, `singapore-major`, `crosshair`, `spray-arena`, `viewmodel`, `buy-binds`, `commands`, `performance-check`, `config-lab`, `autoexec`, `chickens`, `articles`.
+- **Statik Üretim Toplamı (`npm run build`, `v0.13.0`):**
+  - `12` köksüz + `240` yerelleştirilmiş çekirdek rota (`252`, `/sitemaps/core.xml`)
+  - `21` Turnuvalar Merkezi + `525` tarihî etkinlik detay arşivi (`546`, `/sitemaps/tournaments.xml`; Singapur 2026 kanonik `/singapore-major/` rotasında kalır, `/tournaments/pgl-major-singapore-2026/` için `301` yönlendirme vardır)
   - `336` sunucu tarafı sayfalı Pro Oyuncu Dizini sayfası (`21` yerel × `16` sayfa)
   - `252` editoryal makale sayfası (`21` yerel × `12` makale)
   - `10.647` kaynakla doğrulanmış Pro Crosshair oyuncu profili (`21` yerel × `507` oyuncu)
   - `21` Yan Yana Crosshair Karşılaştırma sayfası (`/crosshair/compare/` ve `/[lang]/crosshair/compare/`, `noindex, follow`, sitemap dışında)
-  - **Toplam:** `11.508` statik HTML sayfası (`11.487` dizinlenebilir kanonik URL `/sitemap.xml` Sitemap Index altında `23` modüler alt sitemap: `core.xml`, `articles.xml`, `players-root.xml`, `players-[lang].xml` × `20`).
+  - **Toplam:** `12.054` statik HTML sayfası (`12.033` dizinlenebilir kanonik URL `/sitemap.xml` Sitemap Index altında `24` modüler alt sitemap: `core.xml`, `tournaments.xml`, `articles.xml`, `players-root.xml`, `players-[lang].xml` × `20`).
 
 ## 4. Veri Senkronizasyonu ve Kaynakları
 
-- **Zamanlanmış GitHub Aksiyonu (`.github/workflows/sync-major.yml`):**
-  - 30 dakikada bir (`cron: '*/30 * * * *'`) ve manuel `workflow_dispatch` ile `node scripts/sync_major_data.mjs` çalıştırılır.
-  - Liquipedia API (`PGL/2026/Singapore/Stage_1`, `Stage_2`, `Stage_3`, `Playoffs`) wikitext + revid verisini ayrıştırıp yalnızca değişiklik olduğunda `github-actions[bot]` adına `public/data/singapore2026.json` ve `src/utils/singaporeSnapshot.js` dosyalarını commit/push eder.
-- **İstemci Canlı Senkronizasyon Zinciri (`syncLiveFromApi`, `src/scripts/singaporeMajorStudio.js`):**
-  1. `sessionStorage` önbelleği (`cs2studio_lq_cache_v1`, 90 sn) veya doğrudan tarayıcıdan CORS destekli Liquipedia API (`origin=*`, `Stage_3` ve `Playoffs`).
-  2. Yedek: `https://raw.githubusercontent.com/HaKING06/CS2Studio/main/public/data/singapore2026.json`.
-  3. Yerel statik yedek: `/data/singapore2026.json` ve derleme içi `src/utils/singaporeSnapshot.js`.
-- **Edge Function (`functions/api/singapore-live.js`):** Cloudflare Pages `/api/singapore-live` uç noktasını (45s/90s önbellekli Liquipedia çekimi) barındırır; ana istemci scripti `v0.3.0` (`6f72ff3`) itibarıyla doğrudan CORS Liquipedia + GitHub/statik JSON zincirini kullanmaktadır.
+- **Turnuvalar Statik Arşivi (`src/data/tournaments/`):** Tüm `26` etkinlik yerel JSON dosyalarından statik olarak üretilir; sayfa açılışında üçüncü taraf API çağrısı yapılmaz. Bütünlük doğrulaması `node scripts/validate_tournaments.mjs` ile çalıştırılır.
+- **Kapatılmış Singapur Major Akışı (`.github/workflows/sync-major.yml` ve `scripts/sync_major_data.mjs`):**
+  - Zamanlanmış `cron` tetikleyicisi kaldırılmıştır; yalnızca manuel `workflow_dispatch` (`force_archived` seçeneğiyle) bırakılmıştır.
+  - `scripts/sync_major_data.mjs` tamamlanmış/arşivlenmiş etkinlikleri ağ isteği yapmadan atlar; belgelenmiş manuel düzeltme yolu `node scripts/sync_major_data.mjs --force` komutudur.
+  - İstemci polling’i kaldırılmıştır; `functions/api/singapore-live.js` dış istek yapmadan `410 Gone` arşiv yanıtı döner.
 
 ## 5. Tarayıcı Depolaması
 
 | Anahtar | Tür | Dosya | Saklanan Veri |
 | :--- | :--- | :--- | :--- |
-| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.12.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena` |
+| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.13.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena` |
 | `cs2_perf_check_v1` | `localStorage` | `src/scripts/performanceCheckStudio.js` | Kaydedilen Önce (Before) telemetri baz çizgisi ve işaretlenen tek değişkenli test adımları |
-| `cs2studio_singapore2026_v1` | `localStorage` | `src/scripts/singaporeMajorStudio.js` | `uiPhase` (`playoffs_2026_v2`), `activeTab`, `pickemOpen`, `coinTasksOpen`, `coinTasks`, `sandboxUnlocked`, `pickems`, simülasyon seçimleri, `savedAt` |
+| `cs2studio_singapore2026_v1` | `localStorage` | `src/scripts/singaporeArchivePicks.js` (salt okunur) | Kullanıcıların önceki Singapur 2026 Pick’Em kayıtları — silinmez/değiştirilmez, `"Tahminlerim"` altında salt okunur karşılaştırılır |
 | `cs2_command_queue_v1` | `localStorage` | `src/scripts/commandsStudio.js` | Tek satır konsol komut kuyruğu |
 | `cs2_lang` | `localStorage` | `src/utils/i18n.js`, `BaseLayout.astro`, `LanguageSwitcher.astro` | Seçili dil kodu |
-| `cs2studio_lq_cache_v1` | `sessionStorage` | `src/scripts/singaporeMajorStudio.js` | 90 sn süreli Liquipedia canlı API yanıtı |
 
 ## 6. Doğrulanmış Komutlar ve Dağıtım Akışı
 
@@ -118,5 +116,11 @@ Oyuncu rehberleri proCrosshairArticles.js üzerinden mevcut pro veri arşivini k
 Pro Oyuncu Dizinindeki `64` sonuç kesintisi kaldırılarak tüm filtrelenmiş eşleşmelerde tam istemci tarafı sayfalama ve hata/yeniden dene akışı eklendi; oyuncu profillerinde tüm dönem düğmelerine metinle `Kaynaklı` / `Kaynak doğrulaması bekliyor` durumu ve kod yanında tarih/takım/doğrudan kaynak bağlantısı getirildi; `20` dilde Yan Yana Crosshair Karşılaştırma aracı (`/crosshair/compare/`, `noindex, follow`, sitemap dışı, kayıtlı `localStorage` ayarını değiştirmeden) yayımlandı.
 
 ### v0.12.1
+
+Donk ve XANTARES için bağımsız kaynaklı Singapur Major 2026 crosshair preset'leri (`src/data/proMatchCrosshairs.json`) ile EN/TR arama içeriği eklendi; makale tarihleri ile arşiv gözlem tarihleri ayrıldı.
+
+### v0.13.0
+
+`20` dilde **CS2 ve CS:GO Turnuvalar Merkezi** (`/tournaments/` ve `25` tarihî detay rotası + `/sitemaps/tournaments.xml`) yayımlandı; `2013–2026` arasındaki tüm `25` resmî Valve Major’ı ve `2020 RMR` (`26` etkinlik, `1.478` maç, maç kanıtlı elenmeler, Valve Steam birincil duyuru bağlantıları) yerel statik arşiv olarak eklendi (`scripts/validate_tournaments.mjs`). **PGL Major Singapore 2026** kapatılarak zamanlanmış cron, istemci polling’i ve yeni Pick’Em/simülasyon kontrolleri kaldırıldı; mevcut `cs2studio_singapore2026_v1` kayıtları salt okunur `"Tahminlerim"` panelinde korundu (`12.054` sayfa, `24` alt sitemap, `12.033` kanonik URL).
 
 Doğrudan araştırılmış maç presetleri proMatchCrosshairs.json içinde tutulur ve canlı pro kataloğuna birleştirilir. Bu dosya Liquipedia senkronizasyonundan ayrıdır.

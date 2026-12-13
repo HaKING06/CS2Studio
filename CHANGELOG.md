@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.13.0
+
+- Launch the 20-language **CS2 & CS:GO Tournaments Archive** (`/tournaments/`, `/[lang]/tournaments/`, `/tournaments/[slug]/`, and `/[lang]/tournaments/[slug]/`), linked in both desktop and mobile main navigation across all 20 `SUPPORTED_LANGUAGES` (including Arabic RTL).
+- Build and strictly validate a static local dataset covering **26 verified events** (`src/data/tournaments/`, `scripts/validate_tournaments.mjs`): all **25 official Valve Majors** from DreamHack Winter 2013 through PGL Major Singapore 2026 (including the 6 newest CS2 Majors in full) plus the **2020 CS:GO Regional Major Rankings (2020 RMR)** Valve Sticker Capsule event, with `1,478` verified matches, authentic historical stage names, match-proven eliminations (including Swiss round & W–L record), primary-source Valve Steam announcement links, and neutral historical in-game item disclosures.
+- Present the hub with original editorial ticket-style cards, Nano Banana era cover art (`public/assets/editorial/tournaments/`), newest-first ordering, data-driven non-empty filters (`All`, `Majors only`, `Sticker capsule`, `Pick’Em`, `Viewer Pass`, year, search) persisted in shareable query URLs, and 100% static no-JS readability.
+- Permanently close **PGL Major Singapore 2026** (`/singapore-major/` and `/[lang]/singapore-major/`): finalize official champion (`FURIA 3–1 Natus Vincere`, 3rd place `G2 Esports 2–1 THE ONE`), remove all live indicators, countdowns, new Pick’Em/coin/simulation controls, client polling, and scheduled cron runs (`.github/workflows/sync-major.yml` manual `workflow_dispatch` only; `scripts/sync_major_data.mjs` skips archived events with zero network calls unless `--force` is passed; `/api/singapore-live` returns `410 Gone`), while preserving existing `localStorage['cs2studio_singapore2026_v1']` picks in a read-only `"My Saved Picks / Tahminlerim"` comparison panel.
+- Add `/sitemaps/tournaments.xml` (`546` canonical URLs with real `<lastmod>`, 21 reciprocal `hreflang`/`x-default`, and `<image:image>`) to `/sitemap.xml` (`24` sub-sitemaps, `12,033` unique canonical URLs), add `301` redirects from `/tournaments/pgl-major-singapore-2026/` to `/singapore-major/`, and update `SportsEvent` (`EventCompleted`) & `BreadcrumbList` JSON-LD schemas.
+
 ## 0.12.1
 
 - Add sourced Singapore Major crosshair presets for donk and XANTARES and update their English and Turkish search content.

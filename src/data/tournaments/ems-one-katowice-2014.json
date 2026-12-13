@@ -1,0 +1,1025 @@
+{
+  "event": {
+    "slug": "ems-one-katowice-2014",
+    "canonicalPageKey": "tournaments",
+    "name": "EMS One Katowice 2014",
+    "shortName": "Katowice 2014",
+    "game": "CS:GO",
+    "era": "csgo-classic",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "ESL",
+    "city": "Katowice",
+    "country": "Poland",
+    "venue": "Spodek Arena",
+    "startDate": "2014-03-13",
+    "endDate": "2014-03-16",
+    "year": 2014,
+    "prizePoolUsd": 250000,
+    "teamCount": 16,
+    "status": "completed",
+    "championId": "virtus-pro",
+    "championName": "Virtus.pro",
+    "runnerUpId": "ninjas-in-pyjamas",
+    "runnerUpName": "Ninjas in Pyjamas",
+    "finalSeriesScore": "2–0",
+    "finalMaps": null,
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "group-stage",
+      "name": "Group Stage",
+      "format": "gsl",
+      "dates": "2014-03-13 – 2014-03-14",
+      "teamCount": 16,
+      "eliminatedCount": 8,
+      "advancingCount": 8
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "format": "single_elim",
+      "dates": "2014-03-14 – 2014-03-16",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "virtus-pro",
+      "name": "Virtus.pro",
+      "entryStageId": "group-stage",
+      "outcome": "champion",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "ninjas-in-pyjamas",
+      "name": "Ninjas in Pyjamas",
+      "entryStageId": "group-stage",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "lgb-esports",
+      "name": "LGB eSports",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-dignitas",
+      "name": "Team Dignitas",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "complexity-gaming",
+      "name": "Complexity Gaming",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "hellraisers",
+      "name": "HellRaisers",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-ldlc",
+      "name": "Team LDLC",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "3dmax",
+      "name": "3DMAX",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "clan-mystik",
+      "name": "Clan-Mystik",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "reason-gaming",
+      "name": "Reason Gaming",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "titan",
+      "name": "Titan",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "mousesports",
+      "name": "mousesports",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "team-ibuypower",
+      "name": "Team iBUYPOWER",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "vox-eminor",
+      "name": "Vox Eminor",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    }
+  ],
+  "matches": [
+    {
+      "id": "group-stage-m1",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "titan",
+      "teamB": "mousesports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "titan",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m2",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "hellraisers",
+      "teamB": "virtus-pro",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 19
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m3",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "titan",
+      "teamB": "virtus-pro",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 7,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m4",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "hellraisers",
+      "teamB": "mousesports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "hellraisers",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m5",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "titan",
+      "teamB": "hellraisers",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "hellraisers",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m6",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "3dmax",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m7",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "team-ldlc",
+      "teamB": "vox-eminor",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-ldlc",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m8",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "team-ldlc",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m9",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "vox-eminor",
+      "teamB": "3dmax",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "3dmax",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 7,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m10",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "team-ldlc",
+      "teamB": "3dmax",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-ldlc",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m11",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "reason-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "reason-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m12",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "team-dignitas",
+      "teamB": "team-ibuypower",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-dignitas",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m13",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "team-dignitas",
+      "teamB": "reason-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-dignitas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m14",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "team-ibuypower",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m15",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "reason-gaming",
+      "teamB": "fnatic",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m16",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "clan-mystik",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "complexity-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m17",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "lgb-esports",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "lgb-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m18",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "lgb-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lgb-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 11,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m19",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "clan-mystik",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "clan-mystik",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "group-stage-m20",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "clan-mystik",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "complexity-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m1",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "complexity-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m2",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-dignitas",
+      "teamB": "hellraisers",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-dignitas",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m3",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "virtus-pro",
+      "teamB": "team-ldlc",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m4",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "lgb-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "lgb-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m5",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "team-dignitas",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m6",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "virtus-pro",
+      "teamB": "lgb-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "virtus-pro",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m7",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "virtus-pro",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "virtus-pro",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "virtus-pro",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–0",
+      "matchId": "playoffs-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "ninjas-in-pyjamas",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "virtus-pro",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "lgb-esports",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "virtus-pro",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-dignitas",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "complexity-gaming",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fnatic",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "lgb-esports",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "hellraisers",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-dignitas",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-ldlc",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "virtus-pro",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "3dmax",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group B",
+      "record": "1–2",
+      "matchLabel": "Group B · Decider Match",
+      "eliminatedBy": "team-ldlc",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m10",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "clan-mystik",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group D",
+      "record": "1–2",
+      "matchLabel": "Group D · Decider Match",
+      "eliminatedBy": "complexity-gaming",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m20",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "reason-gaming",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group C",
+      "record": "1–2",
+      "matchLabel": "Group C · Decider Match",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m15",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "titan",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group A",
+      "record": "1–2",
+      "matchLabel": "Group A · Decider Match",
+      "eliminatedBy": "hellraisers",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mousesports",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group A",
+      "record": "0–2",
+      "matchLabel": "Group A · Elimination Match",
+      "eliminatedBy": "hellraisers",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group D",
+      "record": "0–2",
+      "matchLabel": "Group D · Elimination Match",
+      "eliminatedBy": "clan-mystik",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m19",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-ibuypower",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group C",
+      "record": "0–2",
+      "matchLabel": "Group C · Elimination Match",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m14",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "vox-eminor",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group B",
+      "record": "0–2",
+      "matchLabel": "Group B · Elimination Match",
+      "eliminatedBy": "3dmax",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m9",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": false,
+    "hasPickEm": false,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "sticker_capsule",
+        "title": "Katowice 2014 Team Sticker Capsules",
+        "detail": "First-era team logo sticker capsules supporting participating teams.",
+        "valveReleaseDate": "2014-03-06",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/3819571008275480443"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Katowice 2014 Souvenir Packages",
+        "detail": "Map-collection Souvenir Packages dropped to GOTV and linked-Twitch spectators during live matches.",
+        "valveReleaseDate": "2014-03-06",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/3819571008275480443"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve CS:GO Update — EMS One Katowice 2014 Sticker Capsules Debut",
+      "url": "https://store.steampowered.com/news/app/730/view/3819571008275480443",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — EMS One Katowice 2014 (rev 1380074448)",
+      "url": "https://en.wikipedia.org/wiki/EMS_One_Katowice_2014",
+      "revid": 1380074448,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "First Valve Major to introduce purchasable Team Sticker Capsules (Legends & Challengers). No Pick’Em Challenge existed yet."
+  ]
+}

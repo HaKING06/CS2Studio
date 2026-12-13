@@ -1,0 +1,2224 @@
+{
+  "event": {
+    "slug": "perfect-world-shanghai-major-2024",
+    "canonicalPageKey": "tournaments",
+    "name": "Perfect World Shanghai Major 2024",
+    "shortName": "Shanghai 2024",
+    "game": "CS2",
+    "era": "cs2",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "Perfect World",
+    "city": "Shanghai",
+    "country": "China",
+    "venue": "Shanghai World Expo Exhibition & Convention Center / SPD Bank Oriental Sports Center",
+    "startDate": "2024-11-30",
+    "endDate": "2024-12-15",
+    "year": 2024,
+    "prizePoolUsd": 1250000,
+    "teamCount": 24,
+    "status": "completed",
+    "championId": "team-spirit",
+    "championName": "Team Spirit",
+    "runnerUpId": "faze-clan",
+    "runnerUpName": "FaZe Clan",
+    "finalSeriesScore": "2–1",
+    "finalMaps": "Map 1 13–8, Map 2 6–13, Map 3 13–11",
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "opening-stage",
+      "name": "Opening Stage",
+      "format": "swiss",
+      "dates": "2024-11-30 – 2024-12-03",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "elimination-stage",
+      "name": "Elimination Stage",
+      "format": "swiss",
+      "dates": "2024-12-05 – 2024-12-08",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "playoff-stage",
+      "name": "Playoff Stage",
+      "format": "single_elim",
+      "dates": "2024-12-12 – 2024-12-15",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "team-spirit",
+      "name": "Team Spirit",
+      "entryStageId": "elimination-stage",
+      "outcome": "champion",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "elimination-stage",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "mouz",
+      "name": "MOUZ",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "heroic",
+      "name": "HEROIC",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "team-liquid",
+      "name": "Team Liquid",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "team-vitality",
+      "name": "Team Vitality",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "the-mongolz",
+      "name": "The MongolZ",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "furia",
+      "name": "FURIA",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "mibr",
+      "name": "MIBR",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "3dmax",
+      "name": "3DMAX",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "gamerlegion",
+      "name": "GamerLegion",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "pain-gaming",
+      "name": "paiN Gaming",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "big",
+      "name": "BIG",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "wildcard",
+      "name": "Wildcard",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "complexity-gaming",
+      "name": "Complexity Gaming",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "flyquest",
+      "name": "FlyQuest",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "passion-ua",
+      "name": "Passion UA",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "cloud9",
+      "name": "Cloud9",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "rare-atom",
+      "name": "Rare Atom",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "virtus-pro",
+      "name": "Virtus.pro",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "imperial-esports",
+      "name": "Imperial Esports",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    }
+  ],
+  "matches": [
+    {
+      "id": "opening-stage-m1",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "gamerlegion",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "gamerlegion",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377663/furia-vs-gamerlegion-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m2",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "mibr",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377664/virtuspro-vs-mibr-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m3",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377665/liquid-vs-cloud9-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m4",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "flyquest",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377666/complexity-vs-flyquest-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m5",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "passion-ua",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377667/big-vs-passion-ua-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m6",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "wildcard",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "wildcard",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377668/fnatic-vs-wildcard-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m7",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "the-mongolz",
+      "teamB": "rare-atom",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377669/the-mongolz-vs-rare-atom-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m8",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "pain-gaming",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377670/pain-vs-imperial-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m9",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "flyquest",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377672/big-vs-flyquest-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m10",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "the-mongolz",
+      "teamB": "mibr",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377674/the-mongolz-vs-mibr-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m11",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "wildcard",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377675/liquid-vs-wildcard-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m12",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "pain-gaming",
+      "teamB": "gamerlegion",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "gamerlegion",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377677/pain-vs-gamerlegion-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m13",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "cloud9",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377671/fnatic-vs-cloud9-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m14",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "passion-ua",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "passion-ua",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377673/complexity-vs-passion-ua-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m15",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "rare-atom",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377676/virtuspro-vs-rare-atom-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m16",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377678/imperial-vs-furia-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m17",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "flyquest",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-liquid",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377684/liquid-vs-flyquest-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m18",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "gamerlegion",
+      "teamB": "the-mongolz",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "the-mongolz",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377685/the-mongolz-vs-gamerlegion-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m19",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "virtus-pro",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377679/big-vs-virtuspro-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m20",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "passion-ua",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "passion-ua",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377680/mibr-vs-passion-ua-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m21",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "wildcard",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377681/furia-vs-wildcard-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m22",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "pain-gaming",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377682/pain-vs-cloud9-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m23",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "rare-atom",
+      "teamB": "fnatic",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "rare-atom",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377683/rare-atom-vs-fnatic-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m24",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "complexity-gaming",
+      "teamB": "imperial-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "complexity-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377686/complexity-vs-imperial-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m25",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "big",
+      "teamB": "furia",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "furia",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377688/big-vs-furia-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m26",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "flyquest",
+      "teamB": "pain-gaming",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "pain-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377689/flyquest-vs-pain-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m27",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "gamerlegion",
+      "teamB": "passion-ua",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "gamerlegion",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377691/gamerlegion-vs-passion-ua-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m28",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "rare-atom",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "mibr",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377687/rare-atom-vs-mibr-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m29",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "cloud9",
+      "teamB": "complexity-gaming",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "complexity-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377690/cloud9-vs-complexity-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m30",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "wildcard",
+      "teamB": "virtus-pro",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "wildcard",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377692/wildcard-vs-virtuspro-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m31",
+      "stageId": "opening-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "big",
+      "teamB": "complexity-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "big",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377693/big-vs-complexity-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m32",
+      "stageId": "opening-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "flyquest",
+      "teamB": "mibr",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "mibr",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377694/mibr-vs-flyquest-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "opening-stage-m33",
+      "stageId": "opening-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "passion-ua",
+      "teamB": "wildcard",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "wildcard",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377695/wildcard-vs-passion-ua-perfect-world-shanghai-major-2024-opening-stage"
+    },
+    {
+      "id": "elimination-stage-m1",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "the-mongolz",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377696/g2-vs-the-mongolz-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m2",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377697/natus-vincere-vs-liquid-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m3",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "gamerlegion",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377698/vitality-vs-gamerlegion-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m4",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-spirit",
+      "teamB": "furia",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377699/spirit-vs-furia-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m5",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mouz",
+      "teamB": "pain-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377700/mouz-vs-pain-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m6",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "wildcard",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377701/faze-vs-wildcard-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m7",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "big",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377702/heroic-vs-big-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m8",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "3dmax",
+      "teamB": "mibr",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377703/3dmax-vs-mibr-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m9",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "furia",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377705/vitality-vs-furia-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m10",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mouz",
+      "teamB": "the-mongolz",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377707/mouz-vs-the-mongolz-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m11",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "mibr",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377708/natus-vincere-vs-mibr-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m12",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "heroic",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377710/faze-vs-heroic-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m13",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "gamerlegion",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377704/liquid-vs-gamerlegion-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m14",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-spirit",
+      "teamB": "wildcard",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377706/spirit-vs-wildcard-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m15",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "big",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377709/g2-vs-big-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m16",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "3dmax",
+      "teamB": "pain-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "3dmax",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377711/3dmax-vs-pain-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m17",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "team-vitality",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-vitality",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377717/vitality-vs-mibr-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m18",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "heroic",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "the-mongolz",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377718/the-mongolz-vs-heroic-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m19",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "team-spirit",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 2,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377712/natus-vincere-vs-spirit-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m20",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "team-liquid",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377713/furia-vs-liquid-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m21",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "3dmax",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377714/g2-vs-3dmax-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m22",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "mouz",
+      "teamB": "faze-clan",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377715/mouz-vs-faze-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m23",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "gamerlegion",
+      "teamB": "wildcard",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "gamerlegion",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377716/gamerlegion-vs-wildcard-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m24",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "big",
+      "teamB": "pain-gaming",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "pain-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377719/big-vs-pain-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m25",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "faze-clan",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377721/g2-vs-faze-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m26",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-liquid",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377722/mibr-vs-liquid-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m27",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "heroic",
+      "teamB": "team-spirit",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-spirit",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377724/spirit-vs-heroic-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m28",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "3dmax",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "mouz",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377720/mouz-vs-3dmax-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m29",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "gamerlegion",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377723/natus-vincere-vs-gamerlegion-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m30",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "pain-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377725/furia-vs-pain-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m31",
+      "stageId": "elimination-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "mouz",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "mouz",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377726/mibr-vs-mouz-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m32",
+      "stageId": "elimination-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "heroic",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "heroic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377727/heroic-vs-natus-vincere-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "elimination-stage-m33",
+      "stageId": "elimination-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2377728/faze-vs-furia-perfect-world-shanghai-major-2024"
+    },
+    {
+      "id": "playoff-stage-m1",
+      "stageId": "playoff-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "mouz",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 14,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m2",
+      "stageId": "playoff-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "team-spirit",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m3",
+      "stageId": "playoff-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "heroic",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m4",
+      "stageId": "playoff-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "team-vitality",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m5",
+      "stageId": "playoff-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "team-spirit",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m6",
+      "stageId": "playoff-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "faze-clan",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m7",
+      "stageId": "playoff-stage",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "faze-clan",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "team-spirit",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–1",
+      "matchId": "playoff-stage-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "faze-clan",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "team-spirit",
+      "seriesScore": "1–2",
+      "matchId": "playoff-stage-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "playoff-stage-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mouz",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "team-spirit",
+      "seriesScore": "1–2",
+      "matchId": "playoff-stage-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "heroic",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "1–2",
+      "matchId": "playoff-stage-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-liquid",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-spirit",
+      "seriesScore": "0–2",
+      "matchId": "playoff-stage-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-vitality",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "playoff-stage-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "the-mongolz",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "mouz",
+      "seriesScore": "0–2",
+      "matchId": "playoff-stage-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "furia",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mibr",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "mouz",
+      "seriesScore": "0–2",
+      "matchId": "elimination-stage-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "heroic",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "3dmax",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "mouz",
+      "seriesScore": "0–2",
+      "matchId": "elimination-stage-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "gamerlegion",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "elimination-stage-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "pain-gaming",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "furia",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "big",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "pain-gaming",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "wildcard",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "gamerlegion",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "complexity-gaming",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "big",
+      "seriesScore": "1–2",
+      "matchId": "opening-stage-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flyquest",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "mibr",
+      "seriesScore": "0–2",
+      "matchId": "opening-stage-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "passion-ua",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "wildcard",
+      "seriesScore": "1–2",
+      "matchId": "opening-stage-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "cloud9",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "complexity-gaming",
+      "seriesScore": "0–2",
+      "matchId": "opening-stage-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "rare-atom",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "mibr",
+      "seriesScore": "1–2",
+      "matchId": "opening-stage-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "virtus-pro",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "wildcard",
+      "seriesScore": "1–2",
+      "matchId": "opening-stage-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fnatic",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "rare-atom",
+      "seriesScore": "1–2",
+      "matchId": "opening-stage-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "imperial-esports",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "complexity-gaming",
+      "seriesScore": "0–2",
+      "matchId": "opening-stage-m24",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": true,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "viewer_pass",
+        "title": "Shanghai 2024 Viewer Pass",
+        "detail": "Upgradable Event Coin, active Pick’Em rewards, team graffiti during event, and Souvenir Token progression.",
+        "valveReleaseDate": "2024-11-27",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1784506358992443"
+      },
+      {
+        "kind": "pickem",
+        "title": "Shanghai 2024 Pick’Em Challenge",
+        "detail": "Stage-by-stage tournament predictions inside the in-game Major Hub (free Prime picks; Viewer Pass required for coin upgrades).",
+        "valveReleaseDate": "2024-11-27",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1784506358992443"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Shanghai 2024 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2024-11-27",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1784506358992443"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Shanghai 2024 Souvenir Packages",
+        "detail": "Match-specific Souvenir Packages redeemable via Souvenir Tokens from completed Major matches.",
+        "valveReleaseDate": "2024-11-27",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1784506358992443"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — Shanghai 2024 Major",
+      "url": "https://store.steampowered.com/news/app/730/view/1784506358992443",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — Champions of Shanghai",
+      "url": "https://store.steampowered.com/news/app/730/view/1786409468859768",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items",
+        "cross_check"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — Perfect World Shanghai Major 2024 (rev 1387789637)",
+      "url": "https://en.wikipedia.org/wiki/Perfect_World_Shanghai_Major_2024",
+      "revid": 1387789637,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": []
+}

@@ -38,3 +38,9 @@
 /articles/leo_drk-cs2-crosshair/ /articles/leo-drk-cs2-crosshair/ 301
 /:lang/articles/leo_drk-cs2-crosshair /:lang/articles/leo-drk-cs2-crosshair/ 301
 /:lang/articles/leo_drk-cs2-crosshair/ /:lang/articles/leo-drk-cs2-crosshair/ 301
+
+# Preserve canonical /singapore-major/ URL for PGL Major Singapore 2026
+/tournaments/pgl-major-singapore-2026 /singapore-major/ 301
+/tournaments/pgl-major-singapore-2026/ /singapore-major/ 301
+/:lang/tournaments/pgl-major-singapore-2026 /:lang/singapore-major/ 301
+/:lang/tournaments/pgl-major-singapore-2026/ /:lang/singapore-major/ 301

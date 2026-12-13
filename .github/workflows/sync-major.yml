@@ -1,31 +1,48 @@
-name: Sync PGL Major Singapore 2026 Live Data
+name: Manual Archive Correction — PGL Major Singapore 2026
+
+# PGL Major Singapore 2026 concluded on December 13, 2026 (Champion: FURIA, 3-1 vs Natus Vincere).
+# Scheduled polling (cron) has been permanently disabled so completed events never issue automated
+# background fetches. To perform a manual post-archive correction, trigger workflow_dispatch with
+# force_archived=true (or run `node scripts/sync_major_data.mjs --force` locally).
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
   workflow_dispatch:
+    inputs:
+      force_archived:
+        description: 'Force manual archive refresh for completed event (--force)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 permissions:
   contents: write
 
 jobs:
-  sync:
+  manual-archive-check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Sync Singapore Major snapshot from Liquipedia
-        run: node scripts/sync_major_data.mjs
-      - name: Commit updated tournament JSON if changed
+      - name: Run Singapore archive guard / manual correction
+        run: |
+          if [ "${{ inputs.force_archived }}" = "true" ]; then
+            node scripts/sync_major_data.mjs --force
+          else
+            node scripts/sync_major_data.mjs
+          fi
+      - name: Commit manual correction if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           if ! git diff --quiet public/data/singapore2026.json src/utils/singaporeSnapshot.js; then
             git add public/data/singapore2026.json src/utils/singaporeSnapshot.js
-            git commit -m "chore(data): auto-sync PGL Major Singapore 2026 live results"
+            git commit -m "chore(data): manual archive correction for PGL Major Singapore 2026"
             git push
           else
-            echo "No tournament updates found."
+            echo "Archived event skipped or unchanged."
           fi

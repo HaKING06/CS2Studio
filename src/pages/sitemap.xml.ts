@@ -3,12 +3,16 @@ import { SUPPORTED_LANGUAGES } from '../utils/i18n.js';
 const SITE = 'https://cs2studio.haking.tr';
 
 /**
- * Modular Sitemap Index for CS2Studio (core tools + paginated player directory,
- * editorial articles, and 21 per-locale verified pro player sitemaps).
+ * Modular Sitemap Index for CS2Studio:
+ *  - core tools + paginated player directory
+ *  - official Valve Tournaments hub + 25 historical event detail archives
+ *  - editorial articles
+ *  - 21 per-locale verified pro player sitemaps
  */
 export function GET() {
   const sitemaps = [
     `${SITE}/sitemaps/core.xml`,
+    `${SITE}/sitemaps/tournaments.xml`,
     `${SITE}/sitemaps/articles.xml`,
     `${SITE}/sitemaps/players-root.xml`,
     ...SUPPORTED_LANGUAGES.map((l) => `${SITE}/sitemaps/players-${l.code}.xml`),

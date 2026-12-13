@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TournamentDetailWidget from '../../components/TournamentDetailWidget.astro';
+import {
+  formatDateRange,
+  getTournamentBySlug,
+  getTournamentDetailSlugs,
+} from '../../utils/tournaments.js';
+import { fmtT, getTournamentsUi } from '../../utils/tournamentsI18n.js';
+
+export function getStaticPaths() {
+  return getTournamentDetailSlugs().map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const doc = getTournamentBySlug(slug);
+if (!doc) {
+  throw new Error(`Unknown tournament slug: ${slug}`);
+}
+
+const ui = getTournamentsUi('en');
+const ev = doc.event;
+const dates = formatDateRange(ev.startDate, ev.endDate, 'en');
+const pageTitle = `${ev.name} — ${ui.detailTitleSuffix}`;
+const pageDesc = ev.isMajor
+  ? fmtT(ui.detailDescMajor, {
+      name: ev.name,
+      city: ev.city,
+      dates,
+      champion: ev.championName || '—',
+      runnerUp: ev.runnerUpName || '—',
+      score: ev.finalSeriesScore || '',
+    })
+  : fmtT(ui.detailDescNonMajor, { name: ev.name, dates });
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="tournaments"
+  subSlug={ev.slug}
+  isPrefixed={false}
+  title={pageTitle}
+  description={pageDesc}
+  keywords={`${ev.name}, ${ev.shortName}, ${ev.city}, ${ev.game} Major, ${ev.championName || 'Valve RMR'}, CS2 Studio`}
+  articleImage={ev.coverImage}
+  breadcrumbLabel={ev.name}
+  tournamentEvent={ev}
+>
+  <TournamentDetailWidget doc={doc} lang="en" isPrefixed={false} />
+</BaseLayout>

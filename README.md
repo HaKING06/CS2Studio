@@ -2,11 +2,11 @@
 
 ![CS2 Studio promotional banner](./public/assets/promo-banner.png)
 
-# CS2 STUDIO `v0.12.1`
+# CS2 STUDIO `v0.13.0`
 
-**The 100% Client-Side Counter-Strike 2 Competitive Suite — Source-Verified Pro Crosshair Archive & Side-by-Side Reticle Compare, PGL Major Singapore 2026 Results Archive & Playoffs Bracket, CS2 Config Lab (`.cfg` Conflict Inspector), Standalone Performance Check, Oct 2026 Pixel Crosshair Engine, 3D Spray Arena, Visual Mechanical Buy Binds & Autoexec Exporter.**
+**The 100% Client-Side Counter-Strike 2 Competitive Suite — 20-Language CS2 & CS:GO Tournaments & Official Valve Major Archive (2013–2026), Closed PGL Major Singapore 2026 Final Archive, Source-Verified Pro Crosshair Archive & Side-by-Side Reticle Compare, CS2 Config Lab (`.cfg` Conflict Inspector), Standalone Performance Check, Oct 2026 Pixel Crosshair Engine, 3D Spray Arena, Visual Mechanical Buy Binds & Autoexec Exporter.**
 
-[![Version](https://img.shields.io/badge/Version-0.12.1-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
+[![Version](https://img.shields.io/badge/Version-0.13.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](./LICENSE)
 [![Build](https://img.shields.io/badge/Astro-Static%20MPA-0ea5e9?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-f38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)
@@ -24,8 +24,9 @@ CS2 Studio runs entirely on static edge HTML + client-side browser storage (`loc
 
 | Route | Module | Key Capabilities |
 | :--- | :--- | :--- |
-| `/` | **Command Dashboard** | Live Obsidian hub with Singapore 2026 tracker banner & LocalStorage telemetry |
-| `/singapore-major` | **PGL Major Singapore 2026 Pick’Em** | Live Stage 1–3 & Playoffs tracker, `What-If / If X Wins → Plays Y` Valve Buchholz pairings, 32 official SVG/PNG team logos, 2,000-run Monte Carlo & LocalStorage Pick’Em diff |
+| `/` | **Command Dashboard** | Live Obsidian hub with Tournaments Archive & Singapore 2026 final results card + LocalStorage telemetry |
+| `/tournaments` | **CS2 & CS:GO Tournaments Archive** | All 25 official Valve Majors (2013–2026) + 2020 RMR Sticker event in 20 languages: original ticket cards, verified-data filters (`Major`, `Sticker capsule`, `Pick’Em`, `Viewer Pass`, year & search), shareable filter URLs, stage-by-stage match history, match-proven eliminations & primary-source Valve verification |
+| `/singapore-major` | **PGL Major Singapore 2026 (Completed Archive)** | Permanently archived official results (Champion: FURIA 3–1 Natus Vincere, 3rd: G2 Esports 2–1 THE ONE), full Playoffs & Stages 1–3 Swiss match history, verified Major Shop items, read-only "My Saved Picks" viewer for existing browser records, zero live polling |
 | `/spray-arena` | **3D Dust2 Spray Arena** | Authentic `de_dust2_slice.glb` A-Long range (with automatic real 1080p `de_dust2` WebGL fallback), Source 2 HD `.glb` weapons, interactive recoil compensation vs pattern wall, raycasted bullet decals & `10m/20m/35m` distances |
 | `/crosshair` | **CS2 Crosshair Generator (Oct 2026)** | Powered by `@setposgg/cs2-crosshair` + `csgo-sharecode` (`CS...` Oct 2026 pixel codes & legacy `CSGO-...`), **Dynamic Quad / Static Square / Half-Outline / Grenade Lineup Reticle**, 11 CS2 1080p map backdrops (`de_cache` included), 507 source-verified Pro Profiles (640 unique archive players, 1,196 multi-era records), full paginated Directory (`/crosshair/players/`) & Side-by-Side Crosshair Compare (`/crosshair/compare/`) |
 | `/viewmodel` | **Live Viewmodel Simulator** | Real-time FOV and `offset_x` / `offset_y` / `offset_z` controls rendered in 3D on Dust2 Long A with Desktop / Couch / Classic presets |
@@ -41,7 +42,7 @@ CS2 Studio runs entirely on static edge HTML + client-side browser storage (`loc
 
 ## Localized SEO Static MPA Architecture
 
-- **11,508 Static HTML Pages** (`11,487` canonical indexed pages in `/sitemap.xml` across `23` sub-sitemaps + `21` `noindex, follow` Side-by-Side Crosshair Compare routes) generated ahead of time (`output: 'static'`) across the default English root and 20 language prefixes (`/en/`, `/tr/`, `/ru/`, `/de/`, `/pt/`, `/es/`, `/pl/`, `/fr/`, `/zh/`, `/uk/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/ja/`, `/ko/`, `/ar/`, `/cs/`, `/ro/`).
+- **12,054 Static HTML Pages** (`12,033` canonical indexed pages in `/sitemap.xml` across `24` sub-sitemaps including `/sitemaps/tournaments.xml` + `21` `noindex, follow` Side-by-Side Crosshair Compare routes) generated ahead of time (`output: 'static'`) across the default English root and 20 language prefixes (`/en/`, `/tr/`, `/ru/`, `/de/`, `/pt/`, `/es/`, `/pl/`, `/fr/`, `/zh/`, `/uk/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/ja/`, `/ko/`, `/ar/`, `/cs/`, `/ro/`).
 - Full `<link rel="canonical">`, `21` `<link rel="alternate" hreflang="...">` entries, **Open Graph / Twitter Card** banners (`1200x630`), **Schema.org `SoftwareApplication` JSON-LD**, `robots.txt`, and multi-lingual `sitemap.xml` on every build.
 
 ---

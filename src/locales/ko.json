@@ -19,7 +19,8 @@
     "chickens": "닭 업데이트",
     "articles": "가이드",
     "performanceCheck": "성능 진단",
-    "configLab": "콘피그 랩"
+    "configLab": "콘피그 랩",
+    "tournaments": "토너먼트"
   },
   "hero": {
     "badge": "100% 클라이언트 실행 • 로그인 불필요 • 즉시 Autoexec 생성",

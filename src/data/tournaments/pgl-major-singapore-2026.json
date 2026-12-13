@@ -1,0 +1,3787 @@
+{
+  "event": {
+    "slug": "pgl-major-singapore-2026",
+    "canonicalPageKey": "singapore-major",
+    "name": "PGL Major Singapore 2026",
+    "shortName": "Singapore 2026",
+    "game": "CS2",
+    "era": "cs2",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "PGL",
+    "city": "Singapore",
+    "country": "Singapore",
+    "venue": "Singapore Indoor Stadium",
+    "startDate": "2026-11-24",
+    "endDate": "2026-12-13",
+    "year": 2026,
+    "prizePoolUsd": 1250000,
+    "teamCount": 32,
+    "status": "completed",
+    "championId": "furia",
+    "championName": "FURIA",
+    "runnerUpId": "natus-vincere",
+    "runnerUpName": "Natus Vincere",
+    "finalSeriesScore": "3–1",
+    "finalMaps": "Dust II 13–5, Ancient 13–7, Inferno 8–13, Cache 13–4",
+    "thirdPlaceWinnerId": "g2-esports",
+    "thirdPlaceWinnerName": "G2 Esports",
+    "thirdPlaceScore": "2–1",
+    "mvp": "Danil \"molodoy\" Golubenko",
+    "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Stage 1",
+      "format": "swiss",
+      "dates": "2026-11-24 – 2026-11-27",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "stage-2",
+      "name": "Stage 2",
+      "format": "swiss",
+      "dates": "2026-11-28 – 2026-12-01",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "stage-3",
+      "name": "Stage 3",
+      "format": "swiss",
+      "dates": "2026-12-02 – 2026-12-06",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "format": "single_elim",
+      "dates": "2026-12-10 – 2026-12-13",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "furia",
+      "name": "FURIA",
+      "entryStageId": "stage-3",
+      "outcome": "champion",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "stage-2",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "the-one",
+      "name": "THE ONE",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "fut-esports",
+      "name": "FUT Esports",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "ninjas-in-pyjamas",
+      "name": "Ninjas in Pyjamas",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-spirit",
+      "name": "Team Spirit",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-vitality",
+      "name": "Team Vitality",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "aurora-gaming",
+      "name": "Aurora Gaming",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "legacy",
+      "name": "Legacy",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "mouz",
+      "name": "MOUZ",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "betboom-team",
+      "name": "BetBoom Team",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "nemiga-gaming",
+      "name": "Nemiga Gaming",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "team-falcons",
+      "name": "Team Falcons",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "100-thieves",
+      "name": "100 Thieves",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "astralis",
+      "name": "Astralis",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "flyquest",
+      "name": "FlyQuest",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "mibr",
+      "name": "MIBR",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "the-mongolz",
+      "name": "The MongolZ",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "eternal-fire",
+      "name": "Eternal Fire",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "parivision",
+      "name": "PARIVISION",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "team-liquid",
+      "name": "Team Liquid",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "imperial-esports",
+      "name": "Imperial Esports",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "lynn-vision-gaming",
+      "name": "Lynn Vision Gaming",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "heroic",
+      "name": "HEROIC",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "m80",
+      "name": "M80",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "wildcard",
+      "name": "Wildcard",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "9z-team",
+      "name": "9z Team",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "chinggis-warriors",
+      "name": "Chinggis Warriors",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "dendele",
+      "name": "DENDELE",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "gosh",
+      "name": "GOSH",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    }
+  ],
+  "matches": [
+    {
+      "id": "stage-1-m1",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "imperial-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 24 - 12:05 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400494/match"
+    },
+    {
+      "id": "stage-1-m2",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "9z-team",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 24 - 12:05 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400495/match"
+    },
+    {
+      "id": "stage-1-m3",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "m80",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Nov 24 - 13:05 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400496/match"
+    },
+    {
+      "id": "stage-1-m4",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "100-thieves",
+      "teamB": "chinggis-warriors",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "100-thieves",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "Nov 24 - 13:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400497/match"
+    },
+    {
+      "id": "stage-1-m5",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "parivision",
+      "teamB": "dendele",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": "Nov 24 - 14:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400499/match"
+    },
+    {
+      "id": "stage-1-m6",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "gosh",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 1
+        }
+      ],
+      "date": "Nov 24 - 14:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400498/match"
+    },
+    {
+      "id": "stage-1-m7",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "wildcard",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "wildcard",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 24 - 15:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400500/match"
+    },
+    {
+      "id": "stage-1-m8",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "eternal-fire",
+      "teamB": "flyquest",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 24 - 15:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400501/match"
+    },
+    {
+      "id": "stage-1-m9",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Nov 24 - 16:45 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400557/match"
+    },
+    {
+      "id": "stage-1-m10",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "100-thieves",
+      "teamB": "imperial-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 24 - 17:50 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400559/match"
+    },
+    {
+      "id": "stage-1-m11",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "parivision",
+      "teamB": "flyquest",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 24 - 19:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400561/match"
+    },
+    {
+      "id": "stage-1-m12",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "wildcard",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "Nov 24 - 19:55 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400563/match"
+    },
+    {
+      "id": "stage-1-m13",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "chinggis-warriors",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": "Nov 24 - 16:45 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400558/match"
+    },
+    {
+      "id": "stage-1-m14",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "9z-team",
+      "teamB": "m80",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 24 - 17:40 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400560/match"
+    },
+    {
+      "id": "stage-1-m15",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "eternal-fire",
+      "teamB": "dendele",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "Nov 24 - 18:45 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400562/match"
+    },
+    {
+      "id": "stage-1-m16",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "gosh",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": "Nov 24 - 20:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400564/match"
+    },
+    {
+      "id": "stage-1-m17",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "flyquest",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Cache",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 25 - 16:30 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400569/match"
+    },
+    {
+      "id": "stage-1-m18",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "team-liquid",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "Nov 25 - 19:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400571/match"
+    },
+    {
+      "id": "stage-1-m19",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "m80",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 25 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400565/match"
+    },
+    {
+      "id": "stage-1-m20",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "eternal-fire",
+      "teamB": "100-thieves",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "Nov 25 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400566/match"
+    },
+    {
+      "id": "stage-1-m21",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "wildcard",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 25 - 15:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400568/match"
+    },
+    {
+      "id": "stage-1-m22",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "parivision",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Nov 25 - 15:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400567/match"
+    },
+    {
+      "id": "stage-1-m23",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "9z-team",
+      "teamB": "dendele",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "9z-team",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "Nov 25 - 16:05 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400570/match"
+    },
+    {
+      "id": "stage-1-m24",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "gosh",
+      "teamB": "chinggis-warriors",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "chinggis-warriors",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 25 - 18:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400572/match"
+    },
+    {
+      "id": "stage-1-m25",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "m80",
+      "teamB": "eternal-fire",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 13
+        },
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 26 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400573/match"
+    },
+    {
+      "id": "stage-1-m26",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "lynn-vision-gaming",
+      "teamB": "parivision",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 26 - 16:50 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400575/match"
+    },
+    {
+      "id": "stage-1-m27",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "team-liquid",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": "Nov 26 - 19:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400577/match"
+    },
+    {
+      "id": "stage-1-m28",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "heroic",
+      "teamB": "faze-clan",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": "Nov 26 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400574/match"
+    },
+    {
+      "id": "stage-1-m29",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "100-thieves",
+      "teamB": "9z-team",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "100-thieves",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": "Nov 26 - 17:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400576/match"
+    },
+    {
+      "id": "stage-1-m30",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "wildcard",
+      "teamB": "chinggis-warriors",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "wildcard",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Cache",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 19,
+          "scoreB": 16
+        }
+      ],
+      "date": "Nov 26 - 20:05 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400578/match"
+    },
+    {
+      "id": "stage-1-m31",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "lynn-vision-gaming",
+      "teamB": "heroic",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "Nov 27 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400579/match"
+    },
+    {
+      "id": "stage-1-m32",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "wildcard",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "Nov 27 - 16:30 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400580/match"
+    },
+    {
+      "id": "stage-1-m33",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "m80",
+      "teamB": "100-thieves",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "100-thieves",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 27 - 20:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400581/match"
+    },
+    {
+      "id": "stage-2-m1",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "fut-esports",
+      "teamB": "flyquest",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Nov 28 - 12:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400582/match"
+    },
+    {
+      "id": "stage-2-m2",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "the-mongolz",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Nov 28 - 12:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400583/match"
+    },
+    {
+      "id": "stage-2-m3",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "nemiga-gaming",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 28 - 13:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400585/match"
+    },
+    {
+      "id": "stage-2-m4",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Nov 28 - 13:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400584/match"
+    },
+    {
+      "id": "stage-2-m5",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "Nov 28 - 14:15 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400586/match"
+    },
+    {
+      "id": "stage-2-m6",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "the-one",
+      "teamB": "eternal-fire",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "the-one",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Nov 28 - 14:15 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400587/match"
+    },
+    {
+      "id": "stage-2-m7",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "parivision",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Nov 28 - 15:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400588/match"
+    },
+    {
+      "id": "stage-2-m8",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "100-thieves",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "100-thieves",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 28 - 15:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400589/match"
+    },
+    {
+      "id": "stage-2-m9",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Nov 28 - 17:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400590/match"
+    },
+    {
+      "id": "stage-2-m10",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "the-one",
+      "teamB": "the-mongolz",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "the-one",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Nov 28 - 18:30 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400592/match"
+    },
+    {
+      "id": "stage-2-m11",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "fut-esports",
+      "teamB": "100-thieves",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "Nov 28 - 19:40 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400594/match"
+    },
+    {
+      "id": "stage-2-m12",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "astralis",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 28 - 20:45 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400596/match"
+    },
+    {
+      "id": "stage-2-m13",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "nemiga-gaming",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "nemiga-gaming",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 1
+        }
+      ],
+      "date": "Nov 28 - 17:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400591/match"
+    },
+    {
+      "id": "stage-2-m14",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "eternal-fire",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 19,
+          "scoreB": 17
+        }
+      ],
+      "date": "Nov 28 - 18:15 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400593/match"
+    },
+    {
+      "id": "stage-2-m15",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "Nov 28 - 20:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400595/match"
+    },
+    {
+      "id": "stage-2-m16",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "flyquest",
+      "teamB": "parivision",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "Nov 28 - 21:30 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400597/match"
+    },
+    {
+      "id": "stage-2-m17",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "the-one",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Nov 29 - 16:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400602/match"
+    },
+    {
+      "id": "stage-2-m18",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "fut-esports",
+      "teamB": "astralis",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Nov 29 - 18:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400604/match"
+    },
+    {
+      "id": "stage-2-m19",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "mibr",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Nov 29 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400599/match"
+    },
+    {
+      "id": "stage-2-m20",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "100-thieves",
+      "teamB": "nemiga-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "nemiga-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 29 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400598/match"
+    },
+    {
+      "id": "stage-2-m21",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "Nov 29 - 15:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400600/match"
+    },
+    {
+      "id": "stage-2-m22",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "the-mongolz",
+      "teamB": "flyquest",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "Nov 29 - 15:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400601/match"
+    },
+    {
+      "id": "stage-2-m23",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "eternal-fire",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 3
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "Nov 29 - 16:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400603/match"
+    },
+    {
+      "id": "stage-2-m24",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "parivision",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "parivision",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Cache",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 29 - 18:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400605/match"
+    },
+    {
+      "id": "stage-2-m25",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "the-one",
+      "teamB": "nemiga-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "the-one",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "Nov 30 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400606/match"
+    },
+    {
+      "id": "stage-2-m26",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "the-mongolz",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Nov 30 - 17:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400608/match"
+    },
+    {
+      "id": "stage-2-m27",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 2,
+          "scoreB": 13
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Nov 30 - 20:35 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400610/match"
+    },
+    {
+      "id": "stage-2-m28",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "mibr",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "Nov 30 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400607/match"
+    },
+    {
+      "id": "stage-2-m29",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "flyquest",
+      "teamB": "eternal-fire",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "Nov 30 - 16:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400609/match"
+    },
+    {
+      "id": "stage-2-m30",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "100-thieves",
+      "teamB": "parivision",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "100-thieves",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "Nov 30 - 19:50 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400611/match"
+    },
+    {
+      "id": "stage-2-m31",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "nemiga-gaming",
+      "teamB": "mibr",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "nemiga-gaming",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "Dec 1 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400612/match"
+    },
+    {
+      "id": "stage-2-m32",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "100-thieves",
+      "teamB": "flyquest",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "100-thieves",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 1
+        }
+      ],
+      "date": "Dec 1 - 16:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400613/match"
+    },
+    {
+      "id": "stage-2-m33",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 17,
+          "scoreB": 19
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 1 - 19:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400614/match"
+    },
+    {
+      "id": "stage-3-m1",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "betboom-team",
+      "teamB": "nemiga-gaming",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "nemiga-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 2 - 12:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400757/match"
+    },
+    {
+      "id": "stage-3-m2",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "team-falcons",
+      "teamB": "100-thieves",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "Dec 2 - 12:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400756/match"
+    },
+    {
+      "id": "stage-3-m3",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "fut-esports",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 2 - 15:15 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400759/match"
+    },
+    {
+      "id": "stage-3-m4",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "astralis",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "Dec 2 - 15:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400758/match"
+    },
+    {
+      "id": "stage-3-m5",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 2 - 17:30 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400760/match"
+    },
+    {
+      "id": "stage-3-m6",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "legacy",
+      "teamB": "natus-vincere",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 16
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 2,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 2 - 17:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400761/match"
+    },
+    {
+      "id": "stage-3-m7",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "Dec 2 - 21:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400762/match"
+    },
+    {
+      "id": "stage-3-m8",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "the-one",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "the-one",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 17,
+          "scoreB": 19
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 2 - 19:40 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400763/match"
+    },
+    {
+      "id": "stage-3-m9",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "nemiga-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": "Dec 3 - 12:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400764/match"
+    },
+    {
+      "id": "stage-3-m10",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "fut-esports",
+      "teamB": "g2-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "Dec 3 - 14:30 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400766/match"
+    },
+    {
+      "id": "stage-3-m11",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "team-falcons",
+      "teamB": "the-one",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "the-one",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": "Dec 3 - 16:35 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400768/match"
+    },
+    {
+      "id": "stage-3-m12",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "Dec 3 - 19:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400770/match"
+    },
+    {
+      "id": "stage-3-m13",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "100-thieves",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "Dec 3 - 12:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400765/match"
+    },
+    {
+      "id": "stage-3-m14",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "betboom-team",
+      "teamB": "legacy",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 3 - 15:10 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400767/match"
+    },
+    {
+      "id": "stage-3-m15",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "astralis",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 3 - 18:45 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400769/match"
+    },
+    {
+      "id": "stage-3-m16",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 3 - 21:35 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400771/match"
+    },
+    {
+      "id": "stage-3-m17",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "fut-esports",
+      "teamB": "team-spirit",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Dec 4 - 19:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400776/match"
+    },
+    {
+      "id": "stage-3-m18",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "the-one",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 1
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "Dec 4 - 22:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400778/match"
+    },
+    {
+      "id": "stage-3-m19",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "legacy",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "Dec 4 - 12:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400773/match"
+    },
+    {
+      "id": "stage-3-m20",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "nemiga-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Dec 4 - 12:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400772/match"
+    },
+    {
+      "id": "stage-3-m21",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "team-vitality",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Cache",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": "Dec 4 - 14:30 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400774/match"
+    },
+    {
+      "id": "stage-3-m22",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-falcons",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 4 - 14:30 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400775/match"
+    },
+    {
+      "id": "stage-3-m23",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "betboom-team",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 2
+        },
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 4 - 18:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400777/match"
+    },
+    {
+      "id": "stage-3-m24",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "100-thieves",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "aurora-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Dec 4 - 21:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400779/match"
+    },
+    {
+      "id": "stage-3-m25",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "team-vitality",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 5 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400780/match"
+    },
+    {
+      "id": "stage-3-m26",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "the-one",
+      "teamB": "mouz",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "the-one",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 3,
+          "scoreB": 13
+        },
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "Dec 5 - 16:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400782/match"
+    },
+    {
+      "id": "stage-3-m27",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "team-spirit",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "Dec 5 - 19:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400784/match"
+    },
+    {
+      "id": "stage-3-m28",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "nemiga-gaming",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 5 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400781/match"
+    },
+    {
+      "id": "stage-3-m29",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "betboom-team",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": "Dec 5 - 16:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400783/match"
+    },
+    {
+      "id": "stage-3-m30",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "team-falcons",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "aurora-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 14,
+          "scoreB": 16
+        },
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "Dec 5 - 18:50 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400785/match"
+    },
+    {
+      "id": "stage-3-m31",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "legacy",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 22,
+          "scoreB": 18
+        }
+      ],
+      "date": "Dec 6 - 14:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400786/match"
+    },
+    {
+      "id": "stage-3-m32",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "aurora-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Dec 6 - 18:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400787/match"
+    },
+    {
+      "id": "stage-3-m33",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "team-spirit",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 2,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 6 - 20:20 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400788/match"
+    },
+    {
+      "id": "playoffs-m1",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "team-spirit",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "Dec 11 - 20:40 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400792/match"
+    },
+    {
+      "id": "playoffs-m2",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "the-one",
+      "teamB": "team-vitality",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "the-one",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "Dec 11 - 17:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400791/match"
+    },
+    {
+      "id": "playoffs-m3",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Dec 10 - 17:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400789/match"
+    },
+    {
+      "id": "playoffs-m4",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "fut-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "Dec 10 - 20:25 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400790/match"
+    },
+    {
+      "id": "playoffs-m5",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "the-one",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 2
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "Dec 12 - 20:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400794/match"
+    },
+    {
+      "id": "playoffs-m6",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "natus-vincere",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 4,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 12 - 17:00 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400793/match"
+    },
+    {
+      "id": "playoffs-m7",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Third-Place Decider",
+      "bo": 3,
+      "teamA": "the-one",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "Dec 13 - 14:30 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400795/match"
+    },
+    {
+      "id": "playoffs-m8",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 5,
+      "teamA": "furia",
+      "teamB": "natus-vincere",
+      "scoreA": 3,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Cache",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": "Dec 13 - 18:45 SGT",
+      "hltvUrl": "https://www.hltv.org/matches/2400796/match"
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "furia",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "3–1",
+      "matchId": "playoffs-m8",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "furia",
+      "seriesScore": "1–3",
+      "matchId": "playoffs-m8",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "the-one",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "furia",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fut-esports",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "ninjas-in-pyjamas",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-spirit",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "furia",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-vitality",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "the-one",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "aurora-gaming",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "legacy",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mouz",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "team-spirit",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "betboom-team",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "nemiga-gaming",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "legacy",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-falcons",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "aurora-gaming",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "100-thieves",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "aurora-gaming",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "astralis",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "betboom-team",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flyquest",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "100-thieves",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mibr",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "nemiga-gaming",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "the-mongolz",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "eternal-fire",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "flyquest",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "parivision",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "100-thieves",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-liquid",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "mibr",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "imperial-esports",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "parivision",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "lynn-vision-gaming",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "eternal-fire",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "heroic",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "lynn-vision-gaming",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "m80",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "100-thieves",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "wildcard",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "imperial-esports",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "9z-team",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "100-thieves",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "chinggis-warriors",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "wildcard",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "faze-clan",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "heroic",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "dendele",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "9z-team",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "gosh",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "chinggis-warriors",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m24",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": false,
+    "hasDirectShopStickers": true,
+    "hasViewerPass": true,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "viewer_pass",
+        "title": "Singapore 2026 Viewer Pass",
+        "detail": "Upgradable Event Coin, active Pick’Em rewards, team graffiti during event, and Souvenir Token progression.",
+        "valveReleaseDate": "2026-11-17",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1849827110421973"
+      },
+      {
+        "kind": "pickem",
+        "title": "Singapore 2026 Pick’Em Challenge",
+        "detail": "Stage-by-stage tournament predictions inside the in-game Major Hub (free Prime picks; Viewer Pass required for coin upgrades).",
+        "valveReleaseDate": "2026-11-17",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1849827110421973"
+      },
+      {
+        "kind": "major_shop_stickers",
+        "title": "Singapore 2026 Direct Major Shop Stickers (No Capsules)",
+        "detail": "Valve replaced randomized capsules with fixed-price direct purchases for Team and Player Autograph stickers (Paper, Foil, Holo, Gold) in the Major Shop.",
+        "valveReleaseDate": "2026-11-17",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1849827110421973"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Singapore 2026 Craftable Souvenirs",
+        "detail": "Fixed-price craftable Souvenirs tied to completed tournament matches and weapon rarity.",
+        "valveReleaseDate": "2026-11-17",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1849827110421973"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — The Cobbled Road to Singapore",
+      "url": "https://store.steampowered.com/news/app/730/view/1849827110421973",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — Grand Finals Preview",
+      "url": "https://store.steampowered.com/news/app/730/view/1851729137123967",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "cross_check"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Liquipedia Counter-Strike — PGL Major Singapore 2026 (CC-BY-SA 3.0)",
+      "url": "https://liquipedia.net/counterstrike/PGL/2026/Singapore",
+      "license": "CC-BY-SA 3.0",
+      "supports": [
+        "scores_and_eliminations",
+        "cross_check"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "1win competed under the official broadcast and Valve tournament name THE ONE in Singapore due to local gambling-sponsorship regulations.",
+    "Valve did not sell randomized sticker capsules for Singapore 2026; team logos and player autographs were sold directly at fixed prices in the Major Shop.",
+    "Third-place decider (G2 Esports 2–1 THE ONE) determined 3rd and 4th place; both teams were eliminated from title contention in the Semifinals."
+  ]
+}

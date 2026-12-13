@@ -1,0 +1,285 @@
+{
+  "event": {
+    "slug": "2020-rmr",
+    "canonicalPageKey": "tournaments",
+    "name": "2020 CS:GO Regional Major Rankings (2020 RMR)",
+    "shortName": "2020 RMR",
+    "game": "CS:GO",
+    "era": "csgo-modern",
+    "isMajor": false,
+    "eventType": "valve_in_game_event",
+    "organizer": "Valve Regional Major Rankings Circuit",
+    "city": "Regional (6 Regions)",
+    "country": "Global / Online",
+    "venue": "Six Regional Online RMR Circuits",
+    "startDate": "2020-04-22",
+    "endDate": "2020-10-25",
+    "year": 2020,
+    "prizePoolUsd": null,
+    "teamCount": 24,
+    "status": "completed",
+    "championId": null,
+    "championName": null,
+    "runnerUpId": null,
+    "runnerUpName": null,
+    "finalSeriesScore": null,
+    "finalMaps": null,
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-csgo-modern.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-csgo-modern-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "rmr-2020-standings",
+      "name": "2020 Regional Major Rankings (Legends / Challengers / Contenders)",
+      "format": "regional_rmr",
+      "dates": "2020-04-22 – 2020-10-25",
+      "teamCount": 24,
+      "advancingCount": 24,
+      "eliminatedCount": 0,
+      "summaryNote": "Because ESL One Rio 2020 was cancelled due to COVID-19, no single LAN Major or Major champion was crowned in 2020. Valve honored the top 24 teams across the six regional ranking circuits (Europe, CIS, North America, South America, Asia, Oceania) with official 2020 RMR Sticker Capsules on January 27, 2021."
+    }
+  ],
+  "teams": [
+    {
+      "id": "team-vitality",
+      "name": "Team Vitality",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Legends Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "heroic",
+      "name": "HEROIC",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Legends Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "ninjas-in-pyjamas",
+      "name": "Ninjas in Pyjamas",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Legends Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "team-spirit",
+      "name": "Team Spirit",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Legends Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Legends Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "evil-geniuses",
+      "name": "Evil Geniuses",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Legends Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "100-thieves",
+      "name": "100 Thieves",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Legends Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "furia",
+      "name": "FURIA",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Legends Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "astralis",
+      "name": "Astralis",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Challengers Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "big",
+      "name": "BIG",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Challengers Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Challengers Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Challengers Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "og",
+      "name": "OG",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Challengers Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "godsent",
+      "name": "GODSENT",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Challengers Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "team-liquid",
+      "name": "Team Liquid",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Challengers Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "nemiga-gaming",
+      "name": "Nemiga Gaming",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Challengers Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Contenders Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "north",
+      "name": "North",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Contenders Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "virtus-pro",
+      "name": "Virtus.pro",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Contenders Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "espada",
+      "name": "ESPADA",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Contenders Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "gen-g",
+      "name": "Gen.G",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Contenders Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "boom-esports",
+      "name": "BOOM Esports",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Contenders Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "renegades",
+      "name": "Renegades",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Contenders Capsule",
+      "eliminatedStageId": null
+    },
+    {
+      "id": "tyloo",
+      "name": "TYLOO",
+      "entryStageId": "rmr-2020-standings",
+      "outcome": "qualified_tier",
+      "tierLabel": "Contenders Capsule",
+      "eliminatedStageId": null
+    }
+  ],
+  "matches": [],
+  "eliminations": [],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": false,
+    "hasPickEm": false,
+    "hasSouvenir": false,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "sticker_capsule",
+        "title": "2020 RMR Legends, Challengers & Contenders Sticker Capsules",
+        "detail": "Official Valve team sticker capsules (Paper, Holo, Foil, Gold) released on January 27, 2021 for the 24 teams that earned Fall 2020 Major invitation status; 50% of proceeds went directly to teams. No Viewer Pass, Pick’Em, or Souvenir Packages were issued.",
+        "valveReleaseDate": "2021-01-27",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/4050393736336158349"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve CS:GO Official Announcement — 2021 RMR Update (2020 RMR Sticker Capsules)",
+      "url": "https://store.steampowered.com/news/app/730/view/4050393736336158349",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Counter-Strike Official Blog — 2020 RMR Final Standings",
+      "url": "https://blog.counter-strike.net/index.php/2020-eu-rmr-standings/",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "scores_and_eliminations",
+        "cross_check"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "Non-Major Valve in-game content program: ESL One Rio 2020 was cancelled, so this event has no single tournament champion or single knockout bracket.",
+    "Included specifically because Valve released official tournament-linked 2020 RMR Sticker Capsules directly tied to the 2020 regional qualification standings."
+  ]
+}

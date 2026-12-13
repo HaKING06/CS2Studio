@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TournamentsHubWidget from '../../components/TournamentsHubWidget.astro';
+import { getTournamentsUi } from '../../utils/tournamentsI18n.js';
+
+const ui = getTournamentsUi('en');
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="tournaments"
+  isPrefixed={false}
+  title={ui.hubTitle}
+  description={ui.hubDesc}
+  keywords={ui.hubKeywords}
+  articleImage="/assets/editorial/tournaments/tournaments-hub.webp"
+>
+  <TournamentsHubWidget lang="en" isPrefixed={false} />
+</BaseLayout>

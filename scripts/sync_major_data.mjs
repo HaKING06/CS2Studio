@@ -1,3 +1,12 @@
+#!/usr/bin/env node
+/**
+ * Tournament Snapshot Sync Utility — PGL Major Singapore 2026 (ARCHIVED)
+ *
+ * Completed/archived events are skipped automatically without issuing any network requests.
+ * Manual archive correction path:
+ *   node scripts/sync_major_data.mjs --force
+ */
+
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -12,8 +21,11 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT_FILE = path.join(ROOT, 'public', 'data', 'singapore2026.json');
 const OUT_MODULE = path.join(ROOT, 'src', 'utils', 'singaporeSnapshot.js');
 
+const ARCHIVED_TOURNAMENTS = new Set(['PGL Major Singapore 2026']);
+const FORCE_REFRESH = process.argv.includes('--force');
+
 const HEADERS = {
-  'User-Agent': 'CS2Studio-Sync/0.9.0 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
+  'User-Agent': 'CS2Studio-ArchiveCorrection/0.13.0 (https://cs2studio.haking.tr; cs2studio@haking.tr)',
   Accept: 'application/json',
   'Accept-Encoding': 'gzip, deflate',
 };
@@ -32,6 +44,16 @@ async function fetchPageWikitext(pageTitle) {
   };
 }
 
+function isEventCompletedOrArchived(existingPayload) {
+  if (!existingPayload) return false;
+  if (existingPayload.archived === true) return true;
+  if (ARCHIVED_TOURNAMENTS.has(existingPayload.tournament)) return true;
+  if (existingPayload.playoffs?.gf?.status === 'finished' && existingPayload.playoffs?.gf?.winnerId) {
+    return true;
+  }
+  return false;
+}
+
 async function main() {
   let existingPayload = null;
   if (fs.existsSync(OUT_FILE)) {
@@ -40,6 +62,13 @@ async function main() {
     } catch {
       existingPayload = null;
     }
+  }
+
+  if (!FORCE_REFRESH && isEventCompletedOrArchived(existingPayload)) {
+    console.log(
+      `[sync-major] SKIP: "${existingPayload?.tournament || 'PGL Major Singapore 2026'}" is completed and archived. Zero network requests issued. Pass --force for a manual archive correction.`,
+    );
+    return;
   }
 
   const [s1Raw, s2Raw, s3Raw, poRaw] = await Promise.all([
@@ -51,6 +80,7 @@ async function main() {
 
   const freshPayload = {
     ok: true,
+    archived: true,
     tournament: 'PGL Major Singapore 2026',
     source: 'liquipedia-snapshot',
     syncedAt: new Date().toISOString(),
@@ -66,18 +96,21 @@ async function main() {
     playoffs: parseLiquipediaPlayoffs(poRaw.wikitext),
   };
 
-  const payload = mergeMajorPayloadsNonRegressive(existingPayload, freshPayload);
+  const payload = {
+    ...mergeMajorPayloadsNonRegressive(existingPayload, freshPayload),
+    archived: true,
+  };
 
   fs.mkdirSync(path.dirname(OUT_FILE), { recursive: true });
   const serialized = JSON.stringify(payload, null, 2);
   fs.writeFileSync(OUT_FILE, serialized + '\n', 'utf8');
   fs.writeFileSync(
     OUT_MODULE,
-    `// Auto-generated from Liquipedia snapshot by scripts/sync_major_data.mjs\nexport default ${serialized};\n`,
+    `// Frozen final archive snapshot for PGL Major Singapore 2026 (manual override: scripts/sync_major_data.mjs --force)\nexport default ${serialized};\n`,
     'utf8',
   );
   console.log(
-    `Synced Singapore Major 2026 -> s1:${payload.stage1Matches.length} s2:${payload.stage2Matches.length} s3:${payload.stage3Matches.length} gfStatus:${payload.playoffs?.gf?.status}`,
+    `[sync-major] Manual correction synced -> s1:${payload.stage1Matches.length} s2:${payload.stage2Matches.length} s3:${payload.stage3Matches.length} gfStatus:${payload.playoffs?.gf?.status}`,
   );
 }
 

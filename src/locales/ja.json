@@ -19,7 +19,8 @@
     "chickens": "ニワトリ",
     "articles": "記事",
     "performanceCheck": "性能診断",
-    "configLab": "設定ラボ"
+    "configLab": "設定ラボ",
+    "tournaments": "大会"
   },
   "hero": {
     "badge": "100%クライアント動作 • ログイン不要 • 即時Autoexec生成",

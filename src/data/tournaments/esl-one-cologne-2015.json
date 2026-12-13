@@ -1,0 +1,1041 @@
+{
+  "event": {
+    "slug": "esl-one-cologne-2015",
+    "canonicalPageKey": "tournaments",
+    "name": "ESL One: Cologne 2015",
+    "shortName": "Cologne 2015",
+    "game": "CS:GO",
+    "era": "csgo-classic",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "ESL",
+    "city": "Cologne",
+    "country": "Germany",
+    "venue": "Lanxess Arena",
+    "startDate": "2015-08-20",
+    "endDate": "2015-08-23",
+    "year": 2015,
+    "prizePoolUsd": 250000,
+    "teamCount": 16,
+    "status": "completed",
+    "championId": "fnatic",
+    "championName": "Fnatic",
+    "runnerUpId": "team-envyus",
+    "runnerUpName": "Team EnVyUs",
+    "finalSeriesScore": "2–0",
+    "finalMaps": null,
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "group-stage-1",
+      "name": "Group Stage 1",
+      "format": "gsl",
+      "dates": "2015-08-20",
+      "teamCount": 16,
+      "advancingCount": 4,
+      "eliminatedCount": 0
+    },
+    {
+      "id": "group-stage-2",
+      "name": "Group Stage 2",
+      "format": "gsl",
+      "dates": "2015-08-21",
+      "teamCount": 12,
+      "eliminatedCount": 8,
+      "advancingCount": 4
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "format": "single_elim",
+      "dates": "2015-08-22 – 2015-08-23",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "group-stage-1",
+      "outcome": "champion",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-envyus",
+      "name": "Team EnVyUs",
+      "entryStageId": "group-stage-1",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-solomid",
+      "name": "Team SoloMid",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "virtus-pro",
+      "name": "Virtus.pro",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "luminosity-gaming",
+      "name": "Luminosity Gaming",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "ninjas-in-pyjamas",
+      "name": "Ninjas in Pyjamas",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-kinguin",
+      "name": "Team Kinguin",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "counter-logic-gaming",
+      "name": "Counter Logic Gaming",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage-2"
+    },
+    {
+      "id": "flipsid3-tactics",
+      "name": "FlipSid3 Tactics",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage-2"
+    },
+    {
+      "id": "renegades",
+      "name": "Renegades",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage-2"
+    },
+    {
+      "id": "cloud9",
+      "name": "Cloud9",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage-2"
+    },
+    {
+      "id": "mousesports",
+      "name": "mousesports",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage-2"
+    },
+    {
+      "id": "team-ebettle",
+      "name": "Team eBettle",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage-2"
+    },
+    {
+      "id": "team-immunity",
+      "name": "Team Immunity",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage-2"
+    },
+    {
+      "id": "titan",
+      "name": "Titan",
+      "entryStageId": "group-stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage-2"
+    }
+  ],
+  "matches": [
+    {
+      "id": "group-stage-1-m1",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "counter-logic-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22238/nip-vs-clg"
+    },
+    {
+      "id": "group-stage-1-m2",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "team-solomid",
+      "teamB": "renegades",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-solomid",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22240/tsm-vs-renegades"
+    },
+    {
+      "id": "group-stage-1-m3",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "team-solomid",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-solomid",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22242/nip-vs-tsm"
+    },
+    {
+      "id": "group-stage-1-m4",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "team-envyus",
+      "teamB": "flipsid3-tactics",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-envyus",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22236/envyus-vs-flipsid3"
+    },
+    {
+      "id": "group-stage-1-m5",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "luminosity-gaming",
+      "teamB": "team-kinguin",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "luminosity-gaming",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22239/luminosity-vs-kinguin"
+    },
+    {
+      "id": "group-stage-1-m6",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "team-envyus",
+      "teamB": "luminosity-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-envyus",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 19,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22243/envyus-vs-luminosity"
+    },
+    {
+      "id": "group-stage-1-m7",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "team-ebettle",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22246/fnatic-vs-ebettle"
+    },
+    {
+      "id": "group-stage-1-m8",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "titan",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 19,
+          "scoreB": 17
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22249/natus-vincere-vs-titan"
+    },
+    {
+      "id": "group-stage-1-m9",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22252/fnatic-vs-natus-vincere"
+    },
+    {
+      "id": "group-stage-1-m10",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "team-immunity",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22245/virtuspro-vs-immunity"
+    },
+    {
+      "id": "group-stage-1-m11",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "mousesports",
+      "teamB": "cloud9",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 10,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22248/mousesports-vs-cloud9"
+    },
+    {
+      "id": "group-stage-1-m12",
+      "stageId": "group-stage-1",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22251/virtuspro-vs-cloud9"
+    },
+    {
+      "id": "group-stage-2-m1",
+      "stageId": "group-stage-2",
+      "round": null,
+      "group": "Group E",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "counter-logic-gaming",
+      "teamB": "team-ebettle",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "counter-logic-gaming",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22256/clg-vs-ebettle"
+    },
+    {
+      "id": "group-stage-2-m2",
+      "stageId": "group-stage-2",
+      "round": null,
+      "group": "Group E",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "counter-logic-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22257/natus-vincere-vs-clg"
+    },
+    {
+      "id": "group-stage-2-m3",
+      "stageId": "group-stage-2",
+      "round": null,
+      "group": "Group F",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "team-kinguin",
+      "teamB": "team-immunity",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-kinguin",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22253/immunity-vs-kinguin"
+    },
+    {
+      "id": "group-stage-2-m4",
+      "stageId": "group-stage-2",
+      "round": null,
+      "group": "Group F",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "team-kinguin",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-kinguin",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22255/kinguin-vs-cloud9"
+    },
+    {
+      "id": "group-stage-2-m5",
+      "stageId": "group-stage-2",
+      "round": null,
+      "group": "Group G",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "titan",
+      "teamB": "renegades",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "renegades",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22258/renegades-vs-titan"
+    },
+    {
+      "id": "group-stage-2-m6",
+      "stageId": "group-stage-2",
+      "round": null,
+      "group": "Group G",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "renegades",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22259/nip-vs-renegades"
+    },
+    {
+      "id": "group-stage-2-m7",
+      "stageId": "group-stage-2",
+      "round": null,
+      "group": "Group H",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "mousesports",
+      "teamB": "flipsid3-tactics",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "flipsid3-tactics",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22260/mousesports-vs-flipsid3"
+    },
+    {
+      "id": "group-stage-2-m8",
+      "stageId": "group-stage-2",
+      "round": null,
+      "group": "Group H",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "luminosity-gaming",
+      "teamB": "flipsid3-tactics",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "luminosity-gaming",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 22,
+          "scoreB": 18
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/22261/luminosity-vs-flipsid3"
+    },
+    {
+      "id": "playoffs-m1",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-envyus",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-envyus",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m2",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-solomid",
+      "teamB": "team-kinguin",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-solomid",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m3",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "virtus-pro",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m4",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "luminosity-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m5",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "team-envyus",
+      "teamB": "team-solomid",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-envyus",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m6",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "virtus-pro",
+      "teamB": "fnatic",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m7",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "team-envyus",
+      "teamB": "fnatic",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "fnatic",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–0",
+      "matchId": "playoffs-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "team-envyus",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "team-solomid",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "team-envyus",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "virtus-pro",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "luminosity-gaming",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-envyus",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "ninjas-in-pyjamas",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "virtus-pro",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-kinguin",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-solomid",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "counter-logic-gaming",
+      "stageId": "group-stage-2",
+      "stageName": "Group Stage 2",
+      "format": "gsl",
+      "round": null,
+      "group": "Group E",
+      "record": "1–1",
+      "matchLabel": "Group E · Decider Match",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-2-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flipsid3-tactics",
+      "stageId": "group-stage-2",
+      "stageName": "Group Stage 2",
+      "format": "gsl",
+      "round": null,
+      "group": "Group H",
+      "record": "1–1",
+      "matchLabel": "Group H · Decider Match",
+      "eliminatedBy": "luminosity-gaming",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-2-m8",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "renegades",
+      "stageId": "group-stage-2",
+      "stageName": "Group Stage 2",
+      "format": "gsl",
+      "round": null,
+      "group": "Group G",
+      "record": "1–1",
+      "matchLabel": "Group G · Decider Match",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-2-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "cloud9",
+      "stageId": "group-stage-2",
+      "stageName": "Group Stage 2",
+      "format": "gsl",
+      "round": null,
+      "group": "Group F",
+      "record": "0–1",
+      "matchLabel": "Group F · Decider Match",
+      "eliminatedBy": "team-kinguin",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-2-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mousesports",
+      "stageId": "group-stage-2",
+      "stageName": "Group Stage 2",
+      "format": "gsl",
+      "round": null,
+      "group": "Group H",
+      "record": "0–1",
+      "matchLabel": "Group H · Opening Match",
+      "eliminatedBy": "flipsid3-tactics",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-2-m7",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-ebettle",
+      "stageId": "group-stage-2",
+      "stageName": "Group Stage 2",
+      "format": "gsl",
+      "round": null,
+      "group": "Group E",
+      "record": "0–1",
+      "matchLabel": "Group E · Opening Match",
+      "eliminatedBy": "counter-logic-gaming",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-2-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-immunity",
+      "stageId": "group-stage-2",
+      "stageName": "Group Stage 2",
+      "format": "gsl",
+      "round": null,
+      "group": "Group F",
+      "record": "0–1",
+      "matchLabel": "Group F · Opening Match",
+      "eliminatedBy": "team-kinguin",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-2-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "titan",
+      "stageId": "group-stage-2",
+      "stageName": "Group Stage 2",
+      "format": "gsl",
+      "round": null,
+      "group": "Group G",
+      "record": "0–1",
+      "matchLabel": "Group G · Opening Match",
+      "eliminatedBy": "renegades",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-2-m5",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": false,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "pickem",
+        "title": "Cologne 2015 Pick’Em Challenge",
+        "detail": "Sticker-based Pick’Em Challenge awarding Bronze, Silver, or Gold Pick’Em Trophies.",
+        "valveReleaseDate": "2015-08-14",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2015/08/12292/"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Cologne 2015 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2015-08-14",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2015/08/12292/"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Cologne 2015 Souvenir Packages",
+        "detail": "Map-collection Souvenir Packages dropped to GOTV and linked-Twitch spectators during live matches.",
+        "valveReleaseDate": "2015-08-14",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2015/08/12292/"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve CS:GO Blog — Cologne 2015 Player Autographs Debut",
+      "url": "https://blog.counter-strike.net/index.php/2015/08/12292/",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — ESL One: Cologne 2015 (rev 1301334446)",
+      "url": "https://en.wikipedia.org/wiki/ESL_One_Cologne_2015",
+      "revid": 1301334446,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "First Valve Major to introduce Player Autograph Sticker Capsules; used a two-phase re-drawn group stage (Group Stage 1 & Group Stage 2)."
+  ]
+}

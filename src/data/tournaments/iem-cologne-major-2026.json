@@ -1,0 +1,3743 @@
+{
+  "event": {
+    "slug": "iem-cologne-major-2026",
+    "canonicalPageKey": "tournaments",
+    "name": "IEM Cologne Major 2026",
+    "shortName": "Cologne 2026",
+    "game": "CS2",
+    "era": "cs2",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "ESL",
+    "city": "Cologne",
+    "country": "Germany",
+    "venue": "Lanxess Arena",
+    "startDate": "2026-06-02",
+    "endDate": "2026-06-21",
+    "year": 2026,
+    "prizePoolUsd": 1250000,
+    "teamCount": 32,
+    "status": "completed",
+    "championId": "team-falcons",
+    "championName": "Team Falcons",
+    "runnerUpId": "furia",
+    "runnerUpName": "FURIA",
+    "finalSeriesScore": "3–0",
+    "finalMaps": "Mirage 13–8, Anubis 13–8, Inferno 13–8",
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Stage 1",
+      "format": "swiss",
+      "dates": "2026-06-02 – 2026-06-05",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "stage-2",
+      "name": "Stage 2",
+      "format": "swiss",
+      "dates": "2026-06-06 – 2026-06-09",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "stage-3",
+      "name": "Stage 3",
+      "format": "swiss",
+      "dates": "2026-06-11 – 2026-06-14",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "format": "single_elim",
+      "dates": "2026-06-18 – 2026-06-21",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "team-falcons",
+      "name": "Team Falcons",
+      "entryStageId": "stage-3",
+      "outcome": "champion",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "furia",
+      "name": "FURIA",
+      "entryStageId": "stage-3",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "aurora-gaming",
+      "name": "Aurora Gaming",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-spirit",
+      "name": "Team Spirit",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "9z-team",
+      "name": "9z Team",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "betboom-team",
+      "name": "BetBoom Team",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-vitality",
+      "name": "Team Vitality",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "fut-esports",
+      "name": "FUT Esports",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "the-mongolz",
+      "name": "The MongolZ",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "legacy",
+      "name": "Legacy",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "monte",
+      "name": "Monte",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "mouz",
+      "name": "MOUZ",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "b8",
+      "name": "B8",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "parivision",
+      "name": "PARIVISION",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "big",
+      "name": "BIG",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "pain-gaming",
+      "name": "paiN Gaming",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "tyloo",
+      "name": "TYLOO",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "astralis",
+      "name": "Astralis",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "m80",
+      "name": "M80",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "mibr",
+      "name": "MIBR",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "flyquest",
+      "name": "FlyQuest",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "gamerlegion",
+      "name": "GamerLegion",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "lynn-vision-gaming",
+      "name": "Lynn Vision Gaming",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "nrg",
+      "name": "NRG",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "team-liquid",
+      "name": "Team Liquid",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "heroic",
+      "name": "HEROIC",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "sharks-esports",
+      "name": "Sharks Esports",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "thunder-downunder",
+      "name": "THUNDER dOWNUNDER",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "gaimin-gladiators",
+      "name": "Gaimin Gladiators",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "sinners-esports",
+      "name": "SINNERS Esports",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    }
+  ],
+  "matches": [
+    {
+      "id": "stage-1-m1",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "m80",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394777/m80-vs-lynn-vision-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m2",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "sinners-esports",
+      "teamB": "flyquest",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394779/sinners-vs-flyquest-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m3",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "b8",
+      "teamB": "tyloo",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394773/b8-vs-tyloo-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m4",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "thunder-downunder",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "thunder-downunder",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394778/mibr-vs-thunder-downunder-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m5",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "gamerlegion",
+      "teamB": "nrg",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "gamerlegion",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394772/gamerlegion-vs-nrg-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m6",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "sharks-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "sharks-esports",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394774/heroic-vs-sharks-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m7",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "betboom-team",
+      "teamB": "gaimin-gladiators",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394775/betboom-vs-gaimin-gladiators-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m8",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "team-liquid",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394776/big-vs-liquid-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m9",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "b8",
+      "teamB": "thunder-downunder",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394840/b8-vs-thunder-downunder-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m10",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "gamerlegion",
+      "teamB": "flyquest",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "gamerlegion",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394844/gamerlegion-vs-flyquest-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m11",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "m80",
+      "teamB": "sharks-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394845/m80-vs-sharks-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m12",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "betboom-team",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394846/betboom-vs-liquid-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m13",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394841/heroic-vs-lynn-vision-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m14",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "tyloo",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394842/mibr-vs-tyloo-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m15",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "sinners-esports",
+      "teamB": "nrg",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "nrg",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394843/sinners-vs-nrg-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m16",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "gaimin-gladiators",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 1
+        }
+      ],
+      "date": "June 2, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394847/big-vs-gaimin-gladiators-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m17",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "gamerlegion",
+      "teamB": "betboom-team",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 3, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394852/gamerlegion-vs-betboom-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m18",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "m80",
+      "teamB": "b8",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 20,
+          "scoreB": 22
+        }
+      ],
+      "date": "June 3, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394854/m80-vs-b8-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m19",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "nrg",
+      "teamB": "flyquest",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "nrg",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "June 3, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394848/nrg-vs-flyquest-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m20",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "sharks-esports",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 3, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394849/sharks-vs-lynn-vision-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m21",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "mibr",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 3, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394850/liquid-vs-mibr-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m22",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "thunder-downunder",
+      "teamB": "big",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 3, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394851/thunder-downunder-vs-big-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m23",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "tyloo",
+      "teamB": "sinners-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "June 3, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394853/tyloo-vs-sinners-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m24",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "gaimin-gladiators",
+      "teamB": "heroic",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 3, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394855/gaimin-gladiators-vs-heroic-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m25",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "gamerlegion",
+      "teamB": "big",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "gamerlegion",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 4, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394858/gamerlegion-vs-big-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m26",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "June 4, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394859/mibr-vs-lynn-vision-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m27",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "m80",
+      "teamB": "nrg",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "June 4, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394861/m80-vs-nrg-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m28",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "thunder-downunder",
+      "teamB": "flyquest",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 3,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 4, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394856/thunder-downunder-vs-flyquest-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m29",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "tyloo",
+      "teamB": "sharks-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "June 4, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394857/tyloo-vs-sharks-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m30",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "heroic",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 4, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394860/liquid-vs-heroic-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m31",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "tyloo",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "June 5, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394862/tyloo-vs-lynn-vision-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m32",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "flyquest",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 5, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394863/liquid-vs-flyquest-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-1-m33",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "nrg",
+      "teamB": "big",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 12
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": "June 5, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394864/nrg-vs-big-iem-cologne-major-2026-stage-1"
+    },
+    {
+      "id": "stage-2-m1",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "gamerlegion",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394866/astralis-vs-gamerlegion-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m2",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "9z-team",
+      "teamB": "flyquest",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "9z-team",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394870/9z-vs-flyquest-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m3",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "fut-esports",
+      "teamB": "b8",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394868/fut-vs-b8-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m4",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "pain-gaming",
+      "teamB": "tyloo",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394871/pain-vs-tyloo-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m5",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "m80",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394867/g2-vs-m80-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m6",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "monte",
+      "teamB": "big",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "monte",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394872/monte-vs-big-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m7",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-spirit",
+      "teamB": "betboom-team",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394865/spirit-vs-betboom-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m8",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "legacy",
+      "teamB": "mibr",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394869/legacy-vs-mibr-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m9",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "fut-esports",
+      "teamB": "tyloo",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394873/fut-vs-tyloo-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m10",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "9z-team",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "9z-team",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394874/astralis-vs-9z-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m11",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "monte",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 22,
+          "scoreB": 19
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394875/g2-vs-monte-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m12",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-spirit",
+      "teamB": "mibr",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 1
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394879/spirit-vs-mibr-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m13",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "pain-gaming",
+      "teamB": "big",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394876/pain-vs-big-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m14",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "betboom-team",
+      "teamB": "gamerlegion",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394877/betboom-vs-gamerlegion-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m15",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "legacy",
+      "teamB": "flyquest",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394878/legacy-vs-flyquest-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m16",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "b8",
+      "teamB": "m80",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 6, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394880/b8-vs-m80-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m17",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "fut-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 7, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394887/g2-vs-fut-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m18",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "9z-team",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 3
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 1
+        }
+      ],
+      "date": "June 7, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394888/spirit-vs-9z-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m19",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "monte",
+      "teamB": "legacy",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "monte",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 7, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394881/monte-vs-legacy-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m20",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "tyloo",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 7, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394882/astralis-vs-tyloo-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m21",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "betboom-team",
+      "teamB": "m80",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": "June 7, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394883/betboom-vs-m80-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m22",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "big",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 7, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394884/mibr-vs-big-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m23",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "gamerlegion",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 7, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394885/b8-vs-gamerlegion-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m24",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "flyquest",
+      "teamB": "pain-gaming",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 7, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394886/flyquest-vs-pain-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m25",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "monte",
+      "teamB": "betboom-team",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 8, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394891/monte-vs-betboom-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m26",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "tyloo",
+      "teamB": "9z-team",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "9z-team",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 8, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394892/tyloo-vs-9z-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m27",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "big",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 3
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "June 8, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394893/g2-vs-big-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m28",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "pain-gaming",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 4,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 8, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394889/astralis-vs-pain-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m29",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "b8",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 8, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394890/mibr-vs-b8-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m30",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "m80",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": "June 8, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394894/m80-vs-legacy-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m31",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "monte",
+      "teamB": "pain-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "monte",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 9, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394895/monte-vs-pain-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m32",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "legacy",
+      "teamB": "tyloo",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": "June 9, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394896/legacy-vs-tyloo-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-2-m33",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "big",
+      "teamB": "b8",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 9, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394897/big-vs-b8-iem-cologne-major-2026-stage-2"
+    },
+    {
+      "id": "stage-3-m1",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "9z-team",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "9z-team",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 1,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 11, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394903/parivision-vs-9z-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m2",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "betboom-team",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 11, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394904/the-mongolz-vs-betboom-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m3",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "fut-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "June 11, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394898/vitality-vs-fut-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m4",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "legacy",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "June 11, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394905/mouz-vs-legacy-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m5",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "team-falcons",
+      "teamB": "g2-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 11, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394899/falcons-vs-g2-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m6",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "b8",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": "June 11, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394901/furia-vs-b8-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m7",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "team-spirit",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 1,
+          "scoreB": 13
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 11, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394900/natus-vincere-vs-spirit-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m8",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "monte",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "aurora-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "June 11, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394902/aurora-vs-monte-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m9",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "mouz",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "June 12, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394971/furia-vs-mouz-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m10",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "team-falcons",
+      "teamB": "betboom-team",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 12, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394975/falcons-vs-betboom-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m11",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "team-spirit",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 12, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394977/aurora-vs-spirit-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m12",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "9z-team",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "9z-team",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 12, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394978/vitality-vs-9z-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m13",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "b8",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": "June 12, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394972/the-mongolz-vs-b8-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m14",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "fut-esports",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 12, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394973/fut-vs-g2-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m15",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "monte",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "monte",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 12, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394974/parivision-vs-monte-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m16",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "legacy",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "June 12, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394976/natus-vincere-vs-legacy-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m17",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "betboom-team",
+      "teamB": "furia",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 13, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394985/betboom-vs-furia-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m18",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "9z-team",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 12,
+          "scoreB": 16
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": "June 13, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394986/spirit-vs-9z-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m19",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "the-mongolz",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 13
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": "June 13, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394979/natus-vincere-vs-the-mongolz-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m20",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-falcons",
+      "teamB": "monte",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": "June 13, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394982/falcons-vs-monte-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m21",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "g2-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "aurora-gaming",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "June 13, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394981/aurora-vs-g2-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m22",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "mouz",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": "June 13, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394983/vitality-vs-mouz-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m23",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "fut-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 13, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394980/b8-vs-fut-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m24",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "parivision",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 12,
+          "scoreB": 16
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": "June 13, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394984/parivision-vs-legacy-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m25",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "betboom-team",
+      "teamB": "team-vitality",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 14, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394989/betboom-vs-vitality-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m26",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "9z-team",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "aurora-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 1
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": "June 14, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394990/aurora-vs-9z-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m27",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "team-falcons",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 3,
+          "scoreB": 13
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 16,
+          "scoreB": 19
+        }
+      ],
+      "date": "June 14, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394991/natus-vincere-vs-falcons-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m28",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "fut-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "fut-esports",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 14, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394987/mouz-vs-fut-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m29",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "monte",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 14, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394988/the-mongolz-vs-monte-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m30",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "legacy",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": "June 14, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394992/g2-vs-legacy-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m31",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "9z-team",
+      "teamB": "the-mongolz",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "9z-team",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "June 15, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394993/9z-vs-the-mongolz-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m32",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "betboom-team",
+      "teamB": "fut-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": "June 15, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394994/betboom-vs-fut-iem-cologne-major-2026"
+    },
+    {
+      "id": "stage-3-m33",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 14,
+          "scoreB": 16
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 15, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394995/natus-vincere-vs-g2-iem-cologne-major-2026"
+    },
+    {
+      "id": "playoffs-m1",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "betboom-team",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "aurora-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": "June 18, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394996/aurora-vs-betboom-iem-cologne-major-2026"
+    },
+    {
+      "id": "playoffs-m2",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "9z-team",
+      "teamB": "furia",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Overpass",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 18, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394997/9z-vs-furia-iem-cologne-major-2026"
+    },
+    {
+      "id": "playoffs-m3",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "team-spirit",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 14,
+          "scoreB": 16
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 22,
+          "scoreB": 25
+        }
+      ],
+      "date": "June 19, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394998/g2-vs-spirit-iem-cologne-major-2026"
+    },
+    {
+      "id": "playoffs-m4",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-falcons",
+      "teamB": "team-vitality",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": "June 19, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394999/falcons-vs-vitality-iem-cologne-major-2026"
+    },
+    {
+      "id": "playoffs-m5",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "furia",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 13
+        }
+      ],
+      "date": "June 20, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2395000/aurora-vs-furia-iem-cologne-major-2026"
+    },
+    {
+      "id": "playoffs-m6",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "team-falcons",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 14,
+          "scoreB": 16
+        },
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Dust II",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": "June 20, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2394999/falcons-vs-vitality-iem-cologne-major-2026"
+    },
+    {
+      "id": "playoffs-m7",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 5,
+      "teamA": "team-falcons",
+      "teamB": "furia",
+      "scoreA": 3,
+      "scoreB": 0,
+      "winnerId": "team-falcons",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": "June 21, 2026",
+      "hltvUrl": "https://www.hltv.org/matches/2395002/furia-vs-falcons-iem-cologne-major-2026"
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "team-falcons",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "3–0",
+      "matchId": "playoffs-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "furia",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "team-falcons",
+      "seriesScore": "0–3",
+      "matchId": "playoffs-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "aurora-gaming",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "furia",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-spirit",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "team-falcons",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "9z-team",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "furia",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "betboom-team",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "aurora-gaming",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-spirit",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-vitality",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-falcons",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fut-esports",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "betboom-team",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "the-mongolz",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "9z-team",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "legacy",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "monte",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "the-mongolz",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mouz",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "fut-esports",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "b8",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "fut-esports",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "parivision",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "legacy",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "big",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "b8",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "pain-gaming",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "monte",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "tyloo",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "legacy",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "astralis",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "pain-gaming",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "m80",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "legacy",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mibr",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "b8",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flyquest",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "pain-gaming",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "gamerlegion",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "b8",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "lynn-vision-gaming",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "tyloo",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "nrg",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "big",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-liquid",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "flyquest",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "heroic",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "team-liquid",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "sharks-esports",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "tyloo",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "thunder-downunder",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "flyquest",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "gaimin-gladiators",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "heroic",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "sinners-esports",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "tyloo",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m23",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": false,
+    "hasDirectShopStickers": true,
+    "hasViewerPass": true,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "viewer_pass",
+        "title": "Cologne 2026 Viewer Pass",
+        "detail": "Upgradable Event Coin, active Pick’Em rewards, team graffiti during event, and Souvenir Token progression.",
+        "valveReleaseDate": "2026-05-22",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1833334318570412"
+      },
+      {
+        "kind": "pickem",
+        "title": "Cologne 2026 Pick’Em Challenge",
+        "detail": "Stage-by-stage tournament predictions inside the in-game Major Hub (free Prime picks; Viewer Pass required for coin upgrades).",
+        "valveReleaseDate": "2026-05-22",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1833334318570412"
+      },
+      {
+        "kind": "major_shop_stickers",
+        "title": "Cologne 2026 Direct Major Shop Stickers (No Capsules)",
+        "detail": "Valve replaced randomized capsules with token-redeemed direct purchases in the Cologne 2026 Major Shop (Event Series, Champions Autographs, and Ranked Series).",
+        "valveReleaseDate": "2026-05-22",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1833334318570412"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Cologne 2026 Souvenir-O-Matic & Highlight Souvenir Charms",
+        "detail": "Souvenir-O-Matic match crafting plus Playoff & stage Highlight Souvenir Charms in the Major Shop.",
+        "valveReleaseDate": "2026-05-22",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1833334318570412"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — IEM Cologne 2026",
+      "url": "https://store.steampowered.com/news/app/730/view/1833334318570412",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — Team Falcons’ Finale",
+      "url": "https://store.steampowered.com/news/app/730/view/1836506165564136",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items",
+        "cross_check"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — IEM Cologne Major 2026 (rev 1388092621)",
+      "url": "https://en.wikipedia.org/wiki/IEM_Cologne_Major_2026",
+      "revid": 1388092621,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "First Valve Major to replace randomized sticker capsules with the direct-purchase Major Shop (Event Series, Champions Autographs, and Ranked Series stickers) and Souvenir-O-Matic crafting."
+  ]
+}

@@ -19,7 +19,8 @@
     "chickens": "小鸡指南",
     "articles": "文章攻略",
     "performanceCheck": "性能诊断",
-    "configLab": "配置实验室"
+    "configLab": "配置实验室",
+    "tournaments": "赛事"
   },
   "hero": {
     "badge": "100% 纯前端运行 • 无需登录 • 一键导出 Autoexec",

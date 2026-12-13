@@ -1,0 +1,2204 @@
+{
+  "event": {
+    "slug": "pgl-major-antwerp-2022",
+    "canonicalPageKey": "tournaments",
+    "name": "PGL Major Antwerp 2022",
+    "shortName": "Antwerp 2022",
+    "game": "CS:GO",
+    "era": "csgo-modern",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "PGL",
+    "city": "Antwerp",
+    "country": "Belgium",
+    "venue": "Antwerps Sportpaleis",
+    "startDate": "2022-05-09",
+    "endDate": "2022-05-22",
+    "year": 2022,
+    "prizePoolUsd": 1000000,
+    "teamCount": 24,
+    "status": "completed",
+    "championId": "faze-clan",
+    "championName": "FaZe Clan",
+    "runnerUpId": "natus-vincere",
+    "runnerUpName": "Natus Vincere",
+    "finalSeriesScore": "2–0",
+    "finalMaps": "Map 1 19–16, Map 2 16–10",
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-csgo-modern.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-csgo-modern-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "new-challengers-stage",
+      "name": "New Challengers Stage",
+      "format": "swiss",
+      "dates": "2022-05-09 – 2022-05-12",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "new-legends-stage",
+      "name": "New Legends Stage",
+      "format": "swiss",
+      "dates": "2022-05-14 – 2022-05-17",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "new-champions-stage",
+      "name": "New Champions Stage",
+      "format": "single_elim",
+      "dates": "2022-05-19 – 2022-05-22",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "new-legends-stage",
+      "outcome": "champion",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "new-legends-stage",
+      "outcome": "runner_up",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "ence",
+      "name": "ENCE",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "team-spirit",
+      "name": "Team Spirit",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "copenhagen-flames",
+      "name": "Copenhagen Flames",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "furia",
+      "name": "FURIA",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "heroic",
+      "name": "HEROIC",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "ninjas-in-pyjamas",
+      "name": "Ninjas in Pyjamas",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-champions-stage"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "imperial-esports",
+      "name": "Imperial Esports",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "team-vitality",
+      "name": "Team Vitality",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "big",
+      "name": "BIG",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "cloud9",
+      "name": "Cloud9",
+      "entryStageId": "new-legends-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "outsiders",
+      "name": "Outsiders",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "bad-news-eagles",
+      "name": "Bad News Eagles",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "team-liquid",
+      "name": "Team Liquid",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-legends-stage"
+    },
+    {
+      "id": "astralis",
+      "name": "Astralis",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "forze",
+      "name": "forZe",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "mibr",
+      "name": "MIBR",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "complexity-gaming",
+      "name": "Complexity Gaming",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "eternal-fire",
+      "name": "Eternal Fire",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "ihc-esports",
+      "name": "IHC Esports",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "9z-team",
+      "name": "9z Team",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    },
+    {
+      "id": "renegades",
+      "name": "Renegades",
+      "entryStageId": "new-challengers-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "new-challengers-stage"
+    }
+  ],
+  "matches": [
+    {
+      "id": "new-challengers-stage-m1",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "complexity-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 1
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356097/vitality-vs-complexity-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m2",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "bad-news-eagles",
+      "teamB": "eternal-fire",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "bad-news-eagles",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356101/bad-news-eagles-vs-eternal-fire-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m3",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356098/g2-vs-liquid-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m4",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "forze",
+      "teamB": "renegades",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "forze",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356102/forze-vs-renegades-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m5",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "ihc-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356099/astralis-vs-ihc-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m6",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "imperial-esports",
+      "teamB": "team-spirit",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 6,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356103/imperial-vs-spirit-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m7",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "outsiders",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "outsiders",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356100/mibr-vs-outsiders-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m8",
+      "stageId": "new-challengers-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "ence",
+      "teamB": "9z-team",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356104/ence-vs-9z-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m9",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "team-spirit",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 19,
+          "scoreB": 17
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356105/g2-vs-spirit-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m10",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "forze",
+      "teamB": "bad-news-eagles",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "forze",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356106/forze-vs-bad-news-eagles-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m11",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "ence",
+      "teamB": "outsiders",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356107/ence-vs-outsiders-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m12",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "team-vitality",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 8,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356108/astralis-vs-vitality-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m13",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "eternal-fire",
+      "teamB": "renegades",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 16,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356109/eternal-fire-vs-renegades-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m14",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "ihc-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "complexity-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356110/complexity-vs-ihc-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m15",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "imperial-esports",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356111/imperial-vs-liquid-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m16",
+      "stageId": "new-challengers-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "9z-team",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356112/mibr-vs-9z-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m17",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "forze",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-vitality",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356117/vitality-vs-forze-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m18",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "g2-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356118/ence-vs-g2-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m19",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "team-spirit",
+      "teamB": "eternal-fire",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356113/spirit-vs-eternal-fire-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m20",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "bad-news-eagles",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "bad-news-eagles",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356115/bad-news-eagles-vs-imperial-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m21",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "mibr",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356114/astralis-vs-mibr-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m22",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "outsiders",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "outsiders",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 9,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356116/complexity-vs-outsiders-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m23",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "renegades",
+      "teamB": "ihc-esports",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "ihc-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356119/renegades-vs-ihc-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m24",
+      "stageId": "new-challengers-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-liquid",
+      "teamB": "9z-team",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-liquid",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356120/liquid-vs-9z-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m25",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "team-spirit",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-spirit",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356121/astralis-vs-spirit-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m26",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "forze",
+      "teamB": "outsiders",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "outsiders",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356122/forze-vs-outsiders-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m27",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "bad-news-eagles",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356123/ence-vs-bad-news-eagles-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m28",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "ihc-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "imperial-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356124/imperial-vs-ihc-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m29",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "complexity-gaming",
+      "teamB": "team-liquid",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-liquid",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356125/complexity-vs-liquid-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m30",
+      "stageId": "new-challengers-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "eternal-fire",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356126/mibr-vs-eternal-fire-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m31",
+      "stageId": "new-challengers-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "team-liquid",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-liquid",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356127/astralis-vs-liquid-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m32",
+      "stageId": "new-challengers-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "bad-news-eagles",
+      "teamB": "mibr",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "bad-news-eagles",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356129/bad-news-eagles-vs-mibr-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-challengers-stage-m33",
+      "stageId": "new-challengers-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "forze",
+      "teamB": "imperial-esports",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "imperial-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356128/forze-vs-imperial-pgl-major-antwerp-2022-challengers-stage"
+    },
+    {
+      "id": "new-legends-stage-m1",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356130/heroic-vs-liquid-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m2",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "copenhagen-flames",
+      "teamB": "bad-news-eagles",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "copenhagen-flames",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356134/copenhagen-flames-vs-bad-news-eagles-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m3",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "team-vitality",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356131/nip-vs-vitality-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m4",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "outsiders",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356135/cloud9-vs-outsiders-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m5",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "ence",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 8,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356132/faze-vs-ence-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m6",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "team-spirit",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356136/furia-vs-spirit-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m7",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 19,
+          "scoreB": 17
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356133/natus-vincere-vs-g2-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m8",
+      "stageId": "new-legends-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356137/big-vs-imperial-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m9",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "team-spirit",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356138/heroic-vs-spirit-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m10",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "copenhagen-flames",
+      "teamB": "ence",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "copenhagen-flames",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356139/copenhagen-flames-vs-ence-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m11",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "natus-vincere",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 8,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356140/big-vs-natus-vincere-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m12",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356141/cloud9-vs-nip-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m13",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "outsiders",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "outsiders",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 8,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356142/vitality-vs-outsiders-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m14",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "bad-news-eagles",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356143/faze-vs-bad-news-eagles-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m15",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356144/furia-vs-liquid-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m16",
+      "stageId": "new-legends-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356145/g2-vs-imperial-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m17",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "copenhagen-flames",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-spirit",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356150/spirit-vs-copenhagen-flames-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m18",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "natus-vincere",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356151/natus-vincere-vs-nip-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m19",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 19,
+          "scoreB": 17
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356146/heroic-vs-g2-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m20",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "ence",
+      "teamB": "outsiders",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356148/ence-vs-outsiders-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m21",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "furia",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Vertigo",
+          "scoreA": 10,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356149/big-vs-furia-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m22",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "faze-clan",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 8,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356147/cloud9-vs-faze-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m23",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "team-liquid",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356152/vitality-vs-liquid-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m24",
+      "stageId": "new-legends-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "bad-news-eagles",
+      "teamB": "imperial-esports",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "imperial-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356153/bad-news-eagles-vs-imperial-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m25",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "copenhagen-flames",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356154/copenhagen-flames-vs-faze-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m26",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "furia",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356155/nip-vs-furia-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m27",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "heroic",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ence",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356156/ence-vs-heroic-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m28",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "big",
+      "teamB": "team-vitality",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-vitality",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356157/big-vs-vitality-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m29",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "outsiders",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "g2-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356158/g2-vs-outsiders-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m30",
+      "stageId": "new-legends-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "cloud9",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "imperial-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2356159/cloud9-vs-imperial-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m31",
+      "stageId": "new-legends-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "heroic",
+      "teamB": "team-vitality",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "heroic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356160/heroic-vs-vitality-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m32",
+      "stageId": "new-legends-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "furia",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "furia",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356161/g2-vs-furia-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-legends-stage-m33",
+      "stageId": "new-legends-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "copenhagen-flames",
+      "teamB": "imperial-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "copenhagen-flames",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "http://hltv.org/matches/2356162/copenhagen-flames-vs-imperial-pgl-major-antwerp-2022"
+    },
+    {
+      "id": "new-champions-stage-m1",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "furia",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 12
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m2",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 10
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m3",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "copenhagen-flames",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 10
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m4",
+      "stageId": "new-champions-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "heroic",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 10,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m5",
+      "stageId": "new-champions-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "faze-clan",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 23,
+          "scoreB": 25
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m6",
+      "stageId": "new-champions-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "natus-vincere",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 7,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "new-champions-stage-m7",
+      "stageId": "new-champions-stage",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 19,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "faze-clan",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–0",
+      "matchId": "new-champions-stage-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "ence",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-spirit",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "copenhagen-flames",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "ence",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "furia",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-spirit",
+      "seriesScore": "0–2",
+      "matchId": "new-champions-stage-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "heroic",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "1–2",
+      "matchId": "new-champions-stage-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "ninjas-in-pyjamas",
+      "stageId": "new-champions-stage",
+      "stageName": "New Champions Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "new-champions-stage-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "furia",
+      "seriesScore": "1–2",
+      "matchId": "new-legends-stage-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "imperial-esports",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "copenhagen-flames",
+      "seriesScore": "0–2",
+      "matchId": "new-legends-stage-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-vitality",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "heroic",
+      "seriesScore": "1–2",
+      "matchId": "new-legends-stage-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "big",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "team-vitality",
+      "seriesScore": "1–2",
+      "matchId": "new-legends-stage-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "cloud9",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "imperial-esports",
+      "seriesScore": "1–2",
+      "matchId": "new-legends-stage-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "outsiders",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "1–2",
+      "matchId": "new-legends-stage-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "bad-news-eagles",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "imperial-esports",
+      "seriesScore": "0–2",
+      "matchId": "new-legends-stage-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-liquid",
+      "stageId": "new-legends-stage",
+      "stageName": "New Legends Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "team-vitality",
+      "seriesScore": "0–2",
+      "matchId": "new-legends-stage-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "astralis",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "team-liquid",
+      "seriesScore": "0–2",
+      "matchId": "new-challengers-stage-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "forze",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "imperial-esports",
+      "seriesScore": "0–2",
+      "matchId": "new-challengers-stage-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mibr",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "bad-news-eagles",
+      "seriesScore": "1–2",
+      "matchId": "new-challengers-stage-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "complexity-gaming",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "team-liquid",
+      "seriesScore": "0–2",
+      "matchId": "new-challengers-stage-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "eternal-fire",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "mibr",
+      "seriesScore": "0–2",
+      "matchId": "new-challengers-stage-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "ihc-esports",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "imperial-esports",
+      "seriesScore": "1–2",
+      "matchId": "new-challengers-stage-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "9z-team",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "team-liquid",
+      "seriesScore": "0–2",
+      "matchId": "new-challengers-stage-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "renegades",
+      "stageId": "new-challengers-stage",
+      "stageName": "New Challengers Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "ihc-esports",
+      "seriesScore": "0–2",
+      "matchId": "new-challengers-stage-m23",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": true,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "viewer_pass",
+        "title": "Antwerp 2022 Viewer Pass",
+        "detail": "Upgradable Event Coin, active Pick’Em rewards, team graffiti during event, and Souvenir Token progression.",
+        "valveReleaseDate": "2022-05-03",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/4292505348841601752"
+      },
+      {
+        "kind": "pickem",
+        "title": "Antwerp 2022 Pick’Em Challenge",
+        "detail": "Integrated Pick’Em predictions tied to the Viewer Pass Event Coin challenges.",
+        "valveReleaseDate": "2022-05-03",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/4292505348841601752"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Antwerp 2022 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2022-05-03",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/4292505348841601752"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Antwerp 2022 Souvenir Packages",
+        "detail": "Match-specific Souvenir Packages redeemable via Souvenir Tokens from completed Major matches.",
+        "valveReleaseDate": "2022-05-03",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/4292505348841601752"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve CS:GO Official Announcement — PGL Antwerp 2022 Champions!",
+      "url": "https://store.steampowered.com/news/app/730/view/4292505348841601752",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items",
+        "cross_check"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — PGL Major Antwerp 2022 (rev 1330893580)",
+      "url": "https://en.wikipedia.org/wiki/PGL_Major_Antwerp_2022",
+      "revid": 1330893580,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,2584 @@
+{
+  "event": {
+    "slug": "pgl-major-copenhagen-2024",
+    "canonicalPageKey": "tournaments",
+    "name": "PGL Major Copenhagen 2024",
+    "shortName": "Copenhagen 2024",
+    "game": "CS2",
+    "era": "cs2",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "PGL",
+    "city": "Copenhagen",
+    "country": "Denmark",
+    "venue": "Royal Arena",
+    "startDate": "2024-03-17",
+    "endDate": "2024-03-31",
+    "year": 2024,
+    "prizePoolUsd": 1250000,
+    "teamCount": 24,
+    "status": "completed",
+    "championId": "natus-vincere",
+    "championName": "Natus Vincere",
+    "runnerUpId": "faze-clan",
+    "runnerUpName": "FaZe Clan",
+    "finalSeriesScore": "2–1",
+    "finalMaps": "Map 1 9–13, Map 2 13–2, Map 3 3–13",
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "opening-stage",
+      "name": "Opening Stage",
+      "format": "swiss",
+      "dates": "2024-03-17 – 2024-03-20",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "elimination-stage",
+      "name": "Elimination Stage",
+      "format": "swiss",
+      "dates": "2024-03-21 – 2024-03-24",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "playoff-stage",
+      "name": "Playoff Stage",
+      "format": "single_elim",
+      "dates": "2024-03-28 – 2024-03-31",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "elimination-stage",
+      "outcome": "champion",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "elimination-stage",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "team-vitality",
+      "name": "Team Vitality",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "cloud9",
+      "name": "Cloud9",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "eternal-fire",
+      "name": "Eternal Fire",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "mouz",
+      "name": "MOUZ",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "team-spirit",
+      "name": "Team Spirit",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoff-stage"
+    },
+    {
+      "id": "complexity-gaming",
+      "name": "Complexity Gaming",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "pain-gaming",
+      "name": "paiN Gaming",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "virtus-pro",
+      "name": "Virtus.pro",
+      "entryStageId": "elimination-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "ecstatic",
+      "name": "ECSTATIC",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "heroic",
+      "name": "HEROIC",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "imperial-esports",
+      "name": "Imperial Esports",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "furia",
+      "name": "FURIA",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "the-mongolz",
+      "name": "The MongolZ",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "elimination-stage"
+    },
+    {
+      "id": "gamerlegion",
+      "name": "GamerLegion",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "legacy",
+      "name": "Legacy",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "saw",
+      "name": "SAW",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "apeks",
+      "name": "Apeks",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "ence",
+      "name": "ENCE",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "lynn-vision-gaming",
+      "name": "Lynn Vision Gaming",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "amkal-esports",
+      "name": "AMKAL ESPORTS",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    },
+    {
+      "id": "koi",
+      "name": "KOI",
+      "entryStageId": "opening-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "opening-stage"
+    }
+  ],
+  "matches": [
+    {
+      "id": "opening-stage-m1",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "ecstatic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m2",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "eternal-fire",
+      "teamB": "the-mongolz",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m3",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "ence",
+      "teamB": "imperial-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 19,
+          "scoreB": 22
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m4",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "apeks",
+      "teamB": "pain-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m5",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m6",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "gamerlegion",
+      "teamB": "amkal-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "gamerlegion",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m7",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "saw",
+      "teamB": "koi",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "saw",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m8",
+      "stageId": "opening-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m9",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "eternal-fire",
+      "teamB": "pain-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m10",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m11",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "legacy",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m12",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "gamerlegion",
+      "teamB": "saw",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "saw",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m13",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "ecstatic",
+      "teamB": "the-mongolz",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ecstatic",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m14",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "apeks",
+      "teamB": "amkal-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "apeks",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m15",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "ence",
+      "teamB": "koi",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ence",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m16",
+      "stageId": "opening-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m17",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "heroic",
+      "teamB": "eternal-fire",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m18",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "cloud9",
+      "teamB": "saw",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 19,
+          "scoreB": 17
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m19",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "imperial-esports",
+      "teamB": "apeks",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m20",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "pain-gaming",
+      "teamB": "ence",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m21",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "gamerlegion",
+      "teamB": "legacy",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "gamerlegion",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m22",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "ecstatic",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ecstatic",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m23",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "amkal-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 2
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m24",
+      "stageId": "opening-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "koi",
+      "teamB": "furia",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m25",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "eternal-fire",
+      "teamB": "gamerlegion",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 4,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 2
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m26",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "saw",
+      "teamB": "pain-gaming",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m27",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ecstatic",
+      "teamB": "imperial-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ecstatic",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 10,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m28",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "lynn-vision-gaming",
+      "teamB": "the-mongolz",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m29",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "legacy",
+      "teamB": "apeks",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m30",
+      "stageId": "opening-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ence",
+      "teamB": "furia",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m31",
+      "stageId": "opening-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "legacy",
+      "teamB": "the-mongolz",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m32",
+      "stageId": "opening-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "gamerlegion",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 12,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "opening-stage-m33",
+      "stageId": "opening-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "saw",
+      "teamB": "furia",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m1",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "the-mongolz",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m2",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mouz",
+      "teamB": "ecstatic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m3",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "imperial-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "imperial-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m4",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "eternal-fire",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m5",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "pain-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "complexity-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m6",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "heroic",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m7",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "furia",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m8",
+      "stageId": "elimination-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-spirit",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m9",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-spirit",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m10",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mouz",
+      "teamB": "eternal-fire",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m11",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "heroic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "complexity-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 19,
+          "scoreB": 17
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m12",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m13",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "furia",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m14",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "the-mongolz",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m15",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "pain-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m16",
+      "stageId": "elimination-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "ecstatic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m17",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m18",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "complexity-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 1
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m19",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "heroic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m20",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "eternal-fire",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 1,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m21",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m22",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "cloud9",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m23",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "ecstatic",
+      "teamB": "furia",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ecstatic",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 14,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m24",
+      "stageId": "elimination-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "pain-gaming",
+      "teamB": "the-mongolz",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 22,
+          "scoreB": 19
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m25",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "virtus-pro",
+      "teamB": "eternal-fire",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "eternal-fire",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m26",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "complexity-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 19,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m27",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 2,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m28",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "imperial-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 8
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m29",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "pain-gaming",
+      "teamB": "heroic",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m30",
+      "stageId": "elimination-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "ecstatic",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 11
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m31",
+      "stageId": "elimination-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "complexity-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m32",
+      "stageId": "elimination-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "virtus-pro",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 11,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "elimination-stage-m33",
+      "stageId": "elimination-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "pain-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 10
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m1",
+      "stageId": "playoff-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 7,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 19,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m2",
+      "stageId": "playoff-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "cloud9",
+      "teamB": "team-vitality",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 2,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m3",
+      "stageId": "playoff-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "g2-esports",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m4",
+      "stageId": "playoff-stage",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "eternal-fire",
+      "teamB": "natus-vincere",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m5",
+      "stageId": "playoff-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "team-vitality",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m6",
+      "stageId": "playoff-stage",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "g2-esports",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 7
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoff-stage-m7",
+      "stageId": "playoff-stage",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 2
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 3,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "natus-vincere",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–1",
+      "matchId": "playoff-stage-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "faze-clan",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "1–2",
+      "matchId": "playoff-stage-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "1–2",
+      "matchId": "playoff-stage-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-vitality",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "playoff-stage-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "cloud9",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-vitality",
+      "seriesScore": "0–2",
+      "matchId": "playoff-stage-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "eternal-fire",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "playoff-stage-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mouz",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "0–2",
+      "matchId": "playoff-stage-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-spirit",
+      "stageId": "playoff-stage",
+      "stageName": "Playoff Stage",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "playoff-stage-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "complexity-gaming",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "elimination-stage-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "pain-gaming",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "natus-vincere",
+      "seriesScore": "0–2",
+      "matchId": "elimination-stage-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "virtus-pro",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "ecstatic",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "g2-esports",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "heroic",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "pain-gaming",
+      "seriesScore": "0–2",
+      "matchId": "elimination-stage-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "imperial-esports",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "furia",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "ecstatic",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "the-mongolz",
+      "stageId": "elimination-stage",
+      "stageName": "Elimination Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "pain-gaming",
+      "seriesScore": "1–2",
+      "matchId": "elimination-stage-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "gamerlegion",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "imperial-esports",
+      "seriesScore": "1–2",
+      "matchId": "opening-stage-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "legacy",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "the-mongolz",
+      "seriesScore": "0–2",
+      "matchId": "opening-stage-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "saw",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "furia",
+      "seriesScore": "0–2",
+      "matchId": "opening-stage-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "apeks",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "legacy",
+      "seriesScore": "0–2",
+      "matchId": "opening-stage-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "ence",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "furia",
+      "seriesScore": "0–2",
+      "matchId": "opening-stage-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "lynn-vision-gaming",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "the-mongolz",
+      "seriesScore": "0–2",
+      "matchId": "opening-stage-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "amkal-esports",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "the-mongolz",
+      "seriesScore": "1–2",
+      "matchId": "opening-stage-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "koi",
+      "stageId": "opening-stage",
+      "stageName": "Opening Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "furia",
+      "seriesScore": "0–2",
+      "matchId": "opening-stage-m24",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": true,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "viewer_pass",
+        "title": "Copenhagen 2024 Viewer Pass",
+        "detail": "Upgradable Event Coin, active Pick’Em rewards, team graffiti during event, and Souvenir Token progression.",
+        "valveReleaseDate": "2024-03-14",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/7309977427433574998"
+      },
+      {
+        "kind": "pickem",
+        "title": "Copenhagen 2024 Pick’Em Challenge",
+        "detail": "Stage-by-stage tournament predictions inside the in-game Major Hub (free Prime picks; Viewer Pass required for coin upgrades).",
+        "valveReleaseDate": "2024-03-14",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/7309977427433574998"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Copenhagen 2024 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2024-03-14",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/7309977427433574998"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Copenhagen 2024 Souvenir Packages",
+        "detail": "Match-specific Souvenir Packages redeemable via Souvenir Tokens from completed Major matches.",
+        "valveReleaseDate": "2024-03-14",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/7309977427433574998"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — PGL Copenhagen 2024",
+      "url": "https://store.steampowered.com/news/app/730/view/7309977427433574998",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — PGL Copenhagen 2024: Stickers!",
+      "url": "https://store.steampowered.com/news/app/730/view/5686430301716254696",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia (EN) — PGL Major Copenhagen 2024 (Standings Cross-Check)",
+      "url": "https://en.wikipedia.org/wiki/PGL_Major_Copenhagen_2024",
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "cross_check"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — PGL Major Copenhagen 2024 (rev 262039916)",
+      "url": "https://de.wikipedia.org/wiki/PGL_Major:_Kopenhagen_2024",
+      "revid": 262039916,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "Inaugural Counter-Strike 2 Major Championship; introduced free Prime Pick’Em picks alongside the paid Viewer Pass."
+  ]
+}

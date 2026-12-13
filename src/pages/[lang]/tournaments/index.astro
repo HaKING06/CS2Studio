@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TournamentsHubWidget from '../../../components/TournamentsHubWidget.astro';
+import { getStaticLangPaths } from '../../../utils/i18n.js';
+import { getTournamentsUi } from '../../../utils/tournamentsI18n.js';
+
+export const getStaticPaths = getStaticLangPaths;
+
+const { lang } = Astro.params;
+const ui = getTournamentsUi(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  pageKey="tournaments"
+  isPrefixed={true}
+  title={ui.hubTitle}
+  description={ui.hubDesc}
+  keywords={ui.hubKeywords}
+  articleImage="/assets/editorial/tournaments/tournaments-hub.webp"
+>
+  <TournamentsHubWidget lang={lang} isPrefixed={true} />
+</BaseLayout>

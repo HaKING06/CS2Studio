@@ -1,0 +1,800 @@
+---
+import {
+  formatDateRange,
+  formatPrizePool,
+  formatSingleDate,
+  formatStageDates,
+  getTournamentsHubHref,
+  groupStageMatches,
+} from '../utils/tournaments.js';
+import { fmtT, getTournamentsUi } from '../utils/tournamentsI18n.js';
+
+interface Props {
+  doc: any;
+  lang?: string;
+  isPrefixed?: boolean;
+  showSingaporeMyPicks?: boolean;
+}
+
+const { doc, lang = 'en', isPrefixed = false, showSingaporeMyPicks = false } = Astro.props;
+const ui = getTournamentsUi(lang);
+
+const ev = doc.event;
+const stages = doc.stages || [];
+const teams = doc.teams || [];
+const matches = doc.matches || [];
+const eliminations = doc.eliminations || [];
+const inGameItems = doc.inGameItems || {};
+const sources = doc.sources || [];
+const notes = doc.notes || [];
+
+const hubHref = getTournamentsHubHref(lang, isPrefixed);
+const dateRange = formatDateRange(ev.startDate, ev.endDate, lang);
+const verifiedDate = formatSingleDate(ev.lastVerifiedAt, lang);
+const prizeText = ev.prizePoolUsd ? formatPrizePool(ev.prizePoolUsd, lang) : null;
+
+const teamNameById = new Map<string, string>(teams.map((t: any) => [t.id, t.name]));
+const stageNameById = new Map<string, string>(stages.map((s: any) => [s.id, s.name]));
+const elimByTeamId = new Map<string, any>(eliminations.map((e: any) => [e.teamId, e]));
+
+const playoffsStage = stages.find((s: any) => s.format === 'single_elim') || null;
+const playoffsGrouped = playoffsStage
+  ? groupStageMatches(
+      playoffsStage,
+      matches.filter((m: any) => m.stageId === playoffsStage.id),
+    )
+  : null;
+
+const stageSections = stages.map((st: any, idx: number) => {
+  const stMatches = matches.filter((m: any) => m.stageId === st.id);
+  return {
+    st,
+    idx,
+    stMatches,
+    grouped: groupStageMatches(st, stMatches),
+    isOpenByDefault: st.format === 'single_elim' || stages.length <= 2 || idx === stages.length - 1,
+  };
+});
+
+const stageFormatLabel = (fmt: string) => {
+  if (fmt === 'swiss') return ui.stageFormatSwiss;
+  if (fmt === 'gsl') return ui.stageFormatGsl;
+  if (fmt === 'single_elim') return ui.stageFormatPlayoffs;
+  return ui.stageFormatRmr;
+};
+
+const supportLabel = (code: string) => {
+  if (code === 'official_status') return ui.sourceSupportsOfficial;
+  if (code === 'in_game_items') return ui.sourceSupportsItems;
+  if (code === 'scores_and_eliminations') return ui.sourceSupportsScores;
+  return ui.sourceSupportsCrossCheck;
+};
+
+const itemKindBadge = (kind: string) => {
+  if (kind === 'sticker_capsule') return ui.badgeStickerCapsule;
+  if (kind === 'major_shop_stickers') return ui.badgeDirectStickers;
+  if (kind === 'viewer_pass') return ui.badgeViewerPass;
+  if (kind === 'pickem') return ui.badgePickEm;
+  if (kind === 'souvenir') return ui.badgeSouvenir;
+  return ui.badgeValveEvent;
+};
+
+const myPicksUiPayload = showSingaporeMyPicks
+  ? {
+      myPicksEmpty: ui.myPicksEmpty,
+      myPicksSavedAt: ui.myPicksSavedAt,
+      myPicksCorrect: ui.myPicksCorrect,
+      myPicksStagePass: ui.myPicksStagePass,
+      myPicksStageMiss: ui.myPicksStageMiss,
+      myPicksPlayoffsSummary: ui.myPicksPlayoffsSummary,
+      myPicksCat30: ui.myPicksCat30,
+      myPicksCatAdv: ui.myPicksCatAdv,
+      myPicksCat03: ui.myPicksCat03,
+      myPicksCatQf: ui.myPicksCatQf,
+      myPicksCatSf: ui.myPicksCatSf,
+      myPicksCatGf: ui.myPicksCatGf,
+    }
+  : null;
+---
+
+<article class="w-full max-w-6xl mx-auto flex flex-col gap-6 sm:gap-8">
+  <!-- Breadcrumb -->
+  <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-xs font-mono text-zinc-400">
+    <a href={hubHref} class="inline-flex items-center gap-1.5 text-zinc-300 hover:text-amber-300 transition-colors">
+      <span aria-hidden="true" class="inline-block rtl:rotate-180">←</span>
+      <span>{ui.backToHub}</span>
+    </a>
+    <span aria-hidden="true" class="text-zinc-600">/</span>
+    <span class="text-zinc-500 truncate">{ev.name}</span>
+  </nav>
+
+  <!-- Event Header Banner -->
+  <header class="relative overflow-hidden rounded-2xl border border-zinc-800/90 bg-zinc-950 shadow-2xl">
+    <img
+      src={ev.coverImage}
+      alt={ev.name}
+      width="1200"
+      height="630"
+      loading="eager"
+      decoding="async"
+      class="absolute inset-0 h-full w-full object-cover opacity-28 pointer-events-none select-none"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/88 to-[#09090b]/55 pointer-events-none"></div>
+
+    <div class="relative z-10 p-5 sm:p-8 flex flex-col gap-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          class={`inline-flex items-center rounded-md px-2.5 py-0.5 text-[11px] font-mono font-semibold uppercase tracking-wider border ${
+            ev.isMajor
+              ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+              : 'border-sky-500/40 bg-sky-500/15 text-sky-300'
+          }`}
+        >
+          {ev.isMajor ? ui.badgeMajor : ui.badgeValveEvent}
+        </span>
+        <span class="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900/85 px-2 py-0.5 text-[11px] font-mono font-semibold text-zinc-200">
+          {ev.game}
+        </span>
+        <span class="inline-flex items-center rounded-md border border-zinc-700/80 bg-zinc-900/75 px-2.5 py-0.5 text-[11px] font-mono text-zinc-300">
+          {ui.badgeCompleted}
+        </span>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+          {ev.name}
+        </h1>
+        <p class="text-sm text-zinc-300 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+          <span>{ev.city}, {ev.country}</span>
+          {ev.venue && (
+            <>
+              <span class="text-zinc-600">·</span>
+              <span class="text-zinc-400">{ev.venue}</span>
+            </>
+          )}
+          <span class="text-zinc-600">·</span>
+          <span>{dateRange}</span>
+        </p>
+      </div>
+
+      <!-- Event Metadata Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelOrganizer}</div>
+          <div class="text-sm font-semibold text-zinc-100 mt-0.5 truncate">{ev.organizer}</div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelPrizePool}</div>
+          <div class="text-sm font-semibold font-mono text-zinc-100 mt-0.5" dir="ltr">{prizeText || '—'}</div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+            {ui.labelTeamsCount} / {ui.labelMatchesCount}
+          </div>
+          <div class="text-sm font-semibold font-mono text-zinc-100 mt-0.5" dir="ltr">
+            {teams.length} · {matches.length}
+          </div>
+        </div>
+        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/75 px-3.5 py-2.5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelLastVerified}</div>
+          <div class="text-sm font-semibold text-zinc-100 mt-0.5">{verifiedDate}</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 1. Official Results Summary + Top Playoffs Bracket -->
+  <section aria-labelledby="sec-summary-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-5">
+    <h2 id="sec-summary-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+      {ui.secSummary}
+    </h2>
+
+    {ev.championName ? (
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-6 rounded-xl border border-amber-500/35 bg-gradient-to-br from-amber-500/12 via-zinc-950 to-zinc-950 p-4 sm:p-5 flex flex-col gap-2">
+          <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-amber-400">
+            {ui.labelChampion}
+          </span>
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="text-2xl sm:text-3xl font-bold text-white tracking-tight" dir="ltr">
+              {ev.championName}
+            </span>
+            {ev.finalSeriesScore && (
+              <span class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2.5 py-1 text-sm font-mono font-bold text-amber-200" dir="ltr">
+                {ev.finalSeriesScore}
+              </span>
+            )}
+          </div>
+          {ev.runnerUpName && (
+            <p class="text-sm text-zinc-300">
+              <span class="text-zinc-500">{ui.labelRunnerUp}: </span>
+              <span class="font-medium text-zinc-100" dir="ltr">{ev.runnerUpName}</span>
+            </p>
+          )}
+          {ev.finalMaps && (
+            <p class="text-xs font-mono text-zinc-400 pt-1 border-t border-zinc-800/80" dir="ltr">
+              {ev.finalMaps}
+            </p>
+          )}
+        </div>
+
+        <div class="md:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {ev.thirdPlaceWinnerName && (
+            <div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 flex flex-col justify-between gap-1">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelThirdPlace}</span>
+              <span class="text-base font-semibold text-white" dir="ltr">{ev.thirdPlaceWinnerName}</span>
+              <span class="text-xs font-mono text-zinc-400" dir="ltr">{ev.thirdPlaceScore || ''}</span>
+            </div>
+          )}
+          {ev.mvp && (
+            <div class="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 flex flex-col justify-between gap-1">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelMvp}</span>
+              <span class="text-base font-semibold text-amber-200" dir="ltr">{ev.mvp}</span>
+              <span class="text-xs text-zinc-500">{ev.shortName}</span>
+            </div>
+          )}
+          {!ev.thirdPlaceWinnerName && !ev.mvp && (
+            <div class="sm:col-span-2 rounded-xl border border-zinc-800 bg-zinc-900/50 p-4 flex flex-col justify-center gap-1.5">
+              <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-500">{ui.labelFinalScore}</span>
+              <div class="text-base sm:text-lg font-semibold text-white flex flex-wrap items-center gap-2" dir="ltr">
+                <span>{ev.championName}</span>
+                <span class="text-amber-400 font-mono">{ev.finalSeriesScore}</span>
+                <span class="text-zinc-400">{ev.runnerUpName}</span>
+              </div>
+              <span class="text-xs text-zinc-400">{ev.venue || ev.city} · {dateRange}</span>
+            </div>
+          )}
+        </div>
+      </div>
+    ) : (
+      <div class="rounded-xl border border-sky-500/30 bg-sky-500/8 p-4 sm:p-5 flex flex-col gap-2">
+        <span class="text-xs font-mono font-semibold uppercase tracking-wider text-sky-300">
+          {ui.ticketNoChampion}
+        </span>
+        {stages[0]?.summaryNote && (
+          <p class="text-sm text-zinc-200 leading-relaxed">{stages[0].summaryNote}</p>
+        )}
+      </div>
+    )}
+
+    <!-- Top Playoffs Bracket Snapshot (immediately visible at top for every Major!) -->
+    {playoffsStage && playoffsGrouped && playoffsGrouped.kind === 'playoffs' && (
+      <div class="pt-3 border-t border-zinc-800/80 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm sm:text-base font-semibold text-zinc-100">
+            {playoffsStage.name}
+          </h3>
+          <span class="text-xs font-mono text-zinc-500">
+            {formatStageDates(playoffsStage.dates, lang)}
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <!-- Quarterfinals -->
+          <div class="flex flex-col gap-2">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-1">
+              {ui.myPicksCatQf}
+            </div>
+            {playoffsGrouped.qf.map((m: any) => {
+              const nameA = teamNameById.get(m.teamA) || m.teamA;
+              const nameB = teamNameById.get(m.teamB) || m.teamB;
+              return (
+                <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/60 p-3 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                    <span class={m.winnerId === m.teamA ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
+                      {nameA}
+                    </span>
+                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamA ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
+                      {m.scoreA}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                    <span class={m.winnerId === m.teamB ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
+                      {nameB}
+                    </span>
+                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamB ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
+                      {m.scoreB}
+                    </span>
+                  </div>
+                  {m.maps && m.maps.length > 0 && (
+                    <div class="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/70 truncate" dir="ltr">
+                      {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <!-- Semifinals -->
+          <div class="flex flex-col gap-2">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-1">
+              {ui.myPicksCatSf}
+            </div>
+            {playoffsGrouped.sf.map((m: any) => {
+              const nameA = teamNameById.get(m.teamA) || m.teamA;
+              const nameB = teamNameById.get(m.teamB) || m.teamB;
+              return (
+                <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/60 p-3 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                    <span class={m.winnerId === m.teamA ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
+                      {nameA}
+                    </span>
+                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamA ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
+                      {m.scoreA}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                    <span class={m.winnerId === m.teamB ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
+                      {nameB}
+                    </span>
+                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamB ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
+                      {m.scoreB}
+                    </span>
+                  </div>
+                  {m.maps && m.maps.length > 0 && (
+                    <div class="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/70 truncate" dir="ltr">
+                      {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <!-- Grand Final (+ optional 3rd-Place Decider) -->
+          <div class="flex flex-col gap-2">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-amber-400 px-1">
+              {ui.labelFinalScore}
+            </div>
+            {playoffsGrouped.gf.map((m: any) => {
+              const nameA = teamNameById.get(m.teamA) || m.teamA;
+              const nameB = teamNameById.get(m.teamB) || m.teamB;
+              return (
+                <div class="rounded-xl border border-amber-500/40 bg-amber-500/8 p-3.5 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2 text-sm" dir="ltr">
+                    <span class={m.winnerId === m.teamA ? 'font-bold text-white truncate' : 'text-zinc-300 truncate'}>
+                      {nameA}
+                    </span>
+                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamA ? 'text-amber-300 font-bold' : 'text-zinc-400'}`}>
+                      {m.scoreA}
+                    </span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 text-sm" dir="ltr">
+                    <span class={m.winnerId === m.teamB ? 'font-bold text-white truncate' : 'text-zinc-300 truncate'}>
+                      {nameB}
+                    </span>
+                    <span class={`font-mono shrink-0 ${m.winnerId === m.teamB ? 'text-amber-300 font-bold' : 'text-zinc-400'}`}>
+                      {m.scoreB}
+                    </span>
+                  </div>
+                  {m.maps && m.maps.length > 0 && (
+                    <div class="text-[11px] font-mono text-amber-200/80 pt-1.5 border-t border-amber-500/20 leading-relaxed" dir="ltr">
+                      {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            {playoffsGrouped.tp.length > 0 && (
+              <div class="mt-1 flex flex-col gap-1.5">
+                <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-1">
+                  {ui.labelThirdPlace}
+                </div>
+                {playoffsGrouped.tp.map((m: any) => {
+                  const nameA = teamNameById.get(m.teamA) || m.teamA;
+                  const nameB = teamNameById.get(m.teamB) || m.teamB;
+                  return (
+                    <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/60 p-3 flex flex-col gap-1.5">
+                      <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                        <span class={m.winnerId === m.teamA ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
+                          {nameA}
+                        </span>
+                        <span class={`font-mono shrink-0 ${m.winnerId === m.teamA ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
+                          {m.scoreA}
+                        </span>
+                      </div>
+                      <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                        <span class={m.winnerId === m.teamB ? 'font-semibold text-white truncate' : 'text-zinc-400 truncate'}>
+                          {nameB}
+                        </span>
+                        <span class={`font-mono shrink-0 ${m.winnerId === m.teamB ? 'text-amber-300 font-bold' : 'text-zinc-500'}`}>
+                          {m.scoreB}
+                        </span>
+                      </div>
+                      {m.maps && m.maps.length > 0 && (
+                        <div class="text-[10px] font-mono text-zinc-500 pt-1 border-t border-zinc-800/70 truncate" dir="ltr">
+                          {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    )}
+  </section>
+
+  <!-- 2. Tournament Stages in Authentic Chronological Order & Names (100% static HTML, works without JS!) -->
+  {matches.length > 0 && (
+    <section aria-labelledby="sec-stages-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="sec-stages-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+          {ui.secStages}
+        </h2>
+        <div class="flex flex-wrap gap-1.5">
+          {stages.map((st: any) => (
+            <a
+              href={`#stage-${st.id}`}
+              class="rounded-lg border border-zinc-800 bg-zinc-900/70 px-2.5 py-1 text-xs font-mono text-zinc-300 hover:border-amber-500/40 hover:text-amber-300 transition-colors"
+            >
+              {st.name}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-3">
+        {stageSections.map(({ st, idx, stMatches, grouped, isOpenByDefault }) => (
+            <details
+              id={`stage-${st.id}`}
+              open={isOpenByDefault}
+              class="group rounded-xl border border-zinc-800/90 bg-zinc-900/35 overflow-hidden"
+            >
+              <summary class="flex flex-wrap items-center justify-between gap-2 px-4 py-3.5 cursor-pointer select-none list-none hover:bg-zinc-900/70 transition-colors">
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <span class="text-xs font-mono text-amber-400">0{idx + 1}</span>
+                  <h3 class="text-sm sm:text-base font-semibold text-white">{st.name}</h3>
+                  <span class="rounded border border-zinc-700/80 bg-zinc-900 px-2 py-0.5 text-[10px] font-mono text-zinc-400">
+                    {stageFormatLabel(st.format)}
+                  </span>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-mono text-zinc-400">
+                  {st.dates && <span class="hidden sm:inline">{formatStageDates(st.dates, lang)}</span>}
+                  <span dir="ltr">{stMatches.length} {ui.ticketMatches}</span>
+                  <span aria-hidden="true" class="text-zinc-500 transition-transform group-open:rotate-180">▾</span>
+                </div>
+              </summary>
+
+              <div class="px-4 pb-4 pt-2 border-t border-zinc-800/70 flex flex-col gap-4">
+                {grouped.kind === 'swiss' && (
+                  <div class="flex flex-col gap-4">
+                    {grouped.rounds.map((rd: any) => (
+                      <div class="flex flex-col gap-2">
+                        <div class="text-xs font-mono font-semibold uppercase tracking-wider text-zinc-400">
+                          {fmtT(ui.labelRound, { n: rd.round })}
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                          {rd.matches.map((m: any) => {
+                            const nameA = teamNameById.get(m.teamA) || m.teamA;
+                            const nameB = teamNameById.get(m.teamB) || m.teamB;
+                            return (
+                              <div class="rounded-lg border border-zinc-800/80 bg-zinc-950/75 px-3 py-2.5 flex flex-col gap-1">
+                                <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                                  <span class={`truncate flex-1 ${m.winnerId === m.teamA ? 'font-semibold text-white' : 'text-zinc-400'}`}>
+                                    {nameA}
+                                  </span>
+                                  <span class="font-mono text-xs px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-amber-300 shrink-0">
+                                    {m.scoreA}–{m.scoreB}
+                                  </span>
+                                  <span class={`truncate flex-1 text-right ${m.winnerId === m.teamB ? 'font-semibold text-white' : 'text-zinc-400'}`}>
+                                    {nameB}
+                                  </span>
+                                </div>
+                                <div class="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono text-zinc-500" dir="ltr">
+                                  <span>
+                                    {[m.pool ? `Pool ${m.pool}` : null, m.bo ? fmtT(ui.labelBo, { n: m.bo }) : null]
+                                      .filter(Boolean)
+                                      .join(' · ')}
+                                  </span>
+                                  {m.maps && m.maps.length > 0 && (
+                                    <span class="truncate max-w-[260px]">
+                                      {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(', ')}
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {grouped.kind === 'gsl' && (
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {grouped.groups.map((grp: any) => (
+                      <div class="rounded-xl border border-zinc-800/80 bg-zinc-950/60 p-3 flex flex-col gap-2">
+                        <div class="text-xs font-mono font-semibold uppercase tracking-wider text-amber-400/90">
+                          {grp.group}
+                        </div>
+                        {grp.matches.map((m: any) => {
+                          const nameA = teamNameById.get(m.teamA) || m.teamA;
+                          const nameB = teamNameById.get(m.teamB) || m.teamB;
+                          return (
+                            <div class="rounded-lg border border-zinc-800/70 bg-zinc-900/50 px-2.5 py-2 flex flex-col gap-1">
+                              <div class="flex items-center justify-between gap-2 text-xs" dir="ltr">
+                                <span class={`truncate flex-1 ${m.winnerId === m.teamA ? 'font-semibold text-white' : 'text-zinc-400'}`}>
+                                  {nameA}
+                                </span>
+                                <span class="font-mono text-amber-300 shrink-0">
+                                  {m.scoreA}–{m.scoreB}
+                                </span>
+                                <span class={`truncate flex-1 text-right ${m.winnerId === m.teamB ? 'font-semibold text-white' : 'text-zinc-400'}`}>
+                                  {nameB}
+                                </span>
+                              </div>
+                              <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-zinc-500" dir="ltr">
+                                <span>{m.matchLabel}</span>
+                                {m.maps && m.maps.length > 0 && (
+                                  <span class="truncate">
+                                    {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(', ')}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {grouped.kind === 'playoffs' && (
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    {[...grouped.qf, ...grouped.sf, ...grouped.tp, ...grouped.gf].map((m: any) => {
+                      const nameA = teamNameById.get(m.teamA) || m.teamA;
+                      const nameB = teamNameById.get(m.teamB) || m.teamB;
+                      return (
+                        <div class="rounded-lg border border-zinc-800/80 bg-zinc-950/75 px-3 py-2.5 flex flex-col gap-1">
+                          <div class="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                            <span>{m.matchLabel}</span>
+                            <span dir="ltr">{m.bo ? fmtT(ui.labelBo, { n: m.bo }) : ''}</span>
+                          </div>
+                          <div class="flex items-center justify-between gap-2 text-xs sm:text-sm" dir="ltr">
+                            <span class={`truncate flex-1 ${m.winnerId === m.teamA ? 'font-semibold text-white' : 'text-zinc-400'}`}>
+                              {nameA}
+                            </span>
+                            <span class="font-mono text-xs px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-amber-300 shrink-0">
+                              {m.scoreA}–{m.scoreB}
+                            </span>
+                            <span class={`truncate flex-1 text-right ${m.winnerId === m.teamB ? 'font-semibold text-white' : 'text-zinc-400'}`}>
+                              {nameB}
+                            </span>
+                          </div>
+                          {m.maps && m.maps.length > 0 && (
+                            <div class="text-[10px] font-mono text-zinc-500 truncate" dir="ltr">
+                              {m.maps.map((mp: any) => `${mp.map} ${mp.scoreA}–${mp.scoreB}`).join(' · ')}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </details>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 3. Teams & Match-Proven Eliminations -->
+  <section aria-labelledby="sec-teams-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4">
+    <h2 id="sec-teams-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+      {ui.secTeams}
+    </h2>
+
+    <div class="overflow-x-auto -mx-2 px-2">
+      <table class="w-full min-w-[600px] text-start border-collapse text-xs sm:text-sm">
+        <thead>
+          <tr class="border-b border-zinc-800 text-[11px] font-mono uppercase tracking-wider text-zinc-500">
+            <th class="py-2.5 pe-3 text-start font-medium">{ui.colTeam}</th>
+            <th class="py-2.5 px-3 text-start font-medium">{ui.colEntry}</th>
+            <th class="py-2.5 px-3 text-start font-medium">{ui.colOutcome}</th>
+            <th class="py-2.5 px-3 text-start font-medium">{ui.colStage}</th>
+            <th class="py-2.5 px-3 text-start font-medium">{ui.colEliminatedBy}</th>
+            <th class="py-2.5 ps-3 text-end font-medium">{ui.colScore}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-800/60">
+          {teams.map((t: any) => {
+            const el = elimByTeamId.get(t.id);
+            const entryStage = stageNameById.get(t.entryStageId) || '—';
+            const outcome = el?.outcome || t.outcome;
+            const oppName = el?.eliminatedBy ? teamNameById.get(el.eliminatedBy) || el.eliminatedBy : '—';
+
+            let stageDetail = '—';
+            if (el) {
+              if (el.format === 'swiss' && el.round && el.record) {
+                stageDetail = `${el.stageName} · ${fmtT(ui.swissRoundRecord, { round: el.round, record: el.record })}`;
+              } else if (el.matchLabel) {
+                stageDetail = `${el.stageName} · ${el.matchLabel}`;
+              } else {
+                stageDetail = el.stageName;
+              }
+            } else if (t.tierLabel) {
+              stageDetail = t.tierLabel;
+            }
+
+            const badgeClass =
+              outcome === 'champion'
+                ? 'border-amber-500/45 bg-amber-500/15 text-amber-300'
+                : outcome === 'runner_up'
+                  ? 'border-zinc-500/50 bg-zinc-800 text-zinc-100'
+                  : outcome === 'qualified_tier'
+                    ? 'border-sky-500/35 bg-sky-500/10 text-sky-300'
+                    : 'border-zinc-800 bg-zinc-900/70 text-zinc-400';
+
+            const outcomeText =
+              outcome === 'champion'
+                ? ui.outcomeChampion
+                : outcome === 'runner_up'
+                  ? ui.outcomeRunnerUp
+                  : outcome === 'qualified_tier'
+                    ? ui.outcomeQualified
+                    : ui.outcomeEliminated;
+
+            return (
+              <tr class="hover:bg-zinc-900/40 transition-colors">
+                <td class="py-2.5 pe-3 font-semibold text-zinc-100 whitespace-nowrap" dir="ltr">
+                  {t.name}
+                </td>
+                <td class="py-2.5 px-3 text-zinc-400 whitespace-nowrap">
+                  {entryStage}
+                </td>
+                <td class="py-2.5 px-3 whitespace-nowrap">
+                  <span class={`inline-flex rounded border px-2 py-0.5 text-[11px] font-mono ${badgeClass}`}>
+                    {outcomeText}
+                  </span>
+                </td>
+                <td class="py-2.5 px-3 text-zinc-300">
+                  {stageDetail}
+                </td>
+                <td class="py-2.5 px-3 text-zinc-300 whitespace-nowrap" dir="ltr">
+                  {oppName}
+                </td>
+                <td class="py-2.5 ps-3 text-end font-mono text-zinc-300 whitespace-nowrap" dir="ltr">
+                  {el?.seriesScore || '—'}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. Separate In-Game Items Section -->
+  {Array.isArray(inGameItems.items) && inGameItems.items.length > 0 && (
+    <section aria-labelledby="sec-ingame-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4">
+      <div class="flex flex-col gap-1.5">
+        <h2 id="sec-ingame-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+          {ui.secInGame}
+        </h2>
+        <p class="text-xs text-zinc-400 leading-relaxed">
+          {ui.inGameDisclaimer}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {inGameItems.items.map((item: any) => (
+          <div class="rounded-xl border border-zinc-800/90 bg-zinc-900/45 p-4 flex flex-col justify-between gap-3">
+            <div class="flex flex-col gap-1.5">
+              <span class="inline-flex w-fit rounded border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono uppercase tracking-wider text-amber-300">
+                {itemKindBadge(item.kind)}
+              </span>
+              <h3 class="text-sm font-semibold text-white">{item.title}</h3>
+              <p class="text-xs text-zinc-400 leading-relaxed">{item.detail}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-zinc-800/70 text-[11px] font-mono">
+              {item.valveReleaseDate && (
+                <span class="text-zinc-500">
+                  {fmtT(ui.inGameReleaseDate, { date: formatSingleDate(item.valveReleaseDate, lang) })}
+                </span>
+              )}
+              {item.valveSourceUrl && (
+                <a
+                  href={item.valveSourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-amber-400 hover:text-amber-300 underline underline-offset-2"
+                >
+                  {ui.inGameOfficialPost}
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <!-- 5. Read-Only "My Saved Picks / Tahminlerim" (Singapore 2026 Archive ONLY) -->
+  {showSingaporeMyPicks && (
+    <section
+      id="singapore-my-picks-readonly"
+      aria-labelledby="sec-mypicks-title"
+      class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="sec-mypicks-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+          {ui.secMyPicks}
+        </h2>
+        <span class="inline-flex items-center rounded-md border border-zinc-700 bg-zinc-900 px-2.5 py-1 text-[11px] font-mono text-zinc-300">
+          {ui.myPicksClosedBadge}
+        </span>
+      </div>
+      <p class="text-sm text-zinc-400 leading-relaxed">
+        {ui.myPicksIntro}
+      </p>
+      <div id="singapore-my-picks-body" data-ui={JSON.stringify(myPicksUiPayload)}>
+        <div class="rounded-xl border border-zinc-800/90 bg-zinc-950/70 px-4 py-4 text-sm text-zinc-400">
+          {ui.myPicksEmpty}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 6. Sources, Verification & Archive Notes -->
+  <section aria-labelledby="sec-sources-title" class="rounded-2xl border border-zinc-800/90 bg-zinc-950/85 p-5 sm:p-6 flex flex-col gap-4">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 id="sec-sources-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+        {ui.secSources}
+      </h2>
+      <span class="text-xs font-mono text-zinc-500">
+        {ui.labelLastVerified}: {verifiedDate}
+      </span>
+    </div>
+
+    <ul class="flex flex-col gap-2.5">
+      {sources.map((src: any) => (
+        <li class="rounded-xl border border-zinc-800/80 bg-zinc-900/40 p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="flex flex-col gap-1 min-w-0">
+            <a
+              href={src.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-sm font-medium text-zinc-100 hover:text-amber-300 underline decoration-zinc-700 underline-offset-2 break-words"
+            >
+              {src.name}
+            </a>
+            <span class="text-[11px] font-mono text-zinc-500">
+              {src.license} · {formatSingleDate(src.verifiedAt, lang)}
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 shrink-0">
+            {(src.supports || []).map((sup: string) => (
+              <span class="rounded border border-zinc-700/80 bg-zinc-950 px-2 py-0.5 text-[10px] font-mono text-zinc-300">
+                {supportLabel(sup)}
+              </span>
+            ))}
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    {notes.length > 0 && (
+      <div class="pt-3 border-t border-zinc-800/80 flex flex-col gap-2">
+        <h3 class="text-xs font-mono uppercase tracking-wider text-zinc-500">{ui.secNotes}</h3>
+        <ul class="list-disc ps-5 flex flex-col gap-1.5 text-xs text-zinc-400 leading-relaxed">
+          {notes.map((n: string) => (
+            <li>{n}</li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </section>
+</article>
+
+{showSingaporeMyPicks && (
+  <script>
+    import { mountSingaporeArchivePicks } from '../scripts/singaporeArchivePicks.js';
+    mountSingaporeArchivePicks();
+  </script>
+)}

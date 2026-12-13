@@ -130,7 +130,8 @@
     "chickens": "Chickens",
     "articles": "Articles",
     "performanceCheck": "Perf Check",
-    "configLab": "Config Lab"
+    "configLab": "Config Lab",
+    "tournaments": "Tournaments"
   },
   "hero": {
     "badge": "100% Client-Side • Zero Login • Instant Autoexec",

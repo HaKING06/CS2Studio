@@ -1,7 +1,7 @@
 /**
- * PGL Major Singapore 2026 — Official 32-Team Registry & Verified Swiss Dataset
+ * PGL Major Singapore 2026 — Official 32-Team Registry & Final Archived Dataset
  * Event Dates: Nov 24 – Dec 13, 2026 (Playoffs: Singapore Indoor Stadium, $1,250,000)
- * Hydrated directly from Liquipedia snapshot (`public/data/singapore2026.json`) + Live Edge Sync.
+ * Final frozen archive snapshot (`src/utils/singaporeSnapshot.js`). Live polling disabled.
  */
 import liveSnapshot from './singaporeSnapshot.js';
 
@@ -11,7 +11,11 @@ export const MAJOR_META = {
   dates: 'Nov 24 – Dec 13, 2026',
   venue: 'Singapore Indoor Stadium',
   prizePool: '$1,250,000',
-  snapshotDate: liveSnapshot.syncedAt || '2026-12-06T17:05:00Z',
+  status: 'completed',
+  archived: true,
+  championId: 'furia',
+  runnerUpId: 'navi',
+  snapshotDate: liveSnapshot.syncedAt || '2026-12-13T17:45:00Z',
   activeStage: 'playoffs',
   majorEmblem: '/assets/major/singapore2026_emblem.svg',
   majorLion: '/assets/major/singapore2026_lion.svg',
@@ -22,7 +26,7 @@ export const SINGAPORE_TEAMS = {
   mouz: { id: 'mouz', name: 'MOUZ', short: 'MOUZ', region: 'EU', entry: 'Stage 3', seed: 1, color: '#ef4444', logo: '/assets/teams/mouz.svg' },
   vitality: { id: 'vitality', name: 'Team Vitality', short: 'VIT', region: 'EU', entry: 'Stage 3', seed: 2, color: '#facc15', logo: '/assets/teams/vitality.svg' },
   aurora: { id: 'aurora', name: 'Aurora Gaming', short: 'AUR', region: 'EU', entry: 'Stage 3', seed: 3, color: '#38bdf8', logo: '/assets/teams/aurora.svg' },
-  furia: { id: 'furia', name: 'FURIA Esports', short: 'FURIA', region: 'AM', entry: 'Stage 3', seed: 4, color: '#94a3b8', logo: '/assets/teams/furia.svg' },
+  furia: { id: 'furia', name: 'FURIA', short: 'FURIA', region: 'AM', entry: 'Stage 3', seed: 4, color: '#94a3b8', logo: '/assets/teams/furia.svg' },
   spirit: { id: 'spirit', name: 'Team Spirit', short: 'TS', region: 'EU', entry: 'Stage 3', seed: 5, color: '#cbd5e1', logo: '/assets/teams/spirit.svg' },
   betboom: { id: 'betboom', name: 'BetBoom Team', short: 'BB', region: 'EU', entry: 'Stage 3', seed: 6, color: '#fb923c', logo: '/assets/teams/betboom.svg' },
   falcons: { id: 'falcons', name: 'Team Falcons', short: 'FLC', region: 'EU', entry: 'Stage 3', seed: 7, color: '#22c55e', logo: '/assets/teams/falcons.svg' },
@@ -31,7 +35,7 @@ export const SINGAPORE_TEAMS = {
   // Stage 2 Direct Invites
   fut: { id: 'fut', name: 'FUT Esports', short: 'FUT', region: 'EU', entry: 'Stage 2', seed: 9, color: '#f97316', logo: '/assets/teams/fut.svg' },
   g2: { id: 'g2', name: 'G2 Esports', short: 'G2', region: 'EU', entry: 'Stage 2', seed: 10, color: '#e11d48', logo: '/assets/teams/g2.svg' },
-  theone: { id: 'theone', name: '1win (The One)', short: '1W', region: 'EU', entry: 'Stage 2', seed: 11, color: '#a855f7', logo: '/assets/teams/theone.svg' },
+  theone: { id: 'theone', name: 'THE ONE', formerName: '1win', short: 'ONE', region: 'EU', entry: 'Stage 2', seed: 11, color: '#a855f7', logo: '/assets/teams/theone.svg' },
   nip: { id: 'nip', name: 'Ninjas in Pyjamas', short: 'NIP', region: 'EU', entry: 'Stage 1', seed: 12, color: '#d4e157', logo: '/assets/teams/nip.svg' },
   astralis: { id: 'astralis', name: 'Astralis', short: 'AST', region: 'EU', entry: 'Stage 2', seed: 13, color: '#ef4444', logo: '/assets/teams/astralis.svg' },
   nemiga: { id: 'nemiga', name: 'Nemiga Gaming', short: 'NEM', region: 'EU', entry: 'Stage 2', seed: 14, color: '#f43f5e', logo: '/assets/teams/nemiga.svg' },
@@ -45,7 +49,7 @@ export const SINGAPORE_TEAMS = {
   liquid: { id: 'liquid', name: 'Team Liquid', short: 'TL', region: 'AM', entry: 'Stage 1', seed: 20, color: '#60a5fa', logo: '/assets/teams/liquid.svg' },
   ef: { id: 'ef', name: 'Eternal Fire', short: 'EF', region: 'EU', entry: 'Stage 1', seed: 21, color: '#f97316', logo: '/assets/teams/ef.svg' },
   parivision: { id: 'parivision', name: 'PARIVISION', short: 'PVIS', region: 'EU', entry: 'Stage 1', seed: 22, color: '#2dd4bf', logo: '/assets/teams/parivision.svg' },
-  lynn: { id: 'lynn', name: 'Lynn Vision', short: 'LVG', region: 'AS', entry: 'Stage 1', seed: 23, color: '#fbbf24', logo: '/assets/teams/lynn.svg' },
+  lynn: { id: 'lynn', name: 'Lynn Vision Gaming', short: 'LVG', region: 'AS', entry: 'Stage 1', seed: 23, color: '#fbbf24', logo: '/assets/teams/lynn.svg' },
   imperial: { id: 'imperial', name: 'Imperial Esports', short: 'IMP', region: 'AM', entry: 'Stage 1', seed: 24, color: '#22c55e', logo: '/assets/teams/imperial.svg' },
   m80: { id: 'm80', name: 'M80', short: 'M80', region: 'AM', entry: 'Stage 1', seed: 25, color: '#a3e635', logo: '/assets/teams/m80.svg' },
   wildcard: { id: 'wildcard', name: 'Wildcard', short: 'WC', region: 'AM', entry: 'Stage 1', seed: 26, color: '#f43f5e', logo: '/assets/teams/wildcard.svg' },
@@ -58,9 +62,7 @@ export const SINGAPORE_TEAMS = {
 };
 
 /**
- * STAGE 3 (Dec 2–6, 2026 — LIVE)
- * Rounds 1–4 verified from HLTV & Liquipedia results up to Dec 5, 2026.
- * Round 5 pairings are generated dynamically by our Valve Buchholz engine!
+ * STAGE 3 (Dec 2–6, 2026 — Completed Archive)
  */
 export const STAGE_3_TEAMS = [
   { ...SINGAPORE_TEAMS.mouz, seed: 1 },

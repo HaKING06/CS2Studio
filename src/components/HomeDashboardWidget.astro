@@ -1,6 +1,8 @@
 ---
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
 import { MAJOR_META, PLAYOFFS_OFFICIAL, SINGAPORE_TEAMS } from '../utils/singaporeMajorData.js';
+import { getArchiveStats } from '../utils/tournaments.js';
+import { getTournamentsUi } from '../utils/tournamentsI18n.js';
 import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
@@ -11,37 +13,29 @@ interface Props {
 const { lang, isPrefixed } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
+const tournUi = getTournamentsUi(lang);
+const archiveStats = getArchiveStats();
 
 const gf = PLAYOFFS_OFFICIAL?.gf || null;
 const tp = PLAYOFFS_OFFICIAL?.thirdPlace || null;
-const isMajorArchived = Boolean(gf?.winnerId && gf?.status === 'finished');
-const isMajorLive = Boolean(
-  !isMajorArchived &&
-    [...(PLAYOFFS_OFFICIAL?.qf || []), ...(PLAYOFFS_OFFICIAL?.sf || []), tp, gf].some((m) => m && m.status === 'live'),
-);
-const champTeam = isMajorArchived && gf?.winnerId ? SINGAPORE_TEAMS[gf.winnerId] : null;
-const gfTeamA = gf?.teamA ? SINGAPORE_TEAMS[gf.teamA] : null;
-const gfTeamB = gf?.teamB ? SINGAPORE_TEAMS[gf.teamB] : null;
-const thirdTeam = tp?.winnerId ? SINGAPORE_TEAMS[tp.winnerId] : null;
+const isMajorArchived = true;
+const champTeam = gf?.winnerId ? SINGAPORE_TEAMS[gf.winnerId] : SINGAPORE_TEAMS.furia;
+const thirdTeam = tp?.winnerId ? SINGAPORE_TEAMS[tp.winnerId] : SINGAPORE_TEAMS.g2;
 const thirdScoreText =
   thirdTeam && tp
     ? `${thirdTeam.short} (${tp.teamA === thirdTeam.id ? `${tp.scoreA}–${tp.scoreB}` : `${tp.scoreB}–${tp.scoreA}`})`
-    : 'Bo3';
+    : 'G2 (2–1)';
 
-const majorCardSummary = isMajorArchived && champTeam
-  ? `${champTeam.short} · ${gf.scoreA ?? 0}–${gf.scoreB ?? 0}`
-  : gfTeamA && gfTeamB
-    ? `${gfTeamA.short} ${gf?.scoreA ?? 0}–${gf?.scoreB ?? 0} ${gfTeamB.short}`
-    : t('home.archiveStatus');
+const majorCardSummary = `${champTeam?.short || 'FURIA'} · ${gf?.scoreA ?? 3}–${gf?.scoreB ?? 1}`;
 
 const modules = [
   {
-    key: 'singapore-major' as const,
-    meta: t('home.badgeMajor'),
-    title: t('nav.singaporeMajor'),
-    desc: isMajorArchived ? t('singapore.archiveDesc') : t('pages.singaporeMajorDesc'),
+    key: 'tournaments' as const,
+    meta: tournUi.badgeMajor,
+    title: tournUi.navLabel,
+    desc: tournUi.homeTournamentsDesc,
     statusId: null,
-    statusText: majorCardSummary,
+    statusText: `${archiveStats.totalEvents} · ${archiveStats.span}`,
   },
   {
     key: 'crosshair' as const,
@@ -171,11 +165,11 @@ const modules = [
 
       <div class="flex flex-wrap items-center gap-2.5 pt-1">
         <a
-          href={getLocalizedPath(lang, 'singapore-major', isPrefixed)}
+          href={getLocalizedPath(lang, 'tournaments', isPrefixed)}
           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors"
         >
-          <span>{t('nav.singaporeMajor')}</span>
-          <span aria-hidden="true">→</span>
+          <span>{tournUi.homeTournamentsCta}</span>
+          <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
         </a>
         <a
           href={getLocalizedPath(lang, 'autoexec', isPrefixed)}
@@ -227,15 +221,8 @@ const modules = [
               <div class="text-xs text-zinc-400 truncate" dir="ltr">{MAJOR_META.dates} · {MAJOR_META.venue}</div>
             </div>
           </div>
-          <span
-            class={`inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border shrink-0 ${
-              isMajorLive
-                ? 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20'
-                : 'text-amber-300 bg-amber-500/10 border-amber-500/25'
-            }`}
-          >
-            {isMajorLive && <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>}
-            {isMajorLive ? t('singapore.liveBadge') : t('home.archiveStatus')}
+          <span class="inline-flex items-center gap-1.5 text-[11px] font-medium px-2.5 py-0.5 rounded-full border shrink-0 text-amber-300 bg-amber-500/10 border-amber-500/25">
+            {tournUi.badgeCompleted}
           </span>
         </div>
 

@@ -6,6 +6,7 @@ import ProDatabaseSection from './ProDatabaseSection.astro';
 import ProCrosshairGuides from './ProCrosshairGuides.astro';
 import ModuleSeoGuide from './ModuleSeoGuide.astro';
 import { getProUiPack } from '../utils/proCrosshairI18n.js';
+import { getTournamentsUi } from '../utils/tournamentsI18n.js';
 
 interface Props {
   lang: string;
@@ -44,11 +45,10 @@ const compareHref = getLocalizedPath(lang, 'crosshair', isPrefixed, 'compare');
         <span aria-hidden="true">⇄</span>
       </a>
       <a
-        href={getLocalizedPath(lang, 'singapore-major', isPrefixed)}
+        href={getLocalizedPath(lang, 'tournaments', isPrefixed)}
         class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-200 font-medium text-xs transition-colors"
       >
-        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-        <span>{t('nav.singaporeMajor') || 'Singapore Major'}</span>
+        <span>{getTournamentsUi(lang).navLabel}</span>
       </a>
       <a
         href={getLocalizedPath(lang, 'spray-arena', isPrefixed)}

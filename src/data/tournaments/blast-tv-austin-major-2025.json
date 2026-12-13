@@ -1,0 +1,3091 @@
+{
+  "event": {
+    "slug": "blast-tv-austin-major-2025",
+    "canonicalPageKey": "tournaments",
+    "name": "BLAST.tv Austin Major 2025",
+    "shortName": "Austin 2025",
+    "game": "CS2",
+    "era": "cs2",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "BLAST",
+    "city": "Austin",
+    "country": "United States",
+    "venue": "Moody Center",
+    "startDate": "2025-06-03",
+    "endDate": "2025-06-22",
+    "year": 2025,
+    "prizePoolUsd": 1250000,
+    "teamCount": 32,
+    "status": "completed",
+    "championId": "team-vitality",
+    "championName": "Team Vitality",
+    "runnerUpId": "the-mongolz",
+    "runnerUpName": "The MongolZ",
+    "finalSeriesScore": "2–1",
+    "finalMaps": "Map 1 5–13, Map 2 13–4, Map 3 13–6",
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-cs2.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-cs2-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "stage-1",
+      "name": "Stage 1",
+      "format": "swiss",
+      "dates": "2025-06-03 – 2025-06-06",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "stage-2",
+      "name": "Stage 2",
+      "format": "swiss",
+      "dates": "2025-06-07 – 2025-06-10",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "stage-3",
+      "name": "Stage 3",
+      "format": "swiss",
+      "dates": "2025-06-12 – 2025-06-15",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "format": "single_elim",
+      "dates": "2025-06-19 – 2025-06-22",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "team-vitality",
+      "name": "Team Vitality",
+      "entryStageId": "stage-3",
+      "outcome": "champion",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "the-mongolz",
+      "name": "The MongolZ",
+      "entryStageId": "stage-3",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "mouz",
+      "name": "MOUZ",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "pain-gaming",
+      "name": "paiN Gaming",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "furia",
+      "name": "FURIA",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "team-spirit",
+      "name": "Team Spirit",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "legacy",
+      "name": "Legacy",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "virtus-pro",
+      "name": "Virtus.pro",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "3dmax",
+      "name": "3DMAX",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "aurora-gaming",
+      "name": "Aurora Gaming",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "lynn-vision-gaming",
+      "name": "Lynn Vision Gaming",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "nemiga-gaming",
+      "name": "Nemiga Gaming",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "team-liquid",
+      "name": "Team Liquid",
+      "entryStageId": "stage-3",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-3"
+    },
+    {
+      "id": "b8",
+      "name": "B8",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "heroic",
+      "name": "HEROIC",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "mibr",
+      "name": "MIBR",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "m80",
+      "name": "M80",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "team-falcons",
+      "name": "Team Falcons",
+      "entryStageId": "stage-2",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "tyloo",
+      "name": "TYLOO",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "betboom-team",
+      "name": "BetBoom Team",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "og",
+      "name": "OG",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-2"
+    },
+    {
+      "id": "flyquest",
+      "name": "FlyQuest",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "nrg",
+      "name": "NRG",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "wildcard",
+      "name": "Wildcard",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "chinggis-warriors",
+      "name": "Chinggis Warriors",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "complexity-gaming",
+      "name": "Complexity Gaming",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "imperial-esports",
+      "name": "Imperial Esports",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "fluxo",
+      "name": "Fluxo",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    },
+    {
+      "id": "metizport",
+      "name": "Metizport",
+      "entryStageId": "stage-1",
+      "outcome": "eliminated",
+      "eliminatedStageId": "stage-1"
+    }
+  ],
+  "matches": [
+    {
+      "id": "stage-1-m1",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "og",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "og",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382296/complexity-vs-og-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m2",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "chinggis-warriors",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382297/heroic-vs-chinggis-warriors-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m3",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "b8",
+      "teamB": "imperial-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382298/b8-vs-imperial-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m4",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "betboom-team",
+      "teamB": "nemiga-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382299/betboom-vs-nemiga-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m5",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "tyloo",
+      "teamB": "nrg",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "nrg",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382300/tyloo-vs-nrg-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m6",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "lynn-vision-gaming",
+      "teamB": "legacy",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382301/lynn-vision-vs-legacy-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m7",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "wildcard",
+      "teamB": "metizport",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "wildcard",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 1
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382302/wildcard-vs-metizport-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m8",
+      "stageId": "stage-1",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "flyquest",
+      "teamB": "fluxo",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382303/flyquest-vs-fluxo-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m9",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "nrg",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382346/heroic-vs-nrg-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m10",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "b8",
+      "teamB": "og",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382345/b8-vs-og-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m11",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "betboom-team",
+      "teamB": "flyquest",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "flyquest",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382347/betboom-vs-flyquest-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m12",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "lynn-vision-gaming",
+      "teamB": "wildcard",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "wildcard",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 17,
+          "scoreB": 19
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382348/lynn-vision-vs-wildcard-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m13",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "fluxo",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "complexity-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382349/complexity-vs-fluxo-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m14",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "chinggis-warriors",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382350/chinggis-warriors-vs-legacy-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m15",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "tyloo",
+      "teamB": "metizport",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382352/tyloo-vs-metizport-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m16",
+      "stageId": "stage-1",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "imperial-esports",
+      "teamB": "nemiga-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "nemiga-gaming",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382351/imperial-vs-nemiga-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m17",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "heroic",
+      "teamB": "flyquest",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "heroic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382358/heroic-vs-flyquest-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m18",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "wildcard",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "b8",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382357/b8-vs-wildcard-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m19",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "betboom-team",
+      "teamB": "legacy",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "betboom-team",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382353/betboom-vs-legacy-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m20",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "nrg",
+      "teamB": "complexity-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "nrg",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382354/complexity-vs-nrg-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m21",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "lynn-vision-gaming",
+      "teamB": "nemiga-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "nemiga-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382356/lynn-vision-vs-nemiga-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m22",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "og",
+      "teamB": "tyloo",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "og",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382355/og-vs-tyloo-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m23",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "chinggis-warriors",
+      "teamB": "fluxo",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "chinggis-warriors",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382359/chinggis-warriors-vs-fluxo-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m24",
+      "stageId": "stage-1",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "metizport",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "imperial-esports",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382360/imperial-vs-metizport-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m25",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "og",
+      "teamB": "nrg",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "og",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382363/og-vs-nrg-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m26",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "betboom-team",
+      "teamB": "wildcard",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "betboom-team",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382365/betboom-vs-wildcard-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m27",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "flyquest",
+      "teamB": "nemiga-gaming",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "nemiga-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382366/flyquest-vs-nemiga-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m28",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "imperial-esports",
+      "teamB": "legacy",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "legacy",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382362/imperial-vs-legacy-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m29",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "complexity-gaming",
+      "teamB": "tyloo",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "tyloo",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382361/complexity-vs-tyloo-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m30",
+      "stageId": "stage-1",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "lynn-vision-gaming",
+      "teamB": "chinggis-warriors",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382364/chinggis-warriors-vs-lynn-vision-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m31",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "nrg",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382367/nrg-vs-lynn-vision-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m32",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "wildcard",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "legacy",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382368/wildcard-vs-legacy-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-1-m33",
+      "stageId": "stage-1",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "flyquest",
+      "teamB": "tyloo",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "tyloo",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382369/flyquest-vs-tyloo-blasttv-austin-major-2025-stage-1"
+    },
+    {
+      "id": "stage-2-m1",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-falcons",
+      "teamB": "b8",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382424/falcons-vs-b8-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m2",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "heroic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382428/faze-vs-heroic-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m3",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "3dmax",
+      "teamB": "betboom-team",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "3dmax",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382425/3dmax-vs-betboom-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m4",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "og",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382429/virtuspro-vs-og-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m5",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "pain-gaming",
+      "teamB": "nemiga-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382426/pain-vs-nemiga-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m6",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382430/furia-vs-lynn-vision-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m7",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382427/mibr-vs-legacy-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m8",
+      "stageId": "stage-2",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "m80",
+      "teamB": "tyloo",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "tyloo",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382431/m80-vs-tyloo-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m9",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "b8",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382441/virtuspro-vs-b8-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m10",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "pain-gaming",
+      "teamB": "furia",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382440/pain-vs-furia-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m11",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "faze-clan",
+      "teamB": "tyloo",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382442/faze-vs-tyloo-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m12",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "3dmax",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382443/3dmax-vs-legacy-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m13",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-falcons",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 9,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382444/falcons-vs-lynn-vision-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m14",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "heroic",
+      "teamB": "betboom-team",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "heroic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 13,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382445/heroic-vs-betboom-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m15",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mibr",
+      "teamB": "nemiga-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "nemiga-gaming",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382446/mibr-vs-nemiga-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m16",
+      "stageId": "stage-2",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "m80",
+      "teamB": "og",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "m80",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382447/m80-vs-og-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m17",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "legacy",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382575/faze-vs-legacy-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m18",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "pain-gaming",
+      "teamB": "virtus-pro",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "virtus-pro",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382576/pain-vs-virtuspro-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m19",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "tyloo",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382571/tyloo-vs-lynn-vision-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m20",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "3dmax",
+      "teamB": "nemiga-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "3dmax",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382572/3dmax-vs-nemiga-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m21",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "furia",
+      "teamB": "m80",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382573/furia-vs-m80-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m22",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "b8",
+      "teamB": "heroic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "b8",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382574/b8-vs-heroic-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m23",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "mibr",
+      "teamB": "betboom-team",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "mibr",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382578/mibr-vs-betboom-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m24",
+      "stageId": "stage-2",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "og",
+      "teamB": "team-falcons",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-falcons",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382577/og-vs-falcons-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m25",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "pain-gaming",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "pain-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382581/pain-vs-lynn-vision-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m26",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "3dmax",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "3dmax",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382583/faze-vs-3dmax-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m27",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "b8",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382584/furia-vs-b8-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m28",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "nemiga-gaming",
+      "teamB": "m80",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "nemiga-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382580/nemiga-vs-m80-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m29",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "tyloo",
+      "teamB": "heroic",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "heroic",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382579/tyloo-vs-heroic-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m30",
+      "stageId": "stage-2",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "team-falcons",
+      "teamB": "mibr",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "mibr",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382582/falcons-vs-mibr-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m31",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "nemiga-gaming",
+      "teamB": "heroic",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "nemiga-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382585/nemiga-vs-heroic-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m32",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "b8",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382586/b8-vs-lynn-vision-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-2-m33",
+      "stageId": "stage-2",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "mibr",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "faze-clan",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382587/faze-vs-mibr-blasttv-austin-major-2025-stage-2"
+    },
+    {
+      "id": "stage-3-m1",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "legacy",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "legacy",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 3,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382432/vitality-vs-legacy-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m2",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "mouz",
+      "teamB": "virtus-pro",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382433/mouz-vs-virtuspro-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m3",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-spirit",
+      "teamB": "pain-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 3
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382434/spirit-vs-pain-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m4",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "3dmax",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "3dmax",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382435/g2-vs-3dmax-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m5",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "the-mongolz",
+      "teamB": "furia",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382436/the-mongolz-vs-furia-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m6",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "aurora-gaming",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "aurora-gaming",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382437/aurora-vs-faze-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m7",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "nemiga-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382438/natus-vincere-vs-nemiga-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m8",
+      "stageId": "stage-3",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "team-liquid",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lynn-vision-gaming",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 5,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382439/liquid-vs-lynn-vision-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m9",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "aurora-gaming",
+      "teamB": "furia",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "furia",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 7,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382589/aurora-vs-furia-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m10",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "legacy",
+      "teamB": "virtus-pro",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382588/virtuspro-vs-legacy-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m11",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-spirit",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382590/spirit-vs-lynn-vision-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m12",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "natus-vincere",
+      "teamB": "3dmax",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382591/3dmax-vs-natus-vincere-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m13",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "team-vitality",
+      "teamB": "nemiga-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382593/vitality-vs-nemiga-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m14",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mouz",
+      "teamB": "faze-clan",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382592/mouz-vs-faze-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m15",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "pain-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382595/g2-vs-pain-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m16",
+      "stageId": "stage-3",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "the-mongolz",
+      "teamB": "team-liquid",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382594/the-mongolz-vs-liquid-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m17",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "furia",
+      "teamB": "virtus-pro",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "furia",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382601/furia-vs-virtuspro-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m18",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-spirit",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382600/spirit-vs-natus-vincere-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m19",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "legacy",
+      "teamB": "faze-clan",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "faze-clan",
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 8,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382597/legacy-vs-faze-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m20",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "3dmax",
+      "teamB": "team-vitality",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382596/3dmax-vs-vitality-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m21",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "aurora-gaming",
+      "teamB": "g2-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 4,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382598/aurora-vs-g2-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m22",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "the-mongolz",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 13,
+          "scoreB": 7
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382599/the-mongolz-vs-lynn-vision-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m23",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "team-liquid",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "mouz",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382602/mouz-vs-liquid-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m24",
+      "stageId": "stage-3",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 3,
+      "teamA": "pain-gaming",
+      "teamB": "nemiga-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "pain-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382603/pain-vs-nemiga-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m25",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "faze-clan",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "faze-clan",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382606/the-mongolz-vs-faze-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m26",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "virtus-pro",
+      "teamB": "team-vitality",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "team-vitality",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382608/virtuspro-vs-vitality-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m27",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "natus-vincere",
+      "teamB": "g2-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "natus-vincere",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382609/natus-vincere-vs-g2-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m28",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "legacy",
+      "teamB": "lynn-vision-gaming",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "legacy",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382604/legacy-vs-lynn-vision-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m29",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "3dmax",
+      "teamB": "pain-gaming",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "pain-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382605/3dmax-vs-pain-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m30",
+      "stageId": "stage-3",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 3,
+      "teamA": "aurora-gaming",
+      "teamB": "mouz",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "mouz",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382607/aurora-vs-mouz-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m31",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "legacy",
+      "teamB": "mouz",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "mouz",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382610/legacy-vs-mouz-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m32",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "g2-esports",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "the-mongolz",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382611/the-mongolz-vs-g2-blasttv-austin-major-2025"
+    },
+    {
+      "id": "stage-3-m33",
+      "stageId": "stage-3",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 3,
+      "teamA": "virtus-pro",
+      "teamB": "pain-gaming",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "pain-gaming",
+      "maps": [],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2382612/virtuspro-vs-pain-blasttv-austin-major-2025"
+    },
+    {
+      "id": "playoffs-m1",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-spirit",
+      "teamB": "mouz",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "mouz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 25,
+          "scoreB": 21
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 10,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m2",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "natus-vincere",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 9
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m3",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "faze-clan",
+      "teamB": "the-mongolz",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 11,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m4",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "pain-gaming",
+      "teamB": "furia",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "pain-gaming",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 6,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 6
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m5",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "mouz",
+      "teamB": "team-vitality",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 8,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 6,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m6",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "the-mongolz",
+      "teamB": "pain-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "the-mongolz",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 13,
+          "scoreB": 5
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m7",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "team-vitality",
+      "teamB": "the-mongolz",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "team-vitality",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 5,
+          "scoreB": 13
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 13,
+          "scoreB": 4
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 13,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "team-vitality",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–1",
+      "matchId": "playoffs-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "the-mongolz",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "team-vitality",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "mouz",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "team-vitality",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "pain-gaming",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "the-mongolz",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "faze-clan",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "the-mongolz",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "furia",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "pain-gaming",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "team-vitality",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-spirit",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "mouz",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "the-mongolz",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "legacy",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "mouz",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "virtus-pro",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "pain-gaming",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "3dmax",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "pain-gaming",
+      "seriesScore": "0–2",
+      "matchId": "stage-3-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "aurora-gaming",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "mouz",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "lynn-vision-gaming",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "legacy",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "nemiga-gaming",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "pain-gaming",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-liquid",
+      "stageId": "stage-3",
+      "stageName": "Stage 3",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "mouz",
+      "seriesScore": "1–2",
+      "matchId": "stage-3-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "b8",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "lynn-vision-gaming",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "heroic",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "nemiga-gaming",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mibr",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "faze-clan",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "m80",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "nemiga-gaming",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "team-falcons",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "mibr",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "tyloo",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "heroic",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "betboom-team",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "mibr",
+      "seriesScore": "0–2",
+      "matchId": "stage-2-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "og",
+      "stageId": "stage-2",
+      "stageName": "Stage 2",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "team-falcons",
+      "seriesScore": "1–2",
+      "matchId": "stage-2-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flyquest",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "tyloo",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m33",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "nrg",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "lynn-vision-gaming",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m31",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "wildcard",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "legacy",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m32",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "chinggis-warriors",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "lynn-vision-gaming",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "complexity-gaming",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "tyloo",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "imperial-esports",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "legacy",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m28",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fluxo",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "chinggis-warriors",
+      "seriesScore": "1–2",
+      "matchId": "stage-1-m23",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "metizport",
+      "stageId": "stage-1",
+      "stageName": "Stage 1",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "imperial-esports",
+      "seriesScore": "0–2",
+      "matchId": "stage-1-m24",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": true,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "viewer_pass",
+        "title": "Austin 2025 Viewer Pass",
+        "detail": "Upgradable Event Coin, active Pick’Em rewards, team graffiti during event, and Souvenir Token progression.",
+        "valveReleaseDate": "2025-05-23",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1800357164422450"
+      },
+      {
+        "kind": "pickem",
+        "title": "Austin 2025 Pick’Em Challenge",
+        "detail": "Stage-by-stage tournament predictions inside the in-game Major Hub (free Prime picks; Viewer Pass required for coin upgrades).",
+        "valveReleaseDate": "2025-05-23",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1800357164422450"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Austin 2025 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2025-05-23",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1800357164422450"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Austin 2025 Souvenir Packages",
+        "detail": "Match-specific Souvenir Packages redeemable via Souvenir Tokens from completed Major matches.",
+        "valveReleaseDate": "2025-05-23",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1800357164422450"
+      },
+      {
+        "kind": "extra",
+        "title": "First-Ever Playoff Highlight Souvenir Charms",
+        "detail": "Playoff Souvenir Packages debuted attached Souvenir Charms replaying match highlights.",
+        "valveReleaseDate": "2025-07-02",
+        "valveSourceUrl": "https://store.steampowered.com/news/app/730/view/1803527891716519"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — BLAST.TV Austin Major 2025",
+      "url": "https://store.steampowered.com/news/app/730/view/1800357164422450",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Valve Counter-Strike 2 Official Announcement — BLAST.tv Austin Major Champions",
+      "url": "https://store.steampowered.com/news/app/730/view/1803527891716519",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items",
+        "cross_check"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — BLAST.tv Austin Major 2025 (rev 1387789576)",
+      "url": "https://en.wikipedia.org/wiki/Blast_Austin_Major_2025",
+      "revid": 1387789576,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "First Counter-Strike Major expanded to 32 teams across three Swiss stages (Stage 1, Stage 2, Stage 3) plus Playoffs."
+  ]
+}

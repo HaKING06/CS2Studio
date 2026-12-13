@@ -1,0 +1,1421 @@
+{
+  "event": {
+    "slug": "pgl-major-krakow-2017",
+    "canonicalPageKey": "tournaments",
+    "name": "PGL Major Kraków 2017",
+    "shortName": "Kraków 2017",
+    "game": "CS:GO",
+    "era": "csgo-classic",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "PGL",
+    "city": "Kraków",
+    "country": "Poland",
+    "venue": "TAURON Arena Kraków",
+    "startDate": "2017-07-16",
+    "endDate": "2017-07-23",
+    "year": 2017,
+    "prizePoolUsd": 1000000,
+    "teamCount": 16,
+    "status": "completed",
+    "championId": "gambit-esports",
+    "championName": "Gambit Esports",
+    "runnerUpId": "immortals",
+    "runnerUpName": "Immortals",
+    "finalSeriesScore": "2–1",
+    "finalMaps": "Map 1 4–16, Map 2 16–11, Map 3 16–10",
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "group-stage",
+      "name": "Group Stage",
+      "format": "swiss",
+      "dates": "2017-07-16 – 2017-07-19",
+      "teamCount": 16,
+      "advancingCount": 8,
+      "eliminatedCount": 8
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "format": "single_elim",
+      "dates": "2017-07-21 – 2017-07-23",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "gambit-esports",
+      "name": "Gambit Esports",
+      "entryStageId": "group-stage",
+      "outcome": "champion",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "immortals",
+      "name": "Immortals",
+      "entryStageId": "group-stage",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "astralis",
+      "name": "Astralis",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "virtus-pro",
+      "name": "Virtus.pro",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "big",
+      "name": "BIG",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "north",
+      "name": "North",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "sk-gaming",
+      "name": "SK Gaming",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "cloud9",
+      "name": "Cloud9",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "flipsid3-tactics",
+      "name": "FlipSid3 Tactics",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "g2-esports",
+      "name": "G2 Esports",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "mousesports",
+      "name": "mousesports",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "penta-sports",
+      "name": "PENTA Sports",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "faze-clan",
+      "name": "FaZe Clan",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "vega-squadron",
+      "name": "Vega Squadron",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    }
+  ],
+  "matches": [
+    {
+      "id": "group-stage-m1",
+      "stageId": "group-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "gambit-esports",
+      "teamB": "mousesports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "gambit-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49658/mousesports-vs-gambit"
+    },
+    {
+      "id": "group-stage-m2",
+      "stageId": "group-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "gambit-esports",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "gambit-esports",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49718/g2-vs-gambit"
+    },
+    {
+      "id": "group-stage-m3",
+      "stageId": "group-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "gambit-esports",
+      "teamB": "virtus-pro",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "gambit-esports",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49769/virtuspro-vs-gambit"
+    },
+    {
+      "id": "group-stage-m4",
+      "stageId": "group-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49671/faze-vs-big"
+    },
+    {
+      "id": "group-stage-m5",
+      "stageId": "group-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49710/cloud9-vs-big"
+    },
+    {
+      "id": "group-stage-m6",
+      "stageId": "group-stage",
+      "round": 3,
+      "group": null,
+      "pool": "2–0",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "big",
+      "teamB": "sk-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "big",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49772/sk-vs-big"
+    },
+    {
+      "id": "group-stage-m7",
+      "stageId": "group-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "sk-gaming",
+      "teamB": "penta-sports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "sk-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49670/sk-vs-penta"
+    },
+    {
+      "id": "group-stage-m8",
+      "stageId": "group-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "sk-gaming",
+      "teamB": "astralis",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "sk-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49724/astralis-vs-sk"
+    },
+    {
+      "id": "group-stage-m9",
+      "stageId": "group-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "sk-gaming",
+      "teamB": "immortals",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "sk-gaming",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49803/sk-vs-immortals"
+    },
+    {
+      "id": "group-stage-m10",
+      "stageId": "group-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "north",
+      "teamB": "cloud9",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 12,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49675/cloud9-vs-north"
+    },
+    {
+      "id": "group-stage-m11",
+      "stageId": "group-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "north",
+      "teamB": "penta-sports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "north",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49697/north-vs-penta"
+    },
+    {
+      "id": "group-stage-m12",
+      "stageId": "group-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "north",
+      "teamB": "mousesports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "north",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 19,
+          "scoreB": 15
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49755/north-vs-mousesports"
+    },
+    {
+      "id": "group-stage-m13",
+      "stageId": "group-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "north",
+      "teamB": "virtus-pro",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "north",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49798/virtuspro-vs-north"
+    },
+    {
+      "id": "group-stage-m14",
+      "stageId": "group-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "immortals",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 19,
+          "scoreB": 17
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49684/astralis-vs-immortals"
+    },
+    {
+      "id": "group-stage-m15",
+      "stageId": "group-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "fnatic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49766/fnatic-vs-astralis"
+    },
+    {
+      "id": "group-stage-m16",
+      "stageId": "group-stage",
+      "round": 4,
+      "group": null,
+      "pool": "2–1",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "astralis",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49797/g2-vs-astralis"
+    },
+    {
+      "id": "group-stage-m17",
+      "stageId": "group-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "vega-squadron",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 2
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49667/vega-squadron-vs-virtuspro"
+    },
+    {
+      "id": "group-stage-m18",
+      "stageId": "group-stage",
+      "round": 2,
+      "group": null,
+      "pool": "1–0",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "fnatic",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49728/virtuspro-vs-fnatic"
+    },
+    {
+      "id": "group-stage-m19",
+      "stageId": "group-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 1,
+      "teamA": "virtus-pro",
+      "teamB": "cloud9",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49812/cloud9-vs-virtuspro"
+    },
+    {
+      "id": "group-stage-m20",
+      "stageId": "group-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "immortals",
+      "teamB": "vega-squadron",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "immortals",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49707/vega-squadron-vs-immortals"
+    },
+    {
+      "id": "group-stage-m21",
+      "stageId": "group-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "immortals",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "immortals",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49758/natus-vincere-vs-immortals"
+    },
+    {
+      "id": "group-stage-m22",
+      "stageId": "group-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 1,
+      "teamA": "immortals",
+      "teamB": "flipsid3-tactics",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "immortals",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49814/immortals-vs-flipsid3"
+    },
+    {
+      "id": "group-stage-m23",
+      "stageId": "group-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "flipsid3-tactics",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49665/fnatic-vs-flipsid3"
+    },
+    {
+      "id": "group-stage-m24",
+      "stageId": "group-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49792/natus-vincere-vs-fnatic"
+    },
+    {
+      "id": "group-stage-m25",
+      "stageId": "group-stage",
+      "round": 5,
+      "group": null,
+      "pool": "2–2",
+      "matchLabel": "Round 5",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "g2-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49809/g2-vs-fnatic"
+    },
+    {
+      "id": "group-stage-m26",
+      "stageId": "group-stage",
+      "round": 3,
+      "group": null,
+      "pool": "1–1",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "g2-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Cobblestone",
+          "scoreA": 17,
+          "scoreB": 19
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49759/g2-vs-cloud9"
+    },
+    {
+      "id": "group-stage-m27",
+      "stageId": "group-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "cloud9",
+      "teamB": "mousesports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "cloud9",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49781/mousesports-vs-cloud9"
+    },
+    {
+      "id": "group-stage-m28",
+      "stageId": "group-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "flipsid3-tactics",
+      "teamB": "natus-vincere",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "natus-vincere",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 9,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49706/natus-vincere-vs-flipsid3"
+    },
+    {
+      "id": "group-stage-m29",
+      "stageId": "group-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "flipsid3-tactics",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "flipsid3-tactics",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49749/faze-vs-flipsid3"
+    },
+    {
+      "id": "group-stage-m30",
+      "stageId": "group-stage",
+      "round": 4,
+      "group": null,
+      "pool": "1–2",
+      "matchLabel": "Round 4",
+      "bo": 1,
+      "teamA": "flipsid3-tactics",
+      "teamB": "penta-sports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "flipsid3-tactics",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49786/penta-vs-flipsid3"
+    },
+    {
+      "id": "group-stage-m31",
+      "stageId": "group-stage",
+      "round": 1,
+      "group": null,
+      "pool": "0–0",
+      "matchLabel": "Round 1",
+      "bo": 1,
+      "teamA": "g2-esports",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "g2-esports",
+      "maps": [
+        {
+          "map": "Overpass",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49678/natus-vincere-vs-g2"
+    },
+    {
+      "id": "group-stage-m32",
+      "stageId": "group-stage",
+      "round": 3,
+      "group": null,
+      "pool": "0–2",
+      "matchLabel": "Round 3",
+      "bo": 1,
+      "teamA": "penta-sports",
+      "teamB": "vega-squadron",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "penta-sports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49735/vega-squadron-vs-penta"
+    },
+    {
+      "id": "group-stage-m33",
+      "stageId": "group-stage",
+      "round": 2,
+      "group": null,
+      "pool": "0–1",
+      "matchLabel": "Round 2",
+      "bo": 1,
+      "teamA": "mousesports",
+      "teamB": "faze-clan",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "mousesports",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 19,
+          "scoreB": 15
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/stats/matches/mapstatsid/49701/faze-vs-mousesports"
+    },
+    {
+      "id": "playoffs-m1",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "gambit-esports",
+      "teamB": "fnatic",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "gambit-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 14
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m2",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "astralis",
+      "teamB": "sk-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "astralis",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 12
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 6
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m3",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "big",
+      "teamB": "immortals",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "immortals",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 19,
+          "scoreB": 17
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 7,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 14,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m4",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "north",
+      "teamB": "virtus-pro",
+      "scoreA": 0,
+      "scoreB": 2,
+      "winnerId": "virtus-pro",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 9,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 10,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m5",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "gambit-esports",
+      "teamB": "astralis",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "gambit-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 10
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 8,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 16,
+          "scoreB": 12
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m6",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "immortals",
+      "teamB": "virtus-pro",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "immortals",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 16,
+          "scoreB": 5
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m7",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "gambit-esports",
+      "teamB": "immortals",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "gambit-esports",
+      "maps": [
+        {
+          "map": "Map 1",
+          "scoreA": 4,
+          "scoreB": 16
+        },
+        {
+          "map": "Map 2",
+          "scoreA": 16,
+          "scoreB": 11
+        },
+        {
+          "map": "Map 3",
+          "scoreA": 16,
+          "scoreB": 10
+        }
+      ],
+      "date": null,
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "gambit-esports",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–1",
+      "matchId": "playoffs-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "immortals",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "gambit-esports",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "astralis",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "gambit-esports",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "virtus-pro",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "immortals",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "big",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "immortals",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "fnatic",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "gambit-esports",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "north",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "virtus-pro",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "sk-gaming",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "astralis",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "cloud9",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "virtus-pro",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m19",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "flipsid3-tactics",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "immortals",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m22",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "g2-esports",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "swiss",
+      "round": 5,
+      "group": null,
+      "record": "2–3",
+      "matchLabel": "Round 5 (2–3)",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m25",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "mousesports",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "cloud9",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m27",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m24",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "penta-sports",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "swiss",
+      "round": 4,
+      "group": null,
+      "record": "1–3",
+      "matchLabel": "Round 4 (1–3)",
+      "eliminatedBy": "flipsid3-tactics",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m30",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "faze-clan",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "flipsid3-tactics",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m29",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "vega-squadron",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "swiss",
+      "round": 3,
+      "group": null,
+      "record": "0–3",
+      "matchLabel": "Round 3 (0–3)",
+      "eliminatedBy": "penta-sports",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m32",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": true,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": false,
+    "hasPickEm": true,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "pickem",
+        "title": "Kraków 2017 Pick’Em Challenge",
+        "detail": "Sticker-based Pick’Em Challenge awarding Bronze, Silver, or Gold Pick’Em Trophies.",
+        "valveReleaseDate": "2017-07-07",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2017/07/19015/"
+      },
+      {
+        "kind": "sticker_capsule",
+        "title": "Kraków 2017 Team & Autograph Sticker Capsules",
+        "detail": "Randomized team logo and player autograph sticker capsules with 50% of proceeds shared with participating teams and players.",
+        "valveReleaseDate": "2017-07-07",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2017/07/19015/"
+      },
+      {
+        "kind": "souvenir",
+        "title": "Kraków 2017 Souvenir Packages",
+        "detail": "Map-collection Souvenir Packages dropped to GOTV and linked-Twitch spectators during live matches.",
+        "valveReleaseDate": "2017-07-07",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2017/07/19015/"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve CS:GO Blog — Kraków 2017 Stickers, Graffiti & Pick’Em",
+      "url": "https://blog.counter-strike.net/index.php/2017/07/19015/",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — PGL Major Kraków 2017 (rev 1362834867)",
+      "url": "https://en.wikipedia.org/wiki/PGL_Major:_Krak%C3%B3w_2017",
+      "revid": 1362834867,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": []
+}

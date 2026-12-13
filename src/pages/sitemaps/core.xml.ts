@@ -9,7 +9,9 @@ import {
 } from '../../utils/proDirectory.js';
 
 const SITE = 'https://cs2studio.haking.tr';
-const PAGE_KEYS = Object.keys(PAGE_SLUGS);
+// Tournaments hub & event archives live in /sitemaps/tournaments.xml to prevent duplicates.
+const PAGE_KEYS = Object.keys(PAGE_SLUGS).filter((k) => k !== 'tournaments');
+const SINGAPORE_ARCHIVE_LASTMOD = '2026-12-13';
 
 function escapeXml(str: string): string {
   return String(str || '')
@@ -38,10 +40,12 @@ export function GET() {
   // 1. Root unprefixed flagship routes (12 URLs)
   for (const pageKey of PAGE_KEYS) {
     const loc = `${SITE}${getLocalizedPath('en', pageKey, false)}`;
+    const lastmodLine = pageKey === 'singapore-major' ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>` : null;
     urls.push(
       [
         '  <url>',
         `    <loc>${loc}</loc>`,
+        ...(lastmodLine ? [lastmodLine] : []),
         buildAlternateLinks(pageKey),
         '  </url>',
       ].join('\n'),
@@ -52,10 +56,12 @@ export function GET() {
   for (const l of SUPPORTED_LANGUAGES) {
     for (const pageKey of PAGE_KEYS) {
       const loc = `${SITE}${getLocalizedPath(l.code, pageKey, true)}`;
+      const lastmodLine = pageKey === 'singapore-major' ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>` : null;
       urls.push(
         [
           '  <url>',
           `    <loc>${loc}</loc>`,
+          ...(lastmodLine ? [lastmodLine] : []),
           buildAlternateLinks(pageKey),
           '  </url>',
         ].join('\n'),

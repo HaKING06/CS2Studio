@@ -1,0 +1,1018 @@
+{
+  "event": {
+    "slug": "dreamhack-winter-2013",
+    "canonicalPageKey": "tournaments",
+    "name": "DreamHack Winter 2013",
+    "shortName": "DreamHack Winter 2013",
+    "game": "CS:GO",
+    "era": "csgo-classic",
+    "isMajor": true,
+    "eventType": "valve_major",
+    "organizer": "DreamHack",
+    "city": "Jönköping",
+    "country": "Sweden",
+    "venue": "Elmia Convention Center",
+    "startDate": "2013-11-28",
+    "endDate": "2013-11-30",
+    "year": 2013,
+    "prizePoolUsd": 250000,
+    "teamCount": 16,
+    "status": "completed",
+    "championId": "fnatic",
+    "championName": "Fnatic",
+    "runnerUpId": "ninjas-in-pyjamas",
+    "runnerUpName": "Ninjas in Pyjamas",
+    "finalSeriesScore": "2–1",
+    "finalMaps": null,
+    "thirdPlaceWinnerId": null,
+    "thirdPlaceWinnerName": null,
+    "thirdPlaceScore": null,
+    "mvp": null,
+    "coverImage": "/assets/editorial/tournaments/era-csgo-classic.webp",
+    "coverThumb": "/assets/editorial/tournaments/era-csgo-classic-sm.webp",
+    "lastVerifiedAt": "2026-12-13"
+  },
+  "stages": [
+    {
+      "id": "group-stage",
+      "name": "Group Stage",
+      "format": "gsl",
+      "dates": "2013-11-28 – 2013-11-29",
+      "teamCount": 16,
+      "eliminatedCount": 8,
+      "advancingCount": 8
+    },
+    {
+      "id": "playoffs",
+      "name": "Playoffs",
+      "format": "single_elim",
+      "dates": "2013-11-28 – 2013-11-30",
+      "teamCount": 8,
+      "advancingCount": 1,
+      "eliminatedCount": 7
+    }
+  ],
+  "teams": [
+    {
+      "id": "fnatic",
+      "name": "Fnatic",
+      "entryStageId": "group-stage",
+      "outcome": "champion",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "ninjas-in-pyjamas",
+      "name": "Ninjas in Pyjamas",
+      "entryStageId": "group-stage",
+      "outcome": "runner_up",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "complexity-gaming",
+      "name": "Complexity Gaming",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "verygames",
+      "name": "VeryGames",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "astana-dragons",
+      "name": "Astana Dragons",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "copenhagen-wolves",
+      "name": "Copenhagen Wolves",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "lgb-esports",
+      "name": "LGB eSports",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "recursive-esports",
+      "name": "Recursive eSports",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "playoffs"
+    },
+    {
+      "id": "clan-mystik",
+      "name": "Clan-Mystik",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "n-faculty",
+      "name": "n!faculty",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "reason-gaming",
+      "name": "Reason Gaming",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "universal-soldiers",
+      "name": "Universal Soldiers",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "ibuypower",
+      "name": "iBUYPOWER",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "natus-vincere",
+      "name": "Natus Vincere",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "sk-gaming",
+      "name": "SK Gaming",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    },
+    {
+      "id": "xapso",
+      "name": "Xapso",
+      "entryStageId": "group-stage",
+      "outcome": "eliminated",
+      "eliminatedStageId": "group-stage"
+    }
+  ],
+  "matches": [
+    {
+      "id": "group-stage-m1",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "fnatic",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 9
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279032/fnatic-natus-vincere-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m2",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "clan-mystik",
+      "teamB": "lgb-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "clan-mystik",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279033/clan-mystik-lgb-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m3",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "lgb-esports",
+      "teamB": "natus-vincere",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "lgb-esports",
+      "maps": [
+        {
+          "map": "Mirage",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279182/lgb-natus-vincere-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m4",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "clan-mystik",
+      "teamB": "fnatic",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "fnatic",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 6,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279181/clan-mystik-fnatic-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m5",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group A",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "clan-mystik",
+      "teamB": "lgb-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "lgb-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 2,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279185/lgb-clan-mystik-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m6",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "recursive-esports",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279034/nip-recursive-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m7",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "ibuypower",
+      "teamB": "universal-soldiers",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "universal-soldiers",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 9,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279035/ibuypower-vs-universalsoldiers-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m8",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "ibuypower",
+      "teamB": "recursive-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "recursive-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 8,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279195/ibuypower-recursive-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m9",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "universal-soldiers",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 4
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279194/nip-vs-universalsoldiers-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m10",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group B",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "universal-soldiers",
+      "teamB": "recursive-esports",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "recursive-esports",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 13,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279210/universalsoldiers-vs-recursive-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m11",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "n-faculty",
+      "teamB": "complexity-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "complexity-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 5,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279036/complexity-nfaculty-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m12",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "verygames",
+      "teamB": "xapso",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "verygames",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 8
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279251/verygames-xapso-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m13",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "complexity-gaming",
+      "teamB": "verygames",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "complexity-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 14
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279265/complexity-verygames-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m14",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "n-faculty",
+      "teamB": "xapso",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "n-faculty",
+      "maps": [
+        {
+          "map": "Train",
+          "scoreA": 16,
+          "scoreB": 5
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279266/nfaculty-xapso-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m15",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group C",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "n-faculty",
+      "teamB": "verygames",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "verygames",
+      "maps": [
+        {
+          "map": "Dust II",
+          "scoreA": 9,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279267/nfaculty-verygames-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m16",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "copenhagen-wolves",
+      "teamB": "sk-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "copenhagen-wolves",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279037/sk-cph-wolves-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m17",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Opening Match",
+      "bo": 1,
+      "teamA": "astana-dragons",
+      "teamB": "reason-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astana-dragons",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 16,
+          "scoreB": 11
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279253/astana-dragons-reason-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m18",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Winners' Match",
+      "bo": 1,
+      "teamA": "astana-dragons",
+      "teamB": "copenhagen-wolves",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "copenhagen-wolves",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 7,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279279/astana-dragons-cph-wolves-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m19",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Elimination Match",
+      "bo": 1,
+      "teamA": "sk-gaming",
+      "teamB": "reason-gaming",
+      "scoreA": 0,
+      "scoreB": 1,
+      "winnerId": "reason-gaming",
+      "maps": [
+        {
+          "map": "Inferno",
+          "scoreA": 3,
+          "scoreB": 16
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279280/sk-reason-dreamhack-winter-2013"
+    },
+    {
+      "id": "group-stage-m20",
+      "stageId": "group-stage",
+      "round": null,
+      "group": "Group D",
+      "pool": null,
+      "matchLabel": "Decider Match",
+      "bo": 1,
+      "teamA": "astana-dragons",
+      "teamB": "reason-gaming",
+      "scoreA": 1,
+      "scoreB": 0,
+      "winnerId": "astana-dragons",
+      "maps": [
+        {
+          "map": "Nuke",
+          "scoreA": 16,
+          "scoreB": 13
+        }
+      ],
+      "date": null,
+      "hltvUrl": "https://www.hltv.org/matches/2279294/astana-dragons-reason-dreamhack-winter-2013"
+    },
+    {
+      "id": "playoffs-m1",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "lgb-esports",
+      "teamB": "ninjas-in-pyjamas",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": "28 November 2013",
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m2",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "copenhagen-wolves",
+      "teamB": "verygames",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "verygames",
+      "maps": [],
+      "date": "29 November 2013",
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m3",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "recursive-esports",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": "28 November 2013",
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m4",
+      "stageId": "playoffs",
+      "round": 1,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Quarterfinals",
+      "bo": 3,
+      "teamA": "complexity-gaming",
+      "teamB": "astana-dragons",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "complexity-gaming",
+      "maps": [],
+      "date": "29 November 2013",
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m5",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "verygames",
+      "scoreA": 2,
+      "scoreB": 1,
+      "winnerId": "ninjas-in-pyjamas",
+      "maps": [],
+      "date": "30 November 2013",
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m6",
+      "stageId": "playoffs",
+      "round": 2,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Semifinals",
+      "bo": 3,
+      "teamA": "fnatic",
+      "teamB": "complexity-gaming",
+      "scoreA": 2,
+      "scoreB": 0,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": "30 November 2013",
+      "hltvUrl": null
+    },
+    {
+      "id": "playoffs-m7",
+      "stageId": "playoffs",
+      "round": 3,
+      "group": null,
+      "pool": null,
+      "matchLabel": "Grand Final",
+      "bo": 3,
+      "teamA": "ninjas-in-pyjamas",
+      "teamB": "fnatic",
+      "scoreA": 1,
+      "scoreB": 2,
+      "winnerId": "fnatic",
+      "maps": [],
+      "date": "30 November 2013",
+      "hltvUrl": null
+    }
+  ],
+  "eliminations": [
+    {
+      "teamId": "fnatic",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": null,
+      "seriesScore": "2–1",
+      "matchId": "playoffs-m7",
+      "outcome": "champion"
+    },
+    {
+      "teamId": "ninjas-in-pyjamas",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 3,
+      "group": null,
+      "record": null,
+      "matchLabel": "Grand Final",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m7",
+      "outcome": "runner_up"
+    },
+    {
+      "teamId": "complexity-gaming",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "0–2",
+      "matchId": "playoffs-m6",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "verygames",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 2,
+      "group": null,
+      "record": null,
+      "matchLabel": "Semifinals",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "astana-dragons",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "complexity-gaming",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m4",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "copenhagen-wolves",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "verygames",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m2",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "lgb-esports",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "ninjas-in-pyjamas",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m1",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "recursive-esports",
+      "stageId": "playoffs",
+      "stageName": "Playoffs",
+      "format": "single_elim",
+      "round": 1,
+      "group": null,
+      "record": null,
+      "matchLabel": "Quarterfinals",
+      "eliminatedBy": "fnatic",
+      "seriesScore": "1–2",
+      "matchId": "playoffs-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "clan-mystik",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group A",
+      "record": "1–2",
+      "matchLabel": "Group A · Decider Match",
+      "eliminatedBy": "lgb-esports",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m5",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "n-faculty",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group C",
+      "record": "1–2",
+      "matchLabel": "Group C · Decider Match",
+      "eliminatedBy": "verygames",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m15",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "reason-gaming",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group D",
+      "record": "1–2",
+      "matchLabel": "Group D · Decider Match",
+      "eliminatedBy": "astana-dragons",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m20",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "universal-soldiers",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group B",
+      "record": "1–2",
+      "matchLabel": "Group B · Decider Match",
+      "eliminatedBy": "recursive-esports",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m10",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "ibuypower",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group B",
+      "record": "0–2",
+      "matchLabel": "Group B · Elimination Match",
+      "eliminatedBy": "recursive-esports",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m8",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "natus-vincere",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group A",
+      "record": "0–2",
+      "matchLabel": "Group A · Elimination Match",
+      "eliminatedBy": "lgb-esports",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m3",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "sk-gaming",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group D",
+      "record": "0–2",
+      "matchLabel": "Group D · Elimination Match",
+      "eliminatedBy": "reason-gaming",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m19",
+      "outcome": "eliminated"
+    },
+    {
+      "teamId": "xapso",
+      "stageId": "group-stage",
+      "stageName": "Group Stage",
+      "format": "gsl",
+      "round": null,
+      "group": "Group C",
+      "record": "0–2",
+      "matchLabel": "Group C · Elimination Match",
+      "eliminatedBy": "n-faculty",
+      "seriesScore": "0–1",
+      "matchId": "group-stage-m14",
+      "outcome": "eliminated"
+    }
+  ],
+  "inGameItems": {
+    "hasStickerCapsule": false,
+    "hasDirectShopStickers": false,
+    "hasViewerPass": false,
+    "hasPickEm": false,
+    "hasSouvenir": true,
+    "availabilityNoteKey": "historical_unverified",
+    "items": [
+      {
+        "kind": "souvenir",
+        "title": "DreamHack Winter 2013 Souvenir Packages",
+        "detail": "Map-collection Souvenir Packages dropped to GOTV and linked-Twitch spectators during live matches.",
+        "valveReleaseDate": "2013-11-27",
+        "valveSourceUrl": "https://blog.counter-strike.net/index.php/2013/11/8199/"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "name": "Valve CS:GO Blog — DreamHack Winter 2013 Souvenir Packages Debut",
+      "url": "https://blog.counter-strike.net/index.php/2013/11/8199/",
+      "license": "Official Publisher Notice",
+      "supports": [
+        "official_status",
+        "in_game_items"
+      ],
+      "verifiedAt": "2026-12-13"
+    },
+    {
+      "name": "Wikipedia — DreamHack Winter 2013 (rev 1335288550)",
+      "url": "https://en.wikipedia.org/wiki/DreamHack_Winter_2013",
+      "revid": 1335288550,
+      "license": "CC-BY-SA 4.0",
+      "supports": [
+        "scores_and_eliminations"
+      ],
+      "verifiedAt": "2026-12-13"
+    }
+  ],
+  "notes": [
+    "Inaugural Valve-sponsored CS:GO Major Championship. Featured Souvenir Packages only (no team sticker capsules, Pick’Em, or Viewer Pass)."
+  ]
+}
