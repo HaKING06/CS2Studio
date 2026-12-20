@@ -1,0 +1,219 @@
+---
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+import { getNavV016Ui } from '../utils/navV016I18n.js';
+import { getTournamentsUi } from '../utils/tournamentsI18n.js';
+import { getServersUi } from '../utils/serversI18n.js';
+import { getSupportAboutUi } from '../utils/supportAboutI18n.js';
+
+interface Props {
+  lang?: string;
+  isPrefixed?: boolean;
+}
+
+const { lang = 'en', isPrefixed = true } = Astro.props;
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+const navUi = getNavV016Ui(lang);
+const tournUi = getTournamentsUi(lang);
+const serversUi = getServersUi(lang);
+const aboutUi = getSupportAboutUi(lang);
+
+const toolItems = [
+  { title: navUi.navSensitivity, sub: navUi.subSensitivity, href: getLocalizedPath(lang, 'sensitivity', isPrefixed), badge: 'eDPI', kw: 'sensitivity edpi valorant apex cm360 psa mouse' },
+  { title: navUi.navBinds, sub: navUi.subBinds, href: getLocalizedPath(lang, 'binds', isPrefixed), badge: 'BINDS', kw: 'binds jumpthrow smoke crosshair radar zoom clutch video fps' },
+  { title: navUi.navCallouts, sub: navUi.subCallouts, href: getLocalizedPath(lang, 'callouts', isPrefixed), badge: 'MAPS', kw: 'callouts mirage dust2 inferno ancient anubis nuke train cache radar' },
+  { title: navUi.navTradeUp, sub: navUi.subTradeUp, href: getLocalizedPath(lang, 'trade-up', isPrefixed), badge: 'FLOAT', kw: 'tradeup trade up float armory pass stars case odds knife covert' },
+  { title: navUi.navCalculators, sub: navUi.subCalculators, href: getLocalizedPath(lang, 'calculators', isPrefixed), badge: '2027', kw: '2027 service medal xp premier rating steamid steamid64 converter' },
+  { title: t('nav.crosshair'), sub: navUi.subCrosshair, href: getLocalizedPath(lang, 'crosshair', isPrefixed), badge: 'PRO', kw: 'crosshair reticle code pro players compare' },
+  { title: serversUi.navLabel, sub: navUi.subServers, href: getLocalizedPath(lang, 'servers', isPrefixed), badge: '59+', kw: 'servers aim dm retake surf kz bhop zombie escape empty map roam epidemic' },
+  { title: t('nav.commands'), sub: navUi.subCommands, href: getLocalizedPath(lang, 'commands', isPrefixed), badge: 'CVAR', kw: 'commands console wallhack 1v1 cheats noclip telemetry' },
+  { title: t('nav.performanceCheck'), sub: navUi.subPerfCheck, href: getLocalizedPath(lang, 'performance-check', isPrefixed), badge: 'FPS', kw: 'fps ping packet loss jitter stutter frametime lag' },
+  { title: t('nav.configLab'), sub: navUi.subConfigLab, href: getLocalizedPath(lang, 'config-lab', isPrefixed), badge: 'CFG', kw: 'config lab cfg autoexec conflict duplicate bind parser' },
+  { title: t('nav.arena'), sub: navUi.subSpray, href: getLocalizedPath(lang, 'spray-arena', isPrefixed), badge: '3D', kw: 'spray arena recoil ak47 m4a4 m4a1s 3d webgl' },
+  { title: t('nav.viewmodel'), sub: navUi.subViewmodel, href: getLocalizedPath(lang, 'viewmodel', isPrefixed), badge: 'FOV', kw: 'viewmodel fov offset left hand switchhands' },
+  { title: t('nav.buyBinds'), sub: navUi.subBuyBinds, href: getLocalizedPath(lang, 'buy-binds', isPrefixed), badge: 'BUY', kw: 'buy binds numpad keyboard' },
+  { title: t('nav.autoexec'), sub: navUi.subAutoexec, href: getLocalizedPath(lang, 'autoexec', isPrefixed), badge: 'CFG', kw: 'autoexec export download cfg' },
+  { title: tournUi.navLabel, sub: navUi.subTournaments, href: getLocalizedPath(lang, 'tournaments', isPrefixed), badge: 'MAJOR', kw: 'tournaments major valve singapore cologne budapest katowice' },
+  { title: t('nav.articles'), sub: navUi.subArticles, href: getLocalizedPath(lang, 'articles', isPrefixed), badge: 'GUIDES', kw: 'articles news vac 4:3 stretched black bars packet loss mic' },
+  { title: t('nav.chickens'), sub: navUi.subChickens, href: getLocalizedPath(lang, 'chickens', isPrefixed), badge: 'PET', kw: 'chickens egg feed tier list' },
+  { title: aboutUi.navAbout, sub: navUi.subAbout, href: getLocalizedPath(lang, 'about', isPrefixed), badge: 'INFO', kw: 'about cookies privacy support steam trade coffee' },
+];
+
+const proShortcuts = [
+  { name: 'donk', team: 'Team Spirit', slug: 'donk-cs2-crosshair' },
+  { name: 'ZywOo', team: 'Team Vitality', slug: 'zywoo-cs2-crosshair' },
+  { name: 'm0NESY', team: 'Team Falcons', slug: 'm0nesy-cs2-crosshair' },
+  { name: 'NiKo', team: 'Team Falcons', slug: 'niko-cs2-crosshair' },
+  { name: 's1mple', team: 'BC.Game / Legend', slug: 's1mple-cs2-crosshair' },
+  { name: 'XANTARES', team: 'Aurora / EF', slug: 'xantares-cs2-crosshair' },
+  { name: 'ropz', team: 'Team Vitality', slug: 'ropz-cs2-crosshair' },
+  { name: 'molodoy', team: 'FURIA · MVP', slug: 'molodoy-cs2-crosshair' },
+  { name: 'Techno4K', team: 'The MongolZ', slug: 'techno4k-cs2-crosshair' },
+  { name: 'rain', team: 'FaZe Clan', slug: 'rain-cs2-crosshair' },
+  { name: 'FalleN', team: 'FURIA', slug: 'fallen-cs2-crosshair' },
+  { name: 'KSCERATO', team: 'FURIA', slug: 'kscerato-cs2-crosshair' },
+];
+---
+
+<div
+  id="cs2-quick-search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label={navUi.searchBtn}
+  aria-hidden="true"
+  class="fixed inset-0 z-50 hidden items-start justify-center pt-[10vh] px-4 bg-black/75 backdrop-blur-sm"
+>
+  <div data-qs-backdrop class="absolute inset-0" aria-hidden="true"></div>
+
+  <div class="relative z-10 w-full max-w-xl rounded-2xl border border-white/15 bg-[#111113] shadow-2xl overflow-hidden flex flex-col max-h-[76vh]">
+    <div class="flex items-center gap-2.5 px-4 py-3 border-b border-white/[0.08]">
+      <span class="text-zinc-400 text-sm" aria-hidden="true">🔍</span>
+      <input
+        id="cs2-qs-input"
+        type="search"
+        autocomplete="off"
+        placeholder={navUi.searchPlaceholder}
+        class="flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+      />
+      <button
+        id="cs2-qs-close"
+        type="button"
+        aria-label="Close"
+        class="rounded-md border border-white/10 bg-zinc-900 px-2 py-0.5 text-[11px] font-mono text-zinc-400 hover:text-white cursor-pointer"
+      >
+        ESC
+      </button>
+    </div>
+
+    <div id="cs2-qs-results" class="overflow-y-auto p-3 flex flex-col gap-3">
+      <div data-qs-group="tools" class="flex flex-col gap-1">
+        <div class="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+          {navUi.searchSectionTools}
+        </div>
+        {toolItems.map((item) => (
+          <a
+            href={item.href}
+            data-qs-item
+            data-qs-search={`${item.title} ${item.sub} ${item.badge} ${item.kw}`.toLowerCase()}
+            class="qs-item flex items-center justify-between gap-3 rounded-xl px-3 py-2 hover:bg-white/[0.06] focus:bg-white/[0.08] focus:outline-none transition-colors"
+          >
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-medium text-zinc-100 truncate">{item.title}</div>
+              <div class="text-[11px] text-zinc-400 truncate">{item.sub}</div>
+            </div>
+            <span class="shrink-0 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-mono text-amber-300">
+              {item.badge}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <div data-qs-group="pros" class="flex flex-col gap-1">
+        <div class="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+          {navUi.searchSectionPros}
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 px-1">
+          {proShortcuts.map((pro) => (
+            <a
+              href={getLocalizedPath(lang, 'articles', isPrefixed, pro.slug)}
+              data-qs-item
+              data-qs-search={`${pro.name} ${pro.team} pro crosshair settings`.toLowerCase()}
+              class="qs-item rounded-lg border border-white/[0.07] bg-[#09090b] hover:border-amber-500/40 px-2.5 py-2 transition-colors"
+            >
+              <div class="text-xs font-semibold text-white truncate">{pro.name}</div>
+              <div class="text-[10px] text-zinc-400 truncate">{pro.team}</div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div id="cs2-qs-empty" class="hidden py-8 text-center text-xs text-zinc-400">
+        {navUi.searchEmpty}
+      </div>
+    </div>
+
+    <div class="px-4 py-2 border-t border-white/[0.07] bg-[#09090b] text-[11px] font-mono text-zinc-500 flex items-center justify-between">
+      <span>{navUi.searchHint}</span>
+      <span dir="ltr">Ctrl + K</span>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var modal = document.getElementById('cs2-quick-search-modal');
+    var input = document.getElementById('cs2-qs-input');
+    var closeBtn = document.getElementById('cs2-qs-close');
+    var emptyEl = document.getElementById('cs2-qs-empty');
+    if (!modal || !input) return;
+
+    var items = Array.prototype.slice.call(modal.querySelectorAll('[data-qs-item]'));
+    var groups = Array.prototype.slice.call(modal.querySelectorAll('[data-qs-group]'));
+
+    function filterItems() {
+      var q = (input.value || '').trim().toLowerCase();
+      var total = 0;
+      groups.forEach(function (g) {
+        var gItems = Array.prototype.slice.call(g.querySelectorAll('[data-qs-item]'));
+        var gShown = 0;
+        gItems.forEach(function (el) {
+          var hay = el.getAttribute('data-qs-search') || '';
+          var ok = !q || hay.indexOf(q) !== -1;
+          el.classList.toggle('hidden', !ok);
+          if (ok) gShown++;
+        });
+        g.classList.toggle('hidden', gShown === 0);
+        total += gShown;
+      });
+      if (emptyEl) emptyEl.classList.toggle('hidden', total > 0);
+    }
+
+    function openQs() {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      input.value = '';
+      filterItems();
+      setTimeout(function () { input.focus(); }, 20);
+    }
+
+    function closeQs() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    input.addEventListener('input', filterItems);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var first = items.find(function (el) { return !el.classList.contains('hidden'); });
+        if (first && first.href) window.location.assign(first.href);
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      if (target.closest('[data-open-quick-search]')) {
+        e.preventDefault();
+        openQs();
+        return;
+      }
+      if (target.closest('#cs2-qs-close') || target.hasAttribute('data-qs-backdrop')) {
+        closeQs();
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.getAttribute('aria-hidden') === 'false') closeQs();
+        else openQs();
+      } else if (e.key === 'Escape' && modal.getAttribute('aria-hidden') === 'false') {
+        closeQs();
+      }
+    });
+  })();
+</script>

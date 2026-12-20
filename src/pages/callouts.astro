@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CalloutsRadarWidget from '../components/CalloutsRadarWidget.astro';
+import { getCalloutsRadarUi } from '../utils/calloutsRadarI18n.js';
+
+const ui = getCalloutsRadarUi('en');
+const faqs = [
+  { q: ui.faq1Q, a: ui.faq1A },
+  { q: ui.faq2Q, a: ui.faq2A },
+  { q: ui.faq3Q, a: ui.faq3A },
+];
+---
+
+<BaseLayout lang="en" isPrefixed={false} pageKey="callouts" title={ui.pageTitle} description={ui.pageDesc} faqs={faqs}>
+  <CalloutsRadarWidget lang="en" isPrefixed={false} />
+</BaseLayout>

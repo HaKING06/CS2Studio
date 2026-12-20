@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CalculatorsHubWidget from '../../components/CalculatorsHubWidget.astro';
+import { getStaticLangPaths } from '../../utils/i18n.js';
+import { getCalculatorsUi } from '../../utils/calculatorsI18n.js';
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const { lang } = Astro.params;
+const ui = getCalculatorsUi(lang);
+const faqs = [
+  { q: ui.faq1Q, a: ui.faq1A },
+  { q: ui.faq2Q, a: ui.faq2A },
+  { q: ui.faq3Q, a: ui.faq3A },
+];
+---
+
+<BaseLayout lang={lang} isPrefixed={true} pageKey="calculators" title={ui.pageTitle} description={ui.pageDesc} faqs={faqs}>
+  <CalculatorsHubWidget lang={lang} isPrefixed={true} />
+</BaseLayout>

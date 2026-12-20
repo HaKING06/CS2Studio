@@ -40,6 +40,11 @@ export const PAGE_SLUGS = {
   chickens: 'chickens',
   articles: 'articles',
   about: 'about',
+  sensitivity: 'sensitivity',
+  binds: 'binds',
+  callouts: 'callouts',
+  'trade-up': 'trade-up',
+  calculators: 'calculators',
 };
 
 const localeModules = import.meta.glob('../locales/*.json', { eager: true });

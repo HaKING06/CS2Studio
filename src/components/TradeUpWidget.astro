@@ -1,0 +1,350 @@
+---
+import { getLocalizedPath } from '../utils/i18n.js';
+import { getTradeUpUi } from '../utils/tradeUpI18n.js';
+
+interface Props {
+  lang?: string;
+  isPrefixed?: boolean;
+}
+
+const { lang = 'en', isPrefixed = true } = Astro.props;
+const ui = getTradeUpUi(lang);
+
+const initialSlots = Array.from({ length: 10 }, (_, idx) => ({
+  index: idx + 1,
+  float: '0.0600',
+  coll: 'A',
+}));
+
+const caseTiers = [
+  { name: ui.tierBlue, color: 'text-blue-400', dot: 'bg-blue-500', rate: '79.92%', oneIn: '1 / 1.25', st: '7.99%' },
+  { name: ui.tierPurple, color: 'text-purple-400', dot: 'bg-purple-500', rate: '15.98%', oneIn: '1 / 6.26', st: '1.60%' },
+  { name: ui.tierPink, color: 'text-pink-400', dot: 'bg-pink-500', rate: '3.20%', oneIn: '1 / 31.3', st: '0.32%' },
+  { name: ui.tierRed, color: 'text-rose-400', dot: 'bg-rose-500', rate: '0.64%', oneIn: '1 / 156', st: '0.064%' },
+  { name: ui.tierGold, color: 'text-amber-300', dot: 'bg-amber-400', rate: '0.26%', oneIn: '1 / 385', st: '0.026%' },
+];
+
+const clientUi = {
+  validErr: ui.validErr,
+  wearFN: ui.wearFN,
+  wearMW: ui.wearMW,
+  wearFT: ui.wearFT,
+  wearWW: ui.wearWW,
+  wearBS: ui.wearBS,
+  revImpossible: ui.revImpossible,
+  revAlways: ui.revAlways,
+};
+
+const calcHref = getLocalizedPath(lang, 'calculators', isPrefixed);
+const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
+const serversHref = getLocalizedPath(lang, 'servers', isPrefixed);
+---
+
+<section
+  id="cs2-tradeup-root"
+  data-ui={JSON.stringify(clientUi)}
+  class="w-full max-w-[1220px] mx-auto flex flex-col gap-7"
+>
+  <!-- Hero -->
+  <header class="rounded-2xl border border-white/[0.09] bg-[#111113] p-6 sm:p-8 flex flex-col gap-3 shadow-xl">
+    <span class="inline-flex w-fit items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-mono font-semibold tracking-wider text-amber-300">
+      {ui.heroBadge}
+    </span>
+    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+      {ui.heroTitle}
+    </h1>
+    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-3xl">
+      {ui.heroSubtitle}
+    </p>
+  </header>
+
+  <!-- 1. Trade-Up Contract Calculator -->
+  <section aria-labelledby="tu-heading" class="rounded-2xl border border-amber-500/25 bg-[#111113] p-5 sm:p-7 flex flex-col gap-6 shadow-xl">
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+      <div>
+        <h2 id="tu-heading" class="text-lg sm:text-xl font-bold text-white">{ui.tuTitle}</h2>
+        <p dir="ltr" class="mt-1 inline-block rounded-lg border border-white/[0.08] bg-[#09090b] px-2.5 py-1 font-mono text-[11px] text-amber-300">
+          {ui.formulaBadge}
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2" role="group">
+        <button type="button" data-tu-mode="10" aria-pressed="true" class="rounded-xl border border-amber-400 bg-amber-500 px-3.5 py-2 text-xs sm:text-sm font-semibold text-black cursor-pointer">{ui.mode10}</button>
+        <button type="button" data-tu-mode="5" aria-pressed="false" class="rounded-xl border border-zinc-800 bg-[#09090b] hover:border-zinc-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-zinc-300 cursor-pointer">{ui.mode5}</button>
+      </div>
+    </div>
+
+    <!-- Quick Presets + Bulk Fill -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-xl border border-white/[0.07] bg-[#09090b] p-3.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-tu-preset="fn" class="rounded-lg border border-zinc-700 bg-[#111113] hover:border-amber-500/50 hover:text-amber-300 px-3 py-1.5 text-xs font-medium text-zinc-200 cursor-pointer">{ui.presetFn}</button>
+        <button type="button" data-tu-preset="mix" class="rounded-lg border border-zinc-700 bg-[#111113] hover:border-amber-500/50 hover:text-amber-300 px-3 py-1.5 text-xs font-medium text-zinc-200 cursor-pointer">{ui.presetMix}</button>
+        <button type="button" data-tu-preset="covert" class="rounded-lg border border-zinc-700 bg-[#111113] hover:border-amber-500/50 hover:text-amber-300 px-3 py-1.5 text-xs font-medium text-zinc-200 cursor-pointer">{ui.presetCovert}</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <label for="tu-bulk-float" class="text-xs text-zinc-400">{ui.bulkLabel}</label>
+        <input id="tu-bulk-float" type="text" inputmode="decimal" dir="ltr" value="0.0600" class="w-24 rounded-lg border border-zinc-700 bg-[#111113] px-2.5 py-1.5 font-mono text-xs text-white focus:border-amber-500 focus:outline-none" />
+        <button id="tu-bulk-apply" type="button" class="rounded-lg bg-amber-500/20 border border-amber-500/45 hover:bg-amber-500/30 px-3 py-1.5 text-xs font-semibold text-amber-200 cursor-pointer">{ui.bulkBtn}</button>
+      </div>
+    </div>
+
+    <div id="tu-error-box" role="alert" class="hidden rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-2.5 text-xs sm:text-sm text-rose-200">
+      {ui.validErr}
+    </div>
+
+    <!-- Input Slots Grid (10 or 5) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-2.5">
+      {initialSlots.map((slot) => (
+        <div data-tu-slot={slot.index} class="rounded-xl border border-zinc-800 bg-[#09090b] p-3 flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px] font-semibold text-zinc-400">
+            <span>{ui.slotPrefix} #{slot.index}</span>
+            <span class="font-mono text-zinc-500">{ui.slotFloat}</span>
+          </div>
+          <input
+            type="text"
+            inputmode="decimal"
+            dir="ltr"
+            data-slot-float
+            value={slot.float}
+            aria-label={`${ui.slotPrefix} ${slot.index} ${ui.slotFloat}`}
+            class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-2.5 py-1.5 font-mono text-xs font-semibold text-white focus:border-amber-500 focus:outline-none"
+          />
+          <select
+            data-slot-coll
+            aria-label={`${ui.slotPrefix} ${slot.index} ${ui.slotColl}`}
+            class="w-full rounded-lg border border-zinc-800 bg-[#111113] px-2 py-1.5 text-xs text-zinc-300 focus:border-amber-500 focus:outline-none"
+          >
+            <option value="A" selected>{ui.collA}</option>
+            <option value="B">{ui.collB}</option>
+            <option value="C">{ui.collC}</option>
+          </select>
+        </div>
+      ))}
+    </div>
+
+    <!-- Average Float Summary + Collection Outcomes Table -->
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-500/35 bg-amber-500/10 px-4 py-3">
+        <span class="text-xs sm:text-sm font-semibold text-amber-200">{ui.avgFloatLbl}</span>
+        <strong id="tu-avg-float" dir="ltr" class="font-mono text-xl sm:text-2xl font-bold text-white">0.060000</strong>
+      </div>
+
+      <h3 class="text-sm font-bold text-white">{ui.collOutcomesTitle}</h3>
+      <div class="w-full overflow-x-auto rounded-xl border border-white/[0.08] bg-[#09090b]">
+        <table class="w-full text-start border-collapse min-w-[660px]">
+          <thead>
+            <tr class="border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-zinc-400 bg-white/[0.02]">
+              <th class="py-2.5 px-3 text-start">{ui.collNameCol}</th>
+              <th class="py-2.5 px-3 text-start">{ui.collInputsCol}</th>
+              <th class="py-2.5 px-3 text-start">{ui.collPoolCol}</th>
+              <th class="py-2.5 px-3 text-start">{ui.collMinCol}</th>
+              <th class="py-2.5 px-3 text-start">{ui.collMaxCol}</th>
+              <th class="py-2.5 px-3 text-start">{ui.collChanceCol}</th>
+              <th class="py-2.5 px-3 text-start">{ui.collOutFloatCol}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-white/[0.06] text-xs">
+            {[
+              { key: 'A', label: ui.collA, pool: 2, min: '0.00', max: '1.00', initCnt: '10/10', initOdds: '100.00% (50.00% × 2)', initOut: '0.060000', initWear: `FN · ${ui.wearFN}` },
+              { key: 'B', label: ui.collB, pool: 2, min: '0.00', max: '0.80', initCnt: '0/10', initOdds: '0.00%', initOut: '—', initWear: '—' },
+              { key: 'C', label: ui.collC, pool: 1, min: '0.06', max: '0.80', initCnt: '0/10', initOdds: '0.00%', initOut: '—', initWear: '—' },
+            ].map((c) => (
+              <tr data-coll-row={c.key} class={c.key !== 'A' ? 'opacity-45' : ''}>
+                <td class="py-3 px-3 font-semibold text-white whitespace-nowrap">{c.label}</td>
+                <td data-coll-count dir="ltr" class="py-3 px-3 font-mono text-zinc-300">{c.initCnt}</td>
+                <td class="py-3 px-3">
+                  <input type="number" min="1" max="20" dir="ltr" data-coll-pool={c.key} value={c.pool} class="w-16 rounded-lg border border-zinc-700 bg-[#111113] px-2 py-1 font-mono text-xs text-white" />
+                </td>
+                <td class="py-3 px-3">
+                  <input type="text" inputmode="decimal" dir="ltr" data-coll-min={c.key} value={c.min} class="w-20 rounded-lg border border-zinc-700 bg-[#111113] px-2 py-1 font-mono text-xs text-white" />
+                </td>
+                <td class="py-3 px-3">
+                  <input type="text" inputmode="decimal" dir="ltr" data-coll-max={c.key} value={c.max} class="w-20 rounded-lg border border-zinc-700 bg-[#111113] px-2 py-1 font-mono text-xs text-white" />
+                </td>
+                <td data-coll-odds dir="ltr" class="py-3 px-3 font-mono font-semibold text-amber-300 whitespace-nowrap">{c.initOdds}</td>
+                <td class="py-3 px-3 whitespace-nowrap">
+                  <div class="flex flex-col gap-1">
+                    <strong data-coll-outfloat dir="ltr" class="font-mono text-sm text-white">{c.initOut}</strong>
+                    <span data-coll-wear class={`inline-flex w-fit rounded-md border px-2 py-0.5 text-[11px] font-semibold ${c.key === 'A' ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-zinc-800 bg-zinc-900 text-zinc-500'}`}>{c.initWear}</span>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Reverse Max Avg Input Float Solver -->
+      <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4 sm:p-5 flex flex-col gap-4">
+        <h3 class="text-sm font-bold text-white">{ui.revTitle}</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+          <div class="flex flex-col gap-1">
+            <label for="rev-target" class="text-xs text-zinc-400">{ui.revTargetLbl}</label>
+            <input id="rev-target" type="text" inputmode="decimal" dir="ltr" value="0.0699" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-3 py-2 font-mono text-xs text-white" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="rev-min" class="text-xs text-zinc-400">{ui.revMinLbl}</label>
+            <input id="rev-min" type="text" inputmode="decimal" dir="ltr" value="0.00" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-3 py-2 font-mono text-xs text-white" />
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="rev-max" class="text-xs text-zinc-400">{ui.revMaxLbl}</label>
+            <input id="rev-max" type="text" inputmode="decimal" dir="ltr" value="0.80" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-3 py-2 font-mono text-xs text-white" />
+          </div>
+          <div class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 flex flex-col">
+            <span class="text-[10px] text-emerald-200">{ui.revResultLbl}</span>
+            <strong id="rev-output" dir="ltr" class="font-mono text-base font-bold text-white">≤ 0.087375</strong>
+          </div>
+        </div>
+        <p id="rev-note" class="text-xs text-zinc-400 empty:hidden"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Armory Pass XP & Stars Calculator -->
+  <section aria-labelledby="armory-heading" class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-5 shadow-xl">
+    <div>
+      <h2 id="armory-heading" class="text-lg sm:text-xl font-bold text-white">{ui.armoryTitle}</h2>
+      <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-3xl leading-relaxed">{ui.armoryDesc}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-4 flex flex-col gap-1.5">
+        <label for="armory-passes" class="text-xs font-medium text-zinc-300">{ui.armoryPassesLbl}</label>
+        <input id="armory-passes" type="number" min="1" max="5" dir="ltr" value="5" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-3 py-2 font-mono text-sm font-bold text-amber-300" />
+      </div>
+      <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-4 flex flex-col gap-1.5">
+        <label for="armory-stars" class="text-xs font-medium text-zinc-300">{ui.armoryStarsLbl}</label>
+        <input id="armory-stars" type="number" min="0" max="40" dir="ltr" value="1" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-3 py-2 font-mono text-sm font-bold text-white" />
+      </div>
+      <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-4 flex flex-col gap-1.5">
+        <label for="armory-rounds" class="text-xs font-medium text-zinc-300">{ui.armoryRoundsLbl}</label>
+        <input id="armory-rounds" type="number" min="1" max="16" dir="ltr" value="10" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-3 py-2 font-mono text-sm font-bold text-white" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <div class="rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
+        <span class="block text-xs text-amber-200">{ui.armoryRemXp}</span>
+        <strong id="armory-rem-xp" dir="ltr" class="mt-1 block font-mono text-2xl font-bold text-white">11,700 XP</strong>
+      </div>
+      <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4">
+        <span class="block text-xs text-zinc-400">{ui.armoryMatches}</span>
+        <strong id="armory-matches" dir="ltr" class="mt-1 block font-mono text-2xl font-bold text-amber-300">~39</strong>
+      </div>
+      <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+        <span class="block text-xs text-emerald-200">{ui.armoryTotalStars}</span>
+        <strong id="armory-total-stars" dir="ltr" class="mt-1 block font-mono text-2xl font-bold text-white">200 ★</strong>
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4 flex flex-col gap-3">
+      <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">{ui.armoryRedeemTitle}</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
+        <div class="rounded-lg border border-zinc-800 bg-[#111113] p-2.5">
+          <span class="block text-[11px] text-zinc-400">{ui.armorySkins}</span>
+          <strong id="armory-r-skins" dir="ltr" class="font-mono text-lg text-white">50</strong>
+        </div>
+        <div class="rounded-lg border border-zinc-800 bg-[#111113] p-2.5">
+          <span class="block text-[11px] text-zinc-400">{ui.armoryCharms}</span>
+          <strong id="armory-r-charms" dir="ltr" class="font-mono text-lg text-white">66</strong>
+        </div>
+        <div class="rounded-lg border border-zinc-800 bg-[#111113] p-2.5">
+          <span class="block text-[11px] text-zinc-400">{ui.armoryCases}</span>
+          <strong id="armory-r-cases" dir="ltr" class="font-mono text-lg text-amber-300">100</strong>
+        </div>
+        <div class="rounded-lg border border-zinc-800 bg-[#111113] p-2.5">
+          <span class="block text-[11px] text-zinc-400">{ui.armoryStickers}</span>
+          <strong id="armory-r-stickers" dir="ltr" class="font-mono text-lg text-white">200</strong>
+        </div>
+        <div class="col-span-2 sm:col-span-1 rounded-lg border border-zinc-800 bg-[#111113] p-2.5">
+          <span class="block text-[11px] text-zinc-400">{ui.armoryLimited}</span>
+          <strong id="armory-r-limited" dir="ltr" class="font-mono text-lg text-emerald-300">8</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Official Valve Case Drop Odds -->
+  <section aria-labelledby="odds-heading" class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-5 shadow-xl">
+    <div>
+      <h2 id="odds-heading" class="text-lg sm:text-xl font-bold text-white">{ui.oddsTitle}</h2>
+      <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-3xl leading-relaxed">{ui.oddsDesc}</p>
+    </div>
+
+    <div class="w-full overflow-x-auto rounded-xl border border-white/[0.08] bg-[#09090b]">
+      <table class="w-full text-start border-collapse min-w-[520px]">
+        <thead>
+          <tr class="border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-zinc-400 bg-white/[0.02]">
+            <th class="py-3 px-4 text-start">{ui.colTier}</th>
+            <th class="py-3 px-4 text-start">{ui.colRate}</th>
+            <th class="py-3 px-4 text-start">{ui.colOneIn}</th>
+            <th class="py-3 px-4 text-start">{ui.colSt}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/[0.06] text-xs sm:text-sm">
+          {caseTiers.map((t) => (
+            <tr>
+              <td class="py-3 px-4 font-semibold flex items-center gap-2.5">
+                <span class={`w-2.5 h-2.5 rounded-full shrink-0 ${t.dot}`} aria-hidden="true"></span>
+                <span class={t.color}>{t.name}</span>
+              </td>
+              <td dir="ltr" class="py-3 px-4 font-mono font-bold text-white">{t.rate}</td>
+              <td dir="ltr" class="py-3 px-4 font-mono text-zinc-300">{t.oneIn}</td>
+              <td dir="ltr" class="py-3 px-4 font-mono text-amber-300">{t.st}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Cumulative N-Cases Calculator -->
+    <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4 sm:p-5 flex flex-col gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <label for="odds-cases-input" class="text-xs sm:text-sm font-semibold text-white">{ui.simCasesLbl}</label>
+        <div class="flex items-center gap-3">
+          <input id="odds-cases-range" type="range" min="1" max="1000" value="100" class="w-40 sm:w-56 accent-amber-500 cursor-pointer" />
+          <input id="odds-cases-input" type="number" min="1" max="1000" dir="ltr" value="100" class="w-20 rounded-lg border border-zinc-700 bg-[#111113] px-2.5 py-1.5 font-mono text-xs font-bold text-amber-300" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-3.5">
+          <span class="block text-xs text-amber-200">{ui.simGoldChance}</span>
+          <strong id="odds-gold-chance" dir="ltr" class="mt-1 block font-mono text-2xl font-bold text-white">22.60%</strong>
+        </div>
+        <div class="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3.5">
+          <span class="block text-xs text-rose-200">{ui.simRedChance}</span>
+          <strong id="odds-red-chance" dir="ltr" class="mt-1 block font-mono text-2xl font-bold text-white">47.35%</strong>
+        </div>
+        <div class="rounded-xl border border-zinc-800 bg-[#111113] p-3.5">
+          <span class="block text-xs text-zinc-400">{ui.simNoGold}</span>
+          <strong id="odds-nogold-chance" dir="ltr" class="mt-1 block font-mono text-2xl font-bold text-zinc-300">77.40%</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-tool Links -->
+  <nav class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <a href={calcHref} class="rounded-xl border border-zinc-800 bg-[#111113] hover:border-amber-500/45 px-4 py-3.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">{ui.linkCalc} →</a>
+    <a href={autoexecHref} class="rounded-xl border border-zinc-800 bg-[#111113] hover:border-amber-500/45 px-4 py-3.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">{ui.linkAutoexec} →</a>
+    <a href={serversHref} class="rounded-xl border border-zinc-800 bg-[#111113] hover:border-amber-500/45 px-4 py-3.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">{ui.linkServers} →</a>
+  </nav>
+
+  <!-- FAQ -->
+  <section class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-4">
+    <details open class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq1Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq1A}</p>
+    </details>
+    <details class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq2Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq2A}</p>
+    </details>
+    <details class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq3Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq3A}</p>
+    </details>
+  </section>
+</section>
+
+<script src="../scripts/tradeUpStudio.js"></script>

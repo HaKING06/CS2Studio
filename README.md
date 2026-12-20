@@ -2,11 +2,11 @@
 
 ![CS2 Studio promotional banner](./public/assets/promo-banner.png)
 
-# CS2 STUDIO `v0.15.0`
+# CS2 STUDIO `v0.16.0`
 
-**The 100% Client-Side Counter-Strike 2 Competitive Suite — 20-Language CS2 & CS:GO Tournaments & Official Valve Major Archive (2013–2026), Verified CS2 Community Servers & Empty-Map Free-Roam Builder, Closed PGL Major Singapore 2026 Final Archive, Source-Verified Pro Crosshair Archive & Side-by-Side Reticle Compare, CS2 Config Lab (`.cfg` Conflict Inspector), Standalone Performance Check, Oct 2026 Pixel Crosshair Engine, 3D Spray Arena, Visual Mechanical Buy Binds & Autoexec Exporter.**
+**The 100% Client-Side Counter-Strike 2 Competitive Suite — Grouped Glass Navigation & `Ctrl+K` Quick Search, Sensitivity / eDPI / Cross-Game Converter & 534 Pro Matcher, Safe Source 2 Bind Wizard & Video FPS Matrix, 8-Map Callouts Atlas & Live Radar Customizer, Trade-Up Contract Float / Armory Pass / Case Odds Calculator, 2027 Service Medal XP / Premier Tiers / Offline SteamID Converter, 20-Language CS2 & CS:GO Tournaments Archive, 59 Verified Community Servers, 515 Pro Profiles, Config Lab, Performance Check, 3D Spray Arena & Autoexec Exporter.**
 
-[![Version](https://img.shields.io/badge/Version-0.15.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
+[![Version](https://img.shields.io/badge/Version-0.16.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](./LICENSE)
 [![Build](https://img.shields.io/badge/Astro-Static%20MPA-0ea5e9?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-f38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)
@@ -24,7 +24,12 @@ CS2 Studio runs entirely on static edge HTML + client-side browser storage (`loc
 
 | Route | Module | Key Capabilities |
 | :--- | :--- | :--- |
-| `/` | **Command Dashboard** | Live Obsidian hub with Tournaments Archive & Singapore 2026 final results card + LocalStorage telemetry |
+| `/` | **Command Dashboard** | Live Obsidian hub with grouped 5-category navigation + `Ctrl+K` Quick Search, Tournaments Archive & Singapore 2026 final results card |
+| `/sensitivity` | **Sensitivity, eDPI & Pro Matcher** | Exact yaw converter across 8 FPS games (`Valorant`, `Apex`, `OW2`, `COD`, `R6`, `Fortnite`, `PUBG`), `cm/360°`, live 534-pro eDPI matcher & 7-step PSA finder |
+| `/binds` | **Gameplay Bind Wizard & Video Matrix** | 9 VAC-safe Source 2 binds with live key capture, duplicate warning & `binds.cfg` export + 3-tier Pro Video Settings FPS Matrix |
+| `/callouts` | **Map Callouts Atlas & Live Radar** | 8 competitive maps × 15 callouts (`120` total) with interactive SVG tactical maps, Quiz streak mode & live `cl_radar_*` customizer (`radar.cfg`) |
+| `/trade-up` | **Trade-Up Float, Armory & Case Odds** | Exact Valve formula for 10-skin & 5-Covert Knife/Gloves trade-ups, outcome-weighted odds, FN reverse solver, 1–5 Armory Pass XP planner & official case drop odds |
+| `/calculators` | **2027 Medal XP, Premier & SteamID** | Jan 1, 2027 Service Medal Tiers 1–6 weekly multiplier calculator, Premier color tiers (`0–30,000+`) & offline 64-bit BigInt SteamID64/3/2/AccountID converter |
 | `/tournaments` | **CS2 & CS:GO Tournaments Archive** | All 25 official Valve Majors (2013–2026) + 2020 RMR Sticker event in 20 languages: original ticket cards, verified-data filters (`Major`, `Sticker capsule`, `Pick’Em`, `Viewer Pass`, year & search), shareable filter URLs, stage-by-stage match history, match-proven eliminations & primary-source Valve verification |
 | `/servers` | **CS2 Community Servers & Empty Map Builder** | 59 source-verified global, regional & country-specific servers across 7 categories (`Aim/DM`, `Retake/Scrim`, `1v1/AWP`, `Surf/KZ/Bhop`, `Specialty ZE/JB/HNS`, `Skin Inspect *.epidemic.gg`, `9` Steam Workshop maps), 10 regional filters, added/verified dates, `cs2studio@haking.tr` broken-server reporting, and interactive 11-map empty free-roam command & `.cfg` builder |
 | `/about` | **About, Privacy, Cookies & Support (20 Languages)** | Independent solo-developer mission, transparent `localStorage` & Cookies table with live browser storage inspector/reset, and dual Support options (Buy Me a Coffee + Steam Trade Offer) |
@@ -44,7 +49,7 @@ CS2 Studio runs entirely on static edge HTML + client-side browser storage (`loc
 
 ## Localized SEO Static MPA Architecture
 
-- **12,117 Static HTML Pages** (`12,096` canonical indexed pages in `/sitemap.xml` across `24` sub-sitemaps including `/sitemaps/tournaments.xml` + `21` `noindex, follow` Side-by-Side Crosshair Compare routes) generated ahead of time (`output: 'static'`) across the default English root and 20 language prefixes (`/en/`, `/tr/`, `/ru/`, `/de/`, `/pt/`, `/es/`, `/pl/`, `/fr/`, `/zh/`, `/uk/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/ja/`, `/ko/`, `/ar/`, `/cs/`, `/ro/`).
+- **12,495 Static HTML Pages** (`12,474` canonical indexed pages in `/sitemap.xml` across `24` sub-sitemaps including `/sitemaps/tournaments.xml` + `21` `noindex, follow` Side-by-Side Crosshair Compare routes) generated ahead of time (`output: 'static'`) across the default English root and 20 language prefixes (`/en/`, `/tr/`, `/ru/`, `/de/`, `/pt/`, `/es/`, `/pl/`, `/fr/`, `/zh/`, `/uk/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/ja/`, `/ko/`, `/ar/`, `/cs/`, `/ro/`).
 - Full `<link rel="canonical">`, `21` `<link rel="alternate" hreflang="...">` entries, **Open Graph / Twitter Card** banners (`1200x630`), **Schema.org `SoftwareApplication` JSON-LD**, `robots.txt`, and multi-lingual `sitemap.xml` on every build.
 
 ---

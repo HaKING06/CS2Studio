@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TradeUpWidget from '../../components/TradeUpWidget.astro';
+import { getStaticLangPaths } from '../../utils/i18n.js';
+import { getTradeUpUi } from '../../utils/tradeUpI18n.js';
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const { lang } = Astro.params;
+const ui = getTradeUpUi(lang);
+const faqs = [
+  { q: ui.faq1Q, a: ui.faq1A },
+  { q: ui.faq2Q, a: ui.faq2A },
+  { q: ui.faq3Q, a: ui.faq3A },
+];
+---
+
+<BaseLayout lang={lang} isPrefixed={true} pageKey="trade-up" title={ui.pageTitle} description={ui.pageDesc} faqs={faqs}>
+  <TradeUpWidget lang={lang} isPrefixed={true} />
+</BaseLayout>

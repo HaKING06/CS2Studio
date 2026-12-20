@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CalloutsRadarWidget from '../../components/CalloutsRadarWidget.astro';
+import { getStaticLangPaths } from '../../utils/i18n.js';
+import { getCalloutsRadarUi } from '../../utils/calloutsRadarI18n.js';
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const { lang } = Astro.params;
+const ui = getCalloutsRadarUi(lang);
+const faqs = [
+  { q: ui.faq1Q, a: ui.faq1A },
+  { q: ui.faq2Q, a: ui.faq2A },
+  { q: ui.faq3Q, a: ui.faq3A },
+];
+---
+
+<BaseLayout lang={lang} isPrefixed={true} pageKey="callouts" title={ui.pageTitle} description={ui.pageDesc} faqs={faqs}>
+  <CalloutsRadarWidget lang={lang} isPrefixed={true} />
+</BaseLayout>

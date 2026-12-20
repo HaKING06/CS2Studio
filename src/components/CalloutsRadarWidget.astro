@@ -1,0 +1,353 @@
+---
+import { CS2_MAPS } from '../data/cs2CalloutsData.js';
+import { getLocalizedPath } from '../utils/i18n.js';
+import { getCalloutsRadarUi } from '../utils/calloutsRadarI18n.js';
+
+interface Props {
+  lang?: string;
+  isPrefixed?: boolean;
+}
+
+const { lang = 'en', isPrefixed = true } = Astro.props;
+const ui = getCalloutsRadarUi(lang);
+
+const firstMap = CS2_MAPS[0];
+const firstCallout = firstMap.callouts[0];
+
+const clientUi = {
+  zoneA: ui.zoneA,
+  zoneMid: ui.zoneMid,
+  zoneB: ui.zoneB,
+  zoneSpawn: ui.zoneSpawn,
+  roleSite: ui.roleSite,
+  roleChoke: ui.roleChoke,
+  roleAnchor: ui.roleAnchor,
+  roleRotate: ui.roleRotate,
+  roleSnipe: ui.roleSnipe,
+  roleLurk: ui.roleLurk,
+  quizCorrect: ui.quizCorrect,
+  quizWrong: ui.quizWrong,
+  btnCopy: ui.btnCopy,
+  btnCopied: ui.btnCopied,
+  btnSaveAutoexec: ui.btnSaveAutoexec,
+  btnSavedAutoexec: ui.btnSavedAutoexec,
+};
+
+const bindsHref = getLocalizedPath(lang, 'binds', isPrefixed);
+const serversHref = getLocalizedPath(lang, 'servers', isPrefixed);
+const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
+---
+
+<section
+  id="cs2-callouts-root"
+  data-maps={JSON.stringify(CS2_MAPS)}
+  data-ui={JSON.stringify(clientUi)}
+  class="w-full max-w-[1220px] mx-auto flex flex-col gap-7"
+>
+  <!-- Hero -->
+  <header class="rounded-2xl border border-white/[0.09] bg-[#111113] p-6 sm:p-8 flex flex-col gap-3 shadow-xl">
+    <span class="inline-flex w-fit items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-mono font-semibold tracking-wider text-amber-300">
+      {ui.heroBadge}
+    </span>
+    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+      {ui.heroTitle}
+    </h1>
+    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-3xl">
+      {ui.heroSubtitle}
+    </p>
+  </header>
+
+  <!-- 1. Interactive Map Callouts Atlas & Quiz -->
+  <section aria-labelledby="atlas-heading" class="rounded-2xl border border-amber-500/25 bg-[#111113] p-5 sm:p-7 flex flex-col gap-5 shadow-xl">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <h2 id="atlas-heading" class="text-lg sm:text-xl font-bold text-white">{ui.atlasTitle}</h2>
+      <div class="flex flex-wrap items-center gap-2" role="group">
+        <button
+          type="button"
+          data-atlas-mode="explore"
+          aria-pressed="true"
+          class="rounded-xl border border-amber-400 bg-amber-500 px-3.5 py-2 text-xs sm:text-sm font-semibold text-black transition-colors cursor-pointer"
+        >
+          {ui.modeExplore}
+        </button>
+        <button
+          type="button"
+          data-atlas-mode="quiz"
+          aria-pressed="false"
+          class="rounded-xl border border-zinc-800 bg-[#09090b] hover:border-zinc-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-zinc-300 transition-colors cursor-pointer"
+        >
+          {ui.modeQuiz}
+        </button>
+      </div>
+    </div>
+
+    <!-- Map selector pills -->
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="CS2 Maps">
+      {CS2_MAPS.map((m, i) => (
+        <button
+          type="button"
+          data-map-btn={m.id}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class={`rounded-xl border px-3.5 py-2 text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+            i === 0
+              ? 'border-amber-400 bg-amber-500 text-black'
+              : 'border-zinc-800 bg-[#09090b] text-zinc-300 hover:border-zinc-600 hover:text-white'
+          }`}
+        >
+          {m.name}
+        </button>
+      ))}
+    </div>
+
+    <!-- Zone Filter Bar -->
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" data-zone-btn="all" class="rounded-lg border border-white/25 bg-white/15 px-3 py-1 text-xs font-medium text-white cursor-pointer">{ui.zoneAll}</button>
+      <button type="button" data-zone-btn="a" class="rounded-lg border border-zinc-800 bg-[#09090b] px-3 py-1 text-xs font-medium text-zinc-400 hover:text-white cursor-pointer">{ui.zoneA}</button>
+      <button type="button" data-zone-btn="mid" class="rounded-lg border border-zinc-800 bg-[#09090b] px-3 py-1 text-xs font-medium text-zinc-400 hover:text-white cursor-pointer">{ui.zoneMid}</button>
+      <button type="button" data-zone-btn="b" class="rounded-lg border border-zinc-800 bg-[#09090b] px-3 py-1 text-xs font-medium text-zinc-400 hover:text-white cursor-pointer">{ui.zoneB}</button>
+      <button type="button" data-zone-btn="spawn" class="rounded-lg border border-zinc-800 bg-[#09090b] px-3 py-1 text-xs font-medium text-zinc-400 hover:text-white cursor-pointer">{ui.zoneSpawn}</button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Tactical SVG Map Stage -->
+      <div class="lg:col-span-8 rounded-xl border border-white/[0.08] bg-[#07080a] p-3 sm:p-4 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2 px-1">
+          <div class="flex items-center gap-2 min-w-0">
+            <strong id="callouts-active-map-title" class="text-sm sm:text-base font-bold text-white">{firstMap.name}</strong>
+            <span id="callouts-active-map-code" dir="ltr" class="rounded bg-white/[0.06] px-2 py-0.5 font-mono text-[11px] text-zinc-400">{firstMap.code}</span>
+          </div>
+          <span class="text-[11px] font-mono text-amber-300/90">15 Callouts</span>
+        </div>
+
+        <div class="w-full overflow-hidden rounded-xl border border-white/[0.06] bg-[#0b0d11]">
+          <svg
+            id="callouts-svg"
+            viewBox="0 0 1000 700"
+            dir="ltr"
+            class="w-full h-auto block select-none"
+            role="img"
+            aria-label={`${firstMap.name} tactical callout radar`}
+          >
+            <!-- SSR fallback preview for Mirage before JS mounts -->
+            {firstMap.blocks.map((b) => (
+              <rect
+                x={b.x}
+                y={b.y}
+                width={b.w}
+                height={b.h}
+                rx="14"
+                fill="rgba(245,158,11,0.08)"
+                stroke="rgba(255,255,255,0.16)"
+                stroke-width="1.5"
+              />
+            ))}
+          </svg>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Inspector OR Quiz Panel + Quick Callout List -->
+      <aside class="lg:col-span-4 flex flex-col gap-4">
+        <!-- Explore Inspector -->
+        <div id="callouts-inspector" class="rounded-xl border border-amber-500/30 bg-[#09090b] p-4 flex flex-col gap-3">
+          <p class="text-[11px] text-zinc-400">{ui.inspectorPrompt}</p>
+          <h3 id="insp-name" dir="ltr" class="text-lg font-bold text-amber-300">{firstCallout.name}</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-lg border border-zinc-800 bg-[#111113] p-2.5">
+              <span class="block text-[10px] text-zinc-500 uppercase">{ui.zoneLabel}</span>
+              <strong id="insp-zone" class="text-white mt-0.5 block">{ui.zoneA}</strong>
+            </div>
+            <div class="rounded-lg border border-zinc-800 bg-[#111113] p-2.5">
+              <span class="block text-[10px] text-zinc-500 uppercase">{ui.sideLabel}</span>
+              <strong id="insp-side" dir="ltr" class="text-white mt-0.5 block">{firstCallout.side}</strong>
+            </div>
+          </div>
+          <div class="rounded-lg border border-zinc-800 bg-[#111113] p-3">
+            <span class="block text-[10px] text-zinc-500 uppercase mb-1">{ui.roleLabel}</span>
+            <p id="insp-role" class="text-xs text-zinc-300 leading-relaxed">{ui.roleSite}</p>
+          </div>
+        </div>
+
+        <!-- Quiz Panel -->
+        <div id="callouts-quiz-panel" class="hidden rounded-xl border border-amber-500/40 bg-[#09090b] p-4 flex flex-col gap-3">
+          <span class="text-xs font-medium text-zinc-400">{ui.quizFind}</span>
+          <strong id="quiz-target-name" dir="ltr" class="text-xl font-bold text-amber-300">{firstCallout.name}</strong>
+          <p id="quiz-status-msg" class="text-xs min-h-[18px] text-zinc-400"></p>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-lg border border-zinc-800 bg-[#111113] p-2">
+              <span class="block text-[10px] text-zinc-500">{ui.quizScore}</span>
+              <strong id="quiz-score" class="font-mono text-base text-white">0</strong>
+            </div>
+            <div class="rounded-lg border border-zinc-800 bg-[#111113] p-2">
+              <span class="block text-[10px] text-zinc-500">{ui.quizStreak}</span>
+              <strong id="quiz-streak" class="font-mono text-base text-amber-300">0</strong>
+            </div>
+            <div class="rounded-lg border border-zinc-800 bg-[#111113] p-2">
+              <span class="block text-[10px] text-zinc-500">{ui.quizBest}</span>
+              <strong id="quiz-best" class="font-mono text-base text-emerald-300">0</strong>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="quiz-next-btn" type="button" class="rounded-lg bg-amber-500 hover:bg-amber-400 text-black font-semibold text-xs py-2 px-3 cursor-pointer">{ui.quizNext}</button>
+            <button id="quiz-restart-btn" type="button" class="rounded-lg border border-zinc-700 bg-zinc-900 hover:border-zinc-500 text-zinc-200 font-medium text-xs py-2 px-3 cursor-pointer">{ui.quizRestart}</button>
+          </div>
+        </div>
+
+        <!-- Quick Clickable Callouts List -->
+        <div class="rounded-xl border border-white/[0.08] bg-[#0b0b0e] p-3.5 flex flex-col gap-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">{ui.allListTitle}</h3>
+          <div id="callouts-quick-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 max-h-[260px] overflow-y-auto">
+            {firstMap.callouts.map((c) => (
+              <div class="rounded-lg border border-zinc-800 bg-[#09090b] px-2.5 py-1.5 text-xs text-zinc-300 flex items-center justify-between gap-2">
+                <span class="truncate">{c.name}</span>
+                <span class="shrink-0 rounded bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-zinc-400">{c.zone.toUpperCase()}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Live CS2 Radar Customizer -->
+  <section aria-labelledby="radar-heading" class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-5 shadow-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+      <div>
+        <h2 id="radar-heading" class="text-lg sm:text-xl font-bold text-white">{ui.radarTitle}</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">{ui.radarDesc}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-radar-preset="pro" class="rounded-xl border border-amber-500/45 bg-amber-500/15 hover:bg-amber-500/25 px-3 py-1.5 text-xs font-semibold text-amber-200 cursor-pointer">{ui.presetPro}</button>
+        <button type="button" data-radar-preset="clutch" class="rounded-xl border border-zinc-700 bg-[#09090b] hover:border-zinc-500 px-3 py-1.5 text-xs font-semibold text-zinc-200 cursor-pointer">{ui.presetClutch}</button>
+        <button type="button" data-radar-preset="default" class="rounded-xl border border-zinc-800 bg-[#09090b] hover:border-zinc-600 px-3 py-1.5 text-xs font-medium text-zinc-400 hover:text-white cursor-pointer">{ui.presetDefault}</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <!-- Interactive Live Radar Preview -->
+      <div class="lg:col-span-4 flex flex-col items-center justify-center rounded-xl border border-white/[0.08] bg-[#07080a] p-5 min-h-[290px]">
+        <div
+          id="radar-preview-frame"
+          style="width:215px;height:215px"
+          class="rounded-full border-2 border-amber-500/55 bg-[#0c1118] overflow-hidden shadow-[0_0_32px_rgba(245,158,11,0.14)] transition-all duration-150"
+        >
+          <svg viewBox="0 0 260 260" dir="ltr" class="w-full h-full block" role="img" aria-label="Live CS2 Radar Preview">
+            <circle cx="130" cy="130" r="126" fill="#0b1017" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+            <g id="radar-preview-map">
+              <rect x="42" y="42" width="60" height="52" rx="6" fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.5)" />
+              <rect x="156" y="148" width="62" height="58" rx="6" fill="rgba(245,158,11,0.16)" stroke="rgba(245,158,11,0.5)" />
+              <rect x="102" y="88" width="56" height="72" rx="6" fill="rgba(255,255,255,0.07)" stroke="rgba(255,255,255,0.22)" />
+              <path d="M 72 94 L 72 190 L 156 190 M 102 68 L 195 68 L 195 148" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="10" stroke-linecap="round" />
+              <text x="72" y="72" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="800">B</text>
+              <text x="187" y="181" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="800">A</text>
+              <circle id="radar-dot-self" cx="144" cy="118" r="8" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
+              <circle id="radar-dot-mate" cx="84" cy="158" r="8" fill="#22c55e" stroke="#09090b" stroke-width="1.5" />
+              <circle id="radar-dot-enemy" cx="184" cy="82" r="8" fill="#f43f5e" stroke="#09090b" stroke-width="1.5" />
+            </g>
+          </svg>
+        </div>
+        <p class="mt-4 text-center text-xs text-zinc-400 leading-relaxed max-w-xs">{ui.radarTip}</p>
+      </div>
+
+      <!-- Sliders -->
+      <div class="lg:col-span-4 flex flex-col gap-4 rounded-xl border border-white/[0.08] bg-[#09090b] p-4 sm:p-5">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="radar-scale" class="text-zinc-300 font-medium">{ui.lblScale}</label>
+            <strong id="radar-scale-val" dir="ltr" class="font-mono text-amber-300">0.40</strong>
+          </div>
+          <input id="radar-scale" type="range" min="0.25" max="1.00" step="0.05" value="0.40" class="w-full accent-amber-500 cursor-pointer" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="radar-hud-scale" class="text-zinc-300 font-medium">{ui.lblHudScale}</label>
+            <strong id="radar-hud-scale-val" dir="ltr" class="font-mono text-amber-300">1.15</strong>
+          </div>
+          <input id="radar-hud-scale" type="range" min="0.80" max="1.30" step="0.05" value="1.15" class="w-full accent-amber-500 cursor-pointer" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="radar-icon" class="text-zinc-300 font-medium">{ui.lblIcon}</label>
+            <strong id="radar-icon-val" dir="ltr" class="font-mono text-amber-300">0.70</strong>
+          </div>
+          <input id="radar-icon" type="range" min="0.40" max="1.25" step="0.05" value="0.70" class="w-full accent-amber-500 cursor-pointer" />
+        </div>
+
+        <label class="flex items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-[#111113] px-3 py-2.5 text-xs text-zinc-200 cursor-pointer">
+          <span>{ui.lblCentered}</span>
+          <input id="radar-centered" type="checkbox" class="h-4 w-4 accent-amber-500 cursor-pointer shrink-0" />
+        </label>
+
+        <label class="flex items-center justify-between gap-3 rounded-lg border border-zinc-800 bg-[#111113] px-3 py-2.5 text-xs text-zinc-200 cursor-pointer">
+          <span>{ui.lblRotate}</span>
+          <input id="radar-rotate" type="checkbox" checked class="h-4 w-4 accent-amber-500 cursor-pointer shrink-0" />
+        </label>
+      </div>
+
+      <!-- Output Console Commands -->
+      <div class="lg:col-span-4 flex flex-col gap-3 rounded-xl border border-white/[0.08] bg-[#09090b] p-4 sm:p-5">
+        <pre
+          id="radar-cfg-out"
+          dir="ltr"
+          class="w-full overflow-x-auto rounded-xl border border-zinc-800 bg-[#050507] p-3.5 font-mono text-xs text-emerald-300 leading-relaxed whitespace-pre"
+        >{`// CS2Studio Live Tactical Radar Config (v0.16.0)
+cl_radar_always_centered "0"
+cl_radar_scale "0.40"
+cl_hud_radar_scale "1.15"
+cl_radar_icon_scale_min "0.70"
+cl_radar_rotate "1"
+cl_radar_square_with_scoreboard "1"`}</pre>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="radar-copy-btn" type="button" class="rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-semibold text-xs py-2.5 px-3 cursor-pointer">{ui.btnCopy}</button>
+          <button id="radar-dl-btn" type="button" class="rounded-xl border border-amber-500/45 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 font-semibold text-xs py-2.5 px-3 cursor-pointer">{ui.btnDownload}</button>
+          <button id="radar-save-autoexec-btn" type="button" class="sm:col-span-2 rounded-xl border border-zinc-700 bg-zinc-900 hover:border-zinc-500 text-zinc-200 font-medium text-xs py-2.5 px-3 cursor-pointer">{ui.btnSaveAutoexec}</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Crawlable SSR Callout Summary Grid (SEO & JS-off friendly) -->
+  <section class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-4">
+    <h2 class="text-base sm:text-lg font-bold text-white">{ui.allListTitle} (8 Maps · 120 Callouts)</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+      {CS2_MAPS.map((m) => (
+        <article class="rounded-xl border border-white/[0.07] bg-[#09090b] p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-white">{m.name}</h3>
+            <span dir="ltr" class="font-mono text-[10px] text-zinc-500">{m.code}</span>
+          </div>
+          <p dir="ltr" class="text-[11px] text-zinc-400 leading-relaxed">
+            {m.callouts.map((c) => c.name.split(' (')[0]).join(' · ')}
+          </p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Cross-tool Links -->
+  <nav class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <a href={bindsHref} class="rounded-xl border border-zinc-800 bg-[#111113] hover:border-amber-500/45 px-4 py-3.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">{ui.linkBinds} →</a>
+    <a href={serversHref} class="rounded-xl border border-zinc-800 bg-[#111113] hover:border-amber-500/45 px-4 py-3.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">{ui.linkServers} →</a>
+    <a href={autoexecHref} class="rounded-xl border border-zinc-800 bg-[#111113] hover:border-amber-500/45 px-4 py-3.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">{ui.linkAutoexec} →</a>
+  </nav>
+
+  <!-- FAQ -->
+  <section class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-4">
+    <details open class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq1Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq1A}</p>
+    </details>
+    <details class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq2Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq2A}</p>
+    </details>
+    <details class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq3Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq3A}</p>
+    </details>
+  </section>
+</section>
+
+<script src="../scripts/calloutsRadarStudio.js"></script>

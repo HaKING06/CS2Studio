@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
 import SupportModal from '../components/SupportModal.astro';
+import QuickSearchModal from '../components/QuickSearchModal.astro';
 import {
   SUPPORTED_LANGUAGES,
   LANGUAGE_CODES,
@@ -16,6 +17,7 @@ import { PLAYOFFS_OFFICIAL, SINGAPORE_TEAMS } from '../utils/singaporeMajorData.
 import { getTournamentsUi } from '../utils/tournamentsI18n.js';
 import { getServersUi } from '../utils/serversI18n.js';
 import { getSupportAboutUi } from '../utils/supportAboutI18n.js';
+import { getNavV016Ui } from '../utils/navV016I18n.js';
 
 interface Props {
   lang?: string;
@@ -34,7 +36,12 @@ interface Props {
     | 'autoexec'
     | 'chickens'
     | 'articles'
-    | 'about';
+    | 'about'
+    | 'sensitivity'
+    | 'binds'
+    | 'callouts'
+    | 'trade-up'
+    | 'calculators';
   subSlug?: string;
   breadcrumbLabel?: string;
   tournamentEvent?: any;
@@ -134,31 +141,72 @@ const clientDict = {
 const tournamentsUi = getTournamentsUi(lang);
 const serversUi = getServersUi(lang);
 const supportAboutUi = getSupportAboutUi(lang);
+const navV016Ui = getNavV016Ui(lang);
 const aboutHref = getLocalizedPath(lang, 'about', isPrefixed);
 const tournamentsUrl = `${siteOrigin}${getLocalizedPath(lang, 'tournaments', isPrefixed)}`;
 const majorWinnerId =
   PLAYOFFS_OFFICIAL?.gf?.status === 'finished' ? PLAYOFFS_OFFICIAL?.gf?.winnerId : null;
 const majorWinnerTeam = majorWinnerId ? SINGAPORE_TEAMS[majorWinnerId] : null;
 
-const navLinks = [
-  { key: 'home' as const, label: t('nav.home'), href: getLocalizedPath(lang, 'home', isPrefixed), isLive: false },
-  { key: 'tournaments' as const, label: tournamentsUi.navLabel, href: getLocalizedPath(lang, 'tournaments', isPrefixed), isLive: false },
-  { key: 'servers' as const, label: serversUi.navLabel, href: getLocalizedPath(lang, 'servers', isPrefixed), isLive: false },
-  { key: 'crosshair' as const, label: t('nav.crosshair'), href: getLocalizedPath(lang, 'crosshair', isPrefixed), isLive: false },
-  { key: 'spray-arena' as const, label: t('nav.arena'), href: getLocalizedPath(lang, 'spray-arena', isPrefixed), isLive: false },
-  { key: 'viewmodel' as const, label: t('nav.viewmodel'), href: getLocalizedPath(lang, 'viewmodel', isPrefixed), isLive: false },
-  { key: 'buy-binds' as const, label: t('nav.buyBinds'), href: getLocalizedPath(lang, 'buy-binds', isPrefixed), isLive: false },
-  { key: 'commands' as const, label: t('nav.commands') || 'Commands', href: getLocalizedPath(lang, 'commands', isPrefixed), isLive: false },
-  { key: 'performance-check' as const, label: t('nav.performanceCheck') || 'Perf Check', href: getLocalizedPath(lang, 'performance-check', isPrefixed), isLive: false },
-  { key: 'config-lab' as const, label: t('nav.configLab') || 'Config Lab', href: getLocalizedPath(lang, 'config-lab', isPrefixed), isLive: false },
-  { key: 'chickens' as const, label: t('nav.chickens') || 'Chickens', href: getLocalizedPath(lang, 'chickens', isPrefixed), isLive: false },
-  { key: 'articles' as const, label: t('nav.articles') || 'Articles', href: getLocalizedPath(lang, 'articles', isPrefixed), isLive: false },
-  { key: 'autoexec' as const, label: t('nav.autoexec'), href: getLocalizedPath(lang, 'autoexec', isPrefixed), isLive: false },
+const navGroups = [
+  {
+    id: 'aim',
+    label: navV016Ui.groupAimConfig,
+    keys: ['crosshair', 'sensitivity', 'spray-arena', 'viewmodel', 'buy-binds', 'binds', 'autoexec', 'config-lab'],
+    wide: true,
+    items: [
+      { key: 'crosshair', icon: '⊕', label: t('nav.crosshair'), sub: navV016Ui.subCrosshair, href: getLocalizedPath(lang, 'crosshair', isPrefixed) },
+      { key: 'sensitivity', icon: '🎯', label: navV016Ui.navSensitivity, sub: navV016Ui.subSensitivity, href: getLocalizedPath(lang, 'sensitivity', isPrefixed), isNew: true },
+      { key: 'spray-arena', icon: '◈', label: t('nav.arena'), sub: navV016Ui.subSpray, href: getLocalizedPath(lang, 'spray-arena', isPrefixed) },
+      { key: 'viewmodel', icon: '▣', label: t('nav.viewmodel'), sub: navV016Ui.subViewmodel, href: getLocalizedPath(lang, 'viewmodel', isPrefixed) },
+      { key: 'buy-binds', icon: '⌨', label: t('nav.buyBinds'), sub: navV016Ui.subBuyBinds, href: getLocalizedPath(lang, 'buy-binds', isPrefixed) },
+      { key: 'binds', icon: '⚡', label: navV016Ui.navBinds, sub: navV016Ui.subBinds, href: getLocalizedPath(lang, 'binds', isPrefixed), isNew: true },
+      { key: 'autoexec', icon: '⤓', label: t('nav.autoexec'), sub: navV016Ui.subAutoexec, href: getLocalizedPath(lang, 'autoexec', isPrefixed) },
+      { key: 'config-lab', icon: '⚙', label: t('nav.configLab') || 'Config Lab', sub: navV016Ui.subConfigLab, href: getLocalizedPath(lang, 'config-lab', isPrefixed) },
+    ],
+  },
+  {
+    id: 'maps',
+    label: navV016Ui.groupMapsServers,
+    keys: ['callouts', 'servers', 'commands', 'performance-check'],
+    wide: false,
+    items: [
+      { key: 'callouts', icon: '🗺', label: navV016Ui.navCallouts, sub: navV016Ui.subCallouts, href: getLocalizedPath(lang, 'callouts', isPrefixed), isNew: true },
+      { key: 'servers', icon: '◉', label: serversUi.navLabel, sub: navV016Ui.subServers, href: getLocalizedPath(lang, 'servers', isPrefixed) },
+      { key: 'commands', icon: '>_', label: t('nav.commands') || 'Commands', sub: navV016Ui.subCommands, href: getLocalizedPath(lang, 'commands', isPrefixed) },
+      { key: 'performance-check', icon: '⚡', label: t('nav.performanceCheck') || 'Perf Check', sub: navV016Ui.subPerfCheck, href: getLocalizedPath(lang, 'performance-check', isPrefixed) },
+    ],
+  },
+  {
+    id: 'calc',
+    label: navV016Ui.groupCalculators,
+    keys: ['trade-up', 'calculators', 'chickens'],
+    wide: false,
+    items: [
+      { key: 'trade-up', icon: '◆', label: navV016Ui.navTradeUp, sub: navV016Ui.subTradeUp, href: getLocalizedPath(lang, 'trade-up', isPrefixed), isNew: true },
+      { key: 'calculators', icon: '🏅', label: navV016Ui.navCalculators, sub: navV016Ui.subCalculators, href: getLocalizedPath(lang, 'calculators', isPrefixed), isNew: true },
+      { key: 'chickens', icon: '✦', label: t('nav.chickens') || 'Chickens', sub: navV016Ui.subChickens, href: getLocalizedPath(lang, 'chickens', isPrefixed) },
+    ],
+  },
+  {
+    id: 'esports',
+    label: navV016Ui.groupEsportsGuides,
+    keys: ['tournaments', 'singapore-major', 'articles', 'about'],
+    wide: false,
+    items: [
+      { key: 'tournaments', icon: '🏆', label: tournamentsUi.navLabel, sub: navV016Ui.subTournaments, href: getLocalizedPath(lang, 'tournaments', isPrefixed) },
+      { key: 'singapore-major', icon: '🦁', label: 'Singapore Major 2026', sub: navV016Ui.subSingapore, href: getLocalizedPath(lang, 'singapore-major', isPrefixed) },
+      { key: 'articles', icon: '▤', label: t('nav.articles') || 'Articles', sub: navV016Ui.subArticles, href: getLocalizedPath(lang, 'articles', isPrefixed) },
+      { key: 'about', icon: 'ⓘ', label: supportAboutUi.navAbout, sub: navV016Ui.subAbout, href: aboutHref },
+    ],
+  },
 ];
 
-const currentNavItem =
-  navLinks.find((n) => n.key === pageKey) ||
-  (pageKey === 'about' ? { key: 'about', label: supportAboutUi.navAbout, href: aboutHref } : undefined);
+const flatNavItems = [
+  { key: 'home', label: t('nav.home'), href: getLocalizedPath(lang, 'home', isPrefixed) },
+  ...navGroups.flatMap((g) => g.items),
+];
+const currentNavItem = flatNavItems.find((n) => n.key === pageKey);
 
 const primarySchema =
   tournamentEvent
@@ -250,7 +298,7 @@ const primarySchema =
             name: 'CS2 Studio',
             applicationCategory: 'GameApplication',
             operatingSystem: 'Web Browser',
-            softwareVersion: '0.15.0',
+            softwareVersion: '0.16.0',
             url: canonicalUrl,
             inLanguage: lang,
             description: pageDescription,
@@ -378,7 +426,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content={robotsContent} />
-    <meta name="app-version" content="0.15.0" />
+    <meta name="app-version" content="0.16.0" />
     {pageKey === "home" && !isPrefixed && <meta name="msvalidate.01" content="E82AAF4D7208066EC038B7355E117B11" />}
     <meta name="theme-color" content="#09090b" />
 
@@ -458,55 +506,115 @@ const jsonLd = {
   </head>
 
   <body class="min-h-screen flex flex-col selection:bg-amber-400/20 selection:text-zinc-50">
-    <!-- Clean Single-Line Mainline Navigation Shell -->
-    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-xl">
-      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 xl:px-4 2xl:px-6 h-14 flex items-center justify-between gap-2 2xl:gap-3">
-        <a href={getLocalizedPath(lang, 'home', isPrefixed)} class="flex items-center gap-2 shrink-0 whitespace-nowrap group">
+    <!-- Clean, Spacious Modern 5-Group Navigation Shell -->
+    <header class="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/88 backdrop-blur-xl">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-15 flex items-center justify-between gap-3">
+        <a href={getLocalizedPath(lang, 'home', isPrefixed)} class="flex items-center gap-2.5 shrink-0 whitespace-nowrap group">
           <img
             src="/assets/logo.png"
             alt="CS2 Studio Logo"
-            width="24"
-            height="24"
-            class="w-6 h-6 object-contain transition-transform duration-200 group-hover:scale-105 shrink-0"
+            width="26"
+            height="26"
+            class="w-6.5 h-6.5 object-contain transition-transform duration-200 group-hover:scale-105 shrink-0"
           />
-          <span class="font-semibold tracking-tight text-zinc-100 text-[13px] 2xl:text-[15px] whitespace-nowrap">{t('nav.brand')}</span>
+          <span class="font-bold tracking-tight text-zinc-100 text-[15px] whitespace-nowrap">{t('nav.brand')}</span>
         </a>
 
-        <!-- Desktop Single-Row Links Navigation -->
-        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0 2xl:gap-0.5 text-[9.5px] 2xl:text-[11.5px] font-medium min-w-0 overflow-x-auto">
-          {navLinks.map((item) => {
-            const active = item.key === pageKey || (item.key === 'tournaments' && pageKey === 'singapore-major');
+        <!-- Desktop Spacious 5-Group Dropdown Navigation -->
+        <nav aria-label="Main Navigation" class="hidden lg:flex items-center gap-0.5 xl:gap-1 text-[12.5px] xl:text-[13px] font-medium min-w-0">
+          <a
+            href={getLocalizedPath(lang, 'home', isPrefixed)}
+            class={`px-2 xl:px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors ${
+              pageKey === 'home'
+                ? 'bg-zinc-800/90 text-white'
+                : 'text-zinc-300 hover:text-white hover:bg-white/[0.05]'
+            }`}
+          >
+            {t('nav.home')}
+          </a>
+
+          {navGroups.map((group) => {
+            const isGroupActive = group.keys.includes(pageKey);
             return (
-              <a
-                href={item.href}
-                class={`inline-flex items-center gap-1 px-1 2xl:px-2 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
-                  active
-                    ? 'bg-zinc-800 text-zinc-50'
-                    : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
-                }`}
-              >
-                <span>{item.label}</span>
-              </a>
+              <div class="relative nav-dd-group" data-nav-dd={group.id}>
+                <button
+                  type="button"
+                  data-nav-dd-trigger={group.id}
+                  aria-expanded="false"
+                  aria-haspopup="true"
+                  class={`inline-flex items-center gap-1 xl:gap-1.5 px-2 xl:px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
+                    isGroupActive
+                      ? 'bg-zinc-800/90 text-amber-300'
+                      : 'text-zinc-300 hover:text-white hover:bg-white/[0.05]'
+                  }`}
+                >
+                  <span>{group.label}</span>
+                  <svg class="w-3.5 h-3.5 opacity-60 transition-transform nav-dd-chevron" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                  </svg>
+                </button>
+
+                <div
+                  data-nav-dd-panel={group.id}
+                  class={`hidden absolute top-full pt-2 z-50 ${
+                    group.id === 'esports' ? 'end-0' : 'start-0'
+                  } ${group.wide ? 'w-[540px]' : 'w-[320px]'}`}
+                >
+                  <div class={`rounded-2xl border border-white/[0.11] bg-[#111113]/98 backdrop-blur-xl shadow-2xl p-2.5 grid gap-1 ${group.wide ? 'grid-cols-2' : 'grid-cols-1'}`}>
+                    {group.items.map((item) => {
+                      const active = item.key === pageKey;
+                      return (
+                        <a
+                          href={item.href}
+                          class={`group/item flex items-start gap-2.5 rounded-xl p-2.5 transition-colors ${
+                            active
+                              ? 'bg-amber-500/12 border border-amber-500/30'
+                              : 'border border-transparent hover:bg-white/[0.05] hover:border-white/[0.07]'
+                          }`}
+                        >
+                          <span class="mt-0.5 inline-flex items-center justify-center w-7 h-7 rounded-lg bg-[#09090b] border border-white/[0.08] text-xs text-amber-300 shrink-0" aria-hidden="true">
+                            {item.icon}
+                          </span>
+                          <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5">
+                              <span class={`text-xs font-semibold truncate ${active ? 'text-amber-200' : 'text-zinc-100 group-hover/item:text-white'}`}>
+                                {item.label}
+                              </span>
+                              {item.isNew && (
+                                <span class="rounded bg-amber-400/20 border border-amber-400/40 px-1 py-0 text-[9px] font-mono font-bold uppercase text-amber-300">
+                                  NEW
+                                </span>
+                              )}
+                            </div>
+                            <div class="text-[11px] text-zinc-400 leading-snug line-clamp-2 mt-0.5">
+                              {item.sub}
+                            </div>
+                          </div>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
             );
           })}
         </nav>
 
-        <!-- Language + Compact About Link + Dual-Option Support Button -->
+        <!-- Right Utility Cluster: Quick Search + Language + Support + Mobile Menu -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <LanguageSwitcher lang={lang} pageKey={pageKey} subSlug={subSlug} availableLanguages={availableLanguages} />
-
-          <a
-            href={aboutHref}
-            aria-label={supportAboutUi.navAbout}
-            title={supportAboutUi.navAbout}
-            class={`inline-flex items-center justify-center w-8 h-8 rounded-lg border text-xs font-semibold transition-colors shrink-0 ${
-              pageKey === 'about'
-                ? 'border-amber-500/50 bg-amber-500/15 text-amber-300'
-                : 'border-white/10 bg-zinc-900 hover:bg-zinc-800 hover:border-white/20 text-zinc-300 hover:text-white'
-            }`}
+          <button
+            type="button"
+            data-open-quick-search
+            aria-label={navV016Ui.searchBtn}
+            title={`${navV016Ui.searchBtn} (Ctrl+K)`}
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-white/10 bg-zinc-900/90 hover:bg-zinc-800 hover:border-white/20 text-zinc-300 hover:text-white text-xs font-medium transition-colors cursor-pointer shrink-0"
           >
-            <span aria-hidden="true">ⓘ</span>
-          </a>
+            <span aria-hidden="true">🔍</span>
+            <span class="hidden xl:inline">{navV016Ui.searchBtn}</span>
+            <kbd class="hidden xl:inline rounded border border-white/10 bg-[#09090b] px-1 py-0.5 text-[10px] font-mono text-zinc-500" dir="ltr">⌘K</kbd>
+          </button>
+
+          <LanguageSwitcher lang={lang} pageKey={pageKey} subSlug={subSlug} availableLanguages={availableLanguages} />
 
           <button
             id="cs2-support-trigger"
@@ -516,41 +624,79 @@ const jsonLd = {
             aria-controls="cs2-support-modal"
             aria-label={supportAboutUi.btnSupport}
             title={supportAboutUi.btnSupport}
-            class="inline-flex items-center gap-1 px-2.5 sm:px-2.5 xl:px-2 2xl:px-3 py-1.5 xl:py-1 2xl:py-1.5 rounded-lg text-xs xl:text-[11px] 2xl:text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-zinc-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-zinc-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <span aria-hidden="true">♥</span>
             <span class="hidden sm:inline">{supportAboutUi.btnSupport}</span>
           </button>
+
+          <button
+            id="cs2-mobile-menu-btn"
+            type="button"
+            aria-expanded="false"
+            aria-controls="cs2-mobile-drawer"
+            aria-label={navV016Ui.mobileMenuOpen}
+            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-white/10 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white transition-colors cursor-pointer shrink-0"
+          >
+            <svg id="cs2-mobile-icon-open" class="w-4.5 h-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="cs2-mobile-icon-close" class="w-4.5 h-4.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" d="M6 6l12 12M18 6l-12 12" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <!-- Compact Mobile / Tablet Horizontal Scroll Navigation -->
-      <nav aria-label="Mobile Navigation" class="xl:hidden border-t border-white/[0.06] px-4 py-2 flex items-center gap-1 overflow-x-auto text-xs font-medium">
-        {navLinks.map((item) => {
-          const active = item.key === pageKey || (item.key === 'tournaments' && pageKey === 'singapore-major');
-          return (
-            <a
-              href={item.href}
-              class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
-                active
-                  ? 'bg-zinc-800 text-zinc-50'
-                  : 'text-zinc-400 hover:text-zinc-100'
-              }`}
-            >
-              <span>{item.label}</span>
-            </a>
-          );
-        })}
-        <a
-          href={aboutHref}
-          class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
-            pageKey === 'about'
-              ? 'bg-zinc-800 text-zinc-50'
-              : 'text-zinc-400 hover:text-zinc-100'
-          }`}
-        >
-          <span>{supportAboutUi.navAbout}</span>
-        </a>
+      <!-- Clean Categorized Mobile / Tablet Drawer Menu -->
+      <nav
+        id="cs2-mobile-drawer"
+        aria-label="Mobile Navigation"
+        class="hidden lg:hidden border-t border-white/[0.08] bg-[#0b0b0e]/98 backdrop-blur-xl max-h-[78vh] overflow-y-auto px-4 py-4"
+      >
+        <div class="flex flex-col gap-4 max-w-xl mx-auto">
+          <a
+            href={getLocalizedPath(lang, 'home', isPrefixed)}
+            class={`rounded-xl px-3.5 py-2.5 text-sm font-semibold border transition-colors ${
+              pageKey === 'home'
+                ? 'border-amber-500/40 bg-amber-500/12 text-amber-200'
+                : 'border-white/[0.08] bg-[#111113] text-zinc-100'
+            }`}
+          >
+            {t('nav.home')}
+          </a>
+
+          {navGroups.map((group) => (
+            <div class="flex flex-col gap-1.5">
+              <div class="px-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-zinc-500">
+                {group.label}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {group.items.map((item) => {
+                  const active = item.key === pageKey;
+                  return (
+                    <a
+                      href={item.href}
+                      class={`flex items-center gap-2.5 rounded-xl px-3 py-2 border transition-colors ${
+                        active
+                          ? 'border-amber-500/40 bg-amber-500/12 text-amber-200'
+                          : 'border-white/[0.07] bg-[#111113] text-zinc-200 hover:border-white/15'
+                      }`}
+                    >
+                      <span class="text-xs text-amber-300 shrink-0" aria-hidden="true">{item.icon}</span>
+                      <span class="text-xs font-medium truncate">{item.label}</span>
+                      {item.isNew && (
+                        <span class="ms-auto rounded bg-amber-400/20 border border-amber-400/40 px-1 text-[9px] font-mono font-bold text-amber-300">
+                          NEW
+                        </span>
+                      )}
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
       </nav>
     </header>
 
@@ -567,13 +713,33 @@ const jsonLd = {
           <div class="text-xs text-zinc-400">
             <span class="font-medium text-zinc-200">CS2 Studio (CS2 Stüdyo)</span>
             <span class="text-zinc-600 mx-1.5">·</span>
-            <span>v0.15.0</span>
+            <span>v0.16.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>{t('footer.madeFor')}</span>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
+          <a href={getLocalizedPath(lang, 'sensitivity', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {navV016Ui.navSensitivity}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'binds', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {navV016Ui.navBinds}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'callouts', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {navV016Ui.navCallouts}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'trade-up', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {navV016Ui.navTradeUp}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'calculators', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {navV016Ui.navCalculators}
+          </a>
+          <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'tournaments', isPrefixed)} class="hover:text-zinc-100 transition-colors">
             {tournamentsUi.navLabel}
           </a>
@@ -649,8 +815,103 @@ const jsonLd = {
     </footer>
 
     <SupportModal lang={lang} isPrefixed={isPrefixed} />
+    <QuickSearchModal lang={lang} isPrefixed={isPrefixed} />
 
     <script is:inline define:vars={{ langStorageKey: LANG_STORAGE_KEY }}>
+      // Desktop grouped dropdowns + Mobile drawer menu controller
+      (function () {
+        var openId = null;
+        var openByHoverAt = 0;
+        var groups = Array.prototype.slice.call(document.querySelectorAll('[data-nav-dd]'));
+        var closeTimers = {};
+
+        function closeAllDropdowns() {
+          openId = null;
+          openByHoverAt = 0;
+          groups.forEach(function (g) {
+            var id = g.getAttribute('data-nav-dd');
+            var btn = g.querySelector('[data-nav-dd-trigger]');
+            var panel = g.querySelector('[data-nav-dd-panel]');
+            var chev = g.querySelector('.nav-dd-chevron');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (panel) panel.classList.add('hidden');
+            if (chev) chev.classList.remove('rotate-180');
+            if (closeTimers[id]) { clearTimeout(closeTimers[id]); delete closeTimers[id]; }
+          });
+        }
+
+        function openDropdown(id, fromHover) {
+          closeAllDropdowns();
+          openId = id;
+          openByHoverAt = fromHover ? Date.now() : 0;
+          var g = document.querySelector('[data-nav-dd="' + id + '"]');
+          if (!g) return;
+          var btn = g.querySelector('[data-nav-dd-trigger]');
+          var panel = g.querySelector('[data-nav-dd-panel]');
+          var chev = g.querySelector('.nav-dd-chevron');
+          if (btn) btn.setAttribute('aria-expanded', 'true');
+          if (panel) panel.classList.remove('hidden');
+          if (chev) chev.classList.add('rotate-180');
+        }
+
+        groups.forEach(function (g) {
+          var id = g.getAttribute('data-nav-dd');
+          var btn = g.querySelector('[data-nav-dd-trigger]');
+          if (btn) {
+            btn.addEventListener('click', function (e) {
+              e.stopPropagation();
+              if (openId === id) {
+                if (openByHoverAt && Date.now() - openByHoverAt < 500) {
+                  openByHoverAt = 0;
+                  return;
+                }
+                closeAllDropdowns();
+              } else {
+                openDropdown(id, false);
+              }
+            });
+          }
+          g.addEventListener('mouseenter', function () {
+            if (window.matchMedia('(hover: hover)').matches) {
+              if (closeTimers[id]) { clearTimeout(closeTimers[id]); delete closeTimers[id]; }
+              if (openId !== id) openDropdown(id, true);
+            }
+          });
+          g.addEventListener('mouseleave', function () {
+            if (window.matchMedia('(hover: hover)').matches) {
+              closeTimers[id] = setTimeout(function () {
+                if (openId === id) closeAllDropdowns();
+              }, 160);
+            }
+          });
+        });
+
+        document.addEventListener('click', function (e) {
+          if (openId && (!e.target || !e.target.closest || !e.target.closest('[data-nav-dd]'))) {
+            closeAllDropdowns();
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && openId) closeAllDropdowns();
+        });
+
+        // Mobile drawer toggle
+        var mBtn = document.getElementById('cs2-mobile-menu-btn');
+        var mDrawer = document.getElementById('cs2-mobile-drawer');
+        var mOpen = document.getElementById('cs2-mobile-icon-open');
+        var mClose = document.getElementById('cs2-mobile-icon-close');
+        if (mBtn && mDrawer) {
+          mBtn.addEventListener('click', function () {
+            var isOpen = !mDrawer.classList.contains('hidden');
+            mDrawer.classList.toggle('hidden', isOpen);
+            mBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+            if (mOpen) mOpen.classList.toggle('hidden', !isOpen);
+            if (mClose) mClose.classList.toggle('hidden', isOpen);
+          });
+        }
+      })();
+
       document.addEventListener('click', function (e) {
         var link = e.target && e.target.closest ? e.target.closest('[data-lang-link]') : null;
         if (!link) return;

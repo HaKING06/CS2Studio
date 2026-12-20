@@ -1,0 +1,306 @@
+---
+import { getLocalizedPath } from '../utils/i18n.js';
+import { getCalculatorsUi } from '../utils/calculatorsI18n.js';
+
+interface Props {
+  lang?: string;
+  isPrefixed?: boolean;
+}
+
+const { lang = 'en', isPrefixed = true } = Astro.props;
+const ui = getCalculatorsUi(lang);
+
+const medalTiers = [
+  { level: 1, label: ui.tier1, dot: 'bg-zinc-200', xp: '195,000 XP' },
+  { level: 2, label: ui.tier2, dot: 'bg-emerald-400', xp: '390,000 XP' },
+  { level: 3, label: ui.tier3, dot: 'bg-sky-400', xp: '585,000 XP' },
+  { level: 4, label: ui.tier4, dot: 'bg-purple-400', xp: '780,000 XP' },
+  { level: 5, label: ui.tier5, dot: 'bg-pink-400', xp: '975,000 XP' },
+  { level: 6, label: ui.tier6, dot: 'bg-rose-500', xp: '1,170,000 XP' },
+];
+
+const premierList = [
+  { key: 'pGray', range: '0 – 4,999', label: ui.pGray, dot: 'bg-zinc-400', text: 'text-zinc-300' },
+  { key: 'pLightBlue', range: '5,000 – 9,999', label: ui.pLightBlue, dot: 'bg-sky-400', text: 'text-sky-300' },
+  { key: 'pBlue', range: '10,000 – 14,999', label: ui.pBlue, dot: 'bg-blue-500', text: 'text-blue-300' },
+  { key: 'pPurple', range: '15,000 – 19,999', label: ui.pPurple, dot: 'bg-purple-500', text: 'text-purple-300' },
+  { key: 'pPink', range: '20,000 – 24,999', label: ui.pPink, dot: 'bg-pink-500', text: 'text-pink-300' },
+  { key: 'pRed', range: '25,000 – 29,999', label: ui.pRed, dot: 'bg-rose-500', text: 'text-rose-300' },
+  { key: 'pGold', range: '30,000+', label: ui.pGold, dot: 'bg-amber-400', text: 'text-amber-300' },
+];
+
+const clientUi = {
+  medalUnlockedNow: ui.medalUnlockedNow,
+  premierTopBadge: ui.premierTopBadge,
+  pGray: ui.pGray,
+  pLightBlue: ui.pLightBlue,
+  pBlue: ui.pBlue,
+  pPurple: ui.pPurple,
+  pPink: ui.pPink,
+  pRed: ui.pRed,
+  pGold: ui.pGold,
+  steamErrInvalid: ui.steamErrInvalid,
+  steamErrVanity: ui.steamErrVanity,
+  btnCopy: ui.btnCopy,
+  btnCopied: ui.btnCopied,
+};
+
+const tradeUpHref = getLocalizedPath(lang, 'trade-up', isPrefixed);
+const sensHref = getLocalizedPath(lang, 'sensitivity', isPrefixed);
+const perfHref = getLocalizedPath(lang, 'performance-check', isPrefixed);
+---
+
+<section
+  id="cs2-calculators-root"
+  data-lang={lang}
+  data-ui={JSON.stringify(clientUi)}
+  class="w-full max-w-[1220px] mx-auto flex flex-col gap-7"
+>
+  <!-- Hero -->
+  <header class="rounded-2xl border border-white/[0.09] bg-[#111113] p-6 sm:p-8 flex flex-col gap-3 shadow-xl">
+    <span class="inline-flex w-fit items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-mono font-semibold tracking-wider text-amber-300">
+      {ui.heroBadge}
+    </span>
+    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+      {ui.heroTitle}
+    </h1>
+    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-3xl">
+      {ui.heroSubtitle}
+    </p>
+  </header>
+
+  <!-- 1. 2027 Service Medal XP Calculator -->
+  <section aria-labelledby="medal-heading" class="rounded-2xl border border-amber-500/25 bg-[#111113] p-5 sm:p-7 flex flex-col gap-5 shadow-xl">
+    <div>
+      <h2 id="medal-heading" class="text-lg sm:text-xl font-bold text-white">{ui.medalTitle}</h2>
+      <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-3xl leading-relaxed">{ui.medalDesc}</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+      <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-3.5 flex flex-col gap-1.5">
+        <label for="medal-rank" class="text-xs text-zinc-300 font-medium">{ui.curRankLbl}</label>
+        <input id="medal-rank" type="number" min="1" max="40" dir="ltr" value="25" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-3 py-2 font-mono text-sm font-bold text-white" />
+      </div>
+      <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-3.5 flex flex-col gap-1.5">
+        <label for="medal-curxp" class="text-xs text-zinc-300 font-medium">{ui.curXpLbl}</label>
+        <input id="medal-curxp" type="number" min="0" max="4999" dir="ltr" value="0" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-3 py-2 font-mono text-sm font-bold text-white" />
+      </div>
+      <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-3.5 flex flex-col gap-1.5">
+        <label for="medal-curtier" class="text-xs text-zinc-300 font-medium">{ui.curTierLbl}</label>
+        <select id="medal-curtier" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-2.5 py-2 text-xs text-white">
+          <option value="0" selected>{ui.tier0None}</option>
+          <option value="1">{ui.tier1}</option>
+          <option value="2">{ui.tier2}</option>
+          <option value="3">{ui.tier3}</option>
+          <option value="4">{ui.tier4}</option>
+          <option value="5">{ui.tier5}</option>
+        </select>
+      </div>
+      <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-3.5 flex flex-col gap-1.5">
+        <label for="medal-targettier" class="text-xs text-zinc-300 font-medium">{ui.targetTierLbl}</label>
+        <select id="medal-targettier" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-2.5 py-2 text-xs text-amber-300 font-semibold">
+          <option value="1" selected>{ui.tier1}</option>
+          <option value="2">{ui.tier2}</option>
+          <option value="3">{ui.tier3}</option>
+          <option value="4">{ui.tier4}</option>
+          <option value="5">{ui.tier5}</option>
+          <option value="6">{ui.tier6}</option>
+        </select>
+      </div>
+      <div class="rounded-xl border border-zinc-800 bg-[#09090b] p-3.5 flex flex-col gap-1.5">
+        <label for="medal-weekly" class="text-xs text-zinc-300 font-medium">{ui.weeklyXpLbl}</label>
+        <input id="medal-weekly" type="number" min="500" max="100000" step="500" dir="ltr" value="11166" class="w-full rounded-lg border border-zinc-700 bg-[#111113] px-3 py-2 font-mono text-sm font-bold text-amber-300" />
+      </div>
+    </div>
+
+    <!-- Weekly Pace Quick Pills -->
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" data-medal-pace="4500" class="rounded-lg border border-zinc-700 bg-[#09090b] hover:border-amber-500/50 hover:text-amber-300 px-3 py-1.5 text-xs font-medium text-zinc-200 cursor-pointer">{ui.paceCasual}</button>
+      <button type="button" data-medal-pace="7500" class="rounded-lg border border-zinc-700 bg-[#09090b] hover:border-amber-500/50 hover:text-amber-300 px-3 py-1.5 text-xs font-medium text-zinc-200 cursor-pointer">{ui.paceOptimal}</button>
+      <button type="button" data-medal-pace="11166" class="rounded-lg border border-amber-500/45 bg-amber-500/15 hover:bg-amber-500/25 px-3 py-1.5 text-xs font-semibold text-amber-200 cursor-pointer">{ui.paceFull}</button>
+    </div>
+
+    <!-- Medal Results -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <div class="rounded-xl border border-amber-500/35 bg-amber-500/10 p-4">
+        <span class="block text-xs text-amber-200">{ui.resXpNeeded}</span>
+        <strong id="medal-res-xp" dir="ltr" class="mt-1 block font-mono text-2xl font-bold text-white">75,000 XP</strong>
+      </div>
+      <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4">
+        <span class="block text-xs text-zinc-400">{ui.resWeeks}</span>
+        <strong id="medal-res-weeks" dir="ltr" class="mt-1 block font-mono text-2xl font-bold text-amber-300">7</strong>
+      </div>
+      <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+        <span class="block text-xs text-emerald-200">{ui.resDate}</span>
+        <strong id="medal-res-date" class="mt-1 block font-mono text-xl font-bold text-white">2027</strong>
+      </div>
+    </div>
+
+    <!-- 6 Color Tiers + Weekly Multiplier Bar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+      <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-2">
+        {medalTiers.map((m) => (
+          <div class="rounded-xl border border-white/[0.07] bg-[#09090b] p-3 flex flex-col gap-1">
+            <div class="flex items-center gap-2">
+              <span class={`w-2.5 h-2.5 rounded-full shrink-0 ${m.dot}`} aria-hidden="true"></span>
+              <span class="text-xs font-semibold text-white truncate">{m.label}</span>
+            </div>
+            <span dir="ltr" class="font-mono text-[11px] text-zinc-500">{m.xp}</span>
+          </div>
+        ))}
+      </div>
+      <div class="lg:col-span-5 rounded-xl border border-white/[0.07] bg-[#09090b] p-3.5 flex flex-col gap-2">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-zinc-400">{ui.resWeeklyInfo}</h3>
+        <div dir="ltr" class="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+          <span class="rounded bg-emerald-500/15 border border-emerald-500/30 px-2 py-1 text-emerald-300">0–4,500 XP → 4×</span>
+          <span class="rounded bg-sky-500/15 border border-sky-500/30 px-2 py-1 text-sky-300">4,500–7,500 → 2×</span>
+          <span class="rounded bg-amber-500/15 border border-amber-500/30 px-2 py-1 text-amber-300">7,500–11,166 → 1×</span>
+          <span class="rounded bg-rose-500/15 border border-rose-500/30 px-2 py-1 text-rose-300">11,166+ → 0.175×</span>
+        </div>
+        <p class="text-[11px] text-zinc-400 leading-relaxed">{ui.medalOverloadNote}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. CS2 Premier Rating Color Tiers -->
+  <section aria-labelledby="premier-heading" class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-5 shadow-xl">
+    <div>
+      <h2 id="premier-heading" class="text-lg sm:text-xl font-bold text-white">{ui.premierTitle}</h2>
+      <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-3xl leading-relaxed">{ui.premierDesc}</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+      <div class="lg:col-span-5 rounded-xl border border-white/[0.08] bg-[#09090b] p-5 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <label for="premier-input" class="text-xs font-semibold text-zinc-300">{ui.premierInputLbl}</label>
+          <input id="premier-input" type="number" min="0" max="35000" step="100" dir="ltr" value="15000" class="w-28 rounded-lg border border-zinc-700 bg-[#111113] px-3 py-1.5 font-mono text-sm font-bold text-white text-end" />
+        </div>
+        <input id="premier-slider" type="range" min="0" max="35000" step="100" value="15000" class="w-full accent-amber-500 cursor-pointer" />
+
+        <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/[0.06]">
+          <div>
+            <span class="block text-[11px] text-zinc-400">{ui.premierTierLbl}</span>
+            <strong id="premier-tier-name" class="text-sm font-bold text-purple-300">{ui.pPurple}</strong>
+          </div>
+          <div
+            id="premier-live-badge"
+            dir="ltr"
+            style="border-color:#a855f7;color:#a855f7"
+            class="rounded-xl border-2 bg-[#111113] px-4 py-2 font-mono text-xl font-extrabold tracking-tight"
+          >
+            15,000
+          </div>
+        </div>
+
+        <div class="rounded-lg border border-zinc-800 bg-[#111113] px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
+          <span class="text-zinc-400">{ui.premierNextLbl}</span>
+          <strong id="premier-next-pts" dir="ltr" class="font-mono text-white">+5,000 → 20,000</strong>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        {premierList.map((p) => (
+          <div data-premier-row={p.key} class="rounded-xl border border-white/[0.08] bg-[#09090b] px-4 py-3 flex items-center justify-between gap-2 transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class={`w-3 h-3 rounded-full shrink-0 ${p.dot}`} aria-hidden="true"></span>
+              <span class={`text-xs sm:text-sm font-semibold truncate ${p.text}`}>{p.label}</span>
+            </div>
+            <span dir="ltr" class="font-mono text-xs text-zinc-300 shrink-0">{p.range}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <p class="rounded-xl border border-white/[0.07] bg-[#09090b] px-4 py-3 text-xs text-zinc-300">
+      {ui.premierSeasonNote}
+    </p>
+  </section>
+
+  <!-- 3. Offline BigInt SteamID Converter -->
+  <section aria-labelledby="steam-heading" class="rounded-2xl border border-amber-500/25 bg-[#111113] p-5 sm:p-7 flex flex-col gap-5 shadow-xl">
+    <div>
+      <h2 id="steam-heading" class="text-lg sm:text-xl font-bold text-white">{ui.steamTitle}</h2>
+      <p class="text-xs sm:text-sm text-zinc-400 mt-1 max-w-3xl leading-relaxed">{ui.steamDesc}</p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-end">
+      <div class="flex-1 flex flex-col gap-1.5">
+        <label for="steam-input" class="text-xs font-medium text-zinc-300">{ui.steamInputLbl}</label>
+        <input
+          id="steam-input"
+          type="text"
+          dir="ltr"
+          value="76561199760755154"
+          placeholder={ui.steamPlaceholder}
+          class="w-full rounded-xl border border-zinc-700 bg-[#09090b] px-3.5 py-2.5 font-mono text-xs sm:text-sm text-white focus:border-amber-500 focus:outline-none"
+        />
+      </div>
+      <button
+        id="steam-sample-btn"
+        type="button"
+        class="rounded-xl border border-amber-500/45 bg-amber-500/15 hover:bg-amber-500/25 px-4 py-2.5 text-xs sm:text-sm font-semibold text-amber-200 cursor-pointer shrink-0"
+      >
+        {ui.steamSampleBtn}
+      </button>
+    </div>
+
+    <div id="steam-error" role="alert" class="hidden rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-2.5 text-xs sm:text-sm text-rose-200"></div>
+
+    <div id="steam-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 transition-opacity">
+      {[
+        { label: 'SteamID64', id: 'steam-out-64', init: '76561199760755154' },
+        { label: 'SteamID3', id: 'steam-out-3', init: '[U:1:1800489426]' },
+        { label: 'SteamID2 (STEAM_0)', id: 'steam-out-20', init: 'STEAM_0:0:900244713' },
+        { label: 'SteamID2 (STEAM_1)', id: 'steam-out-21', init: 'STEAM_1:0:900244713' },
+        { label: 'AccountID / Partner', id: 'steam-out-acc', init: '1800489426' },
+      ].map((item) => (
+        <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-3.5 flex flex-col gap-2">
+          <span class="text-[11px] font-medium text-zinc-400">{item.label}</span>
+          <code id={item.id} dir="ltr" class="font-mono text-xs font-bold text-amber-300 break-all">{item.init}</code>
+          <button
+            type="button"
+            data-copy-target={item.id}
+            class="mt-auto rounded-lg border border-zinc-700 bg-zinc-900 hover:border-amber-500/50 hover:text-amber-300 py-1.5 px-2.5 text-[11px] font-medium text-zinc-200 cursor-pointer"
+          >
+            {ui.btnCopy}
+          </button>
+        </div>
+      ))}
+    </div>
+
+    <div class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4 flex flex-col gap-2.5">
+      <span class="text-xs font-bold uppercase tracking-wider text-zinc-400">{ui.steamLinksTitle}</span>
+      <div class="flex flex-wrap gap-2">
+        <a id="steam-link-profile" href="https://steamcommunity.com/profiles/76561199760755154" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-zinc-700 bg-[#111113] hover:border-amber-500/50 hover:text-amber-300 px-3 py-1.5 text-xs font-medium text-zinc-200">Steam Profile ↗</a>
+        <a id="steam-link-csstats" href="https://csstats.gg/player/76561199760755154" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-zinc-700 bg-[#111113] hover:border-amber-500/50 hover:text-amber-300 px-3 py-1.5 text-xs font-medium text-zinc-200">CSStats.gg ↗</a>
+        <a id="steam-link-leetify" href="https://leetify.com/app/profile/76561199760755154" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-zinc-700 bg-[#111113] hover:border-amber-500/50 hover:text-amber-300 px-3 py-1.5 text-xs font-medium text-zinc-200">Leetify ↗</a>
+        <a id="steam-link-faceit" href="https://faceitfinder.com/profile/76561199760755154" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-zinc-700 bg-[#111113] hover:border-amber-500/50 hover:text-amber-300 px-3 py-1.5 text-xs font-medium text-zinc-200">FACEIT Finder ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cross-tool Links -->
+  <nav class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <a href={tradeUpHref} class="rounded-xl border border-zinc-800 bg-[#111113] hover:border-amber-500/45 px-4 py-3.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">{ui.linkTradeUp} →</a>
+    <a href={sensHref} class="rounded-xl border border-zinc-800 bg-[#111113] hover:border-amber-500/45 px-4 py-3.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">{ui.linkSens} →</a>
+    <a href={perfHref} class="rounded-xl border border-zinc-800 bg-[#111113] hover:border-amber-500/45 px-4 py-3.5 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">{ui.linkPerf} →</a>
+  </nav>
+
+  <!-- FAQ -->
+  <section class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-4">
+    <details open class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq1Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq1A}</p>
+    </details>
+    <details class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq2Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq2A}</p>
+    </details>
+    <details class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq3Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq3A}</p>
+    </details>
+  </section>
+</section>
+
+<script src="../scripts/calculatorsStudio.js"></script>

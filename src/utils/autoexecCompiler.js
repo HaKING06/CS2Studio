@@ -40,7 +40,7 @@ export function buildAutoexecText(state) {
 
   const sections = [
     `// ============================================================================`,
-    `// CS2 STUDIO (CS2 Stüdyo) v0.15.0 — Competitive Counter-Strike 2 Config`,
+    `// CS2 STUDIO (CS2 Stüdyo) v0.16.0 — Competitive Counter-Strike 2 Config`,
     `// Generated at https://cs2studio.haking.tr | Support: cs2studio@haking.tr`,
     `// Place in: Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg`,
     `// Launch Option: +exec autoexec.cfg`,
@@ -96,14 +96,15 @@ export function buildAutoexecText(state) {
   }
 
   if (opts.tacticalRadar) {
+    const r = state.customRadar || null;
     sections.push(
       ``,
       `// --- 3. TACTICAL RADAR ---`,
-      `cl_radar_always_centered "0"`,
-      `cl_radar_scale "0.45"`,
-      `cl_radar_icon_scale_min "0.7"`,
-      `cl_hud_radar_scale "1.15"`,
-      `cl_radar_rotate "1"`,
+      `cl_radar_always_centered "${r ? (r.centered ? 1 : 0) : 0}"`,
+      `cl_radar_scale "${r ? Number(r.scale ?? 0.4).toFixed(2) : '0.45'}"`,
+      `cl_radar_icon_scale_min "${r ? Number(r.icon ?? 0.7).toFixed(2) : '0.7'}"`,
+      `cl_hud_radar_scale "${r ? Number(r.hudScale ?? 1.15).toFixed(2) : '1.15'}"`,
+      `cl_radar_rotate "${r ? (r.rotate ? 1 : 0) : 1}"`,
       `cl_teamid_overhead_mode "2"`,
     );
   }
@@ -140,6 +141,14 @@ export function buildAutoexecText(state) {
       `alias "-knife_switch" "lastinv"`,
       `bind "q" "+knife_switch"`,
       `bind "c" "use weapon_c4; drop"`,
+    );
+  }
+
+  if (state.gameplayBindsCfg && String(state.gameplayBindsCfg).trim()) {
+    sections.push(
+      ``,
+      `// --- 7B. CUSTOM GAMEPLAY BINDS (BIND WIZARD) ---`,
+      String(state.gameplayBindsCfg).trim(),
     );
   }
 

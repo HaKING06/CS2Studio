@@ -83,12 +83,14 @@ export const DEFAULT_ARENA_SETTINGS = {
 
 export function getDefaultState() {
   return {
-    version: '0.15.0',
+    version: '0.16.0',
     crosshair: { ...DEFAULT_CROSSHAIR },
     viewmodel: { ...DEFAULT_VIEWMODEL },
     buyBinds: structuredClone(DEFAULT_BUY_BINDS),
     autoexecOpts: { ...DEFAULT_AUTOEXEC_OPTS },
     arena: { ...DEFAULT_ARENA_SETTINGS },
+    gameplayBindsCfg: '',
+    customRadar: null,
   };
 }
 
@@ -100,12 +102,14 @@ export function loadState() {
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
     return {
-      version: '0.15.0',
+      version: '0.16.0',
       crosshair: { ...defaults.crosshair, ...(parsed.crosshair || {}) },
       viewmodel: { ...defaults.viewmodel, ...(parsed.viewmodel || {}) },
       buyBinds: parsed.buyBinds && typeof parsed.buyBinds === 'object' ? parsed.buyBinds : defaults.buyBinds,
       autoexecOpts: { ...defaults.autoexecOpts, ...(parsed.autoexecOpts || {}) },
       arena: { ...defaults.arena, ...(parsed.arena || {}) },
+      gameplayBindsCfg: typeof parsed.gameplayBindsCfg === 'string' ? parsed.gameplayBindsCfg : '',
+      customRadar: parsed.customRadar && typeof parsed.customRadar === 'object' ? parsed.customRadar : null,
     };
   } catch {
     return defaults;
@@ -115,7 +119,7 @@ export function loadState() {
 export function saveState(state) {
   if (typeof localStorage === 'undefined') return;
   try {
-    state.version = '0.15.0';
+    state.version = '0.16.0';
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     window.dispatchEvent(new CustomEvent('cs2studio:state-updated', { detail: state }));
   } catch {

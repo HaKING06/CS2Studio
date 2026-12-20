@@ -6,6 +6,16 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
 
 ## Flagship Tools & Hubs
 
+- **CS2 Sensitivity, eDPI, cm/360°, Cross-Game Converter, 534 Pro Matcher & 7-Step PSA Finder (20 Languages)**: https://cs2studio.haking.tr/sensitivity/ (TR: https://cs2studio.haking.tr/tr/sensitivity/)
+  Exact yaw conversion across 8 FPS games (`CS2`, `Valorant`, `Apex Legends`, `Overwatch 2`, `Call of Duty`, `Rainbow Six Siege`, `Fortnite`, `PUBG`), live nearest-neighbor matching against 534 verified pro mouse profiles (`ZywOo`, `m0NESY`, `donk`, `NiKo`, `XANTARES`, `molodoy`), interactive 7-step PSA sensitivity convergence, and direct Autoexec export.
+- **CS2 Safe Source 2 Gameplay Bind Wizard & Competitive Video FPS Matrix (20 Languages)**: https://cs2studio.haking.tr/binds/ (TR: https://cs2studio.haking.tr/tr/binds/)
+  9 VAC-safe Source 2 binds (Smoke Lineup Crosshair, 1-Key Radar Zoom, Clutch Voice Mute, Scroll Wheel Jump, Quick C4 Drop, Switch Hands, AWP Quick-Switch, Footstep Volume Boost, Practice Trio) with custom key capture, duplicate-key detection, `binds.cfg` export, and 3-tier Esports Max FPS / Balanced Pro / High Clarity video matrix.
+- **CS2 Map Callouts Atlas, Quiz & Live Radar Customizer (20 Languages)**: https://cs2studio.haking.tr/callouts/ (TR: https://cs2studio.haking.tr/tr/callouts/)
+  8 competitive CS2 maps (`Mirage`, `Dust II`, `Inferno`, `Ancient`, `Anubis`, `Nuke`, `Train`, `Cache`) × 15 verified callouts (`120` total) with interactive tactical radar maps, Callout Quiz streak mode, and real-time `cl_radar_*` customizer with `radar.cfg` export.
+- **CS2 Trade-Up Contract Float Calculator, Armory Pass XP & Official Case Drop Odds (20 Languages)**: https://cs2studio.haking.tr/trade-up/ (TR: https://cs2studio.haking.tr/tr/trade-up/)
+  Exact Valve formula (`Avg × (Max − Min) + Min`) for both 10-skin standard and 5-Covert Knife/Gloves contracts, outcome-weighted collection probabilities, reverse max average input float solver, 1–5 simultaneous Armory Pass XP/stars planner, and official Valve/Perfect World case drop odds (`0.26%` Gold, `0.64%` Red) with cumulative `N`-case calculator.
+- **CS2 2027 Service Medal XP Calculator, Premier Color Tiers & Offline SteamID Converter (20 Languages)**: https://cs2studio.haking.tr/calculators/ (TR: https://cs2studio.haking.tr/tr/calculators/)
+  January 1, 2027 Service Medal Tiers 1–6 weekly multiplier calculator (`4×/2×/1×/0.175×`), interactive Premier Rating color tiers (`0–30,000+`), and 100% client-side 64-bit BigInt `SteamID64 ↔ SteamID3 ↔ SteamID2 ↔ AccountID / Trade URL` converter with zero API key.
 - **CS2 Community Servers, Empty Map Free-Roam & How to Connect Hub (20 Languages)**: https://cs2studio.haking.tr/servers/ (TR: https://cs2studio.haking.tr/tr/servers/)
   59 source-verified global, country-specific & specialty servers across 7 categories (`Aim/DM`, `Retake/Scrim`, `1v1/AWP`, `Surf/KZ/Bhop`, `Specialty ZE/JB/HNS`, `Skin Inspect *.epidemic.gg`, `9` Steam Workshop maps including `Aim Botz 3070244462`, `Recoil Master 3100869952`, `crashz Viewmodel 3070284069`, `Movement Hub 3355497176`, `surf_utopia 3070544749`), 10 regional filters, visible added/verified dates, `cs2studio@haking.tr` broken-server reporting, interactive 11-map empty free-roam command & `.cfg` builder (`de_mirage`..`de_cache` + Winter `de_cbble`), and beginner How-to-Connect & VAC safety guide.
 - **About CS2 Studio, Privacy, Cookies & Dual Support (20 Languages)**: https://cs2studio.haking.tr/about/ (TR: https://cs2studio.haking.tr/tr/about/)
@@ -49,7 +59,7 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
 - **Autoexec.cfg Generator & Exporter**: https://cs2studio.haking.tr/autoexec
 
 ## Sitemaps & Data
-- XML Sitemap Index (`24` sub-sitemaps, `12,369` canonical URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
+- XML Sitemap Index (`24` sub-sitemaps, `12,474` canonical URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
 - Tournaments Sitemap (`546` canonical URLs): https://cs2studio.haking.tr/sitemaps/tournaments.xml
 - Robots Policy: https://cs2studio.haking.tr/robots.txt
 - Frozen Singapore 2026 Archive Snapshot: https://cs2studio.haking.tr/data/singapore2026.json

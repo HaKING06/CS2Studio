@@ -1,0 +1,360 @@
+---
+import { getLocalizedPath } from '../utils/i18n.js';
+import { getBindsVideoUi } from '../utils/bindsVideoI18n.js';
+
+interface Props {
+  lang?: string;
+  isPrefixed?: boolean;
+}
+
+const { lang = 'en', isPrefixed = true } = Astro.props;
+const ui = getBindsVideoUi(lang);
+
+const bindsList = [
+  { id: 'smoke', cat: ui.catUtility, name: ui.bSmokeName, desc: ui.bSmokeDesc, key: 'c', enabled: true, preview: 'toggle cl_crosshairsize 1000 2' },
+  { id: 'radar', cat: ui.catUtility, name: ui.bRadarName, desc: ui.bRadarDesc, key: 'capslock', enabled: true, preview: 'toggle cl_radar_scale 0.35 0.70' },
+  { id: 'clutch', cat: ui.catUtility, name: ui.bClutchName, desc: ui.bClutchDesc, key: 'n', enabled: true, preview: 'toggle voice_modenable 0 1' },
+  { id: 'scroll', cat: ui.catCombat, name: ui.bScrollName, desc: ui.bScrollDesc, key: 'mwheeldown', enabled: true, preview: '+jump (scroll wheel)' },
+  { id: 'c4', cat: ui.catUtility, name: ui.bC4Name, desc: ui.bC4Desc, key: 'x', enabled: true, preview: 'slot3; slot5; drop' },
+  { id: 'hands', cat: ui.catCombat, name: ui.bHandsName, desc: ui.bHandsDesc, key: 'h', enabled: true, preview: 'switchhands' },
+  { id: 'awp', cat: ui.catCombat, name: ui.bAwpName, desc: ui.bAwpDesc, key: 'q', enabled: false, preview: 'slot3 -> lastinv' },
+  { id: 'vol', cat: ui.catUtility, name: ui.bVolName, desc: ui.bVolDesc, key: 'j', enabled: false, preview: 'toggle volume 0.35 0.75' },
+  { id: 'practice', cat: ui.catPractice, name: ui.bPracticeName, desc: ui.bPracticeDesc, key: 'alt', enabled: false, preview: 'noclip / rethrow / clear smoke' },
+];
+
+const videoRows = [
+  { key: 'contrast', name: ui.vContrastName, esports: 'Enabled', impact: ui.impNone, impactTone: 'emerald', why: ui.vContrastWhy },
+  { key: 'vsync', name: ui.vVsyncName, esports: 'Disabled', impact: ui.impNone, impactTone: 'emerald', why: ui.vVsyncWhy },
+  { key: 'msaa', name: ui.vMsaaName, esports: '4x MSAA', impact: ui.impHigh, impactTone: 'amber', why: ui.vMsaaWhy },
+  { key: 'shadow', name: ui.vShadowName, esports: 'High', impact: ui.impHigh, impactTone: 'amber', why: ui.vShadowWhy },
+  { key: 'dynShadow', name: ui.vDynShadowName, esports: 'All', impact: ui.impMed, impactTone: 'amber', why: ui.vDynShadowWhy },
+  { key: 'model', name: ui.vModelName, esports: 'Low', impact: ui.impLow, impactTone: 'zinc', why: ui.vModelWhy },
+  { key: 'filter', name: ui.vFilterName, esports: 'Bilinear', impact: ui.impNone, impactTone: 'emerald', why: ui.vFilterWhy },
+  { key: 'shader', name: ui.vShaderName, esports: 'Low', impact: ui.impMed, impactTone: 'zinc', why: ui.vShaderWhy },
+  { key: 'particle', name: ui.vParticleName, esports: 'Low', impact: ui.impMed, impactTone: 'zinc', why: ui.vParticleWhy },
+  { key: 'ao', name: ui.vAoName, esports: 'Disabled', impact: ui.impMed, impactTone: 'zinc', why: ui.vAoWhy },
+  { key: 'hdr', name: ui.vHdrName, esports: 'Performance', impact: ui.impLow, impactTone: 'zinc', why: ui.vHdrWhy },
+  { key: 'reflex', name: ui.vReflexName, esports: 'Enabled + Boost', impact: ui.impNone, impactTone: 'emerald', why: ui.vReflexWhy },
+];
+
+const initialCfg = `// CS2Studio Safe Source 2 Gameplay Binds (v0.16.0)
+// Place in game/csgo/cfg/binds.cfg and run: exec binds
+
+// SMOKE
+bind "c" "toggle cl_crosshairsize 1000 2"
+
+// RADAR
+bind "capslock" "toggle cl_radar_scale 0.35 0.70"
+
+// CLUTCH
+bind "n" "toggle voice_modenable 0 1"
+
+// SCROLL
+bind "mwheeldown" "+jump"
+bind "mwheelup" "+jump"
+
+// C4
+bind "x" "slot3; slot5; drop"
+
+// HANDS
+bind "h" "switchhands"
+`;
+
+const clientUi = {
+  pressKeyHint: ui.pressKeyHint,
+  conflictWarn: ui.conflictWarn,
+  btnCopy: ui.btnCopy,
+  btnCopied: ui.btnCopied,
+  btnSaveAutoexec: ui.btnSaveAutoexec,
+  btnSavedAutoexec: ui.btnSavedAutoexec,
+  tierEsportsNote: ui.tierEsportsNote,
+  tierBalancedNote: ui.tierBalancedNote,
+  tierClarityNote: ui.tierClarityNote,
+};
+
+const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
+const configLabHref = getLocalizedPath(lang, 'config-lab', isPrefixed);
+const sensHref = getLocalizedPath(lang, 'sensitivity', isPrefixed);
+const calloutsHref = getLocalizedPath(lang, 'callouts', isPrefixed);
+---
+
+<section
+  id="cs2-binds-root"
+  data-ui={JSON.stringify(clientUi)}
+  class="w-full max-w-[1220px] mx-auto flex flex-col gap-7"
+>
+  <!-- Hero -->
+  <header class="rounded-2xl border border-white/[0.09] bg-[#111113] p-6 sm:p-8 flex flex-col gap-3 shadow-xl">
+    <span class="inline-flex w-fit items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-mono font-semibold tracking-wider text-amber-300">
+      {ui.heroBadge}
+    </span>
+    <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+      {ui.heroTitle}
+    </h1>
+    <p class="text-sm sm:text-base text-zinc-300 leading-relaxed max-w-3xl">
+      {ui.heroSubtitle}
+    </p>
+    <div class="mt-1 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-2.5 text-xs sm:text-sm text-emerald-200 flex items-start gap-2.5">
+      <span class="shrink-0 mt-0.5 text-emerald-400 font-bold" aria-hidden="true">✓</span>
+      <span>{ui.safeNotice}</span>
+    </div>
+  </header>
+
+  <!-- 1. Bind Wizard -->
+  <section aria-labelledby="binds-wizard-title" class="rounded-2xl border border-amber-500/25 bg-[#111113] p-5 sm:p-7 flex flex-col gap-6 shadow-xl">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h2 id="binds-wizard-title" class="text-lg sm:text-xl font-bold text-white">{ui.bindSectionTitle}</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">{ui.bindSectionDesc}</p>
+      </div>
+      <div class="inline-flex items-center gap-2 rounded-xl border border-zinc-800 bg-[#09090b] px-3.5 py-2 text-xs text-zinc-300 shrink-0">
+        <span>{ui.enabledCount}:</span>
+        <strong id="binds-enabled-count" class="font-mono text-amber-400 text-sm">6</strong>
+        <span class="text-zinc-500">/ 9</span>
+      </div>
+    </div>
+
+    <!-- Duplicate key alert -->
+    <div id="binds-conflict-box" role="alert" class="hidden rounded-xl border border-rose-500/45 bg-rose-500/10 px-4 py-2.5 text-xs sm:text-sm text-rose-200">
+      <span id="binds-conflict-text"></span>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Bind cards -->
+      <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        {bindsList.map((b) => (
+          <div
+            data-bind-row={b.id}
+            class={`rounded-xl border bg-[#09090b] p-4 flex flex-col gap-3 transition-all ${b.enabled ? 'border-amber-500/45' : 'border-zinc-800/90 opacity-65'}`}
+          >
+            <div class="flex items-start justify-between gap-2">
+              <label class="flex items-start gap-2.5 cursor-pointer min-w-0">
+                <input
+                  type="checkbox"
+                  data-bind-toggle
+                  checked={b.enabled}
+                  class="mt-1 h-4 w-4 rounded border-zinc-700 bg-zinc-900 accent-amber-500 cursor-pointer shrink-0"
+                />
+                <span class="min-w-0">
+                  <span class="block text-sm font-semibold text-white leading-snug">{b.name}</span>
+                  <span class="inline-block mt-1 rounded-md bg-white/[0.05] px-1.5 py-0.5 text-[10px] font-medium text-zinc-400">{b.cat}</span>
+                </span>
+              </label>
+            </div>
+
+            <p class="text-xs text-zinc-400 leading-relaxed">{b.desc}</p>
+
+            <div class="mt-auto pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2">
+              <span class="text-[11px] font-medium text-zinc-400">{ui.keyLabel}</span>
+              <div class="flex items-center gap-1.5 min-w-0" dir="ltr">
+                <input
+                  type="text"
+                  data-bind-key
+                  value={b.key}
+                  aria-label={`${b.name} ${ui.keyLabel}`}
+                  class="w-24 rounded-lg border border-zinc-700 bg-[#111113] px-2.5 py-1.5 text-center font-mono text-xs font-semibold text-amber-300 focus:border-amber-500 focus:outline-none"
+                />
+                <button
+                  type="button"
+                  data-bind-capture
+                  title={ui.pressKeyHint}
+                  class="rounded-lg border border-zinc-800 bg-zinc-900 hover:border-amber-500/50 hover:text-amber-300 px-2 py-1.5 text-[11px] font-mono text-zinc-300 transition-colors cursor-pointer"
+                >
+                  ⌨
+                </button>
+              </div>
+            </div>
+            <div dir="ltr" class="rounded-lg bg-white/[0.03] px-2.5 py-1 text-[10px] font-mono text-zinc-500 truncate">
+              {b.preview}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Live binds.cfg Output Panel -->
+      <aside class="lg:col-span-5 rounded-xl border border-white/[0.09] bg-[#09090b] p-4 sm:p-5 flex flex-col gap-4 lg:sticky lg:top-20">
+        <div>
+          <h3 class="text-sm font-bold text-white">{ui.cfgTitle}</h3>
+          <p class="text-xs text-zinc-400 mt-1 leading-relaxed">{ui.cfgHint}</p>
+        </div>
+
+        <pre
+          id="binds-cfg-preview"
+          dir="ltr"
+          class="w-full max-h-[340px] overflow-auto rounded-xl border border-zinc-800 bg-[#050507] p-3.5 text-[11px] sm:text-xs font-mono text-emerald-300 leading-relaxed whitespace-pre"
+        >{initialCfg}</pre>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="binds-copy-btn"
+            type="button"
+            class="rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-semibold text-xs sm:text-sm py-2.5 px-3 transition-colors cursor-pointer"
+          >
+            {ui.btnCopy}
+          </button>
+          <button
+            id="binds-dl-btn"
+            type="button"
+            class="rounded-xl border border-amber-500/45 bg-amber-500/10 hover:bg-amber-500/20 text-amber-200 font-semibold text-xs sm:text-sm py-2.5 px-3 transition-colors cursor-pointer"
+          >
+            {ui.btnDownload}
+          </button>
+          <button
+            id="binds-save-autoexec-btn"
+            type="button"
+            class="rounded-xl border border-zinc-700 bg-zinc-900 hover:border-zinc-500 text-zinc-200 font-medium text-xs sm:text-sm py-2.5 px-3 transition-colors cursor-pointer"
+          >
+            {ui.btnSaveAutoexec}
+          </button>
+          <button
+            id="binds-reset-btn"
+            type="button"
+            class="rounded-xl border border-zinc-800 bg-transparent hover:bg-white/[0.04] text-zinc-400 hover:text-white font-medium text-xs sm:text-sm py-2.5 px-3 transition-colors cursor-pointer"
+          >
+            {ui.btnReset}
+          </button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 2. Competitive Video Settings FPS Matrix -->
+  <section aria-labelledby="video-matrix-title" class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-5 shadow-xl">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h2 id="video-matrix-title" class="text-lg sm:text-xl font-bold text-white">{ui.videoSectionTitle}</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">{ui.videoSectionDesc}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label={ui.videoSectionTitle}>
+        <button
+          type="button"
+          data-video-tier="esports"
+          aria-pressed="true"
+          class="rounded-xl border border-amber-400 bg-amber-500 px-3.5 py-2 text-xs sm:text-sm font-semibold text-black transition-colors cursor-pointer"
+        >
+          {ui.tierEsports}
+        </button>
+        <button
+          type="button"
+          data-video-tier="balanced"
+          aria-pressed="false"
+          class="rounded-xl border border-zinc-800 bg-[#09090b] hover:border-zinc-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-zinc-300 transition-colors cursor-pointer"
+        >
+          {ui.tierBalanced}
+        </button>
+        <button
+          type="button"
+          data-video-tier="clarity"
+          aria-pressed="false"
+          class="rounded-xl border border-zinc-800 bg-[#09090b] hover:border-zinc-600 px-3.5 py-2 text-xs sm:text-sm font-semibold text-zinc-300 transition-colors cursor-pointer"
+        >
+          {ui.tierClarity}
+        </button>
+      </div>
+    </div>
+
+    <p id="video-tier-note" class="rounded-xl border border-white/[0.07] bg-[#09090b] px-4 py-3 text-xs sm:text-sm text-zinc-300">
+      {ui.tierEsportsNote}
+    </p>
+
+    <div class="w-full overflow-x-auto rounded-xl border border-white/[0.08] bg-[#09090b]">
+      <table class="w-full text-start border-collapse min-w-[600px]">
+        <thead>
+          <tr class="border-b border-white/[0.08] text-[11px] uppercase tracking-wider text-zinc-400 bg-white/[0.02]">
+            <th class="py-3 px-4 text-start font-semibold">{ui.colSetting}</th>
+            <th class="py-3 px-4 text-start font-semibold">{ui.colValue}</th>
+            <th class="py-3 px-4 text-start font-semibold">{ui.colImpact}</th>
+            <th class="py-3 px-4 text-start font-semibold">{ui.colWhy}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-white/[0.06] text-xs sm:text-sm">
+          {videoRows.map((row) => (
+            <tr class="hover:bg-white/[0.02] transition-colors">
+              <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">{row.name}</td>
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span
+                  data-video-val={row.key}
+                  dir="ltr"
+                  class="inline-flex rounded-lg border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 font-mono text-xs font-semibold text-amber-300"
+                >
+                  {row.esports}
+                </span>
+              </td>
+              <td class="py-3 px-4 whitespace-nowrap">
+                <span class={`inline-flex rounded-md px-2 py-0.5 text-[11px] font-medium ${
+                  row.impactTone === 'emerald'
+                    ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/25'
+                    : row.impactTone === 'amber'
+                    ? 'bg-amber-500/10 text-amber-300 border border-amber-500/25'
+                    : 'bg-zinc-800 text-zinc-300 border border-zinc-700'
+                }`}>
+                  {row.impact}
+                </span>
+              </td>
+              <td class="py-3 px-4 text-zinc-300 leading-relaxed">{row.why}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Clean Launch Options Strip -->
+    <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-sm font-bold text-white">{ui.launchTitle}</h3>
+        <button
+          id="binds-launch-copy"
+          type="button"
+          class="rounded-lg border border-zinc-700 bg-zinc-900 hover:border-amber-500/50 hover:text-amber-300 px-3 py-1 text-xs font-medium text-zinc-200 transition-colors cursor-pointer"
+        >
+          {ui.btnCopy}
+        </button>
+      </div>
+      <p class="text-xs text-zinc-400">{ui.launchNote}</p>
+      <code
+        id="binds-launch-code"
+        dir="ltr"
+        class="block w-full overflow-x-auto rounded-lg border border-zinc-800 bg-[#050507] px-3.5 py-2.5 font-mono text-xs text-amber-300"
+      >
+        -novid -nojoy +exec autoexec.cfg
+      </code>
+    </div>
+  </section>
+
+  <!-- Cross-tool links -->
+  <nav aria-label={ui.linkTitle} class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 flex flex-col gap-3">
+    <h2 class="text-base font-bold text-white">{ui.linkTitle}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <a href={autoexecHref} class="rounded-xl border border-zinc-800 bg-[#09090b] hover:border-amber-500/45 px-4 py-3 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">
+        {ui.linkAutoexec} →
+      </a>
+      <a href={configLabHref} class="rounded-xl border border-zinc-800 bg-[#09090b] hover:border-amber-500/45 px-4 py-3 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">
+        {ui.linkConfigLab} →
+      </a>
+      <a href={sensHref} class="rounded-xl border border-zinc-800 bg-[#09090b] hover:border-amber-500/45 px-4 py-3 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">
+        {ui.linkSensitivity} →
+      </a>
+      <a href={calloutsHref} class="rounded-xl border border-zinc-800 bg-[#09090b] hover:border-amber-500/45 px-4 py-3 text-xs sm:text-sm font-medium text-zinc-200 hover:text-amber-300 transition-colors">
+        {ui.linkCallouts} →
+      </a>
+    </div>
+  </nav>
+
+  <!-- FAQ -->
+  <section class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-7 flex flex-col gap-4">
+    <details open class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq1Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq1A}</p>
+    </details>
+    <details class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq2Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq2A}</p>
+    </details>
+    <details class="rounded-xl border border-white/[0.07] bg-[#09090b] p-4">
+      <summary class="cursor-pointer font-semibold text-sm text-white">{ui.faq3Q}</summary>
+      <p class="mt-2 text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.faq3A}</p>
+    </details>
+  </section>
+</section>
+
+<script src="../scripts/bindsVideoStudio.js"></script>

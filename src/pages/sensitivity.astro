@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SensitivityWidget from '../components/SensitivityWidget.astro';
+import { getSensitivityUi } from '../utils/sensitivityI18n.js';
+
+const ui = getSensitivityUi('en');
+const faqs = [
+  { q: ui.faq1Q, a: ui.faq1A },
+  { q: ui.faq2Q, a: ui.faq2A },
+  { q: ui.faq3Q, a: ui.faq3A },
+];
+---
+
+<BaseLayout lang="en" isPrefixed={false} pageKey="sensitivity" title={ui.pageTitle} description={ui.pageDesc} faqs={faqs}>
+  <SensitivityWidget lang="en" isPrefixed={false} />
+</BaseLayout>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CalculatorsHubWidget from '../components/CalculatorsHubWidget.astro';
+import { getCalculatorsUi } from '../utils/calculatorsI18n.js';
+
+const ui = getCalculatorsUi('en');
+const faqs = [
+  { q: ui.faq1Q, a: ui.faq1A },
+  { q: ui.faq2Q, a: ui.faq2A },
+  { q: ui.faq3Q, a: ui.faq3A },
+];
+---
+
+<BaseLayout lang="en" isPrefixed={false} pageKey="calculators" title={ui.pageTitle} description={ui.pageDesc} faqs={faqs}>
+  <CalculatorsHubWidget lang="en" isPrefixed={false} />
+</BaseLayout>

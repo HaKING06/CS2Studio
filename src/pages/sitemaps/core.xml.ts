@@ -12,8 +12,16 @@ const SITE = 'https://cs2studio.haking.tr';
 // Tournaments hub & event archives live in /sitemaps/tournaments.xml to prevent duplicates.
 const PAGE_KEYS = Object.keys(PAGE_SLUGS).filter((k) => k !== 'tournaments');
 const SINGAPORE_ARCHIVE_LASTMOD = '2026-12-13';
-const SERVERS_HUB_LASTMOD = '2026-12-20';
-const ABOUT_PAGE_LASTMOD = '2026-12-20';
+const V015_ROUTES_LASTMOD = '2026-12-20';
+const V016_ROUTES = new Set(['sensitivity', 'binds', 'callouts', 'trade-up', 'calculators']);
+const V016_ROUTES_LASTMOD = '2026-12-20';
+
+function getLastmodLine(pageKey: string): string | null {
+  if (pageKey === 'singapore-major') return `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>`;
+  if (pageKey === 'servers' || pageKey === 'about') return `    <lastmod>${V015_ROUTES_LASTMOD}</lastmod>`;
+  if (V016_ROUTES.has(pageKey)) return `    <lastmod>${V016_ROUTES_LASTMOD}</lastmod>`;
+  return null;
+}
 
 function escapeXml(str: string): string {
   return String(str || '')
@@ -39,17 +47,10 @@ function buildAlternateLinks(pageKey: string, subSlug = ''): string {
 export function GET() {
   const urls: string[] = [];
 
-  // 1. Root unprefixed flagship routes (13 URLs)
+  // 1. Root unprefixed flagship routes (19 URLs)
   for (const pageKey of PAGE_KEYS) {
     const loc = `${SITE}${getLocalizedPath('en', pageKey, false)}`;
-    const lastmodLine =
-      pageKey === 'singapore-major'
-        ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>`
-        : pageKey === 'servers'
-          ? `    <lastmod>${SERVERS_HUB_LASTMOD}</lastmod>`
-          : pageKey === 'about'
-            ? `    <lastmod>${ABOUT_PAGE_LASTMOD}</lastmod>`
-            : null;
+    const lastmodLine = getLastmodLine(pageKey);
     urls.push(
       [
         '  <url>',
@@ -61,18 +62,11 @@ export function GET() {
     );
   }
 
-  // 2. Localized /[lang]/... core routes (20 x 13 = 260 URLs)
+  // 2. Localized /[lang]/... core routes (20 x 19 = 380 URLs)
   for (const l of SUPPORTED_LANGUAGES) {
     for (const pageKey of PAGE_KEYS) {
       const loc = `${SITE}${getLocalizedPath(l.code, pageKey, true)}`;
-      const lastmodLine =
-        pageKey === 'singapore-major'
-          ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>`
-          : pageKey === 'servers'
-            ? `    <lastmod>${SERVERS_HUB_LASTMOD}</lastmod>`
-            : pageKey === 'about'
-              ? `    <lastmod>${ABOUT_PAGE_LASTMOD}</lastmod>`
-              : null;
+      const lastmodLine = getLastmodLine(pageKey);
       urls.push(
         [
           '  <url>',

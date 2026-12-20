@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.16.0
+
+- **Aesthetic 5-Group Glass Header Redesign, Categorized Mobile Drawer & `Ctrl+K` Quick Search (`BaseLayout.astro`, `QuickSearchModal.astro`, `navV016I18n.js`):**
+  - Replaced the crowded 13-link single-row navbar with a clean, spacious 5-group top bar (`Home`, `Aim & Config`, `Maps & Servers`, `Calculators`, `Esports & Guides`) featuring glassmorphic dropdown panels (with subtitles & icons, hover + click + Escape + RTL `start-0`/`end-0` alignment), a categorized `<lg` mobile drawer (`#cs2-mobile-drawer`), and a 100% client-side **`Ctrl+K` / `⌘K` Quick Search** palette indexing all 18 CS2Studio tools and 12 verified pro player shortcuts across all `20` languages (zero English fallback).
+- **Sensitivity, eDPI, `cm/360°`, Cross-Game Converter, 534 Pro Matcher & 7-Step PSA Finder (`/sensitivity/` & `/[lang]/sensitivity/`):**
+  - Built an exact-yaw converter covering `8` FPS titles (`CS2`, `Valorant`, `Apex Legends`, `Overwatch 2`, `Call of Duty`, `Rainbow Six Siege`, `Fortnite`, `PUBG`), live nearest-neighbor matching against `534` verified pro mouse records from `proPlayersMeta.json`, an interactive 7-step PSA convergence finder, dot/comma decimal parsing, and 1-click Save to Autoexec.
+- **Safe Source 2 Gameplay Bind Wizard & Competitive Video FPS Matrix (`/binds/` & `/[lang]/binds/`):**
+  - Added `9` VAC-safe Source 2 binds (Smoke Lineup Crosshair, 1-Key Radar Zoom, Clutch Voice Mute, Scroll Wheel Jump, Quick C4 Drop, Switch Hands, AWP Quick-Switch, Footstep Volume Boost, Practice Trio) with custom key capture, duplicate-key warnings, downloadable `binds.cfg`, Autoexec integration, clean Source 2 launch options, and a 3-tier competitive video settings comparison (`Esports Max FPS`, `Balanced Pro`, `High Clarity`).
+- **Interactive 8-Map Callouts Atlas, Quiz & Live Radar Customizer (`/callouts/` & `/[lang]/callouts/`):**
+  - Built crisp vector tactical radar maps for `8` competitive maps (`Mirage`, `Dust II`, `Inferno`, `Ancient`, `Anubis`, `Nuke`, `Train`, `Cache`) with `120` clickable callouts (`15`/map), zone filters, tactical role inspector, streak-tracked Callout Quiz mode, crawlable SSR index, and a live interactive SVG radar customizer (`cl_radar_scale`, `cl_hud_radar_scale`, `cl_radar_always_centered`, `cl_radar_rotate`, `cl_radar_icon_scale_min`) with `radar.cfg` & Autoexec export.
+- **Trade-Up Contract Float Calculator, Armory Pass XP & Official Case Drop Odds (`/trade-up/` & `/[lang]/trade-up/`):**
+  - Implemented Valve's exact float formula (`Avg × (Max − Min) + Min`) for both **10-skin standard** and **5-Covert Knife/Gloves** contracts, exact collection ticket weighting (`inputs × pool`), wear tier badges, reverse max average input float solver, `1–5` simultaneous Armory Pass XP/matches/redemption calculator, and official Valve/Perfect World case drop odds with a `1–1,000` cumulative probability calculator.
+- **2027 Service Medal XP Calculator, Premier Color Tiers & Offline BigInt SteamID Converter (`/calculators/` & `/[lang]/calculators/`):**
+  - Added the January 1, 2027 Service Medal Tiers 1–6 weekly multiplier calculator (`4×/2×/1×/0.175×`), interactive Premier Rating color bracket explorer (`0–30,000+` + Season 5 Jan 11 25-win reminder), and a 100% browser-local 64-bit BigInt `SteamID64 ↔ SteamID3 ↔ SteamID2 ↔ AccountID / Trade URL` converter with zero API key.
+- **Technical SEO & Sitemap Growth:** Added `+105` new canonical URLs (`5 × 21`) to `/sitemaps/core.xml` with `<lastmod>2026-12-20</lastmod>`, reaching **`12,495`** static HTML pages (`12,474` unique canonical URLs across `24` sub-sitemaps, `dist/` safely under Cloudflare's `20,000`-file limit).
+
 ## 0.15.0
 
 - **Massive Multi-Country & Specialty CS2 Servers Expansion (`23` → `59` Verified Entries across 20 Languages):**

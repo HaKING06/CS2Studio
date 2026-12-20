@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BindsVideoWidget from '../components/BindsVideoWidget.astro';
+import { getBindsVideoUi } from '../utils/bindsVideoI18n.js';
+
+const ui = getBindsVideoUi('en');
+const faqs = [
+  { q: ui.faq1Q, a: ui.faq1A },
+  { q: ui.faq2Q, a: ui.faq2A },
+  { q: ui.faq3Q, a: ui.faq3A },
+];
+---
+
+<BaseLayout lang="en" isPrefixed={false} pageKey="binds" title={ui.pageTitle} description={ui.pageDesc} faqs={faqs}>
+  <BindsVideoWidget lang="en" isPrefixed={false} />
+</BaseLayout>

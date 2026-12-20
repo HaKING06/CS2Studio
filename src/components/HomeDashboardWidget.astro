@@ -4,6 +4,7 @@ import { MAJOR_META, PLAYOFFS_OFFICIAL, SINGAPORE_TEAMS } from '../utils/singapo
 import { getArchiveStats } from '../utils/tournaments.js';
 import { getTournamentsUi } from '../utils/tournamentsI18n.js';
 import { getServersUi } from '../utils/serversI18n.js';
+import { getNavV016Ui } from '../utils/navV016I18n.js';
 import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
@@ -16,6 +17,7 @@ const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
 const tournUi = getTournamentsUi(lang);
 const serversUi = getServersUi(lang);
+const nav16 = getNavV016Ui(lang);
 const archiveStats = getArchiveStats();
 const decUpdateHref = getLocalizedPath(
   lang,
@@ -37,6 +39,46 @@ const thirdScoreText =
 const majorCardSummary = `${champTeam?.short || 'FURIA'} · ${gf?.scoreA ?? 3}–${gf?.scoreB ?? 1}`;
 
 const modules = [
+  {
+    key: 'sensitivity' as const,
+    meta: nav16.groupAimConfig,
+    title: nav16.navSensitivity,
+    desc: nav16.subSensitivity,
+    statusId: null,
+    statusText: '8 FPS · 534 Pro · PSA',
+  },
+  {
+    key: 'binds' as const,
+    meta: nav16.groupAimConfig,
+    title: nav16.navBinds,
+    desc: nav16.subBinds,
+    statusId: null,
+    statusText: '9 Source 2 Binds · FPS Matrix',
+  },
+  {
+    key: 'callouts' as const,
+    meta: nav16.groupMapsServers,
+    title: nav16.navCallouts,
+    desc: nav16.subCallouts,
+    statusId: null,
+    statusText: '8 Maps · 120 Callouts · Radar',
+  },
+  {
+    key: 'trade-up' as const,
+    meta: nav16.groupCalculators,
+    title: nav16.navTradeUp,
+    desc: nav16.subTradeUp,
+    statusId: null,
+    statusText: '10× & 5× Covert · Armory XP',
+  },
+  {
+    key: 'calculators' as const,
+    meta: nav16.groupCalculators,
+    title: nav16.navCalculators,
+    desc: nav16.subCalculators,
+    statusId: null,
+    statusText: '2027 Medal · Premier · SteamID',
+  },
   {
     key: 'tournaments' as const,
     meta: tournUi.badgeMajor,
@@ -205,6 +247,24 @@ const modules = [
         >
           <span>{tournUi.homeTournamentsCta}</span>
           <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+        </a>
+        <a
+          href={getLocalizedPath(lang, 'sensitivity', isPrefixed)}
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-amber-500/25 text-amber-200 transition-colors"
+        >
+          {nav16.navSensitivity}
+        </a>
+        <a
+          href={getLocalizedPath(lang, 'trade-up', isPrefixed)}
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-100 transition-colors"
+        >
+          {nav16.navTradeUp}
+        </a>
+        <a
+          href={getLocalizedPath(lang, 'calculators', isPrefixed)}
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-zinc-900 hover:bg-zinc-800 border border-white/10 text-zinc-100 transition-colors"
+        >
+          {nav16.navCalculators}
         </a>
         <a
           href={getLocalizedPath(lang, 'autoexec', isPrefixed)}

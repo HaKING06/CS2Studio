@@ -1,7 +1,7 @@
 {
   "name": "cs2-studio",
-  "version": "0.15.0",
-  "description": "Free browser-based Counter-Strike 2 tools for crosshairs, side-by-side crosshair comparison, 515 source-verified pro profiles with full peripherals/gear, 20-language CS2/CS:GO Tournaments & Valve Major archive, 59 verified global/country/specialty CS2 Community Servers & Empty Map connect builder, performance checks, Config Lab (.cfg inspector), practice commands, spray training, viewmodels, buy binds, autoexec, and About/Cookies transparency.",
+  "version": "0.16.0",
+  "description": "Free 20-language browser-based Counter-Strike 2 suite with grouped Quick Search navigation, Sensitivity/eDPI/cm360 Cross-Game Converter & 534 Pro Matcher, Safe Source 2 Bind Wizard & Pro Video Matrix, 8-Map Callouts Atlas & Live Radar Lab, Trade-Up Contract Float & Armory/Case Odds Calculator, 2027 Service Medal XP / Premier Tiers / Offline SteamID Converter, 515 Pro Profiles, CS2/CS:GO Tournaments Archive, 59 Community Servers, Performance Check, Config Lab, 3D Spray Arena, Viewmodel, Buy Binds & Autoexec.",
   "type": "module",
   "private": true,
   "scripts": {

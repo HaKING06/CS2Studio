@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TradeUpWidget from '../components/TradeUpWidget.astro';
+import { getTradeUpUi } from '../utils/tradeUpI18n.js';
+
+const ui = getTradeUpUi('en');
+const faqs = [
+  { q: ui.faq1Q, a: ui.faq1A },
+  { q: ui.faq2Q, a: ui.faq2A },
+  { q: ui.faq3Q, a: ui.faq3A },
+];
+---
+
+<BaseLayout lang="en" isPrefixed={false} pageKey="trade-up" title={ui.pageTitle} description={ui.pageDesc} faqs={faqs}>
+  <TradeUpWidget lang="en" isPrefixed={false} />
+</BaseLayout>
