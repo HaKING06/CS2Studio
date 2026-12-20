@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.15.0
+
+- **Massive Multi-Country & Specialty CS2 Servers Expansion (`23` → `59` Verified Entries across 20 Languages):**
+  - Expanded `/servers/` (`src/data/cs2Servers.js`, `src/utils/serversI18nExtended.js`) with `36` new verified global, country-specific, and specialty CS2 networks across `7` categories (adding **Specialty & ZE/JB**) and `10` granular regional filters (`Global`, `EU`, `TR`, `West/Central EU`, `Nordics`, `CIS/Eastern EU`, `Americas/BR/LATAM`, `Asia & Oceania`, `MENA`, `Offline 0 Ping`): Refrag.gg, Gamers Club (BR/LATAM), Esplay (Nordics), BrutalCS Nordic, FASTCUP (CIS), 5EPlay & B5CSGO (CN/Asia), FACEIT Hubs, PopFlash, DatHost, RunAway TR Retake/AWP/ZE/JB, CS2TR.org, KSF Clan Surf, XPLAY Surf/Skins, GhostCap Gaming (SEA/OCE), GFLClan ZE, UNLOZE ZE, NiDE.GG, Mapeadores ZE, ZeddY^ SEA, CS2Browser.net, UPKK Asia, GS4u EU, CSBoost EU, GameTracker.ro, MENA/Gulf routing, CYBERSHOKE Skins, plus `3` new Steam Workshop training/movement maps (`crashz’ Viewmodel Generator 3070284069`, `Movement Hub 3355497176`, `surf_utopia NJV 3070544749`).
+  - Added visible **Added / Verified dates** (`addedAt` / `verifiedAt`) and subtle per-card + directory-wide **"Not working? Report"** links (`mailto:cs2studio@haking.tr` with prefilled server context) in all `20` languages.
+- **20-Language "Support" ("Destek Ol") Dual-Option Modal & Standalone "About & Cookies" Page (`/about/` & `/[lang]/about/`):**
+  - Replaced the top-right coffee link with an accessible 20-language **Support (`♥ Destek Ol`)** button opening `SupportModal.astro` with warm solo-developer copy and two support paths: **Buy Me a Coffee** (`buymeacoffee.com/haking`) and **Steam Trade Offer** (`partner=1800489426`).
+  - Launched `/about/` & `/[lang]/about/` (`AboutCookiesWidget.astro`, `supportAboutI18n.js`) covering why CS2 Studio exists, transparent `localStorage` & Cookies explanations (`cs2_lang`, `cs2studio_state_v1`, `cs2studio_singapore2026_v1`), strict zero-upload / zero-ad-tracker privacy guarantees, a live local-storage inspector & safe reset control, dual support cards, and contact (`cs2studio@haking.tr`).
+- **Pro Crosshair & Peripherals Archive Upgrade (`507` → `515` Verified Profiles, `536` Full Peripherals/Gear Snapshots):**
+  - Upgraded `scripts/sync_pro_crosshairs.mjs` to fix Liquipedia title overrides (`rain`, `bLitz`, `MATYS`, `snow`, `aliStair`, `KaiR0N-`), add newly verified 2025–2026 pros (`Techno4K` EWC 2025 MVP, `xKacpersky`), compute exact Source-engine **`cm / 360°`** (`0.022 yaw`) + **Raw Input** + **Windows Sensitivity** (`534` pros), and extract dated **Peripherals & Pro Gear** snapshots (`Mouse`, `Mousepad`, `Monitor`, `Keyboard`, `Headset`, `Earphones / IEM` for `536` pros) localized in all `20` languages (`proGearI18n.js`).
+- **3 New 20-Language Troubleshooting Guides Solving Top CS2 Search Problems (`14` → `17` Editorial Articles/Lang):**
+  - `/articles/cs2-packet-loss-jitter-micro-stutter-fps-fix/` — Steam Telemetry HUD, NIC Ethernet power-saving fixes, `cl_net_buffer_ticks`, and frametime vs network diagnosis.
+  - `/articles/cs2-vac-unable-to-verify-mic-autoexec-fix/` — VAC session verification (`bcdedit` & integrity), Steam/Windows mic fix, and `autoexec.cfg` / launch option myths.
+  - `/articles/cs2-4-3-stretched-black-bars-nvidia-amd-fix/` — NVIDIA Control Panel & AMD Adrenalin 4:3 stretched setup + why pros keep `m_yaw 0.022`.
+
 ## 0.14.0
 
 - **Launch 20-Language CS2 Community Servers & Empty-Map Free-Roam Hub (`/servers/` & `/[lang]/servers/`):**

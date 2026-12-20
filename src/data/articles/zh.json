@@ -1,5 +1,143 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "CS2 丢包、抖动（Jitter）与高帧率微卡顿完整修复指南（2026）",
+      "metaTitle": "CS2 丢包、Jitter 与高 FPS 卡顿修复指南 — CS2 Studio",
+      "metaDesc": "通过 Steam 内置遥测 HUD、网卡节能设置、cl_net_buffer_ticks 与单变量排查，彻底解决 CS2 丢包、回弹与帧时间卡顿。",
+      "keywords": [
+        "CS2 丢包解决",
+        "CS2 jitter 抖动",
+        "CS2 高FPS卡顿",
+        "cl_net_buffer_ticks"
+      ],
+      "tags": [
+        "丢包与抖动",
+        "帧时间与 FPS",
+        "遥测 HUD",
+        "问题修复"
+      ],
+      "summary": "用 CS2 遥测 HUD 精准区分本地帧时间飙升与网络抖动，关闭网卡省电选项，并一键诊断配置。",
+      "ctaLabels": [
+        "打开 CS2 性能诊断工具",
+        "用 Config Lab 排查配置冲突"
+      ],
+      "sections": [
+        {
+          "heading": "1. 先开启 CS2 内置遥测 HUD 定位根因",
+          "body": "在游戏设置中开启帧时间、延迟与网络丢失提示（或输入 cl_hud_telemetry_frametime_show 2、ping_show 2、net_misdelivery_show 2）。毫秒尖峰属本地硬件问题，红色箭头属网络抖动/丢包。"
+        },
+        {
+          "heading": "2. 解决丢包、抖动与瞬移回弹",
+          "body": "优先使用有线网口。在设备管理器→网络适配器→高级中关闭节能以太网（EEE）、绿色以太网与 LSO。若路由仍有抖动，可将缓冲设为 1 包（cl_net_buffer_ticks 1），稳定光纤保持 0。"
+        },
+        {
+          "heading": "3. 解决 250+ FPS 下的微卡顿",
+          "body": "在本地运行 map de_mirage 测试：离线流畅则纯属网络问题；若本地仍卡，清空老旧 CS:GO 启动项（-high、-threads）并用性能诊断前后对比。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "为什么 250 FPS 且 0% 丢包还是感觉卡顿？",
+          "a": "平均帧率会掩盖瞬时帧时间尖峰（25–45ms），且 0% 平均丢包下依然可能存在网络抖动。"
+        },
+        {
+          "q": "cl_net_buffer_ticks 选 0 还是 1？",
+          "a": "有线稳定网络保持 0；仅在遥测频繁报警时改为 1 包缓冲。"
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2 VAC 无法验证会话、麦克风无声与 Autoexec 不加载修复方案",
+      "metaTitle": "CS2 VAC 验证失败、麦克风与 Autoexec 修复 — CS2 Studio",
+      "metaDesc": "三大高频 CS2 故障一步到位：VAC 无法验证游戏会话（bcdedit）、麦克风无法说话以及 autoexec.cfg 不生效。",
+      "keywords": [
+        "VAC无法验证您的游戏会话 CS2",
+        "CS2 麦克风没声音",
+        "CS2 autoexec 不生效",
+        "host_writeconfig"
+      ],
+      "tags": [
+        "VAC 错误",
+        "麦克风修复",
+        "Autoexec",
+        "启动项"
+      ],
+      "summary": "彻底解决 VAC 验证报错、Steam/Windows 麦克风冲突以及 autoexec.cfg 路径与后缀陷阱。",
+      "ctaLabels": [
+        "在 Config Lab 检查 .cfg",
+        "生成干净的 autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. 修复“VAC 无法验证您的游戏会话”",
+          "body": "彻底退出 Steam 后以管理员身份重启，验证 CS2 游戏文件完整性。若反复报错，以管理员 CMD 执行 bcdedit /deletevalue nointegritychecks 与 loadoptions 并重启电脑。"
+        },
+        {
+          "heading": "2. 修复 CS2 麦克风无声或断断续续",
+          "body": "在 Steam 覆盖层（Shift+Tab → 语音）确认输入设备与增益；在 Windows 声音面板（mmsys.cpl）将该麦克风同时设为默认设备与默认通信设备；控制台设置 voice_modenable 1 与 voice_always_sample_mic 0。"
+        },
+        {
+          "heading": "3. 修复 autoexec.cfg 不加载与启动项误区",
+          "body": "确认文件位于 \\game\\csgo\\cfg\\autoexec.cfg（避免隐藏的 .cfg.txt 后缀），末尾加 host_writeconfig 并用 echo 验证。移除 -high、-threads 等老旧启动项。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "启动项必须加 +exec autoexec.cfg 吗？",
+          "a": "放对目录通常会自动加载，但保留 +exec autoexec.cfg 可作为稳定兜底。"
+        },
+        {
+          "q": "为什么重启后 CS2 设置被还原？",
+          "a": "云端 cs2_user_convars 可能与 autoexec 中重复指令冲突，可用 Config Lab 一键检测。"
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3 拉伸去黑边教程（NVIDIA / AMD 设置与职业哥分辨率参考）",
+      "metaTitle": "CS2 4:3 拉伸去黑边教程（NVIDIA 与 AMD）— CS2 Studio",
+      "metaDesc": "几秒去除 CS2 1280x960 / 1024x768 两侧黑边（NVIDIA 控制面板与 AMD Adrenalin），并解析为何职业选手坚持 m_yaw 0.022。",
+      "keywords": [
+        "CS2 4:3 拉伸去黑边",
+        "NVIDIA CS2 全屏拉伸",
+        "CS2 1280x960",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 拉伸",
+        "NVIDIA & AMD",
+        "1280x960",
+        "职业参数"
+      ],
+      "summary": "在 N 卡与 A 卡快速开启清晰 4:3 拉伸，了解为何不要改动 m_yaw 0.022，并查看 515 名已核验职业选手设置。",
+      "ctaLabels": [
+        "浏览 515 名已验证职业选手",
+        "并排对比职业准星"
+      ],
+      "sections": [
+        {
+          "heading": "1. NVIDIA 控制面板：开启 4:3 全屏拉伸",
+          "body": "打开 NVIDIA 控制面板→调整桌面尺寸和位置，选择“全屏”，缩放执行选择“GPU”，勾选“覆盖由游戏和程序设置的缩放模式”并应用。"
+        },
+        {
+          "heading": "2. AMD Adrenalin 显卡设置",
+          "body": "进入游戏→显示器，开启 GPU 缩放并将缩放模式设为“全面板（Full Panel）”。如游戏内缺少 1280×960，可在自定义分辨率中添加。"
+        },
+        {
+          "heading": "3. 职业分辨率与 m_yaw 0.022 原则",
+          "body": "donk、ZywOo、m0NESY、molodoy 等使用 1280×960 4:3 拉伸，ropz 使用 1920×1080 16:9。请勿修改 m_yaw，保持默认 0.022 可保护真实的厘米/360° 肌肉记忆。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "4:3 拉伸要把 m_yaw 改成 0.0165 吗？",
+          "a": "不要。修改 m_yaw 会破坏真实的水平转身距离（cm/360°）与肌肉记忆。"
+        },
+        {
+          "q": "职业哥最常用哪种 4:3 分辨率？",
+          "a": "1280×960（4:3 拉伸）在职业赛场占比最高。"
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "CS2 最佳社区服务器（练枪、回防、滑翔、KZ）与空图跑图连接代码大全 (2026)",
       "metaTitle": "CS2 最佳社区服务器与空图跑图代码 (2026) — CS2 Studio",

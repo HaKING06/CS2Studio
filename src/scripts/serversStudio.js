@@ -284,14 +284,15 @@ export function mountServersHub() {
     for (const card of cards) {
       const cCat = card.getAttribute('data-cat') || '';
       const cReg = card.getAttribute('data-region') || '';
+      const cRegionsAttr = card.getAttribute('data-regions') || cReg;
+      const cRegions = cRegionsAttr.split(',').filter(Boolean);
       const cSearch = card.getAttribute('data-search') || '';
 
       const okCat = activeCat === 'all' || cCat === activeCat;
       const okReg =
         activeRegion === 'all' ||
         cReg === activeRegion ||
-        (activeRegion === 'eu' && cReg === 'global') ||
-        (activeRegion === 'tr' && cReg === 'global');
+        cRegions.includes(activeRegion);
       const okQ = !q || cSearch.includes(q);
 
       const visible = okCat && okReg && okQ;

@@ -37,10 +37,11 @@
   - `13` köksüz + `260` yerelleştirilmiş çekirdek rota (`273`, `/sitemaps/core.xml`)
   - `21` Turnuvalar Merkezi + `525` tarihî etkinlik detay arşivi (`546`, `/sitemaps/tournaments.xml`; Singapur 2026 kanonik `/singapore-major/` rotasında kalır, `/tournaments/pgl-major-singapore-2026/` için `301` yönlendirme vardır)
   - `336` sunucu tarafı sayfalı Pro Oyuncu Dizini sayfası (`21` yerel × `16` sayfa)
-  - `294` editoryal makale sayfası (`21` yerel × `14` makale)
-  - `10.647` kaynakla doğrulanmış Pro Crosshair oyuncu profili (`21` yerel × `507` oyuncu)
+  - `357` editoryal makale sayfası (`21` yerel × `17` makale)
+  - `10.815` kaynakla doğrulanmış Pro Crosshair oyuncu profili (`21` yerel × `515` oyuncu)
+  - `21` Hakkında, Gizlilik & Çerezler sayfası (`/about/` ve `/[lang]/about/`)
   - `21` Yan Yana Crosshair Karşılaştırma sayfası (`/crosshair/compare/` ve `/[lang]/crosshair/compare/`, `noindex, follow`, sitemap dışında)
-  - **Toplam:** `12.117` statik HTML sayfası (`12.096` dizinlenebilir kanonik URL `/sitemap.xml` Sitemap Index altında `24` modüler alt sitemap: `core.xml`, `tournaments.xml`, `articles.xml`, `players-root.xml`, `players-[lang].xml` × `20`).
+  - **Toplam:** `12.390` statik HTML sayfası (`dist/` `14.271` dosya; `12.369` dizinlenebilir kanonik URL `/sitemap.xml` Sitemap Index altında `24` modüler alt sitemap: `core.xml`, `tournaments.xml`, `articles.xml`, `players-root.xml`, `players-[lang].xml` × `20`).
 
 ## 4. Veri Senkronizasyonu ve Kaynakları
 
@@ -54,7 +55,7 @@
 
 | Anahtar | Tür | Dosya | Saklanan Veri |
 | :--- | :--- | :--- | :--- |
-| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.14.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena` |
+| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.15.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena` |
 | `cs2_perf_check_v1` | `localStorage` | `src/scripts/performanceCheckStudio.js` | Kaydedilen Önce (Before) telemetri baz çizgisi ve işaretlenen tek değişkenli test adımları |
 | `cs2studio_singapore2026_v1` | `localStorage` | `src/scripts/singaporeArchivePicks.js` (salt okunur) | Kullanıcıların önceki Singapur 2026 Pick’Em kayıtları — silinmez/değiştirilmez, `"Tahminlerim"` altında salt okunur karşılaştırılır |
 | `cs2_command_queue_v1` | `localStorage` | `src/scripts/commandsStudio.js` | Tek satır konsol komut kuyruğu |
@@ -131,5 +132,12 @@ Donk ve XANTARES için bağımsız kaynaklı Singapur Major 2026 crosshair prese
 ### v0.14.0
 
 `20` dilde **CS2 Topluluk Sunucuları & Boş Harita Gezme Merkezi** (`/servers/` ve `/[lang]/servers/`) yayımlandı: `23` kaynak doğrulamalı sunucu/ağ ve Steam Atölye eğitim haritası (Aim DM, Retake, 1v1, Surf/KZ/Bhop, Epidemic `*.epidemic.gg` skin inceleme, 6 Workshop haritası), `11` haritalı etkileşimli Boş Harita Gezme & `freeroam_<map>.cfg` oluşturucu (`de_cache` ve kış `de_cbble` dahil), 4 adımlı `HowTo`/`FAQPage` bağlanma & VAC rehberi eklendi. Son 1 haftanın en çok aranan CS2 konuları için `2` yeni `20` dilli editoryal makale (`cs2-community-servers-empty-map-connect-guide` ve `cs2-dec-2026-update-2027-service-medal-furia-stickers`) + yenilenen haber bandı yayımlandı (`12.117` sayfa, `12.096` kanonik URL).
+
+### v0.15.0
+
+- **Devasa Çok Ülkeli & Özel Modlu CS2 Sunucu Kataloğu (`23` → `59` Kaynaklı Kayıt, `20` Dil):** `7` kategori (`Özel Modlar & ZE/JB` eklendi), `10` bölge filtresi (TR, Batı/Orta Avrupa, İskandinavya, BDT/Doğu Avrupa, Amerika/BR/LATAM, Asya/Okyanusya, MENA/Orta Doğu, Offline `0` Ping), tüm kartlarda görünür `Eklenme / Doğrulama Tarihi` ve doğrudan `cs2studio@haking.tr` bozuk sunucu bildirim mekanizması eklendi (`9` Steam Atölye haritası dahil).
+- **20 Dilli "Destek Ol" Çift Seçenekli Modal & "Hakkında / Çerezler" Sayfası (`/about/` ve `/[lang]/about/`):** Sağ üst menüdeki Kahve Ismarla bağlantısı `♥ Destek Ol` düğmesine dönüştürüldü (`SupportModal.astro` — Buy Me a Coffee `buymeacoffee.com/haking` + Steam Trade Offer `partner=1800489426`). `/about/` sayfasında tek kişilik ücretsiz proje hikâyesi, `localStorage`/çerez şeffaflık tablosu, canlı tarayıcı depolaması inceleme/temizleme aracı ve çift destek bölümü eklendi.
+- **Pro Crosshair & Ekipman Arşivi (`507` → `515` Doğrulanmış Profil, `536` Tam Donanım/Ekipman Kaydı):** Liquipedia başlık düzeltmeleriyle `rain`, `bLitz`, `MATYS`, `snow`, `aliStair`, `KaiR0N-` doğrulandı, `Techno4K` (EWC 2025 MVP) ve `xKacpersky` eklendi; `534` oyuncu için hesaplanan `cm / 360°`, Raw Input, Windows Sens ve `536` oyuncu için tarihli **Ekipman & Donanım** (Mouse, Mousepad, Monitör, Klavye, Kulaklık, IEM) 20 dilde yayımlandı.
+- **3 Yeni 20 Dilli CS2 Sorun Çözümü Makalesi (`14` → `17` Makale/Dil):** Paket kaybı/jitter/mikro-takılma (`cs2-packet-loss-jitter-micro-stutter-fps-fix`), VAC oturum hatası/mikrofon/autoexec (`cs2-vac-unable-to-verify-mic-autoexec-fix`) ve 4:3 Stretched siyah bar NVIDIA/AMD (`cs2-4-3-stretched-black-bars-nvidia-amd-fix`) rehberleri araç bağlantılarıyla yayımlandı (`12.390` sayfa, `12.369` kanonik URL).
 
 Doğrudan araştırılmış maç presetleri proMatchCrosshairs.json içinde tutulur ve canlı pro kataloğuna birleştirilir. Bu dosya Liquipedia senkronizasyonundan ayrıdır.

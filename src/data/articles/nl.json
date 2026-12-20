@@ -1,5 +1,143 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "CS2 Packet Loss, Jitter & Micro-Stutters Oplossen (2026 Gids)",
+      "metaTitle": "CS2 Packet Loss, Jitter & Stutter Fix (2026) — CS2 Studio",
+      "metaDesc": "Los pakketverlies, jitter en haperingen bij hoge FPS op in CS2 met Valves Telemetrie-HUD, Ethernet-tweaks en cl_net_buffer_ticks.",
+      "keywords": [
+        "CS2 packet loss oplossen",
+        "CS2 jitter fix",
+        "CS2 haperingen hoge FPS",
+        "cl_net_buffer_ticks"
+      ],
+      "tags": [
+        "Packet Loss & Jitter",
+        "Frametime & FPS",
+        "Telemetrie",
+        "Problemen Oplossen"
+      ],
+      "summary": "Onderscheid pc-frametimepieken van netwerkjitter met de CS2 Telemetrie-HUD en test gericht.",
+      "ctaLabels": [
+        "Open Prestatiecheck",
+        "Scan .cfg in Config Lab"
+      ],
+      "sections": [
+        {
+          "heading": "1. Zet eerst de CS2 Telemetrie-HUD aan",
+          "body": "Schakel Frame Time, Ping en Misdelivery in bij CS2-instellingen of via de console om hardware- en netwerkproblemen te scheiden."
+        },
+        {
+          "heading": "2. Los pakketverlies en jitter op",
+          "body": "Stap over van Wi-Fi op Ethernet en schakel Energy Efficient Ethernet, Green Ethernet en LSO uit in Apparaatbeheer. Gebruik cl_net_buffer_ticks 1 alleen bij blijvende jitter."
+        },
+        {
+          "heading": "3. Verhelp micro-stutters bij 250+ FPS",
+          "body": "Test offline met map de_mirage, verwijder oude CS:GO-startopties (-high, -threads) en vergelijk in de Prestatiecheck."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Waarom hapert CS2 bij 250 FPS en 0% loss?",
+          "a": "Gemiddelde FPS verbergt korte frametimepieken en jitter veroorzaakt schokken zelfs bij 0% verlies."
+        },
+        {
+          "q": "Moet cl_net_buffer_ticks op 0 of 1 staan?",
+          "a": "Laat 0 staan op stabiele kabel; zet alleen op 1 bij herhaalde jitterwaarschuwingen."
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2: VAC Kan Sessie Niet Verifiëren, Microfoon & Autoexec — Oplossingen",
+      "metaTitle": "CS2 VAC-fout, Microfoon & Autoexec Fix — CS2 Studio",
+      "metaDesc": "Werkende fixes voor de 3 meest gezochte CS2-fouten: VAC-verificatie (bcdedit), stille microfoon en autoexec.cfg die niet laadt.",
+      "keywords": [
+        "VAC unable to verify CS2",
+        "CS2 microfoon werkt niet",
+        "CS2 autoexec laadt niet",
+        "host_writeconfig"
+      ],
+      "tags": [
+        "VAC-fout",
+        "Microfoon",
+        "Autoexec",
+        "Startopties"
+      ],
+      "summary": "Los de VAC-melding op, herstel je microfoon in Steam/Windows en zorg dat autoexec.cfg betrouwbaar laadt.",
+      "ctaLabels": [
+        "Controleer .cfg in Config Lab",
+        "Maak Schone autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. ‘VAC kon je spelsessie niet verifiëren’ oplossen",
+          "body": "Sluit Steam volledig af, start als Administrator en verifieer CS2-bestanden. Voer bij aanhoudende fout bcdedit /deletevalue nointegritychecks en loadoptions uit in Admin CMD en herstart."
+        },
+        {
+          "heading": "2. Microfoon werkt niet in CS2",
+          "body": "Kies je juiste microfoon in Steam Overlay (Shift+Tab → Spraak) en stel hem in Windows (mmsys.cpl) in als standaard- en communicatieapparaat. Console: voice_modenable 1 en voice_always_sample_mic 0."
+        },
+        {
+          "heading": "3. autoexec.cfg betrouwbaar laten laden",
+          "body": "Plaats exact in \\game\\csgo\\cfg\\autoexec.cfg (geen verborgen .txt), eindig met host_writeconfig en verwijder oude -high/-threads opties."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is +exec autoexec.cfg in startopties verplicht?",
+          "a": "CS2 laadt een goed geplaatste autoexec meestal automatisch, maar +exec autoexec.cfg is een veilige reserve."
+        },
+        {
+          "q": "Waarom resetten mijn CS2-instellingen?",
+          "a": "Cloud-bestanden (cs2_user_convars) kunnen botsen met dubbele regels in autoexec — controleer dit in Config Lab."
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3 Stretched Zonder Zwarte Balken — NVIDIA, AMD & Pro-Gids",
+      "metaTitle": "CS2 4:3 Stretched Zonder Zwarte Balken (NVIDIA & AMD) — CS2 Studio",
+      "metaDesc": "Verwijder zwarte balken op 1280x960 of 1024x768 in CS2 via NVIDIA en AMD Adrenalin en lees waarom pros m_yaw op 0.022 houden.",
+      "keywords": [
+        "CS2 4:3 stretched",
+        "zwarte balken weg CS2",
+        "CS2 1280x960",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 Stretched",
+        "NVIDIA & AMD",
+        "1280x960",
+        "Pro-instellingen"
+      ],
+      "summary": "Stel scherpe 4:3 Stretched in op NVIDIA en AMD, bescherm je spiergeheugen met m_yaw 0.022 en bekijk 515 geverifieerde pro-profielen.",
+      "ctaLabels": [
+        "Bekijk 515 Pro-Profielen",
+        "Vergelijk Crosshairs Naast Elkaar"
+      ],
+      "sections": [
+        {
+          "heading": "1. NVIDIA Configuratiescherm: Volledig scherm 4:3",
+          "body": "Kies Volledig scherm bij Bureaubladformaat en -positie aanpassen, schalen op GPU en vink Schalingsmodus van games overschrijven aan."
+        },
+        {
+          "heading": "2. AMD Software: Adrenalin Edition",
+          "body": "Schakel GPU-schaling in onder Gaming → Beeldscherm en kies Volledig paneel (Full Panel)."
+        },
+        {
+          "heading": "3. Pro-resoluties & m_yaw 0.022",
+          "body": "donk, ZywOo, m0NESY en XANTARES spelen 1280×960 4:3 Stretched; ropz 1920×1080 16:9. Laat m_yaw op 0.022 voor consistente cm/360°."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Moet ik m_yaw veranderen naar 0.0165 bij 4:3?",
+          "a": "Nee — dat verstoort je echte draaiafstand (cm/360°) en spiergeheugen."
+        },
+        {
+          "q": "Welke 4:3-resolutie is het populairst bij pros?",
+          "a": "1280×960 (4:3 Stretched) staat ruim op nummer 1."
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "Beste CS2 Community Servers (Aim, Retake, Surf, KZ) & Lege Map Connect-codes (2026)",
       "metaTitle": "Beste CS2 Servers & Lege Map Gids (2026) — CS2 Studio",

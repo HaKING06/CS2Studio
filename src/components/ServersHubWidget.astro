@@ -6,6 +6,7 @@ import {
   SERVER_CATEGORIES,
   SERVER_REGIONS,
   SERVERS_LAST_VERIFIED,
+  SERVERS_REPORT_EMAIL,
 } from '../data/cs2Servers.js';
 import { fmtServer, getServersUi } from '../utils/serversI18n.js';
 
@@ -40,6 +41,7 @@ const categoryBadgeTone = (cat: string) => {
   if (cat === 'retake') return 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300';
   if (cat === 'duels') return 'border-rose-500/35 bg-rose-500/10 text-rose-300';
   if (cat === 'movement') return 'border-sky-500/35 bg-sky-500/10 text-sky-300';
+  if (cat === 'specialty') return 'border-orange-500/35 bg-orange-500/10 text-orange-300';
   if (cat === 'inspect') return 'border-violet-500/35 bg-violet-500/10 text-violet-300';
   return 'border-cyan-500/35 bg-cyan-500/10 text-cyan-300';
 };
@@ -429,7 +431,10 @@ const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
         const purposeText = ui[srv.purposeKey] || '';
         const catObj = SERVER_CATEGORIES.find((c) => c.id === srv.category);
         const catText = catObj ? ui[catObj.key] : srv.category;
-        const searchBlob = `${srv.name} ${srv.category} ${catText} ${srv.regionLabel} ${srv.modes.join(' ')} ${srv.connectCmd || ''} ${srv.workshopId || ''} ${srv.sourceName} ${purposeText}`.toLowerCase();
+        const srvRegions = Array.isArray(srv.regions) && srv.regions.length ? srv.regions : [srv.region];
+        const srvCountries = Array.isArray(srv.countries) ? srv.countries : [];
+        const searchBlob = `${srv.name} ${srv.category} ${catText} ${srv.regionLabel} ${srvRegions.join(' ')} ${srvCountries.join(' ')} ${srv.modes.join(' ')} ${srv.connectCmd || ''} ${srv.workshopId || ''} ${srv.sourceName} ${purposeText}`.toLowerCase();
+        const reportHref = `mailto:${SERVERS_REPORT_EMAIL}?subject=${encodeURIComponent(`[CS2 Studio Server Report] ${srv.name} (${srv.id})`)}&body=${encodeURIComponent(`Server: ${srv.name}\nID: ${srv.id}\nSource: ${srv.sourceUrl}\nIssue (offline / IP changed / other):\n`)}`;
 
         return (
           <article
@@ -437,6 +442,7 @@ const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
             data-srv-id={srv.id}
             data-cat={srv.category}
             data-region={srv.region}
+            data-regions={srvRegions.join(',')}
             data-search={searchBlob}
           >
             <div class="flex flex-col gap-3">
@@ -548,8 +554,8 @@ const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
               )}
             </div>
 
-            <!-- Source Attribution Footer -->
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.07] text-[11px] font-mono text-zinc-500">
+            <!-- Source Attribution, Added Date & Report Footer -->
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 pt-3 border-t border-white/[0.07] text-[11px] font-mono text-zinc-500">
               <div class="flex items-center gap-1.5 min-w-0">
                 <span>{ui.sourceLabel}:</span>
                 <a
@@ -562,7 +568,7 @@ const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
                   {srv.sourceName}
                 </a>
               </div>
-              <div class="flex items-center gap-2 shrink-0">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0 max-w-full">
                 {srv.connectKind === 'workshop' && (
                   <a
                     href={srv.portalUrl}
@@ -573,7 +579,15 @@ const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
                     {ui.btnOpenWorkshop} ↗
                   </a>
                 )}
-                <span dir="ltr">{srv.verifiedAt}</span>
+                <span class="text-zinc-500">
+                  {ui.addedLabel}: <span class="text-zinc-300" dir="ltr">{srv.addedAt || srv.verifiedAt}</span>
+                </span>
+                <a
+                  href={reportHref}
+                  class="text-zinc-400 hover:text-amber-300 underline decoration-zinc-700 hover:decoration-amber-400 underline-offset-2 transition-colors"
+                >
+                  {ui.reportBroken}
+                </a>
               </div>
             </div>
           </article>
@@ -592,6 +606,21 @@ const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
       >
         {ui.clearFilters}
       </button>
+    </div>
+
+    <!-- Subtle Broken-Server Report & Country Submission Notice -->
+    <div class="rounded-xl border border-white/[0.08] bg-[#111113]/80 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-col gap-0.5 min-w-0">
+        <div class="text-xs sm:text-sm font-medium text-zinc-200">{ui.reportBannerTitle}</div>
+        <p class="text-[11px] sm:text-xs text-zinc-400 leading-relaxed">{ui.reportBannerBody}</p>
+      </div>
+      <a
+        href={`mailto:${SERVERS_REPORT_EMAIL}?subject=${encodeURIComponent('[CS2 Studio] Server Report / Suggestion')}`}
+        class="shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-amber-500/35 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-1.5 text-xs font-medium text-amber-200 transition-colors w-fit"
+      >
+        <span aria-hidden="true">✉</span>
+        <span>{ui.reportBannerCta}</span>
+      </a>
     </div>
   </section>
 

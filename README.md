@@ -2,11 +2,11 @@
 
 ![CS2 Studio promotional banner](./public/assets/promo-banner.png)
 
-# CS2 STUDIO `v0.14.0`
+# CS2 STUDIO `v0.15.0`
 
 **The 100% Client-Side Counter-Strike 2 Competitive Suite — 20-Language CS2 & CS:GO Tournaments & Official Valve Major Archive (2013–2026), Verified CS2 Community Servers & Empty-Map Free-Roam Builder, Closed PGL Major Singapore 2026 Final Archive, Source-Verified Pro Crosshair Archive & Side-by-Side Reticle Compare, CS2 Config Lab (`.cfg` Conflict Inspector), Standalone Performance Check, Oct 2026 Pixel Crosshair Engine, 3D Spray Arena, Visual Mechanical Buy Binds & Autoexec Exporter.**
 
-[![Version](https://img.shields.io/badge/Version-0.14.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
+[![Version](https://img.shields.io/badge/Version-0.15.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](./LICENSE)
 [![Build](https://img.shields.io/badge/Astro-Static%20MPA-0ea5e9?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-f38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)
@@ -26,7 +26,8 @@ CS2 Studio runs entirely on static edge HTML + client-side browser storage (`loc
 | :--- | :--- | :--- |
 | `/` | **Command Dashboard** | Live Obsidian hub with Tournaments Archive & Singapore 2026 final results card + LocalStorage telemetry |
 | `/tournaments` | **CS2 & CS:GO Tournaments Archive** | All 25 official Valve Majors (2013–2026) + 2020 RMR Sticker event in 20 languages: original ticket cards, verified-data filters (`Major`, `Sticker capsule`, `Pick’Em`, `Viewer Pass`, year & search), shareable filter URLs, stage-by-stage match history, match-proven eliminations & primary-source Valve verification |
-| `/servers` | **CS2 Community Servers & Empty Map Builder** | 23 source-verified Aim DM, Retake, 1v1, Surf, KZ, Skin Inspect (`*.epidemic.gg`) & Steam Workshop training listings across 20 languages, interactive 11-map empty free-roam command & `.cfg` builder (`de_cache`, `de_cbble` included), beginner How-to-Connect walkthrough & VAC safety guide |
+| `/servers` | **CS2 Community Servers & Empty Map Builder** | 59 source-verified global, regional & country-specific servers across 7 categories (`Aim/DM`, `Retake/Scrim`, `1v1/AWP`, `Surf/KZ/Bhop`, `Specialty ZE/JB/HNS`, `Skin Inspect *.epidemic.gg`, `9` Steam Workshop maps), 10 regional filters, added/verified dates, `cs2studio@haking.tr` broken-server reporting, and interactive 11-map empty free-roam command & `.cfg` builder |
+| `/about` | **About, Privacy, Cookies & Support (20 Languages)** | Independent solo-developer mission, transparent `localStorage` & Cookies table with live browser storage inspector/reset, and dual Support options (Buy Me a Coffee + Steam Trade Offer) |
 | `/singapore-major` | **PGL Major Singapore 2026 (Completed Archive)** | Permanently archived official results (Champion: FURIA 3–1 Natus Vincere, 3rd: G2 Esports 2–1 THE ONE), full Playoffs & Stages 1–3 Swiss match history, verified Major Shop items, read-only "My Saved Picks" viewer for existing browser records, zero live polling |
 | `/spray-arena` | **3D Dust2 Spray Arena** | Authentic `de_dust2_slice.glb` A-Long range (with automatic real 1080p `de_dust2` WebGL fallback), Source 2 HD `.glb` weapons, interactive recoil compensation vs pattern wall, raycasted bullet decals & `10m/20m/35m` distances |
 | `/crosshair` | **CS2 Crosshair Generator (Oct 2026)** | Powered by `@setposgg/cs2-crosshair` + `csgo-sharecode` (`CS...` Oct 2026 pixel codes & legacy `CSGO-...`), **Dynamic Quad / Static Square / Half-Outline / Grenade Lineup Reticle**, 11 CS2 1080p map backdrops (`de_cache` included), 507 source-verified Pro Profiles (640 unique archive players, 1,196 multi-era records), full paginated Directory (`/crosshair/players/`) & Side-by-Side Crosshair Compare (`/crosshair/compare/`) |

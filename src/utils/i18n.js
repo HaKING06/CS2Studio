@@ -39,6 +39,7 @@ export const PAGE_SLUGS = {
   autoexec: 'autoexec',
   chickens: 'chickens',
   articles: 'articles',
+  about: 'about',
 };
 
 const localeModules = import.meta.glob('../locales/*.json', { eager: true });

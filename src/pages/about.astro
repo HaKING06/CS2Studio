@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutCookiesWidget from '../components/AboutCookiesWidget.astro';
+import { getSupportAboutUi } from '../utils/supportAboutI18n.js';
+
+const ui = getSupportAboutUi('en');
+---
+
+<BaseLayout
+  lang="en"
+  isPrefixed={false}
+  pageKey="about"
+  title={ui.pageTitle}
+  description={ui.pageDesc}
+>
+  <AboutCookiesWidget lang="en" />
+</BaseLayout>

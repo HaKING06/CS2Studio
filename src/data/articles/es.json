@@ -1,5 +1,143 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "Cómo Arreglar Packet Loss, Jitter y Micro-Tirones en CS2 (Guía 2026)",
+      "metaTitle": "Arreglar Packet Loss, Jitter y Tirones en CS2 (2026) — CS2 Studio",
+      "metaDesc": "Soluciona pérdida de paquetes, jitter, rubber-banding y tirones con FPS altos en CS2 con Telemetría de Steam, ajustes Ethernet y cl_net_buffer_ticks.",
+      "keywords": [
+        "CS2 packet loss solucion",
+        "CS2 jitter solucion",
+        "CS2 tirones FPS altos",
+        "cl_net_buffer_ticks"
+      ],
+      "tags": [
+        "Packet Loss & Jitter",
+        "FPS y Frametime",
+        "Telemetría",
+        "Soluciones"
+      ],
+      "summary": "Distingue picos de frametime del PC frente a fallos de red usando la Telemetría de CS2, desactiva ahorro de energía en red y prueba paso a paso.",
+      "ctaLabels": [
+        "Abrir Diagnóstico de Rendimiento",
+        "Revisar .cfg en Config Lab"
+      ],
+      "sections": [
+        {
+          "heading": "1. Activa la Telemetría de CS2 antes de cambiar ajustes",
+          "body": "Activa Frame Time, Ping y Misdelivery en Ajustes de CS2 o por consola (cl_hud_telemetry_frametime_show 2, ping_show 2, net_misdelivery_show 2)."
+        },
+        {
+          "heading": "2. Soluciona Packet Loss y Jitter",
+          "body": "Cambia de Wi-Fi a cable Ethernet. En Administrador de dispositivos desactiva Energy Efficient Ethernet, Green Ethernet y Large Send Offload (LSO). Usa cl_net_buffer_ticks 1 solo si persiste el jitter."
+        },
+        {
+          "heading": "3. Corrige tirones aunque tengas 250+ FPS",
+          "body": "Prueba en offline con map de_mirage. Si sigue dando tirones localmente, borra parámetros viejos de CS:GO (-high, -threads) y mide mejoras en el Diagnóstico."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "¿Por qué CS2 da tirones con 250 FPS y 0% loss?",
+          "a": "Los FPS medios ocultan picos de frametime (ms) y el jitter provoca saltos incluso con 0% de pérdida."
+        },
+        {
+          "q": "¿Debo usar cl_net_buffer_ticks 0 o 1?",
+          "a": "Deja 0 en fibra estable; sube a 1 paquete solo si la Telemetría marca jitter constante."
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2: Error VAC No Pudo Verificar Sesión, Micrófono y Autoexec — Soluciones",
+      "metaTitle": "Solucionar Error VAC, Micrófono y Autoexec en CS2 — CS2 Studio",
+      "metaDesc": "Soluciones reales a los 3 errores más buscados de CS2: VAC no pudo verificar sesión (bcdedit), micrófono sin audio y autoexec.cfg que no carga.",
+      "keywords": [
+        "VAC no pudo verificar sesion CS2",
+        "microfono no funciona CS2",
+        "autoexec no carga CS2",
+        "host_writeconfig"
+      ],
+      "tags": [
+        "Error VAC",
+        "Micrófono",
+        "Autoexec",
+        "Parámetros"
+      ],
+      "summary": "Soluciona el bloqueo de VAC, recupera tu micrófono en Steam/Windows y haz que tu autoexec.cfg cargue siempre al iniciar.",
+      "ctaLabels": [
+        "Revisar .cfg en Config Lab",
+        "Crear autoexec.cfg Limpio"
+      ],
+      "sections": [
+        {
+          "heading": "1. Solucionar «VAC no pudo verificar tu sesión de juego»",
+          "body": "Cierra Steam por completo, ábrelo como Administrador y verifica integridad de archivos de CS2. Si persiste, ejecuta en CMD admin bcdedit /deletevalue nointegritychecks y loadoptions y reinicia."
+        },
+        {
+          "heading": "2. Solucionar micrófono que no funciona en CS2",
+          "body": "En Steam Overlay (Shift+Tab → Voz) elige tu micrófono real. En sonido de Windows (mmsys.cpl) ponlo como predeterminado y de comunicación, y usa voice_modenable 1 y voice_always_sample_mic 0."
+        },
+        {
+          "heading": "3. Hacer que autoexec.cfg cargue sin fallos",
+          "body": "Guárdalo en \\game\\csgo\\cfg\\autoexec.cfg (sin extensión oculta .txt), añade host_writeconfig al final y limpia parámetros viejos (-high, -threads)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "¿Es obligatorio +exec autoexec.cfg en parámetros de lanzamiento?",
+          "a": "CS2 suele cargarlo solo, pero añadir +exec autoexec.cfg es un respaldo útil si falla."
+        },
+        {
+          "q": "¿Por qué se reinician mis ajustes de CS2?",
+          "a": "Los archivos cs2_user_convars en la nube pueden chocar con líneas duplicadas en tu autoexec — compruébalo en Config Lab."
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3 Estirado (Stretched) Sin Barras Negras — Guía NVIDIA, AMD y Pros",
+      "metaTitle": "Quitar Barras Negras 4:3 en CS2 (NVIDIA y AMD) — CS2 Studio",
+      "metaDesc": "Quita las barras negras en 1280x960 o 1024x768 en CS2 con NVIDIA Control Panel y AMD Adrenalin, y por qué los pros dejan m_yaw en 0.022.",
+      "keywords": [
+        "CS2 4:3 estirado",
+        "quitar barras negras CS2 NVIDIA",
+        "CS2 1280x960",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 Estirado",
+        "NVIDIA & AMD",
+        "1280x960",
+        "Ajustes Pro"
+      ],
+      "summary": "Activa 4:3 Stretched limpio en NVIDIA y AMD, protege tu memoria muscular con m_yaw 0.022 y consulta 515 perfiles pro verificados.",
+      "ctaLabels": [
+        "Ver 515 Perfiles Pro Verificados",
+        "Comparar Miras Lado a Lado"
+      ],
+      "sections": [
+        {
+          "heading": "1. Panel NVIDIA: 4:3 Pantalla Completa",
+          "body": "En Ajustar el tamaño y la posición del escritorio elige Pantalla completa, escalado en GPU, marca Anular el modo de escalado establecido por juegos y pulsa Aplicar."
+        },
+        {
+          "heading": "2. AMD Software: Adrenalin Edition",
+          "body": "En Juegos → Pantalla activa Escalado de GPU y elige Panel completo (Full Panel). Crea 1280×960 en resoluciones personalizadas si no aparece."
+        },
+        {
+          "heading": "3. Resoluciones Pro y m_yaw 0.022",
+          "body": "donk, ZywOo, m0NESY, molodoy y XANTARES juegan en 1280×960 4:3 Stretched; ropz en 1920×1080 16:9. Mantén m_yaw en 0.022 para no alterar tu cm/360° real."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "¿Debo cambiar m_yaw a 0.0165 en 4:3 estirado?",
+          "a": "No: altera tu distancia real de giro (cm/360°) y rompe la memoria muscular."
+        },
+        {
+          "q": "¿Cuál es la resolución 4:3 más usada por pros?",
+          "a": "1280×960 (4:3 Stretched) es la más popular en torneos de CS2."
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "Mejores Servidores CS2 (Aim, Retake, Surf, KZ) y Códigos de Mapa Vacío (2026)",
       "metaTitle": "Mejores Servidores CS2 y Guía de Mapa Vacío (2026) — CS2 Studio",

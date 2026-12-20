@@ -1,5 +1,143 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "CS2 Packet Loss, Jitter & Mikro-Stutter — Komplet Guide 2026",
+      "metaTitle": "Løs Packet Loss, Jitter & Stutter i CS2 (2026) — CS2 Studio",
+      "metaDesc": "Fjern pakketab, jitter og hakken trods høj FPS i CS2 med Valves Telemetri-HUD, Ethernet-opsætning og cl_net_buffer_ticks.",
+      "keywords": [
+        "CS2 packet loss fix",
+        "CS2 jitter fix",
+        "CS2 hakker høj FPS",
+        "cl_net_buffer_ticks"
+      ],
+      "tags": [
+        "Packet Loss & Jitter",
+        "Frametime & FPS",
+        "Telemetri",
+        "Fejlfinding"
+      ],
+      "summary": "Adskil lokale frametime-spikes fra netværksjitter med CS2’s Telemetri-HUD og fejlfind systematisk.",
+      "ctaLabels": [
+        "Start Ydeevnetjek",
+        "Tjek .cfg i Config Lab"
+      ],
+      "sections": [
+        {
+          "heading": "1. Slå CS2 Telemetri-HUD til først",
+          "body": "Aktiver Frame Time, Ping og Misdelivery i CS2 eller konsollen for at skelne PC-hakken fra netværksfejl."
+        },
+        {
+          "heading": "2. Fix pakketab og jitter",
+          "body": "Skift fra Wi-Fi til Ethernet og slå Energy Efficient Ethernet, Green Ethernet og LSO fra i Enhedshåndtering. Brug kun cl_net_buffer_ticks 1 ved vedvarende jitter."
+        },
+        {
+          "heading": "3. Fjern mikro-stutter ved 250+ FPS",
+          "body": "Test offline via map de_mirage, fjern gamle CS:GO-startparametre (-high, -threads) og mål før/efter i Ydeevnetjek."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hvorfor hakker CS2 ved 250 FPS og 0 % loss?",
+          "a": "Gennemsnitlig FPS skjuler frametime-spikes, og jitter giver ryk selv ved 0 % tab."
+        },
+        {
+          "q": "Skal cl_net_buffer_ticks være 0 eller 1?",
+          "a": "Behold 0 på stabilt kabel; brug 1 pakke kun ved gentagne jitter-advarsler."
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2: VAC Kunne Ikke Verificere Session, Mikrofon & Autoexec — Løsninger",
+      "metaTitle": "Fix VAC-fejl, Mikrofon & Autoexec i CS2 — CS2 Studio",
+      "metaDesc": "Dokumenterede løsninger på de 3 mest søgte CS2-fejl: VAC-verifikation (bcdedit), død mikrofon og autoexec.cfg der ikke indlæses.",
+      "keywords": [
+        "VAC unable to verify CS2",
+        "CS2 mikrofon virker ikke",
+        "CS2 autoexec virker ikke",
+        "host_writeconfig"
+      ],
+      "tags": [
+        "VAC-fejl",
+        "Mikrofon",
+        "Autoexec",
+        "Startparametre"
+      ],
+      "summary": "Fjern VAC-fejlen, få mikrofonen tilbage i Steam/Windows og få autoexec.cfg til at indlæse hver gang.",
+      "ctaLabels": [
+        "Tjek .cfg i Config Lab",
+        "Lav Ren autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. Løs ”VAC kunne ikke verificere din spilsession”",
+          "body": "Luk Steam helt, start som Administrator og bekræft spilfilernes integritet. Kør om nødvendigt bcdedit /deletevalue nointegritychecks og loadoptions i Admin-CMD og genstart."
+        },
+        {
+          "heading": "2. Fix mikrofon der ikke virker i CS2",
+          "body": "Vælg korrekt mikrofon i Steam-overlay (Shift+Tab → Stemme) og sæt den som standard- og kommunikationsenhed i Windows (mmsys.cpl). Brug voice_modenable 1 og voice_always_sample_mic 0."
+        },
+        {
+          "heading": "3. Få autoexec.cfg til at indlæse korrekt",
+          "body": "Gem i \\game\\csgo\\cfg\\autoexec.cfg (ikke .cfg.txt), slut med host_writeconfig og ryd gamle -high/-threads flag."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Kræves +exec autoexec.cfg i startparametre?",
+          "a": "CS2 indlæser som regel autoexec automatisk, men +exec autoexec.cfg er en god sikkerhed."
+        },
+        {
+          "q": "Hvorfor nulstilles mine indstillinger?",
+          "a": "Sky-gemte cs2_user_convars kan kollidere med dubletter i autoexec — tjek i Config Lab."
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3 Stretched Uden Sorte Kanter — NVIDIA, AMD & Pro-Guide",
+      "metaTitle": "CS2 4:3 Stretched Uden Sorte Kanter (NVIDIA & AMD) — CS2 Studio",
+      "metaDesc": "Fjern sorte kanter på 1280x960 eller 1024x768 i CS2 med NVIDIA og AMD Adrenalin, og se hvorfor pros beholder m_yaw 0.022.",
+      "keywords": [
+        "CS2 4:3 stretched",
+        "fjern sorte kanter CS2",
+        "CS2 1280x960",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 Stretched",
+        "NVIDIA & AMD",
+        "1280x960",
+        "Pro-indstillinger"
+      ],
+      "summary": "Få skarp 4:3 Stretched på NVIDIA/AMD, beskyt din muskelhukommelse med m_yaw 0.022 og udforsk 515 verificerede pro-profiler.",
+      "ctaLabels": [
+        "Se 515 Verificerede Pro-Profiler",
+        "Sammenlign Sigtekorn"
+      ],
+      "sections": [
+        {
+          "heading": "1. NVIDIA Kontrolpanel: Fuld skærm 4:3",
+          "body": "Vælg Fuld skærm under Juster skrivebordsstørrelse og -placering, skaler på GPU og sæt flueben i Tilsidesæt skaleringstilstand."
+        },
+        {
+          "heading": "2. AMD Software: Adrenalin Edition",
+          "body": "Slå GPU-skalering til under Spil → Skærm og vælg Fuldt panel (Full Panel)."
+        },
+        {
+          "heading": "3. Pro-opløsninger og m_yaw 0.022",
+          "body": "donk, ZywOo, m0NESY og XANTARES spiller 1280×960 4:3 Stretched; ropz 1920×1080 16:9. Behold m_yaw på 0.022 for ensartet cm/360°."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Skal jeg ændre m_yaw til 0.0165 på 4:3?",
+          "a": "Nej — det ændrer din reelle drejeafstand (cm/360°) og forstyrrer muskelhukommelsen."
+        },
+        {
+          "q": "Hvilken 4:3-opløsning er mest populær blandt pros?",
+          "a": "1280×960 (4:3 Stretched) er det mest brugte valg."
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "Bedste CS2 Community-servere (Aim, Retake, Surf, KZ) & Tom Bane-koder (2026)",
       "metaTitle": "Bedste CS2-servere & Tom Bane Guide (2026) — CS2 Studio",

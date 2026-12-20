@@ -7,6 +7,7 @@
  */
 
 import { PRO_V012_PACKS } from './proV012I18n.js';
+import { PRO_GEAR_PACKS } from './proGearI18n.js';
 
 export const PRO_UI_PACKS = {
   en: {
@@ -1969,8 +1970,13 @@ const FEATURED_NOTES = {
   },
 };
 
-// Merge v0.12.0 localized keys directly into PRO_UI_PACKS for all 20 languages
+// Merge v0.12.0 & v0.15.0 localized keys directly into PRO_UI_PACKS for all 20 languages
 for (const [langCode, ext] of Object.entries(PRO_V012_PACKS)) {
+  if (PRO_UI_PACKS[langCode]) {
+    Object.assign(PRO_UI_PACKS[langCode], ext);
+  }
+}
+for (const [langCode, ext] of Object.entries(PRO_GEAR_PACKS)) {
   if (PRO_UI_PACKS[langCode]) {
     Object.assign(PRO_UI_PACKS[langCode], ext);
   }

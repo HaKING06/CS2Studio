@@ -1,5 +1,143 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "CS2 Packet Loss, Jitter a Mikro-Sekání — Kompletní Návod 2026",
+      "metaTitle": "Oprava Packet Loss, Jitteru a Sekání v CS2 (2026) — CS2 Studio",
+      "metaDesc": "Vyřeš ztrátu paketů, jitter a mikro-záseky při vysokých FPS v CS2 pomocí Steam Telemetrie, Ethernet nastavení a cl_net_buffer_ticks.",
+      "keywords": [
+        "CS2 packet loss oprava",
+        "CS2 jitter oprava",
+        "CS2 sekání vysoké FPS",
+        "cl_net_buffer_ticks"
+      ],
+      "tags": [
+        "Packet Loss & Jitter",
+        "Frametime & FPS",
+        "Telemetrie",
+        "Řešení Problémů"
+      ],
+      "summary": "Odděl výkyvy frametime PC od síťového jitteru přes Telemetrii CS2 a otestuj nastavení krok za krokem.",
+      "ctaLabels": [
+        "Spustit Diagnostiku Výkonu",
+        "Zkontrolovat .cfg v Config Lab"
+      ],
+      "sections": [
+        {
+          "heading": "1. Nejprve zapni Telemetrii CS2",
+          "body": "Zapni Frame Time, Ping a Misdelivery v nastavení CS2 nebo konzoli pro jasné odlišení PC a sítě."
+        },
+        {
+          "heading": "2. Vyřeš ztrátu paketů a jitter",
+          "body": "Přejdi z Wi-Fi na Ethernet a ve Správci zařízení vypni Energy Efficient Ethernet, Green Ethernet a LSO. cl_net_buffer_ticks 1 použij jen při trvalém jitteru."
+        },
+        {
+          "heading": "3. Oprav mikro-sekání i při 250+ FPS",
+          "body": "Otestuj offline přes map de_mirage, smaž staré CS:GO launch options (-high, -threads) a porovnej výsledky v diagnostice."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Proč se CS2 seká při 250 FPS a 0 % loss?",
+          "a": "Průměrné FPS skrývají krátké špičky frametime (ms) a jitter je cítit i při 0 % ztrátě."
+        },
+        {
+          "q": "Nastavit cl_net_buffer_ticks na 0 nebo 1?",
+          "a": "Na stabilním kabelu nech 0; 1 paket zapni jen při častých varováních jitteru."
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2: VAC Nemohl Ověřit Relaci, Nefunkční Mikrofon a Autoexec — Řešení",
+      "metaTitle": "Oprava Chyby VAC, Mikrofonu a Autoexec v CS2 — CS2 Studio",
+      "metaDesc": "Ověřená řešení 3 nejhledanějších chyb CS2: VAC nemohl ověřit herní relaci (bcdedit), tichý mikrofon a nenačítající se autoexec.cfg.",
+      "keywords": [
+        "VAC nemohl overit relaci CS2",
+        "mikrofon nefunguje CS2",
+        "autoexec nefunguje CS2",
+        "host_writeconfig"
+      ],
+      "tags": [
+        "Chyba VAC",
+        "Mikrofon",
+        "Autoexec",
+        "Launch Options"
+      ],
+      "summary": "Odstraň chybu VAC, zprovozni mikrofon ve Steamu/Windows a nastav spolehlivé načítání autoexec.cfg.",
+      "ctaLabels": [
+        "Ověřit .cfg v Config Lab",
+        "Vytvořit Čistý autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. Oprava „VAC nemohl ověřit tvoji herní relaci“",
+          "body": "Zcela ukonči Steam, spusť ho jako Správce a ověř integritu souborů CS2. Pokud chyba trvá, spusť v Admin CMD bcdedit /deletevalue nointegritychecks a loadoptions a restartuj PC."
+        },
+        {
+          "heading": "2. Nefunkční mikrofon v CS2",
+          "body": "Ve Steam Overlay (Shift+Tab → Hlas) vyber správný mikrofon a ve Windows (mmsys.cpl) ho nastav jako výchozí i komunikační zařízení. Konzole: voice_modenable 1 a voice_always_sample_mic 0."
+        },
+        {
+          "heading": "3. Proč se nenačítá autoexec.cfg",
+          "body": "Zkontroluj cestu \\game\\csgo\\cfg\\autoexec.cfg (bez skrytého .txt), na konec dej host_writeconfig a vymaž staré -high/-threads."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Je nutné +exec autoexec.cfg v možnostech spuštění?",
+          "a": "CS2 obvykle načte správně uložený autoexec samo, ale +exec autoexec.cfg je dobrá záloha."
+        },
+        {
+          "q": "Proč se mi resetuje nastavení CS2?",
+          "a": "Cloudové soubory cs2_user_convars mohou kolidovat s duplicitami v autoexecu — zkontroluj je v Config Lab."
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3 Stretched Bez Černých Pruhů — Návod NVIDIA, AMD a Pro",
+      "metaTitle": "Jak Odstranit Černé Pruhy 4:3 v CS2 (NVIDIA & AMD) — CS2 Studio",
+      "metaDesc": "Odstraň černé pruhy na 1280x960 nebo 1024x768 v CS2 přes NVIDIA a AMD Adrenalin a zjisti, proč profíci nechávají m_yaw 0.022.",
+      "keywords": [
+        "CS2 4:3 stretched",
+        "cerné pruhy CS2",
+        "CS2 1280x960",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 Stretched",
+        "NVIDIA & AMD",
+        "1280x960",
+        "Pro Nastavení"
+      ],
+      "summary": "Nastav ostré 4:3 Stretched na NVIDIA i AMD, chraň svalovou paměť s m_yaw 0.022 a prohlédni si 515 ověřených pro profilů.",
+      "ctaLabels": [
+        "Procházet 515 Pro Profilů",
+        "Porovnat Zaměřovače Vedle Sebe"
+      ],
+      "sections": [
+        {
+          "heading": "1. Ovládací panel NVIDIA: 4:3 Celá obrazovka",
+          "body": "V sekci Upravit velikost a pozici plochy vyber Celá obrazovka, škálování na GPU a zaškrtni Potlačit režim škálování nastavený hrami."
+        },
+        {
+          "heading": "2. AMD Software: Adrenalin Edition",
+          "body": "V sekci Hry → Zobrazení zapni Škálování GPU a zvol Režim škálování: Celý panel (Full Panel)."
+        },
+        {
+          "heading": "3. Pro rozlišení a pravidlo m_yaw 0.022",
+          "body": "donk, ZywOo, m0NESY a XANTARES hrají 1280×960 4:3 Stretched, ropz 1920×1080 16:9. Nech m_yaw na 0.022, ať si nezkazíš skutečné cm/360°."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Mám změnit m_yaw na 0.0165 při 4:3?",
+          "a": "Ne — změní to reálnou vzdálenost otočení (cm/360°) a naruší svalovou paměť."
+        },
+        {
+          "q": "Jaké 4:3 rozlišení je mezi profíky nejpopulárnější?",
+          "a": "1280×960 (4:3 Stretched) je jasná jednička."
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "Nejlepší CS2 Komunitní Servery (Aim, Retake, Surf, KZ) a Kódy Prázdné Mapy (2026)",
       "metaTitle": "Nejlepší CS2 Servery a Návod Prázdná Mapa (2026) — CS2 Studio",

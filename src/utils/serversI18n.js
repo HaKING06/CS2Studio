@@ -1,5 +1,6 @@
 import { SERVERS_I18N_CORE } from './serversI18nCore.js';
 import { SERVERS_I18N_DESCRIPTIONS } from './serversI18nDescriptions.js';
+import { SERVERS_I18N_EXTENDED } from './serversI18nExtended.js';
 
 export const SERVERS_UI = Object.fromEntries(
   Object.keys(SERVERS_I18N_CORE).map((code) => [
@@ -7,6 +8,7 @@ export const SERVERS_UI = Object.fromEntries(
     {
       ...SERVERS_I18N_CORE[code],
       ...(SERVERS_I18N_DESCRIPTIONS[code] || SERVERS_I18N_DESCRIPTIONS.en),
+      ...(SERVERS_I18N_EXTENDED[code] || SERVERS_I18N_EXTENDED.en),
     },
   ]),
 );

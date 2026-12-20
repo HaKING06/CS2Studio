@@ -1,13 +1,15 @@
 {
-  "generatedAt": "2026-12-13T13:08:14.661Z",
-  "totalRecords": 1196,
-  "totalUniquePlayers": 640,
-  "verifiedProfilePages": 507,
-  "awaitingVerificationPlayers": 133,
-  "verifiedCrosshairRecords": 507,
+  "generatedAt": "2026-12-20T11:55:04.758Z",
+  "totalRecords": 1204,
+  "totalUniquePlayers": 642,
+  "verifiedProfilePages": 515,
+  "awaitingVerificationPlayers": 127,
+  "verifiedCrosshairRecords": 515,
   "unverifiedArchiveRecords": 689,
-  "playersWithMouseSnapshots": 526,
-  "playersWithDisplaySnapshots": 528,
+  "playersWithMouseSnapshots": 534,
+  "playersWithDisplaySnapshots": 536,
+  "playersWithGearSnapshots": 536,
+  "newlyAddedVerifiedPros": 2,
   "featuredVerified": [
     {
       "slug": "donk",
@@ -15,7 +17,7 @@
       "hasProfilePage": true,
       "observedDate": "2025-12-04",
       "eraCount": 4,
-      "equipmentCount": 2
+      "equipmentCount": 3
     },
     {
       "slug": "m0nesy",
@@ -23,7 +25,7 @@
       "hasProfilePage": true,
       "observedDate": "2024-01-27",
       "eraCount": 5,
-      "equipmentCount": 2
+      "equipmentCount": 3
     },
     {
       "slug": "zywoo",
@@ -31,7 +33,7 @@
       "hasProfilePage": true,
       "observedDate": "2025-12-13",
       "eraCount": 5,
-      "equipmentCount": 2
+      "equipmentCount": 3
     },
     {
       "slug": "s1mple",
@@ -39,7 +41,7 @@
       "hasProfilePage": true,
       "observedDate": "2022-08-25",
       "eraCount": 6,
-      "equipmentCount": 2
+      "equipmentCount": 3
     },
     {
       "slug": "niko",
@@ -47,7 +49,7 @@
       "hasProfilePage": true,
       "observedDate": "2024-07-18",
       "eraCount": 3,
-      "equipmentCount": 2
+      "equipmentCount": 3
     },
     {
       "slug": "xantares",
@@ -55,7 +57,7 @@
       "hasProfilePage": true,
       "observedDate": "2024-03-01",
       "eraCount": 3,
-      "equipmentCount": 2
+      "equipmentCount": 3
     },
     {
       "slug": "ropz",
@@ -63,7 +65,7 @@
       "hasProfilePage": true,
       "observedDate": "2024-01-27",
       "eraCount": 5,
-      "equipmentCount": 2
+      "equipmentCount": 3
     }
   ]
 }

@@ -13,6 +13,7 @@ const SITE = 'https://cs2studio.haking.tr';
 const PAGE_KEYS = Object.keys(PAGE_SLUGS).filter((k) => k !== 'tournaments');
 const SINGAPORE_ARCHIVE_LASTMOD = '2026-12-13';
 const SERVERS_HUB_LASTMOD = '2026-12-20';
+const ABOUT_PAGE_LASTMOD = '2026-12-20';
 
 function escapeXml(str: string): string {
   return String(str || '')
@@ -46,7 +47,9 @@ export function GET() {
         ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>`
         : pageKey === 'servers'
           ? `    <lastmod>${SERVERS_HUB_LASTMOD}</lastmod>`
-          : null;
+          : pageKey === 'about'
+            ? `    <lastmod>${ABOUT_PAGE_LASTMOD}</lastmod>`
+            : null;
     urls.push(
       [
         '  <url>',
@@ -67,7 +70,9 @@ export function GET() {
           ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>`
           : pageKey === 'servers'
             ? `    <lastmod>${SERVERS_HUB_LASTMOD}</lastmod>`
-            : null;
+            : pageKey === 'about'
+              ? `    <lastmod>${ABOUT_PAGE_LASTMOD}</lastmod>`
+              : null;
       urls.push(
         [
           '  <url>',

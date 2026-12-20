@@ -1,5 +1,143 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "CS2 Packet Loss, Jitter și Micro-Sacadări — Ghid Complet 2026",
+      "metaTitle": "Rezolvare Packet Loss, Jitter și Lag CS2 (2026) — CS2 Studio",
+      "metaDesc": "Elimină pierderile de pachete, jitter-ul și sacadările cu FPS mare în CS2 folosind Telemetria Steam, setările Ethernet și cl_net_buffer_ticks.",
+      "keywords": [
+        "CS2 packet loss rezolvare",
+        "CS2 jitter fix",
+        "CS2 lag FPS mare",
+        "cl_net_buffer_ticks"
+      ],
+      "tags": [
+        "Packet Loss & Jitter",
+        "Frametime & FPS",
+        "Telemetrie",
+        "Depanare"
+      ],
+      "summary": "Separă vârfurile de frametime ale PC-ului de jitter-ul rețelei cu Telemetria CS2 și diagnostichează pas cu pas.",
+      "ctaLabels": [
+        "Deschide Diagnoza Performanței",
+        "Verifică .cfg în Config Lab"
+      ],
+      "sections": [
+        {
+          "heading": "1. Activează mai întâi Telemetria CS2",
+          "body": "Activează Frame Time, Ping și Misdelivery din setările CS2 sau consolă pentru a vedea clar dacă problema e locală sau de rețea."
+        },
+        {
+          "heading": "2. Rezolvă Packet Loss și Jitter",
+          "body": "Treci de pe Wi-Fi pe cablu Ethernet și dezactivează în Device Manager opțiunile Energy Efficient Ethernet, Green Ethernet și LSO. Folosește cl_net_buffer_ticks 1 doar dacă jitter-ul persistă."
+        },
+        {
+          "heading": "3. Elimină micro-sacadările la 250+ FPS",
+          "body": "Testează offline cu map de_mirage, șterge opțiunile vechi de CS:GO (-high, -threads) și compară înainte/după în Diagnoză."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "De ce sacadează CS2 la 250 FPS și 0% loss?",
+          "a": "Media FPS ascunde vârfurile scurte de frametime (ms), iar jitter-ul provoacă smucituri chiar și la 0% pierdere."
+        },
+        {
+          "q": "Să pun cl_net_buffer_ticks 0 sau 1?",
+          "a": "Păstrează 0 pe cablu stabil; urcă la 1 pachet doar la alerte repetate de jitter."
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2: Eroare VAC Sesiune, Microfon Ne funcțional și Autoexec — Soluții",
+      "metaTitle": "Rezolvare Eroare VAC, Microfon și Autoexec CS2 — CS2 Studio",
+      "metaDesc": "Soluții verificate pentru cele mai căutate 3 erori CS2: VAC nu a putut verifica sesiunea (bcdedit), microfon mut și autoexec.cfg care nu se încarcă.",
+      "keywords": [
+        "VAC unable to verify CS2",
+        "microfon nu merge CS2",
+        "autoexec nu se incarca CS2",
+        "host_writeconfig"
+      ],
+      "tags": [
+        "Eroare VAC",
+        "Microfon",
+        "Autoexec",
+        "Opțiuni Pornire"
+      ],
+      "summary": "Rezolvă blocarea VAC, repară microfonul în Steam/Windows și fă autoexec.cfg să se încarce sigur la fiecare pornire.",
+      "ctaLabels": [
+        "Verifică .cfg în Config Lab",
+        "Generează autoexec.cfg Curat"
+      ],
+      "sections": [
+        {
+          "heading": "1. Rezolvare „VAC was unable to verify your game session”",
+          "body": "Închide complet Steam, pornește-l ca Administrator și verifică integritatea fișierelor CS2. Dacă persistă, rulează în CMD Admin bcdedit /deletevalue nointegritychecks și loadoptions apoi repornește PC-ul."
+        },
+        {
+          "heading": "2. Microfonul nu funcționează în CS2",
+          "body": "În Steam Overlay (Shift+Tab → Voce) alege microfonul corect, iar în Windows Sound (mmsys.cpl) setează-l ca Dispozitiv Implicit și de Comunicare. Consolă: voice_modenable 1 și voice_always_sample_mic 0."
+        },
+        {
+          "heading": "3. Cum faci autoexec.cfg să se încarce sigur",
+          "body": "Verifică calea \\game\\csgo\\cfg\\autoexec.cfg (fără .txt ascuns), încheie cu host_writeconfig și elimină opțiunile vechi -high/-threads."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Trebuie +exec autoexec.cfg în Launch Options?",
+          "a": "CS2 încarcă de obicei automat un autoexec pus corect, dar +exec autoexec.cfg e o rezervă bună."
+        },
+        {
+          "q": "De ce se resetează setările CS2?",
+          "a": "Fișierele cloud cs2_user_convars pot intra în conflict cu linii duplicate din autoexec — verifică în Config Lab."
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3 Stretched Fără Bare Negre — Ghid NVIDIA, AMD și Pro",
+      "metaTitle": "Scoate Barele Negre 4:3 în CS2 (NVIDIA și AMD) — CS2 Studio",
+      "metaDesc": "Elimină barele negre la 1280x960 sau 1024x768 în CS2 din NVIDIA Control Panel și AMD Adrenalin și află de ce jucătorii pro păstrează m_yaw 0.022.",
+      "keywords": [
+        "CS2 4:3 stretched",
+        "scoate bare negre CS2",
+        "CS2 1280x960",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 Stretched",
+        "NVIDIA & AMD",
+        "1280x960",
+        "Setări Pro"
+      ],
+      "summary": "Activează 4:3 Stretched curat pe NVIDIA și AMD, protejează memoria musculară cu m_yaw 0.022 și explorează 515 profiluri pro verificate.",
+      "ctaLabels": [
+        "Vezi 515 Profiluri Pro Verificate",
+        "Compară Ținte Alături"
+      ],
+      "sections": [
+        {
+          "heading": "1. NVIDIA Control Panel: 4:3 Full-Screen",
+          "body": "La Adjust desktop size and position alege Full-screen, scalare pe GPU și bifează Override the scaling mode set by games and programs, apoi Apply."
+        },
+        {
+          "heading": "2. AMD Software: Adrenalin Edition",
+          "body": "La Gaming → Display activează GPU Scaling și alege Scaling Mode: Full Panel."
+        },
+        {
+          "heading": "3. Rezoluții Pro și regula m_yaw 0.022",
+          "body": "donk, ZywOo, m0NESY și XANTARES joacă 1280×960 4:3 Stretched, iar ropz 1920×1080 16:9. Lasă m_yaw la 0.022 pentru a păstra cm/360° real."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Ar trebui să schimb m_yaw la 0.0165 pe 4:3?",
+          "a": "Nu — strică distanța reală de rotație (cm/360°) și memoria musculară."
+        },
+        {
+          "q": "Care e cea mai populară rezoluție 4:3 la pro?",
+          "a": "1280×960 (4:3 Stretched) este alegerea numărul 1."
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "Cele Mai Bune Servere CS2 (Aim, Retake, Surf, KZ) și Coduri Hartă Goală (2026)",
       "metaTitle": "Cele Mai Bune Servere CS2 și Ghid Hartă Goală (2026) — CS2 Studio",

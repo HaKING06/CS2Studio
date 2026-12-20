@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import LanguageSwitcher from '../components/LanguageSwitcher.astro';
+import SupportModal from '../components/SupportModal.astro';
 import {
   SUPPORTED_LANGUAGES,
   LANGUAGE_CODES,
@@ -14,6 +15,7 @@ import {
 import { PLAYOFFS_OFFICIAL, SINGAPORE_TEAMS } from '../utils/singaporeMajorData.js';
 import { getTournamentsUi } from '../utils/tournamentsI18n.js';
 import { getServersUi } from '../utils/serversI18n.js';
+import { getSupportAboutUi } from '../utils/supportAboutI18n.js';
 
 interface Props {
   lang?: string;
@@ -31,7 +33,8 @@ interface Props {
     | 'config-lab'
     | 'autoexec'
     | 'chickens'
-    | 'articles';
+    | 'articles'
+    | 'about';
   subSlug?: string;
   breadcrumbLabel?: string;
   tournamentEvent?: any;
@@ -130,6 +133,8 @@ const clientDict = {
 
 const tournamentsUi = getTournamentsUi(lang);
 const serversUi = getServersUi(lang);
+const supportAboutUi = getSupportAboutUi(lang);
+const aboutHref = getLocalizedPath(lang, 'about', isPrefixed);
 const tournamentsUrl = `${siteOrigin}${getLocalizedPath(lang, 'tournaments', isPrefixed)}`;
 const majorWinnerId =
   PLAYOFFS_OFFICIAL?.gf?.status === 'finished' ? PLAYOFFS_OFFICIAL?.gf?.winnerId : null;
@@ -151,7 +156,9 @@ const navLinks = [
   { key: 'autoexec' as const, label: t('nav.autoexec'), href: getLocalizedPath(lang, 'autoexec', isPrefixed), isLive: false },
 ];
 
-const currentNavItem = navLinks.find((n) => n.key === pageKey);
+const currentNavItem =
+  navLinks.find((n) => n.key === pageKey) ||
+  (pageKey === 'about' ? { key: 'about', label: supportAboutUi.navAbout, href: aboutHref } : undefined);
 
 const primarySchema =
   tournamentEvent
@@ -243,7 +250,7 @@ const primarySchema =
             name: 'CS2 Studio',
             applicationCategory: 'GameApplication',
             operatingSystem: 'Web Browser',
-            softwareVersion: '0.14.0',
+            softwareVersion: '0.15.0',
             url: canonicalUrl,
             inLanguage: lang,
             description: pageDescription,
@@ -371,7 +378,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content={robotsContent} />
-    <meta name="app-version" content="0.14.0" />
+    <meta name="app-version" content="0.15.0" />
     {pageKey === "home" && !isPrefixed && <meta name="msvalidate.01" content="E82AAF4D7208066EC038B7355E117B11" />}
     <meta name="theme-color" content="#09090b" />
 
@@ -462,11 +469,11 @@ const jsonLd = {
             height="24"
             class="w-6 h-6 object-contain transition-transform duration-200 group-hover:scale-105 shrink-0"
           />
-          <span class="font-semibold tracking-tight text-zinc-100 text-[14px] 2xl:text-[15px] whitespace-nowrap">{t('nav.brand')}</span>
+          <span class="font-semibold tracking-tight text-zinc-100 text-[13px] 2xl:text-[15px] whitespace-nowrap">{t('nav.brand')}</span>
         </a>
 
         <!-- Desktop Single-Row Links Navigation -->
-        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0 2xl:gap-0.5 text-[10px] 2xl:text-[11.5px] font-medium min-w-0 overflow-x-auto">
+        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0 2xl:gap-0.5 text-[9.5px] 2xl:text-[11.5px] font-medium min-w-0 overflow-x-auto">
           {navLinks.map((item) => {
             const active = item.key === pageKey || (item.key === 'tournaments' && pageKey === 'singapore-major');
             return (
@@ -484,21 +491,36 @@ const jsonLd = {
           })}
         </nav>
 
-        <!-- Language + Compact Support Button -->
-        <div class="flex items-center gap-2 shrink-0">
+        <!-- Language + Compact About Link + Dual-Option Support Button -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <LanguageSwitcher lang={lang} pageKey={pageKey} subSlug={subSlug} availableLanguages={availableLanguages} />
 
           <a
-            href="https://www.buymeacoffee.com/haking"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t('nav.supportBmc')}
-            title={t('nav.supportBmc')}
-            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 xl:px-2.5 2xl:px-3 py-1.5 rounded-lg text-xs font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors whitespace-nowrap shrink-0"
+            href={aboutHref}
+            aria-label={supportAboutUi.navAbout}
+            title={supportAboutUi.navAbout}
+            class={`inline-flex items-center justify-center w-8 h-8 rounded-lg border text-xs font-semibold transition-colors shrink-0 ${
+              pageKey === 'about'
+                ? 'border-amber-500/50 bg-amber-500/15 text-amber-300'
+                : 'border-white/10 bg-zinc-900 hover:bg-zinc-800 hover:border-white/20 text-zinc-300 hover:text-white'
+            }`}
           >
-            <span aria-hidden="true">☕</span>
-            <span class="hidden sm:inline xl:hidden 2xl:inline">{t('nav.supportBmc')}</span>
+            <span aria-hidden="true">ⓘ</span>
           </a>
+
+          <button
+            id="cs2-support-trigger"
+            type="button"
+            data-open-support
+            aria-haspopup="dialog"
+            aria-controls="cs2-support-modal"
+            aria-label={supportAboutUi.btnSupport}
+            title={supportAboutUi.btnSupport}
+            class="inline-flex items-center gap-1 px-2.5 sm:px-2.5 xl:px-2 2xl:px-3 py-1.5 xl:py-1 2xl:py-1.5 rounded-lg text-xs xl:text-[11px] 2xl:text-xs font-semibold bg-amber-400 hover:bg-amber-300 text-zinc-950 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span aria-hidden="true">♥</span>
+            <span class="hidden sm:inline">{supportAboutUi.btnSupport}</span>
+          </button>
         </div>
       </div>
 
@@ -519,6 +541,16 @@ const jsonLd = {
             </a>
           );
         })}
+        <a
+          href={aboutHref}
+          class={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
+            pageKey === 'about'
+              ? 'bg-zinc-800 text-zinc-50'
+              : 'text-zinc-400 hover:text-zinc-100'
+          }`}
+        >
+          <span>{supportAboutUi.navAbout}</span>
+        </a>
       </nav>
     </header>
 
@@ -535,7 +567,7 @@ const jsonLd = {
           <div class="text-xs text-zinc-400">
             <span class="font-medium text-zinc-200">CS2 Studio (CS2 Stüdyo)</span>
             <span class="text-zinc-600 mx-1.5">·</span>
-            <span>v0.14.0</span>
+            <span>v0.15.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>{t('footer.madeFor')}</span>
           </div>
@@ -582,18 +614,21 @@ const jsonLd = {
             Pro Crosshairs
           </a>
           <span class="text-zinc-700">|</span>
+          <a href={aboutHref} class="hover:text-zinc-100 transition-colors font-medium text-zinc-200">
+            {supportAboutUi.navAbout}
+          </a>
+          <span class="text-zinc-700">|</span>
           <a href="mailto:cs2studio@haking.tr" class="hover:text-zinc-100 transition-colors">
             cs2studio@haking.tr
           </a>
           <span class="text-zinc-700">|</span>
-          <a
-            href="https://www.buymeacoffee.com/haking"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-zinc-100 transition-colors font-medium"
+          <button
+            type="button"
+            data-open-support
+            class="hover:text-amber-300 text-amber-400 transition-colors font-medium cursor-pointer"
           >
-            buymeacoffee.com/haking
-          </a>
+            ♥ {supportAboutUi.btnSupport}
+          </button>
         </div>
       </div>
 
@@ -612,6 +647,8 @@ const jsonLd = {
         </div>
       </div>
     </footer>
+
+    <SupportModal lang={lang} isPrefixed={isPrefixed} />
 
     <script is:inline define:vars={{ langStorageKey: LANG_STORAGE_KEY }}>
       document.addEventListener('click', function (e) {

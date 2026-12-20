@@ -69,6 +69,7 @@ function formatDiffVal(v: any) {
 
 const mouseSnapshots = (article.equipmentSnapshots || []).filter((s: any) => s.type === 'mouse');
 const displaySnapshots = (article.equipmentSnapshots || []).filter((s: any) => s.type === 'display');
+const gearSnapshots = (article.equipmentSnapshots || []).filter((s: any) => s.type === 'gear');
 
 // Build minimal JSON payload ONLY for this player's own 1..6 eras (never inventing missing team/date/source!)
 const clientEras = presets.map((p: any) => ({
@@ -577,8 +578,8 @@ const primaryIsVerified = primary.verificationStatus === 'verified';
     </section>
   )}
 
-  <!-- 5. Dated Mouse & Display Equipment Snapshots (Never Merged Across Different Dates!) -->
-  {(mouseSnapshots.length > 0 || displaySnapshots.length > 0) && (
+  <!-- 5. Dated Mouse, Display & Peripherals/Gear Snapshots (Never Merged Across Different Dates!) -->
+  {(mouseSnapshots.length > 0 || displaySnapshots.length > 0 || gearSnapshots.length > 0) && (
     <section aria-labelledby="equipment-heading" class="cs2-panel p-5 sm:p-6 space-y-4">
       <div>
         <h2 id="equipment-heading" class="text-lg font-bold text-zinc-50">{ui.equipmentHeading}</h2>
@@ -626,7 +627,27 @@ const primaryIsVerified = primary.verificationStatus === 'verified';
               {ms.pollingRate !== null && ms.pollingRate !== undefined && (
                 <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
                   <dt class="text-zinc-500">{ui.pollingLabel}</dt>
-                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ms.pollingRate} Hz</dd>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5" dir="ltr">{ms.pollingRate} Hz</dd>
+                </div>
+              )}
+              {ms.cm360 !== null && ms.cm360 !== undefined && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500 flex items-center justify-between gap-1">
+                    <span>{ui.cm360Label}</span>
+                  </dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5" dir="ltr">{ms.cm360} cm</dd>
+                </div>
+              )}
+              {ms.rawInput && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.rawInputLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5">{ms.rawInput}</dd>
+                </div>
+              )}
+              {ms.windowsSens !== null && ms.windowsSens !== undefined && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.windowsSensLabel}</dt>
+                  <dd class="font-mono text-sm font-semibold text-zinc-100 mt-0.5" dir="ltr">{ms.windowsSens} / 11</dd>
                 </div>
               )}
             </dl>
@@ -682,6 +703,65 @@ const primaryIsVerified = primary.verificationStatus === 'verified';
               <span>{ds.monitor || ds.sourceName}</span>
               {ds.sourceUrl && (
                 <a href={ds.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 underline hover:text-amber-200">
+                  {ui.sourceLabel} ↗
+                </a>
+              )}
+            </div>
+          </div>
+        ))}
+
+        {gearSnapshots.map((gs: any) => (
+          <div class="rounded-xl border border-white/10 bg-[#09090b] p-4 space-y-3 md:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-semibold text-zinc-100">{ui.gearSnapTitle}</h3>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-400/30 text-emerald-300">
+                {gs.gameVersion} · {ui.observedOn}: <bdi dir="ltr">{gs.observedDate}</bdi>
+              </span>
+            </div>
+
+            <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+              {gs.mouse && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.mouseLabel}</dt>
+                  <dd class="font-mono text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5 break-words" dir="ltr">{gs.mouse}</dd>
+                </div>
+              )}
+              {gs.mousepad && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.mousepadLabel}</dt>
+                  <dd class="font-mono text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5 break-words" dir="ltr">{gs.mousepad}</dd>
+                </div>
+              )}
+              {gs.monitor && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.monitorLabel}</dt>
+                  <dd class="font-mono text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5 break-words" dir="ltr">{gs.monitor}</dd>
+                </div>
+              )}
+              {gs.keyboard && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.keyboardLabel}</dt>
+                  <dd class="font-mono text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5 break-words" dir="ltr">{gs.keyboard}</dd>
+                </div>
+              )}
+              {gs.headset && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.headsetLabel}</dt>
+                  <dd class="font-mono text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5 break-words" dir="ltr">{gs.headset}</dd>
+                </div>
+              )}
+              {gs.earphones && (
+                <div class="rounded-lg bg-zinc-950 border border-white/[0.06] p-2.5">
+                  <dt class="text-zinc-500">{ui.earphonesLabel}</dt>
+                  <dd class="font-mono text-xs sm:text-sm font-semibold text-zinc-100 mt-0.5 break-words" dir="ltr">{gs.earphones}</dd>
+                </div>
+              )}
+            </dl>
+
+            <div class="text-[11px] text-zinc-400 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/[0.06]">
+              <span>{gs.sourceName}</span>
+              {gs.sourceUrl && (
+                <a href={gs.sourceUrl} target="_blank" rel="noopener noreferrer nofollow" class="text-amber-300 underline hover:text-amber-200">
                   {ui.sourceLabel} ↗
                 </a>
               )}

@@ -1,5 +1,148 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "CS2 Paket Kaybı, Jitter ve Yüksek FPS’te Mikro Takılma Çözümü (2026 Rehberi)",
+      "metaTitle": "CS2 Paket Kaybı, Jitter & Takılma Çözümü (2026 Telemetri Rehberi) — CS2 Stüdyo",
+      "metaDesc": "CS2 paket kaybı, jitter, geri atma (rubber-banding) ve yüksek FPS’te mikro takılma (frametime) sorunlarını Steam Telemetri HUD, ağ kartı ayarları ve cl_net_buffer_ticks ile çöz.",
+      "keywords": [
+        "CS2 paket kaybı çözümü",
+        "CS2 jitter çözümü",
+        "CS2 takılma sorunu yüksek FPS",
+        "cl_net_buffer_ticks",
+        "CS2 telemetri açma",
+        "CS2 ping dalgalanması"
+      ],
+      "tags": [
+        "Paket Kaybı & Jitter",
+        "FPS & Frametime",
+        "Telemetri HUD",
+        "Sorun Çözümü"
+      ],
+      "summary": "CS2’nin dahili Telemetri HUD’u ile donanım kaynaklı kare süresi (frametime) sıçramalarını ağ jitter’ından ayır, ağ kartı güç tasarrufunu kapat ve adım adım teşhis yap.",
+      "ctaLabels": [
+        "CS2 Performans Teşhisi’ni Aç",
+        "Config Lab’de Çakışma Tara"
+      ],
+      "sections": [
+        {
+          "heading": "1. Ayar Değiştirmeden Önce CS2 Telemetri HUD’unu Aç",
+          "body": "FPS düşüşü ile internet sorununu tahmin ederek karıştırma. CS2 Ayarlar → Oyun → Telemetri kısmından Kare Süresi (Frame Time), Ping ve Ağ Sorunlarını (Misdelivery) aç veya konsola cl_hud_telemetry_frametime_show 2; cl_hud_telemetry_ping_show 2; cl_hud_telemetry_net_misdelivery_show 2 yaz. Kare süresi ms sıçramaları yerel PC takılmasını, kırmızı oklar ise paket kaybı/jitter’ı gösterir."
+        },
+        {
+          "heading": "2. Paket Kaybı, Jitter ve Geri Atma (Rubber-Banding) Çözümü",
+          "body": "Mümkünse Wi-Fi yerine kablolu Ethernet’e geç. Windows Aygıt Yöneticisi → Ağ Bağdaştırıcıları → Gelişmiş sekmesinden Energy Efficient Ethernet, Green Ethernet ve Large Send Offload (LSO) seçeneklerini kapat. Hâlâ jitter dalgalanması varsa oyun içi Paket Kaybı/Jitter Tamponlama ayarını 1 paket (cl_net_buffer_ticks 1) yap; temiz fiber hatta 0’da bırak."
+        },
+        {
+          "heading": "3. Yüksek FPS’e Rağmen Mikro Takılma (Frametime) Çözümü",
+          "body": "Ortalama 250–300 FPS alırken bile gölgelendirici (shader) derleme veya eski CS:GO başlatma seçenekleri (-high, -threads) anlık 25–40 ms takılmalar üretebilir. Konsola map de_mirage yazıp çevrimdışı test et: takılma çevrimdışında kayboluyorsa sorun ağdadır; devam ediyorsa eski başlatma kodlarını temizle ve CS2 Performans Teşhisi ile önce/sonra kıyasla."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "FPS’im 250+ ve paket kaybım %0 iken oyun neden takılıyor?",
+          "a": "Ortalama FPS kısa süreli kare süresi (frametime ms) sıçramalarını gizler; ayrıca %0 kayıpta bile paket varış gecikmesi (jitter) oyunu takılıyormuş gibi hissettirebilir."
+        },
+        {
+          "q": "cl_net_buffer_ticks değerini 1 mi 2 mi yapmalıyım?",
+          "a": "Stabil kablolu bağlantıda 0 en düşük gecikmeyi verir. Yalnızca Telemetri HUD sık sık jitter/kayıp uyarısı veriyorsa 1 pakete çıkar."
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2 VAC Oturumu Doğrulanamadı, Mikrofon Çalışmıyor & Autoexec Yüklenmiyor Çözümleri",
+      "metaTitle": "CS2 VAC Hatası, Mikrofon ve Autoexec Yüklenmeme Kesin Çözümleri — CS2 Stüdyo",
+      "metaDesc": "En çok aranan 3 CS2 sorununun kesin çözümleri: VAC oyun oturumunuzu doğrulayamadı (bcdedit), CS2 mikrofon çalışmıyor ayarı ve autoexec.cfg yüklenmiyor hatası.",
+      "keywords": [
+        "VAC oyun oturumunuzu doğrulayamadı CS2",
+        "CS2 mikrofon çalışmıyor",
+        "CS2 autoexec çalışmıyor",
+        "host_writeconfig CS2",
+        "CS2 başlatma seçenekleri"
+      ],
+      "tags": [
+        "VAC Hatası",
+        "Mikrofon",
+        "Autoexec Çözümü",
+        "Başlatma Seçenekleri"
+      ],
+      "summary": "CS2’de en sık karşılaşılan üç sinir bozucu sorunun net, test edilmiş adımları: VAC oturum hatasını gider, Steam/Windows mikrofon çakışmasını düzelt ve autoexec.cfg’nin her açılışta yüklenmesini sağla.",
+      "ctaLabels": [
+        "Config Lab’de .cfg Dosyanı Tara",
+        "Temiz autoexec.cfg Oluştur"
+      ],
+      "sections": [
+        {
+          "heading": "1. “VAC Oyun Oturumunuzu Doğrulayamadı” Kesin Çözümü",
+          "body": "Steam’i sağ alttaki sistem tepsisinden tamamen kapatıp Yönetici Olarak Çalıştır; ardından CS2 Özellikler → Yüklü Dosyalar → Oyun dosyalarının bütünlüğünü doğrula işlemini yap. Hata devam ederse Komut İstemi’ni (CMD) yönetici açıp bcdedit /deletevalue nointegritychecks ve bcdedit /deletevalue loadoptions yazarak bilgisayarı yeniden başlat."
+        },
+        {
+          "heading": "2. CS2 Mikrofon Çalışmıyor veya Ses Kesiliyor Çözümü",
+          "body": "Oyun içinde Shift+Tab (Steam Arayüzü) → Ayarlar → Ses sekmesinden doğru mikrofonun seçili ve ses düzeyinin açık olduğunu kontrol et. Windows Ses Denetim Masası’nda (mmsys.cpl) aynı mikrofonu hem Varsayılan Aygıt hem Varsayılan İletişim Aygıtı yap; kullanılmayan sanal ses kablolarını devre dışı bırak. Konsolda voice_modenable 1 ve gecikmesiz bas-konuş için voice_always_sample_mic 0 kullan."
+        },
+        {
+          "heading": "3. autoexec.cfg Yüklenmiyor Hatası & Başlatma Seçenekleri Efsanesi",
+          "body": "Dosyanın tam olarak \\Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg yolunda olduğundan ve Windows’ta gizli .txt uzantısıyla (autoexec.cfg.txt) kaydedilmediğinden emin ol. Dosyanın son satırına host_writeconfig, başına bir echo satırı ekle. Eski CS:GO başlatma kodları (-high, -threads, -novid) Source 2’de takılma yaratabilir; boş bırakmak en temizidir."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "CS2 başlatma seçeneklerine +exec autoexec.cfg yazmak zorunlu mu?",
+          "a": "Doğru klasöre konan autoexec.cfg çoğu sistemde otomatik çalışır; ancak izin sorunlarında +exec autoexec.cfg eklemek güvenli bir yedek yöntemdir."
+        },
+        {
+          "q": "Oyunu kapatıp açınca ayarlarım neden eski hâline dönüyor?",
+          "a": "Bulut senkronlu cs2_user_convars .vcfg dosyaları autoexec içindeki çakışan satırlarla çelişebilir. Config Lab ile çakışan satırları saniyeler içinde bulabilirsin."
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3 Tam Ekran (Stretched) Siyah Bar Kaldırma (NVIDIA & AMD + Pro Çözünürlük Rehberi)",
+      "metaTitle": "CS2 4:3 Siyah Bar Kaldırma & Stretched Ayarı (NVIDIA & AMD) — CS2 Stüdyo",
+      "metaDesc": "CS2’de 1280x960 veya 1024x768 4:3 çözünürlükte yanlardaki siyah barları NVIDIA Denetim Masası ve AMD Adrenalin ile kaldır; pro oyuncuların neden m_yaw 0.022 kullandığını öğren.",
+      "keywords": [
+        "CS2 siyah bar kaldırma",
+        "CS2 4:3 tam ekran yapma",
+        "CS2 1280x960 stretched",
+        "NVIDIA CS2 tam ekran ayarı",
+        "AMD CS2 stretched",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 Stretched",
+        "NVIDIA & AMD",
+        "1280x960",
+        "Pro Ayarları"
+      ],
+      "summary": "1280×960 ve 1024×768 4:3 çözünürlüklerde yanlardaki siyah şeritleri NVIDIA ve AMD kartlarda saniyeler içinde kaldır, m_yaw efsanesinin gerçeğini öğren ve 515 doğrulanmış esporcu ayarını incele.",
+      "ctaLabels": [
+        "515 Doğrulanmış Esporcu Ayarını Gör",
+        "Crosshair’leri Yan Yana Karşılaştır"
+      ],
+      "sections": [
+        {
+          "heading": "1. NVIDIA Denetim Masası ile 4:3 Siyah Bar Kaldırma",
+          "body": "Masaüstüne sağ tıklayıp NVIDIA Denetim Masası → Ekran → Masaüstü boyutunu ve konumunu ayarla menüsünü aç. Ölçeklendirme modunu Tam ekran (siyah bar istiyorsan En-boy oranı) yap, Ölçeklendirme işlemini GPU üzerine al ve 'Oyunlar ve programlar tarafından belirlenen ölçeklendirme modunu geçersiz kıl' kutucuğunu işaretleyip Uygula’ya bas. Laptop (Optimus) kullanıcıları bu ayarı Intel/AMD dahili ekran panelinden yapmalıdır."
+        },
+        {
+          "heading": "2. AMD Software: Adrenalin Edition ile 4:3 Tam Ekran",
+          "body": "AMD Software → Oyun → Ekran (veya Grafikler) bölümünden GPU Ölçekleme’yi aç ve Ölçekleme Modu’nu Tam Panel (Full Panel) yap. CS2 menüsünde 1280×960 görünmüyorsa AMD Özel Çözünürlükler bölümünden 1280×960 ekleyebilirsin."
+        },
+        {
+          "heading": "3. Pro Çözünürlükler & Neden m_yaw 0.022 Kalmalı?",
+          "body": "Doğrulanmış esporcu arşivimizde donk, ZywOo, m0NESY, molodoy ve XANTARES 1280×960 4:3 Stretched kullanırken ropz 1920×1080 16:9 Native tercih eder. Stretched ekranda yatay hareket görsel olarak daha hızlı görünse de m_yaw değerini asla değiştirme; 0.022’de bırakmak gerçek cm/360° kas hafızanı korur."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "4:3 Stretched oynarken m_yaw 0.0165 yapılmalı mı?",
+          "a": "Hayır. m_yaw değiştirmek gerçek yatay dönüş mesafeni (cm/360°) bozar ve sprey/flick kas hafızanı zedeler. Neredeyse tüm profesyoneller varsayılan 0.022 kullanır."
+        },
+        {
+          "q": "CS2 esporcuları arasında en popüler 4:3 çözünürlük hangisi?",
+          "a": "1280×960 (4:3 Stretched) netlik ve klasik 4:3 model genişliği dengesi sayesinde profesyonel arenada en yaygın tercihtir."
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "CS2 En İyi Topluluk Sunucuları (Aim, Retake, Surf, KZ) & Boş Harita Gezme Bağlanma Kodları (2026)",
       "metaTitle": "CS2 En İyi Sunucular & Boş Harita Bağlanma Kodu (2026) — CS2 Stüdyo",

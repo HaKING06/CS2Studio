@@ -1,5 +1,148 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "CS2 Packet Loss, Jitter & Micro-Stutter Fix (2026 Telemetry & FPS Guide)",
+      "metaTitle": "CS2 Packet Loss, Jitter & Micro-Stutter Fix (2026 Guide) — CS2 Studio",
+      "metaDesc": "Fix CS2 packet loss, network jitter, rubber-banding, and high-FPS micro-stutters using Valve’s Steam Telemetry HUD, NIC Ethernet tweaks, cl_net_buffer_ticks, and 1-variable testing.",
+      "keywords": [
+        "CS2 packet loss fix",
+        "CS2 jitter fix",
+        "CS2 micro stutter high FPS",
+        "cl_net_buffer_ticks",
+        "CS2 telemetry HUD",
+        "CS2 rubber banding fix"
+      ],
+      "tags": [
+        "Packet Loss & Jitter",
+        "Frametime & FPS",
+        "Telemetry HUD",
+        "Troubleshooting"
+      ],
+      "summary": "Separate hardware frametime spikes from network jitter using CS2’s built-in Telemetry HUD, tune buffering safely, disable laggy Windows NIC power-saving features, and run a guided diagnosis.",
+      "ctaLabels": [
+        "Run CS2 Performance Check",
+        "Inspect Config Conflicts in Config Lab"
+      ],
+      "sections": [
+        {
+          "heading": "1. Turn On CS2 Telemetry HUD Before Changing Settings",
+          "body": "Never guess blindly between FPS drops and network lag. Enable Frame Time, Ping, and Network Misdelivery in CS2 Settings → Game → Telemetry (or paste cl_hud_telemetry_frametime_show 2, cl_hud_telemetry_ping_show 2, and cl_hud_telemetry_net_misdelivery_show 2). A spike in ms frametime points to local CPU/GPU stutter, while red misdelivery arrows point to packet loss or jitter."
+        },
+        {
+          "heading": "2. Fix Packet Loss, Jitter & Rubber-Banding",
+          "body": "Switch from Wi-Fi to wired Ethernet first. In Windows Device Manager → Network Adapters → Advanced, disable Energy Efficient Ethernet, Green Ethernet, and Large Send Offload (LSO). If jitter spikes still appear on your route, set Buffering to smooth over packet loss/jitter to 1 packet (cl_net_buffer_ticks 1) — keep it at 0 on clean low-jitter fiber."
+        },
+        {
+          "heading": "3. Fix Micro-Stutters Despite High Average FPS",
+          "body": "Even at 300+ average FPS, shader compilation or outdated CS:GO launch flags (-high, -threads) can cause sharp 1% low frametime spikes. Test offline with map de_mirage: if stutters disappear offline, the issue is network-related; if they persist locally, clear legacy launch options, verify game files, and compare before/after with CS2 Studio’s Performance Check."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Why do I stutter in CS2 when my FPS is above 250 and packet loss is 0%?",
+          "a": "Average FPS hides brief frametime spikes (e.g., 25–45 ms), and jitter can desync packets even at 0% average loss. Check frametime ms and misdelivery bars in the Telemetry HUD."
+        },
+        {
+          "q": "Should I use cl_net_buffer_ticks 1 or 2?",
+          "a": "Start at 0 on stable Ethernet. Only raise to 1 packet if the Telemetry HUD repeatedly flags jitter/misdelivery spikes, because buffering adds slight latency."
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2 VAC Unable to Verify, Mic Not Working & Autoexec Not Loading — Working Fixes",
+      "metaTitle": "CS2 VAC Unable to Verify, Mic & Autoexec Not Loading Fixes — CS2 Studio",
+      "metaDesc": "Step-by-step verified solutions for the 3 most common CS2 errors: VAC unable to verify game session (bcdedit & integrity), microphone not working, and autoexec.cfg not loading.",
+      "keywords": [
+        "VAC was unable to verify your game session CS2",
+        "CS2 mic not working fix",
+        "CS2 autoexec not loading",
+        "host_writeconfig CS2",
+        "CS2 launch options myth"
+      ],
+      "tags": [
+        "VAC Verify Fix",
+        "Mic & Voice",
+        "Autoexec Fix",
+        "Launch Options"
+      ],
+      "summary": "Fix the three most searched CS2 errors cleanly: clear VAC session blocks, restore push-to-talk microphone input in Steam/Windows, and make autoexec.cfg load reliably every launch.",
+      "ctaLabels": [
+        "Audit Your .cfg in Config Lab",
+        "Build Clean autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. Fix “VAC Was Unable to Verify Your Game Session”",
+          "body": "Completely exit Steam from the system tray, relaunch Steam as Administrator, and run Verify integrity of game files under CS2 Properties → Installed Files. If the error persists, open an Administrator Command Prompt and run bcdedit /deletevalue nointegritychecks and bcdedit /deletevalue loadoptions, then reboot so Windows test-signing flags no longer block VAC."
+        },
+        {
+          "heading": "2. Fix CS2 Microphone Not Working or Cutting Out",
+          "body": "Open Steam Overlay (Shift+Tab) → Settings → Voice and confirm your actual microphone is selected and gain is up. In Windows Sound Control Panel (mmsys.cpl), set the same mic as both Default Device and Default Communication Device, and disable unused virtual audio cables. In CS2 console, ensure voice_modenable 1 and set voice_always_sample_mic 0 for responsive push-to-talk."
+        },
+        {
+          "heading": "3. Fix autoexec.cfg Not Loading & Clean Up Launch Options",
+          "body": "Verify your file lives inside \\Steam\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg (enable Windows File Name Extensions so it is not accidentally autoexec.cfg.txt). End the file with host_writeconfig and add an echo line to confirm loading in console. Drop legacy CS:GO flags like -high, -threads, or -novid—blank launch options are cleanest in Source 2."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Do I still need +exec autoexec.cfg in CS2 Steam Launch Options?",
+          "a": "CS2 normally runs a correctly placed autoexec.cfg automatically, though adding +exec autoexec.cfg is a harmless fallback if permission quirks prevent auto-loading."
+        },
+        {
+          "q": "Why do my CS2 settings reset after restarting the game?",
+          "a": "Cloud-synced cs2_user_convars .vcfg files can clash with duplicate commands inside autoexec.cfg. Paste your config into Config Lab to detect conflicting overrides."
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3 Stretched vs Black Bars Fix (NVIDIA & AMD Scaling + Pro Resolution Guide)",
+      "metaTitle": "CS2 4:3 Stretched Black Bars Fix (NVIDIA & AMD Guide) — CS2 Studio",
+      "metaDesc": "Remove 4:3 black bars and enable crisp 1280x960 or 1024x768 stretched resolution in CS2 on NVIDIA Control Panel & AMD Adrenalin, plus why pros keep m_yaw at 0.022.",
+      "keywords": [
+        "CS2 4:3 stretched fix",
+        "CS2 black bars fix NVIDIA",
+        "CS2 1280x960 stretched",
+        "AMD Adrenalin CS2 stretched",
+        "CS2 m_yaw 0.022",
+        "CS2 pro resolutions"
+      ],
+      "tags": [
+        "4:3 Stretched",
+        "NVIDIA & AMD",
+        "1280x960",
+        "Pro Settings"
+      ],
+      "summary": "Eliminate black bars on 1280×960 or 1024×768 in seconds on NVIDIA and AMD GPUs, understand why top pros never change m_yaw, and keep crosshairs sharp across 4:3 and 16:9.",
+      "ctaLabels": [
+        "Browse 515 Verified Pro Setups",
+        "Compare Crosshairs Side by Side"
+      ],
+      "sections": [
+        {
+          "heading": "1. NVIDIA Control Panel: 4:3 Stretched Without Black Bars",
+          "body": "Open NVIDIA Control Panel → Display → Adjust desktop size and position. Select Full-screen scaling (or Aspect ratio if you prefer black bars), set Perform scaling on to GPU, check Override the scaling mode set by games and programs, and click Apply. On laptops with Optimus, set scaling inside Intel Graphics Command Center or AMD iGPU panel if the display is wired to the iGPU."
+        },
+        {
+          "heading": "2. AMD Software: Adrenalin Edition Scaling Setup",
+          "body": "Open AMD Software → Gaming → Display (or Graphics). Enable GPU Scaling and switch Scaling Mode to Full Panel for 4:3 stretched (or Preserve aspect ratio for black bars). Create a custom 1280×960 resolution under Custom Resolutions if it does not appear in CS2’s 4:3 menu."
+        },
+        {
+          "heading": "3. Pro Resolutions & Why You Should Keep m_yaw at 0.022",
+          "body": "In our verified pro archive, stars like donk, ZywOo, m0NESY, molodoy, and XANTARES compete on 1280×960 4:3 Stretched, while ropz dominates on 1920×1080 16:9 Native. Even though horizontal movement looks faster on stretched screens, keep m_yaw at the default 0.022 so your real-world cm/360° angular aim stays consistent across resolutions."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Should I change m_yaw to 0.0165 when playing 4:3 stretched in CS2?",
+          "a": "No. Changing m_yaw alters your actual horizontal turn distance (cm/360°) and breaks muscle memory. Almost all CS2 pros keep m_yaw at 0.022."
+        },
+        {
+          "q": "What is the most popular 4:3 stretched resolution among CS2 pros?",
+          "a": "1280×960 (4:3 Stretched) is the #1 competitive choice, balancing sharper player visibility with classic 4:3 proportions."
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "Best CS2 Community Servers (Aim, Retake, Surf, KZ) & Empty Map Connect Codes (2026)",
       "metaTitle": "Best CS2 Community Servers & Empty Map Connect Guide (2026) — CS2 Studio",

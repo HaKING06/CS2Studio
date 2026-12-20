@@ -1,5 +1,143 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "حل مشاكل Packet Loss والـ Jitter والتقطيع مع FPS عالٍ في CS2 (دليل 2026)",
+      "metaTitle": "حل Packet Loss و Jitter والتقطيع في CS2 (2026) — CS2 Studio",
+      "metaDesc": "عالج فقدان الحزم وتذبذب الشبكة والتقطيع المفاجئ في CS2 عبر شاشة Telemetry وإعدادات كرت الشبكة و cl_net_buffer_ticks.",
+      "keywords": [
+        "حل packet loss CS2",
+        "حل التقطيع CS2",
+        "CS2 jitter",
+        "cl_net_buffer_ticks"
+      ],
+      "tags": [
+        "Packet Loss و Jitter",
+        "FPS و Frametime",
+        "Telemetry HUD",
+        "حلول سريعة"
+      ],
+      "summary": "افصل بين تقطيع الجهاز (Frametime) ومشاكل الشبكة عبر Telemetry HUD، وعطّل توفير طاقة الإيثرنت وابدأ الفحص.",
+      "ctaLabels": [
+        "تشغيل فحص الأداء",
+        "فحص ملف .cfg في Config Lab"
+      ],
+      "sections": [
+        {
+          "heading": "1. فعّل شاشة CS2 Telemetry HUD أولاً",
+          "body": "فعّل Frame Time و Ping و Misdelivery من إعدادات CS2 أو الكونسول (cl_hud_telemetry_frametime_show 2 و ping_show 2 و net_misdelivery_show 2) لمعرفة السبب بدقة."
+        },
+        {
+          "heading": "2. علاج Packet Loss والـ Jitter",
+          "body": "استخدم كابل Ethernet بدلاً من Wi-Fi، ومن مدير الأجهزة عطّل Energy Efficient Ethernet و Green Ethernet و LSO. استخدم cl_net_buffer_ticks 1 فقط عند استمرار التذبذب."
+        },
+        {
+          "heading": "3. علاج التقطيع رغم تجاوز 250 FPS",
+          "body": "اختبر أوفلاين عبر map de_mirage؛ إذا استمر التقطيع محلياً احذف أوامر التشغيل القديمة (-high و -threads) وقارن النتائج في أداة فحص الأداء."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "لماذا تقطّع اللعبة رغم 250 FPS و 0% Packet Loss؟",
+          "a": "متوسط الـ FPS يخفي قفزات زمن الإطار (ms)، كما يسبب الـ Jitter ارتداداً حتى مع 0% فقدان."
+        },
+        {
+          "q": "هل أضع cl_net_buffer_ticks على 0 أم 1؟",
+          "a": "أبقِه 0 على اتصال سلكي مستقر، وارفعه إلى 1 فقط عند تكرار تحذيرات التذبذب."
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "حل خطأ VAC تعذر التحقق من الجلسة، عدم عمل المايك و Autoexec في CS2",
+      "metaTitle": "حل خطأ VAC والمايك و Autoexec في CS2 — CS2 Studio",
+      "metaDesc": "الحلول الموثوقة لأشهر 3 مشاكل في CS2: خطأ VAC تعذر التحقق من جلسة اللعب (bcdedit)، تعطل الميكروفون، وعدم تحميل autoexec.cfg.",
+      "keywords": [
+        "VAC was unable to verify CS2",
+        "المايك لا يعمل CS2",
+        "autoexec لا يعمل CS2",
+        "host_writeconfig"
+      ],
+      "tags": [
+        "خطأ VAC",
+        "الميكروفون",
+        "Autoexec",
+        "خيارات التشغيل"
+      ],
+      "summary": "تجاوز خطأ VAC بأمان، أعد صوت الميكروفون في Steam و Windows، واضبط autoexec.cfg ليعمل تلقائياً في كل تشغيل.",
+      "ctaLabels": [
+        "فحص .cfg في Config Lab",
+        "إنشاء autoexec.cfg نظيف"
+      ],
+      "sections": [
+        {
+          "heading": "1. حل «VAC was unable to verify your game session»",
+          "body": "أغلق Steam بالكامل وشغّله كمسؤول ثم تحقق من سلامة ملفات CS2. عند استمرار الخطأ نفّذ في موجه الأوامر كمسؤول bcdedit /deletevalue nointegritychecks و loadoptions ثم أعد التشغيل."
+        },
+        {
+          "heading": "2. حل عدم عمل الميكروفون في CS2",
+          "body": "افتح Steam Overlay (Shift+Tab → الصوت) واختر الميكروفون الصحيح، ثم في إعدادات صوت Windows (mmsys.cpl) اجعله الجهاز الافتراضي وجهاز الاتصال. في الكونسول: voice_modenable 1 و voice_always_sample_mic 0."
+        },
+        {
+          "heading": "3. لماذا لا يُحمَّل ملف autoexec.cfg؟",
+          "body": "تأكد من المسار \\game\\csgo\\cfg\\autoexec.cfg (دون امتداد .txt مخفي)، وأنهِ الملف بسطر host_writeconfig واحذف أوامر -high و -threads القديمة."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "هل يلزم إضافة +exec autoexec.cfg في خيارات التشغيل؟",
+          "a": "عادةً تشغله CS2 تلقائياً عند وضعه في المجلد الصحيح، لكن إضافته خيار احتياطي آمن."
+        },
+        {
+          "q": "لماذا تعود إعداداتي كما كانت بعد إعادة التشغيل؟",
+          "a": "قد تتعارض ملفات cs2_user_convars السحابية مع أوامر مكررة في autoexec — افحصها في Config Lab."
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "إزالة الحواف السوداء 4:3 Stretched في CS2 — دليل NVIDIA و AMD والمحترفين",
+      "metaTitle": "إزالة الحواف السوداء 4:3 في CS2 (NVIDIA و AMD) — CS2 Studio",
+      "metaDesc": "احذف الشرائط السوداء على 1280x960 أو 1024x768 في CS2 عبر لوحة NVIDIA و AMD Adrenalin، وتعرّف على سبب إبقاء المحترفين m_yaw على 0.022.",
+      "keywords": [
+        "CS2 4:3 stretched",
+        "إزالة الحواف السوداء CS2",
+        "CS2 1280x960",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 Stretched",
+        "NVIDIA و AMD",
+        "1280x960",
+        "إعدادات المحترفين"
+      ],
+      "summary": "فعّل 4:3 Stretched بوضوح على كروت NVIDIA و AMD، حافظ على ذاكرة العضلات مع m_yaw 0.022 وتصفح 515 ملفاً موثقاً للمحترفين.",
+      "ctaLabels": [
+        "تصفح 515 ملف محترف موثق",
+        "مقارنة مؤشرين جنباً إلى جنب"
+      ],
+      "sections": [
+        {
+          "heading": "1. لوحة تحكم NVIDIA: شاشة كاملة 4:3 بلا حواف",
+          "body": "من ضبط حجم وموضع سطح المكتب اختر ملء الشاشة (Full-screen)، واجعل التحجيم على GPU، وفعّل تجاوز وضع التحجيم المحدد من الألعاب ثم اضغط تطبيق."
+        },
+        {
+          "heading": "2. برنامج AMD Software: Adrenalin Edition",
+          "body": "من الألعاب → العرض فعّل تحجيم GPU واختر اللوحة الكاملة (Full Panel)، وأنشئ دقة 1280×960 مخصصة إن لم تظهر."
+        },
+        {
+          "heading": "3. دقات المحترفين وقاعدة m_yaw 0.022",
+          "body": "يلعب donk و ZywOo و m0NESY و XANTARES بدقة 1280×960 4:3 Stretched، بينما يلعب ropz بـ 1920×1080 16:9. لا تغيّر m_yaw؛ إبقاء 0.022 يحمي مسافة cm/360° الحقيقية."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "هل أغيّر m_yaw إلى 0.0165 مع 4:3 Stretched؟",
+          "a": "لا، لأن ذلك يغيّر مسافة الالتفاف الحقيقية (cm/360°) ويفسد ذاكرة العضلات."
+        },
+        {
+          "q": "ما أكثر دقة 4:3 استخداماً بين محترفي CS2؟",
+          "a": "دقة 1280×960 (4:3 Stretched) هي الأكثر انتشاراً."
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "أفضل خوادم مجتمع CS2 (Aim وRetake وSurf وKZ) وأوامر الخريطة الفارغة (2026)",
       "metaTitle": "أفضل خوادم CS2 ودليل الخريطة الفارغة (2026) — CS2 Studio",

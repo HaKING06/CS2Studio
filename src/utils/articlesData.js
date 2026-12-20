@@ -21,6 +21,48 @@ export const ARTICLE_CATEGORIES = [
  */
 export const EDITORIAL_ARTICLE_REGISTRY = [
   {
+    id: 'cs2-packet-loss-jitter-micro-stutter-fps-fix',
+    slug: 'cs2-packet-loss-jitter-micro-stutter-fps-fix',
+    category: 'commands',
+    date: '2026-12-20',
+    readTime: '6 min',
+    image: '/assets/maps/de_ancient_mid.webp',
+    codeSnippet:
+      'cl_hud_telemetry_frametime_show 2\ncl_hud_telemetry_ping_show 2\ncl_hud_telemetry_net_misdelivery_show 2\ncl_net_buffer_ticks 1   // Use 0 on clean fiber, 1 if jitter spikes occur',
+    ctas: [
+      { targetPage: 'performance-check', query: '' },
+      { targetPage: 'config-lab', query: '' },
+    ],
+  },
+  {
+    id: 'cs2-vac-unable-to-verify-mic-autoexec-fix',
+    slug: 'cs2-vac-unable-to-verify-mic-autoexec-fix',
+    category: 'commands',
+    date: '2026-12-20',
+    readTime: '6 min',
+    image: '/assets/maps/de_nuke_yard.webp',
+    codeSnippet:
+      '// 1. Autoexec path: ...\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\autoexec.cfg\necho "[CS2 Studio] autoexec loaded!"\nvoice_always_sample_mic "0"\nvoice_modenable "1"\nhost_writeconfig',
+    ctas: [
+      { targetPage: 'config-lab', query: '' },
+      { targetPage: 'autoexec', query: '' },
+    ],
+  },
+  {
+    id: 'cs2-4-3-stretched-black-bars-nvidia-amd-fix',
+    slug: 'cs2-4-3-stretched-black-bars-nvidia-amd-fix',
+    category: 'crosshair',
+    date: '2026-12-20',
+    readTime: '5 min',
+    image: '/assets/maps/de_dust2_long.webp',
+    codeSnippet:
+      '// Keep default yaw on 4:3 Stretched to protect muscle memory:\nm_yaw "0.022"\n// Popular pro stretched baseline: 1280x960 (4:3) or 1024x768 (4:3)',
+    ctas: [
+      { targetPage: 'crosshair', query: '', slug: 'players' },
+      { targetPage: 'crosshair', query: '', slug: 'compare' },
+    ],
+  },
+  {
     id: 'cs2-community-servers-empty-map-connect-guide',
     slug: 'cs2-community-servers-empty-map-connect-guide',
     category: 'commands',

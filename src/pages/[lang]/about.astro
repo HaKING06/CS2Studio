@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AboutCookiesWidget from '../../components/AboutCookiesWidget.astro';
+import { getStaticLangPaths } from '../../utils/i18n.js';
+import { getSupportAboutUi } from '../../utils/supportAboutI18n.js';
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const { lang } = Astro.params;
+const ui = getSupportAboutUi(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  isPrefixed={true}
+  pageKey="about"
+  title={ui.pageTitle}
+  description={ui.pageDesc}
+>
+  <AboutCookiesWidget lang={lang} />
+</BaseLayout>

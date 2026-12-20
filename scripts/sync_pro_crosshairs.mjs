@@ -14,7 +14,7 @@ const PRO_JSON_PATH = path.join(ROOT, 'src', 'data', 'proCrosshairs.json');
 const PLAYERS_META_PATH = path.join(ROOT, 'src', 'data', 'proPlayersMeta.json');
 const REPORT_PATH = path.join(ROOT, 'src', 'data', 'proArchiveAudit.json');
 
-const USER_AGENT = 'CS2Studio-ProArchive/0.11.0 (https://cs2studio.haking.tr/; CC-BY-SA attribution)';
+const USER_AGENT = 'CS2Studio-ProArchive/0.15.0 (https://cs2studio.haking.tr/; CC-BY-SA attribution)';
 const CS2_LAUNCH_DATE = '2023-09-27';
 
 // Canonical slug remapping for legacy duplicate or punctuation-trailing slugs.
@@ -70,7 +70,7 @@ const LIQUIPEDIA_TITLE_OVERRIDES = {
   xizt: 'Xizt',
   fifflaren: 'Fifflaren',
   friis: 'Friis',
-  rain: 'Rain (Norwegian player)',
+  rain: 'Rain',
   twistzz: 'Twistzz',
   broky: 'Broky',
   elige: 'EliGE',
@@ -104,7 +104,7 @@ const LIQUIPEDIA_TITLE_OVERRIDES = {
   senzu: 'Senzu',
   '910': '910',
   mzinho: 'Mzinho',
-  blitz: 'BLitz (Mongolian player)',
+  blitz: 'BLitz',
   molodoy: 'Molodoy',
   kyousuke: 'Kyousuke',
   kyxsan: 'Kyxsan',
@@ -168,7 +168,7 @@ const LIQUIPEDIA_TITLE_OVERRIDES = {
   nafany: 'Nafany',
   degster: 'Degster',
   m0nesy: 'M0NESY',
-  kair0n: 'Kair0N-',
+  kair0n: 'KaiR0N-',
   zorte: 'Zorte',
   norbert: 'N0rb3r7',
   qikert: 'Qikert',
@@ -247,8 +247,9 @@ const LIQUIPEDIA_TITLE_OVERRIDES = {
   gxx: 'Gxx-',
   dexter: 'Dexter',
   liazz: 'Liazz',
-  aliStair: 'Alistair',
-  alistair: 'Alistair',
+  aliStair: 'AliStair',
+  alistair: 'AliStair',
+  matys: 'Matys',
   ins: 'INS',
   vexite: 'Vexite',
   gratisfaction: 'Gratisfaction',
@@ -277,7 +278,7 @@ const LIQUIPEDIA_TITLE_OVERRIDES = {
   dgt: 'Dgt',
   nqz: 'Nqz',
   lux: 'Lux',
-  snow: 'Snow (Brazilian player)',
+  snow: 'Snow',
   kauez: 'Kauez',
   drop: 'Drop',
   saffee: 'Saffee',
@@ -309,7 +310,7 @@ const LIQUIPEDIA_TITLE_OVERRIDES = {
   pronax: 'Pronax',
   schneider: 'Znajder',
   znajder: 'Znajder',
-  rain: 'Rain (Norwegian player)',
+  rain: 'Rain',
   jkaem: 'Jkaem',
   rubino: 'RUBINO',
   cromen: 'Cromen',
@@ -412,6 +413,37 @@ const LIQUIPEDIA_TITLE_OVERRIDES = {
   blamef: 'BlameF',
 };
 
+// Notable active 2025-2026 Tier-1 / Major pros to include if not already in legacy archive
+// (ONLY added when Liquipedia returns a verified dated Crosshair table!).
+const EXTRA_LIQUIPEDIA_PROS = {
+  techno4k: 'Techno4K',
+  xkacpersky: 'XKacpersky',
+  chr1zn: 'Chr1zN',
+  emiliaqaq: 'EmiliaQAQ',
+  gr1ks: 'Gr1ks',
+  hyped: 'Hyped',
+  launx: 'LauNX',
+  moseyuh: 'Moseyuh',
+  regali: 'Regali',
+  sl3nd: 'Sl3nd',
+  starry: 'Starry',
+  susp: 'Susp',
+  westmelon: 'Westmelon',
+  z4kr: 'Z4kr',
+  jcobbb: 'Jcobbb',
+  lnz: 'LNZ',
+  yxngstxr: 'Yxngstxr',
+  soulfly: 'Soulfly',
+  c4llm3su3: 'C4LLM3SU3',
+  s1n: 'S1n',
+  kyuubii: 'Kyuubii',
+  kory: 'Kory',
+  tauson: 'Tauson',
+  bymas: 'Bymas',
+  sdaim: 'Sdaim',
+  norwi: 'Norwi',
+};
+
 const FEATURED_SLUGS = ['donk', 'm0nesy', 'zywoo', 's1mple', 'niko', 'xantares', 'ropz'];
 
 function sleep(ms) {
@@ -433,6 +465,20 @@ function computeEdpi(dpi, sens) {
   const s = cleanNum(sens);
   if (d === null || s === null) return null;
   return Math.round(d * s * 100) / 100;
+}
+
+function computeCm360(edpi) {
+  const e = cleanNum(edpi);
+  if (e === null || e <= 0) return null;
+  // Exact Source/CS2 yaw = 0.022 deg/count -> 360 / (0.022 * eDPI) * 2.54 cm
+  return Math.round((41563.6363636 / e) * 10) / 10;
+}
+
+function joinBrandModel(brand, model, desc) {
+  const base = [stripWikiMarkup(brand), stripWikiMarkup(model)].filter(Boolean).join(' ').trim();
+  if (!base) return null;
+  const d = stripWikiMarkup(desc);
+  return d && !base.toLowerCase().includes(d.toLowerCase()) ? `${base} (${d})` : base;
 }
 
 function gcd(a, b) {
@@ -822,6 +868,11 @@ function parseLiquipediaPage(pageObj) {
     const sens = cleanNum(msParams.sensitivity);
     const zoomSensitivity = cleanNum(msParams.zoom);
     const pollingRate = cleanNum(msParams.polling);
+    const edpi = computeEdpi(dpi, sens);
+    const cm360 = computeCm360(edpi);
+    const rawInput = stripWikiMarkup(msParams.rawinput || '') || null;
+    const windowsSens = cleanNum(msParams.windows);
+    const mouseAccel = stripWikiMarkup(msParams.acceleration || msParams.accel || '') || null;
     if (observedDate && (dpi !== null || sens !== null || pollingRate !== null)) {
       const refInfo = extractRefInfo(msParams.ref, wt);
       mouseSnap = {
@@ -830,11 +881,16 @@ function parseLiquipediaPage(pageObj) {
         gameVersion: inferGameVersion(observedDate, observedDate.slice(0, 4)),
         dpi,
         sens,
-        edpi: computeEdpi(dpi, sens),
+        edpi,
         edpiComputed: dpi !== null && sens !== null,
+        cm360,
+        cm360Computed: cm360 !== null,
         zoomSensitivity,
         pollingRate,
-        mouseModel: [stripWikiMarkup(msParams.brand), stripWikiMarkup(msParams.model)].filter(Boolean).join(' ') || null,
+        rawInput,
+        windowsSens,
+        mouseAccel,
+        mouseModel: joinBrandModel(msParams.brand, msParams.model, msParams.desc),
         sourceName: refInfo.publisher
           ? `${refInfo.publisher} via Liquipedia (CC-BY-SA)`
           : refInfo.isPlayerSelf
@@ -848,8 +904,9 @@ function parseLiquipediaPage(pageObj) {
     }
   }
 
-  // Display / Hardware snapshot (kept strictly dated!)
+  // Display + Full Peripherals / Gear snapshot (kept strictly dated!)
   let displaySnap = null;
+  let gearSnap = null;
   if (Object.keys(hwParams).length > 0) {
     const observedDate = normalizeDate(hwParams.date);
     const w = cleanNum(hwParams.w);
@@ -858,8 +915,20 @@ function parseLiquipediaPage(pageObj) {
     const aspectRatio = computeAspectRatio(resolution);
     const scaling = stripWikiMarkup(hwParams.scaling || '') || null;
     const refreshRate = cleanNum(hwParams['refresh-rate'] || hwParams.refreshrate);
+    const monitor = joinBrandModel(hwParams['monitor-brand'], hwParams['monitor-model'], hwParams['monitor-desc']);
+    const mouse = joinBrandModel(hwParams['mouse-brand'], hwParams['mouse-model'], hwParams['mouse-desc']);
+    const mousepad = joinBrandModel(hwParams['pad-brand'], hwParams['pad-model'], hwParams['pad-desc']);
+    const keyboard = joinBrandModel(hwParams['keyboard-brand'], hwParams['keyboard-model'], hwParams['keyboard-desc']);
+    const headset = joinBrandModel(hwParams['headset-brand'], hwParams['headset-model'], hwParams['headset-desc']);
+    const earphones = joinBrandModel(hwParams['earphones-brand'], hwParams['earphones-model'], hwParams['earphones-desc']);
+    const refInfo = extractRefInfo(hwParams.ref, wt);
+    const hwSourceName = refInfo.publisher
+      ? `${refInfo.publisher} via Liquipedia (CC-BY-SA)`
+      : refInfo.isPlayerSelf
+        ? 'Player profile on Liquipedia (CC-BY-SA)'
+        : 'Liquipedia (CC-BY-SA)';
+
     if (observedDate && (resolution || refreshRate)) {
-      const refInfo = extractRefInfo(hwParams.ref, wt);
       displaySnap = {
         type: 'display',
         observedDate,
@@ -868,12 +937,27 @@ function parseLiquipediaPage(pageObj) {
         aspectRatio,
         scaling,
         refreshRate,
-        monitor: [stripWikiMarkup(hwParams['monitor-brand']), stripWikiMarkup(hwParams['monitor-model'])].filter(Boolean).join(' ') || null,
-        sourceName: refInfo.publisher
-          ? `${refInfo.publisher} via Liquipedia (CC-BY-SA)`
-          : refInfo.isPlayerSelf
-            ? 'Player profile on Liquipedia (CC-BY-SA)'
-            : 'Liquipedia (CC-BY-SA)',
+        monitor,
+        sourceName: hwSourceName,
+        sourceUrl: refInfo.url || liquipediaUrl,
+        primarySourceUrl: refInfo.url || null,
+        liquipediaUrl,
+        refTitle: refInfo.title,
+      };
+    }
+
+    if (observedDate && (mouse || mousepad || keyboard || headset || earphones || monitor)) {
+      gearSnap = {
+        type: 'gear',
+        observedDate,
+        gameVersion: inferGameVersion(observedDate, observedDate.slice(0, 4)),
+        mouse,
+        mousepad,
+        monitor,
+        keyboard,
+        headset,
+        earphones,
+        sourceName: hwSourceName,
         sourceUrl: refInfo.url || liquipediaUrl,
         primarySourceUrl: refInfo.url || null,
         liquipediaUrl,
@@ -897,6 +981,7 @@ function parseLiquipediaPage(pageObj) {
     crosshairSnap,
     mouseSnap,
     displaySnap,
+    gearSnap,
   };
 }
 
@@ -1023,6 +1108,14 @@ async function main() {
     }
   }
 
+  // Also query notable active 2025-2026 Tier-1 pros not yet in legacy archive
+  for (const [extraSlug, extraTitle] of Object.entries(EXTRA_LIQUIPEDIA_PROS)) {
+    if (!bySlug.has(extraSlug) && !titleToSlug.has(extraTitle.toLowerCase())) {
+      titleToSlug.set(extraTitle.toLowerCase(), extraSlug);
+      allTitles.push(extraTitle);
+    }
+  }
+
   const liquipediaBySlug = new Map();
   const BATCH_SIZE = 35;
   for (let i = 0; i < allTitles.length; i += BATCH_SIZE) {
@@ -1102,6 +1195,7 @@ async function main() {
     const equipmentSnapshots = [];
     if (lp?.mouseSnap) equipmentSnapshots.push(lp.mouseSnap);
     if (lp?.displaySnap) equipmentSnapshots.push(lp.displaySnap);
+    if (lp?.gearSnap) equipmentSnapshots.push(lp.gearSnap);
 
     // If Liquipedia has a verified dated crosshair table, create a dedicated VERIFIED record!
     let hasVerifiedCrosshair = false;
@@ -1217,6 +1311,90 @@ async function main() {
     };
   }
 
+  // Add newly verified notable pros (not in legacy archive) ONLY when Liquipedia returned a verified Crosshair table
+  let newlyAddedVerifiedCount = 0;
+  for (const [extraSlug] of Object.entries(EXTRA_LIQUIPEDIA_PROS)) {
+    if (playersMeta[extraSlug]) continue;
+    const lp = liquipediaBySlug.get(extraSlug);
+    if (!lp?.crosshairSnap) continue;
+    newlyAddedVerifiedCount++;
+    verifiedCrosshairCount++;
+    verifiedPlayerProfilesCount++;
+
+    const cs = lp.crosshairSnap;
+    const yearNum = Number(cs.observedDate.slice(0, 4));
+    const sameDateMouse = lp.mouseSnap && lp.mouseSnap.observedDate === cs.observedDate ? lp.mouseSnap : null;
+    const sameDateDisplay = lp.displaySnap && lp.displaySnap.observedDate === cs.observedDate ? lp.displaySnap : null;
+    const equipmentSnapshots = [];
+    if (lp.mouseSnap) equipmentSnapshots.push(lp.mouseSnap);
+    if (lp.displaySnap) equipmentSnapshots.push(lp.displaySnap);
+    if (lp.gearSnap) equipmentSnapshots.push(lp.gearSnap);
+
+    const verifiedRec = {
+      id: `${extraSlug}-${cs.observedDate}`,
+      slug: extraSlug,
+      player: lp.displayName,
+      realName: lp.realName || lp.displayName,
+      team: cs.team || lp.currentTeam || null,
+      teamColor: '#f59e0b',
+      role: lp.role || null,
+      year: cs.observedDate.slice(0, 4),
+      observedDate: cs.observedDate,
+      eraOrder: yearNum * 10000 + Number(cs.observedDate.slice(5, 7)) * 100 + Number(cs.observedDate.slice(8, 10)),
+      gameVersion: cs.gameVersion,
+      tournament: cs.tournament || null,
+      tag: cs.tournament || `${cs.gameVersion} Verified (${cs.observedDate})`,
+      hltvRank: null,
+      featuredRank: 45,
+      shareCode: cs.shareCode,
+      cs2Code: cs.cs2Code,
+      resolution: sameDateDisplay?.resolution || null,
+      aspectRatio: sameDateDisplay?.aspectRatio || null,
+      scaling: sameDateDisplay?.scaling || null,
+      dpi: sameDateMouse?.dpi ?? null,
+      sens: sameDateMouse?.sens ?? null,
+      edpi: sameDateMouse?.edpi ?? null,
+      edpiComputed: Boolean(sameDateMouse?.edpiComputed),
+      zoomSensitivity: sameDateMouse?.zoomSensitivity ?? null,
+      pollingRate: sameDateMouse?.pollingRate ?? null,
+      avatar: null,
+      settings: cs.settings,
+      commands: generateCrosshairConVars(cs.settings),
+      verificationStatus: 'verified',
+      sourceName: cs.sourceName,
+      sourceUrl: cs.sourceUrl,
+      primarySourceUrl: cs.primarySourceUrl,
+      liquipediaUrl: cs.liquipediaUrl,
+      refTitle: cs.matchOrRefTitle || null,
+      eraCount: 1,
+    };
+    finalRecords.push(verifiedRec);
+
+    playersMeta[extraSlug] = {
+      playerId: extraSlug,
+      slug: extraSlug,
+      player: lp.displayName,
+      realName: lp.realName || null,
+      aliases: [],
+      status: lp.status && lp.status !== 'unknown' ? lp.status : 'active',
+      currentTeam: lp.currentTeam || null,
+      country: lp.country || null,
+      role: lp.role || null,
+      liquipediaUrl: lp.liquipediaUrl || null,
+      liquipediaRevId: lp.revid || null,
+      lastVerifiedDate: cs.observedDate || lp.revTimestamp || null,
+      hasVerifiedCrosshair: true,
+      hasProfilePage: true,
+      featured: false,
+      featuredRank: 45,
+      eraCount: 1,
+      gameVersions: [cs.gameVersion],
+      equipmentSnapshots,
+      teamHistory: lp.teamHistory || [],
+    };
+  }
+  console.log(`Added ${newlyAddedVerifiedCount} newly verified active CS2 pros from Liquipedia`);
+
   // Sort finalRecords cleanly: featured rank, verified first, newest era first
   finalRecords.sort((a, b) => {
     const fa = FEATURED_SLUGS.indexOf(a.slug);
@@ -1242,13 +1420,15 @@ async function main() {
   const auditReport = {
     generatedAt: new Date().toISOString(),
     totalRecords: finalRecords.length,
-    totalUniquePlayers: bySlug.size,
+    totalUniquePlayers: Object.keys(playersMeta).length,
     verifiedProfilePages: verifiedPlayerProfilesCount,
-    awaitingVerificationPlayers: bySlug.size - verifiedPlayerProfilesCount,
+    awaitingVerificationPlayers: Object.keys(playersMeta).length - verifiedPlayerProfilesCount,
     verifiedCrosshairRecords: verifiedCrosshairCount,
     unverifiedArchiveRecords: finalRecords.length - verifiedCrosshairCount,
     playersWithMouseSnapshots: Object.values(playersMeta).filter((p) => p.equipmentSnapshots.some((e) => e.type === 'mouse')).length,
     playersWithDisplaySnapshots: Object.values(playersMeta).filter((p) => p.equipmentSnapshots.some((e) => e.type === 'display')).length,
+    playersWithGearSnapshots: Object.values(playersMeta).filter((p) => p.equipmentSnapshots.some((e) => e.type === 'gear')).length,
+    newlyAddedVerifiedPros: newlyAddedVerifiedCount,
     featuredVerified: FEATURED_SLUGS.map((s) => ({
       slug: s,
       player: playersMeta[s]?.player,

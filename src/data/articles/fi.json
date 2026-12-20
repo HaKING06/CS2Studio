@@ -1,5 +1,143 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "CS2 Pakettihäviö, Jitter & Mikrotökkiminen — Korjausopas 2026",
+      "metaTitle": "CS2 Packet Loss, Jitter & Tökkiminen Korjaus (2026) — CS2 Studio",
+      "metaDesc": "Korjaa pakettihäviö, jitter ja korkean FPS:n mikrotökkiminen CS2:ssa Steam Telemetria-HUD:n, Ethernet-säätöjen ja cl_net_buffer_ticksin avulla.",
+      "keywords": [
+        "CS2 packet loss korjaus",
+        "CS2 jitter korjaus",
+        "CS2 tökkii korkea FPS",
+        "cl_net_buffer_ticks"
+      ],
+      "tags": [
+        "Packet Loss & Jitter",
+        "Frametime & FPS",
+        "Telemetria",
+        "Vianmääritys"
+      ],
+      "summary": "Erota koneen frametime-piikit verkon jitteristä CS2:n telemetrialla ja tee kohdennettu diagnostiikka.",
+      "ctaLabels": [
+        "Avaa Suorituskykytarkistus",
+        "Tarkista .cfg Config Labissa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Kytke CS2 Telemetria-HUD päälle ensin",
+          "body": "Ota Frame Time, Ping ja Misdelivery käyttöön CS2:ssa tai konsolissa nähdäksesi, onko syy paikallinen vai verkossa."
+        },
+        {
+          "heading": "2. Korjaa pakettihäviö ja jitter",
+          "body": "Vaihda Wi-Fistä Ethernet-kaapeliin ja poista Laitehallinnasta Energy Efficient Ethernet, Green Ethernet ja LSO. Käytä cl_net_buffer_ticks 1 vain jos jitter jatkuu."
+        },
+        {
+          "heading": "3. Poista mikrotökkiminen 250+ FPS:llä",
+          "body": "Testaa offline-tilassa map de_mirage. Jos nykiminen jatkuu paikallisesti, poista vanhat CS:GO-käynnistysparametrit (-high, -threads)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Miksi CS2 nykii 250 FPS:llä ja 0 % pakettihäviöllä?",
+          "a": "Keskiarvo-FPS peittää lyhyet frametime-piikit, ja jitter näkyy myös 0 % häviöllä."
+        },
+        {
+          "q": "Pitäisikö cl_net_buffer_ticks olla 0 vai 1?",
+          "a": "Pidä 0 vakaalla kaapelilla; nosta 1:een vain toistuvassa jitterissä."
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2: VAC Ei Voinut Vahvistaa Istuntoa, Mikrofoni & Autoexec — Korjaukset",
+      "metaTitle": "CS2 VAC-virhe, Mikrofoni & Autoexec Korjaukset — CS2 Studio",
+      "metaDesc": "Toimivat korjaukset 3 yleisimpään CS2-ongelmaan: VAC-vahvistusvirhe (bcdedit), mykkä mikrofoni ja latautumaton autoexec.cfg.",
+      "keywords": [
+        "VAC ei voinut vahvistaa CS2",
+        "CS2 mikrofoni ei toimi",
+        "CS2 autoexec ei lataudu",
+        "host_writeconfig"
+      ],
+      "tags": [
+        "VAC-virhe",
+        "Mikrofoni",
+        "Autoexec",
+        "Käynnistysasetukset"
+      ],
+      "summary": "Poista VAC-esto, palauta mikrofonin ääni Steamissa/Windowsissa ja varmista autoexec.cfg:n latautuminen.",
+      "ctaLabels": [
+        "Tarkista .cfg Config Labissa",
+        "Luo Puhdas autoexec.cfg"
+      ],
+      "sections": [
+        {
+          "heading": "1. Korjaa ”VAC ei voinut vahvistaa peli-istuntoasi”",
+          "body": "Sulje Steam kokonaan, käynnistä järjestelmänvalvojana ja tarkista CS2-tiedostojen eheys. Tarvittaessa aja Admin CMD:ssä bcdedit /deletevalue nointegritychecks ja loadoptions sekä käynnistä uudelleen."
+        },
+        {
+          "heading": "2. Korjaa toimimaton mikrofoni CS2:ssa",
+          "body": "Valitse oikea mikrofoni Steam-peittokuvasta (Shift+Tab → Ääni) ja aseta se oletus- ja viestintälaitteeksi Windowsissa (mmsys.cpl). Konsoliin voice_modenable 1 ja voice_always_sample_mic 0."
+        },
+        {
+          "heading": "3. Varmista autoexec.cfg:n latautuminen",
+          "body": "Tarkista polku \\game\\csgo\\cfg\\autoexec.cfg (ei piilotettua .txt-päätettä), lopeta host_writeconfig-rivillä ja siivoa vanhat -high/-threads-parametrit."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Tarvitaanko +exec autoexec.cfg käynnistysasetuksiin?",
+          "a": "CS2 lataa oikein sijoitetun autoexecin yleensä automaattisesti, mutta +exec autoexec.cfg on varma varmistus."
+        },
+        {
+          "q": "Miksi CS2-asetukseni nollaantuvat?",
+          "a": "Pilven cs2_user_convars voi ristiriitailla autoexecin kaksoiskomentojen kanssa — tarkista Config Labilla."
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3 Stretched Ilman Mustia Palkkeja — NVIDIA, AMD & Pro-Opas",
+      "metaTitle": "CS2 4:3 Venytetty Ilman Mustia Palkkeja (NVIDIA & AMD) — CS2 Studio",
+      "metaDesc": "Poista 4:3 mustat reunat (1280x960 / 1024x768) NVIDIA- ja AMD-asetuksista ja lue miksi pro-pelaajat pitävät m_yaw-arvon 0.022:ssa.",
+      "keywords": [
+        "CS2 4:3 stretched",
+        "CS2 mustat palkit pois",
+        "CS2 1280x960",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 Stretched",
+        "NVIDIA & AMD",
+        "1280x960",
+        "Pro-asetukset"
+      ],
+      "summary": "Ota terävä 4:3 Stretched käyttöön NVIDIA- ja AMD-korteilla, suojaa lihasmuisti m_yaw 0.022 -arvolla ja selaa 515 pro-profiilia.",
+      "ctaLabels": [
+        "Selaa 515 Pro-Profiilia",
+        "Vertaile Tähtäimiä Rinnakkain"
+      ],
+      "sections": [
+        {
+          "heading": "1. NVIDIA Ohjauspaneeli: 4:3 Koko näyttö",
+          "body": "Valitse Työpöydän koon ja sijainnin säätö → Koko näyttö, skaalaus GPU:lle ja rasti ruutuun Ohita pelien määrittämä skaalaustila."
+        },
+        {
+          "heading": "2. AMD Software: Adrenalin Edition",
+          "body": "Ota GPU-skaalaus käyttöön Pelit → Näyttö -kohdasta ja aseta skaalaustilaksi Koko paneeli (Full Panel)."
+        },
+        {
+          "heading": "3. Pro-resoluutiot ja m_yaw 0.022",
+          "body": "donk, ZywOo, m0NESY ja XANTARES pelaavat 1280×960 4:3 Stretched, ropz 1920×1080 16:9. Pidä m_yaw arvossa 0.022 säilyttääksesi tarkan cm/360°-tuntuman."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Kannattaako m_yaw muuttaa 0.0165:een 4:3:lla?",
+          "a": "Ei — se muuttaa todellista kääntymismatkaa (cm/360°) ja sotkee lihasmuistin."
+        },
+        {
+          "q": "Mikä on suosituin 4:3-resoluutio ammattilaisilla?",
+          "a": "1280×960 (4:3 Stretched) on selkeä ykkönen."
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "Parhaat CS2-yhteisöpalvelimet (Aim, Retake, Surf, KZ) & Tyhjän Kartan Koodit (2026)",
       "metaTitle": "Parhaat CS2-palvelimet & Tyhjän Kartan Opas (2026) — CS2 Studio",

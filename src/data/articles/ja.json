@@ -1,5 +1,143 @@
 {
   "articles": {
+    "cs2-packet-loss-jitter-micro-stutter-fps-fix": {
+      "title": "CS2 パケットロス・ジッター・高FPSカクつき完全対策ガイド（2026）",
+      "metaTitle": "CS2 パケットロス・ジッター・カクつき対策 — CS2 Studio",
+      "metaDesc": "SteamテレメトリHUD、有線LANの省電力解除、cl_net_buffer_ticksを使ってCS2のパケットロスとマイクロスタッターを解消。",
+      "keywords": [
+        "CS2 パケットロス 対策",
+        "CS2 ジッター",
+        "CS2 高FPS カクつき",
+        "cl_net_buffer_ticks"
+      ],
+      "tags": [
+        "パケットロス & ジッター",
+        "フレームタイム & FPS",
+        "テレメトリ",
+        "トラブル解決"
+      ],
+      "summary": "CS2内蔵テレメトリHUDでPC側のフレームタイム急増と回線ジッターを正確に切り分け、診断ツールで最適解を見つけましょう。",
+      "ctaLabels": [
+        "CS2 パフォーマンス診断を開く",
+        "Config Labで競合を診断"
+      ],
+      "sections": [
+        {
+          "heading": "1. 設定変更前にCS2テレメトリHUDを表示する",
+          "body": "設定またはコンソール（cl_hud_telemetry_frametime_show 2等）でFrame Time・Ping・Misdeliveryを表示し、PC側か回線側かを見極めます。"
+        },
+        {
+          "heading": "2. パケットロス・ジッターとラバーバンディング対策",
+          "body": "Wi-Fiから有線LANへ切り替え、デバイスマネージャーでEnergy Efficient Ethernet・Green Ethernet・LSOを無効化。ジッターが残る場合のみcl_net_buffer_ticks 1を設定します。"
+        },
+        {
+          "heading": "3. 250+ FPSでも起きるマイクロスタッター対策",
+          "body": "map de_mirageのオフラインで確認し、ローカルでも起きる場合は古いCS:GO起動オプション（-high、-threads）を削除して診断で比較します。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "250 FPS・ロス0%なのにカクつくのはなぜ？",
+          "a": "平均FPSは瞬間的なフレームタイム急増（ms）を隠し、0%ロスでもジッターが発生することがあります。"
+        },
+        {
+          "q": "cl_net_buffer_ticksは0と1どちらが良い？",
+          "a": "安定した有線回線では0、ジッター警告が頻発する場合のみ1パケットにしてください。"
+        }
+      ]
+    },
+    "cs2-vac-unable-to-verify-mic-autoexec-fix": {
+      "title": "CS2 VACセッション検証失敗・マイク無音・Autoexec不読込の解決法",
+      "metaTitle": "CS2 VACエラー・マイク・Autoexec解決ガイド — CS2 Studio",
+      "metaDesc": "CS2で最も検索される3大トラブルを解決：VACゲームセッション検証不可（bcdedit）、マイクが反応しない問題、autoexec.cfgが読み込まれない原因。",
+      "keywords": [
+        "VAC ゲームセッションを検証できませんでした CS2",
+        "CS2 マイク 反応しない",
+        "CS2 autoexec 読み込まれない",
+        "host_writeconfig"
+      ],
+      "tags": [
+        "VACエラー",
+        "マイク設定",
+        "Autoexec",
+        "起動オプション"
+      ],
+      "summary": "VAC検証エラー解除、Steam/Windowsマイク競合の修正、autoexec.cfgを確実に読み込む手順をまとめました。",
+      "ctaLabels": [
+        "Config Labで.cfgを検査",
+        "クリーンなautoexec.cfgを作成"
+      ],
+      "sections": [
+        {
+          "heading": "1. 「VACがゲームセッションを検証できませんでした」の対処",
+          "body": "Steamを完全終了して管理者として再起動し、CS2ファイル整合性を確認。続く場合は管理者CMDでbcdedit /deletevalue nointegritychecksとloadoptionsを実行し再起動します。"
+        },
+        {
+          "heading": "2. CS2でマイクが聞こえない・途切れる対処",
+          "body": "Steamオーバーレイ（Shift+Tab → 音声）で正しいマイクを選び、Windowsサウンド（mmsys.cpl）で既定・通信デバイスの両方に設定。コンソールでvoice_modenable 1とvoice_always_sample_mic 0を確認します。"
+        },
+        {
+          "heading": "3. autoexec.cfgが読み込まれない原因",
+          "body": "\\game\\csgo\\cfg\\autoexec.cfgに配置し（.txt拡張子に注意）、末尾にhost_writeconfigを記述。-highや-threadsなどの古い起動オプションは外します。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "起動オプションに+exec autoexec.cfgは必須ですか？",
+          "a": "正しい場所なら通常自動読込されますが、保険として+exec autoexec.cfgを入れても問題ありません。"
+        },
+        {
+          "q": "再起動すると設定が戻るのはなぜ？",
+          "a": "クラウドのcs2_user_convarsとautoexecの重複が競合している可能性があります。Config Labで確認できます。"
+        }
+      ]
+    },
+    "cs2-4-3-stretched-black-bars-nvidia-amd-fix": {
+      "title": "CS2 4:3引き伸ばし（Stretched）黒帯消し設定 — NVIDIA / AMD & プロ解像度",
+      "metaTitle": "CS2 4:3引き伸ばし黒帯消し設定（NVIDIA・AMD）— CS2 Studio",
+      "metaDesc": "NVIDIAコントロールパネルとAMD Adrenalinで1280x960・1024x768の黒帯を消す手順と、プロがm_yaw 0.022を変えない理由。",
+      "keywords": [
+        "CS2 4:3 引き伸ばし",
+        "CS2 黒帯 消す NVIDIA",
+        "CS2 1280x960",
+        "m_yaw 0.022"
+      ],
+      "tags": [
+        "4:3 引き伸ばし",
+        "NVIDIA & AMD",
+        "1280x960",
+        "プロ設定"
+      ],
+      "summary": "NVIDIA/AMDでくっきりした4:3 Stretchedを設定し、m_yaw 0.022で実cm/360°を保ちつつ515名の検証済みプロ設定を比較しましょう。",
+      "ctaLabels": [
+        "515名の検証済みプロ設定を見る",
+        "クロスヘアを並べて比較"
+      ],
+      "sections": [
+        {
+          "heading": "1. NVIDIAコントロールパネルで4:3全画面表示",
+          "body": "「デスクトップのサイズと位置の調整」で全画面表示を選び、スケーリング実行をGPUに、ゲーム側のスケーリングモードを上書きにチェックを入れて適用します。"
+        },
+        {
+          "heading": "2. AMD Software: Adrenalin Editionの設定",
+          "body": "ゲーム→ディスプレイからGPUスケーリングを有効にし、スケーリングモードを「フルパネル」に設定します。"
+        },
+        {
+          "heading": "3. プロ解像度とm_yaw 0.022を守る理由",
+          "body": "donk・ZywOo・m0NESY・XANTARESは1280×960 4:3 Stretched、ropzは1920×1080 16:9を使用。横移動が速く見えてもm_yawは既定の0.022のままにすることで筋肉記憶を守れます。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "4:3引き伸ばしでm_yawを0.0165に変えるべき？",
+          "a": "いいえ。実際の振り向き距離（cm/360°）が変わりエイム感覚が崩れます。"
+        },
+        {
+          "q": "プロに最も人気の4:3解像度は？",
+          "a": "1280×960（4:3 Stretched）が圧倒的トップです。"
+        }
+      ]
+    },
     "cs2-community-servers-empty-map-connect-guide": {
       "title": "CS2 おすすめコミュニティサーバー（Aim・Retake・Surf・KZ）＆空きマップ接続コード (2026)",
       "metaTitle": "CS2 おすすめサーバー＆空きマップ接続ガイド (2026) — CS2 Studio",
