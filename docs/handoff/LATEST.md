@@ -1,8 +1,8 @@
 # LATEST Handoff Özeti
 
 - **Son Güncelleme:** 2026-12-20 · **Ajan:** Antigravity
-- **Sürüm:** `0.15.0` · **Dal ve Dayanak:** `main` (`bbf3a1d` / `v0.14.0` üstünde)
-- **Canlı Yayın (`https://cs2studio.haking.tr/`):** Push sonrası Cloudflare üretim dağıtımı beklenip canlı doğrulama tamamlanacaktır.
+- **Sürüm:** `0.15.0` · **Dal ve Dayanak:** `main` (`a74d08f` / `v0.15.0`, `bbf3a1d` üstünde)
+- **Canlı Yayın (`https://cs2studio.haking.tr/`):** Doğrulandı — `Workers Builds: cs2studio` `2026-12-20T12:16:00Z` (`success`, commit `a74d08f`), canlı `<meta name="app-version" content="0.15.0">`, canlı Playwright `LIVE_PASS` (`24` alt sitemap, `21` `/servers/`, `21` `/about/`, `357` editoryal makale, `/llms.txt`, `/tr/` Support modalı iki destek linkiyle, `/tr/about/` & `/ar/about/` RTL, `/tr/servers/` `59` kart + `specialty` + `cs2studio@haking.tr` bildirim linki, `/ru/servers/` & `/uk/servers/` `1280px` sıfır üst menü taşması, `donk` `41.6 cm` + `SteelSeries QcK+` + `HyperX Cloud II`, `Techno4K`, `rain`, `3` yeni makale, `390px`/`768px` TR & AR RTL sıfır taşma, `0` konsol/HTTP hatası).
 - **Son Teslim (`v0.15.0` — 59 Çok Ülkeli/Özel Sunucu, 20 Dilli Destek Ol Modalı, Hakkında/Çerezler, Pro Ekipman Arşivi & Top CS2 Sorun Çözümleri):**
   - **59 Doğrulanmış Sunucu & Boş Harita Merkezi (`/servers/`):** `7` kategori (`Özel Modlar & ZE/JB` dahil), `10` bölge filtresi (TR, Batı/Orta Avrupa, İskandinavya, BDT, Amerika/BR/LATAM, Asya/Okyanusya, MENA, Offline `0` Ping), `9` Steam Atölye haritası, her kartta görünür eklenme/doğrulama tarihi ve `cs2studio@haking.tr` bozuk sunucu bildirim linkleri.
   - **20 Dilli "♥ Destek Ol" Modalı & "Hakkında / Çerezler" Sayfası (`/about/`):** Sağ üst düğme çift seçenekli (Buy Me a Coffee + Steam Trade `partner=1800489426`) destek penceresine dönüştürüldü; `/about/` ve `/[lang]/about/` sayfalarına tek kişilik proje hikâyesi, `localStorage`/çerez şeffaflığı + canlı tarayıcı kayıt temizleyici ve destek kartları eklendi.
