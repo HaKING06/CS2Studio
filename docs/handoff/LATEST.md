@@ -1,8 +1,8 @@
 # LATEST Handoff Özeti
 
 - **Son Güncelleme:** 2026-12-20 · **Ajan:** Antigravity
-- **Sürüm:** `0.14.0` · **Dal ve Dayanak:** `main` (`cf3fbca` / `v0.13.1` üstünde)
-- **Canlı Yayın (`https://cs2studio.haking.tr/`):** Push sonrası Cloudflare üretim dağıtımı beklenip canlı doğrulama tamamlanacaktır.
+- **Sürüm:** `0.14.0` · **Dal ve Dayanak:** `main` (`262574c` / `v0.14.0`, `cf3fbca` üstünde)
+- **Canlı Yayın (`https://cs2studio.haking.tr/`):** Doğrulandı — `Workers Builds: cs2studio` `2026-12-20T11:28:34Z` (`success`, commit `262574c`), canlı `<meta name="app-version" content="0.14.0">`, canlı `/sitemap.xml` (`24` alt sitemap), `/sitemaps/core.xml` (`21` `/servers/`), `/sitemaps/articles.xml` (`294`), `/llms.txt`, `/robots.txt`, `/tr/servers/`, `/servers/`, `/ja/servers/`, `/ru/servers/` (`1280px` sıfır menü taşması), `/ar/servers/` (`390px`/`768px` RTL sıfır taşma) ve `2` yeni makale HTTP `200` / `0` konsol hatasıyla geçti.
 - **Son Teslim (`v0.14.0` — 20 Dilli CS2 Sunucular & Boş Harita Gezme Merkezi + Aralık 2026 Trend Makaleleri):**
   - **CS2 Topluluk Sunucuları & Boş Harita Gezme (`/servers/` ve `/[lang]/servers/`):** `23` kaynak doğrulamalı sunucu/ağ ve Steam Atölye eğitim haritası (`Aim DM`, `Retake`, `1v1`, `Surf/KZ/Bhop`, `Epidemic *.epidemic.gg` skin inceleme, `6` Workshop haritası), `11` haritalı etkileşimli Boş Harita Oluşturucu (`de_cache`, kış `de_cbble` dahil; `freeroam_<map>.cfg` indirme), 4 adımlı `HowTo`/`FAQPage` bağlanma & VAC rehberi ve paylaşılabilir `?cat=&region=&q=` filtreleri (`20` dil + AR RTL, `2.68 kB` gzip istemci kodu).
   - **2 Yeni 20 Dilli SEO Makalesi & Güncel Haber Bandı:** `cs2-community-servers-empty-map-connect-guide` (`2026-12-20`) ve son 1 haftanın en çok aranan güncellemesi `cs2-dec-2026-update-2027-service-medal-furia-stickers` (`2026-12-16`: FURIA Şampiyon stickerları & `%75` indirim, `2027` Hizmet Madalyası `6` rengi, Cache/Mirage/Inferno düzeltmeleri, `11` Ocak Premier 5. Sezon bitişi).
