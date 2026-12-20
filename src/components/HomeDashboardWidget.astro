@@ -3,6 +3,7 @@ import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js'
 import { MAJOR_META, PLAYOFFS_OFFICIAL, SINGAPORE_TEAMS } from '../utils/singaporeMajorData.js';
 import { getArchiveStats } from '../utils/tournaments.js';
 import { getTournamentsUi } from '../utils/tournamentsI18n.js';
+import { getServersUi } from '../utils/serversI18n.js';
 import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
 interface Props {
@@ -14,7 +15,14 @@ const { lang, isPrefixed } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
 const tournUi = getTournamentsUi(lang);
+const serversUi = getServersUi(lang);
 const archiveStats = getArchiveStats();
+const decUpdateHref = getLocalizedPath(
+  lang,
+  'articles',
+  isPrefixed,
+  'cs2-dec-2026-update-2027-service-medal-furia-stickers',
+);
 
 const gf = PLAYOFFS_OFFICIAL?.gf || null;
 const tp = PLAYOFFS_OFFICIAL?.thirdPlace || null;
@@ -36,6 +44,14 @@ const modules = [
     desc: tournUi.homeTournamentsDesc,
     statusId: null,
     statusText: `${archiveStats.totalEvents} · ${archiveStats.span}`,
+  },
+  {
+    key: 'servers' as const,
+    meta: serversUi.homeBadge,
+    title: serversUi.navLabel,
+    desc: serversUi.homeDesc,
+    statusId: null,
+    statusText: serversUi.homeStatus,
   },
   {
     key: 'crosshair' as const,
@@ -135,35 +151,54 @@ const modules = [
         {t('hero.subtitle')}
       </p>
 
-      <!-- Two Primary Troubleshooting & Config Workflows -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+      <!-- Primary Quick Workflows: Performance, Config Lab & Verified CS2 Servers -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
         <a
           href={getLocalizedPath(lang, 'performance-check', isPrefixed)}
-          class="group rounded-xl border border-amber-500/30 bg-amber-500/[0.06] hover:bg-amber-500/[0.12] p-4 transition-colors space-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          class="group rounded-xl border border-amber-500/30 bg-amber-500/[0.06] hover:bg-amber-500/[0.12] p-3.5 transition-colors space-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
         >
           <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-semibold text-zinc-50 group-hover:text-amber-200 transition-colors">
               {t('home.workflowStutterTitle')}
             </span>
-            <span aria-hidden="true" class="text-amber-300 text-sm">→</span>
+            <span aria-hidden="true" class="text-amber-300 text-sm inline-block rtl:rotate-180">→</span>
           </div>
           <p class="text-xs text-zinc-400 leading-relaxed">{t('home.workflowStutterDesc')}</p>
         </a>
         <a
           href={getLocalizedPath(lang, 'config-lab', isPrefixed)}
-          class="group rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] hover:bg-emerald-500/[0.12] p-4 transition-colors space-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          class="group rounded-xl border border-emerald-500/30 bg-emerald-500/[0.06] hover:bg-emerald-500/[0.12] p-3.5 transition-colors space-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
         >
           <div class="flex items-center justify-between gap-2">
             <span class="text-sm font-semibold text-zinc-50 group-hover:text-emerald-200 transition-colors">
               {t('home.workflowConfigTitle')}
             </span>
-            <span aria-hidden="true" class="text-emerald-300 text-sm">→</span>
+            <span aria-hidden="true" class="text-emerald-300 text-sm inline-block rtl:rotate-180">→</span>
           </div>
           <p class="text-xs text-zinc-400 leading-relaxed">{t('home.workflowConfigDesc')}</p>
+        </a>
+        <a
+          href={getLocalizedPath(lang, 'servers', isPrefixed)}
+          class="group rounded-xl border border-sky-500/30 bg-sky-500/[0.06] hover:bg-sky-500/[0.12] p-3.5 transition-colors space-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-zinc-50 group-hover:text-sky-200 transition-colors">
+              {serversUi.homeCtaTitle}
+            </span>
+            <span aria-hidden="true" class="text-sky-300 text-sm inline-block rtl:rotate-180">→</span>
+          </div>
+          <p class="text-xs text-zinc-400 leading-relaxed">{serversUi.homeCtaDesc}</p>
         </a>
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5 pt-1">
+        <a
+          href={decUpdateHref}
+          class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/35 text-amber-200 transition-colors"
+        >
+          <span>{serversUi.trendingCard1Tag}</span>
+          <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+        </a>
         <a
           href={getLocalizedPath(lang, 'tournaments', isPrefixed)}
           class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-zinc-50 hover:bg-zinc-200 text-zinc-950 transition-colors"

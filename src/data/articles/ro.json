@@ -1,5 +1,105 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "Cele Mai Bune Servere CS2 (Aim, Retake, Surf, KZ) și Coduri Hartă Goală (2026)",
+      "metaTitle": "Cele Mai Bune Servere CS2 și Ghid Hartă Goală (2026) — CS2 Studio",
+      "metaDesc": "Servere verificate Aim DM, Retake, 1v1, Surf, KZ și Skin Inspect (connect mirage.epidemic.gg), ID-uri Workshop și comenzi pentru hărți goale.",
+      "keywords": [
+        "servere CS2",
+        "harta goala CS2 comenzi",
+        "conectare server CS2",
+        "servere aim CS2",
+        "CS2 surf",
+        "connect mirage.epidemic.gg"
+      ],
+      "tags": [
+        "Servere CS2",
+        "Hartă Goală",
+        "Aim DM",
+        "Surf și KZ",
+        "Skin Inspect"
+      ],
+      "summary": "De la servere Aim DM și Retake pro până la hărți goale cu 0 ping (map de_mirage / connect mirage.epidemic.gg) și Workshop Steam — cum funcționează și cum te conectezi sigur.",
+      "ctaLabels": [
+        "Deschide Servere CS2 și Generatorul Hartă Goală",
+        "Vezi 88+ Comenzi CS2"
+      ],
+      "sections": [
+        {
+          "heading": "1. Cum Intri Singur pe o Hartă CS2 Goală (0 Ping)",
+          "body": "Deschide consola (~), scrie map de_mirage (sau de_dust2, de_cache, de_cbble) și după încărcare lipește: sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\"."
+        },
+        {
+          "heading": "2. Servere Skin Inspect pe Hartă Goală (Epidemic / CS2Inspects)",
+          "body": "Scrie connect mirage.epidemic.gg în consolă (8 hărți). Alege echipa și trimite !g [cod] sau !i [link] în chat (Y)."
+        },
+        {
+          "heading": "3. Cele Mai Bune Rețele Verificate pe Moduri",
+          "body": "Aim DM: WarmupServer, CYBERSHOKE, XPLAY.GG. Retake: BrutalCS, CYBERSHOKE Retake, PRACC. Mișcare: SurfHeaven (connect 51.89.8.28:27019), CS2KZ. Offline: Aim Botz (map_workshop 3070244462) și CSStats (map_workshop 3070389038)."
+        },
+        {
+          "heading": "4. Siguranța VAC și Comenzile !ws / !g",
+          "body": "Serverele comunitare rulează pluginuri pe server și nu modifică fișierele locale CS2 — zero risc de VAC ban."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Care este cel mai rapid mod de conectare prin IP în CS2?",
+          "a": "Activează consola în Setări → Joc, apasă ~, scrie connect IP:PORT și apasă Enter."
+        },
+        {
+          "q": "Unde găsesc codul de hartă goală fără boți?",
+          "a": "Folosește Generatorul Hartă Goală din pagina Servere CS2 pentru toate cele 11 hărți sau descarcă freeroam.cfg."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "Update CS2 16 Decembrie 2026: Culorile Medaliei 2027, Reducere 75% Stickere FURIA și Premier S5",
+      "metaTitle": "Patch CS2 16 Dec 2026: Medalia 2027, Reducere 75% și Hărți — CS2 Studio",
+      "metaDesc": "Cele mai căutate subiecte CS2 ale săptămânii: notele din 16 dec, autografele campionilor FURIA la -75%, 6 culori ale Medaliei de Serviciu 2027, corecții Cache/Mirage/Inferno și finalul Premier S5 pe 11 ian.",
+      "keywords": [
+        "update CS2 decembrie 2026",
+        "Medalia de Serviciu 2027 CS2 culori",
+        "stickere FURIA reducere 75%",
+        "final Premier Sezonul 5 CS2"
+      ],
+      "tags": [
+        "Patch 16 Dec",
+        "Medalia 2027",
+        "FURIA Campioană",
+        "Reducere 75%",
+        "Premier S5"
+      ],
+      "summary": "Update-ul din 16 decembrie 2026 domină căutările: stickerele campionilor FURIA cu reducere de 75%, Medalia de Serviciu 2027 pregătită pentru 1 ianuarie și corecții pe Cache, Mirage și Inferno.",
+      "ctaLabels": [
+        "Verifică Cache/Mirage/Inferno pe Hartă Goală",
+        "Deschide Arhiva PGL Major Singapore 2026"
+      ],
+      "sections": [
+        {
+          "heading": "1. Stickere Campion FURIA și Reducere 75% în Major Shop",
+          "body": "După victoria FURIA 3–1 cu NAVI în Singapore (MVP: molodoy), Valve a adăugat autografele FalleN, KSCERATO, yuurih, YEKINDAR și molodoy cu reduceri de până la 75%."
+        },
+        {
+          "heading": "2. Medalia de Serviciu 2027 — 6 Culori",
+          "body": "Disponibilă din 1 ianuarie 2027 la Rang 40 (195.000 XP/nivel): Alb/Gri → Verde → Albastru Deschis → Mov → Roz → Roșu."
+        },
+        {
+          "heading": "3. Corecții Hărți și Finalul Premier Sezonul 5 (11 ian 2027)",
+          "body": "Corectate pixel gap-urile pe Cache și Mirage și vizibilitatea/capacul de canal pe Inferno. Premier Sezonul 5 se încheie pe 11 ianuarie 2027 (25 victorii necesare)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Când pot revendica Medalia de Serviciu 2027?",
+          "a": "Începând cu 1 ianuarie 2027 după atingerea și resetarea Rangului 40."
+        },
+        {
+          "q": "Când se termină Premier Sezonul 5?",
+          "a": "Pe 11 ianuarie 2027; ai nevoie de 25 de victorii pentru medalie."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "Cum Activezi Wallhack în 1v1 pe CS2 din Consolă (ent_skeleton PLAYER)",
       "metaTitle": "Cum Activezi Wallhack 1v1 în CS2 (ent_skeleton PLAYER & Lobby Privat) — CS2 Studio",
@@ -540,31 +640,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "16 Dec 2026",
+      "badge": "UPDATE",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "Update 16 Dec: Medalia 2027, -75% Stickere FURIA și Corecții Hărți",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "20 Dec 2026",
+      "badge": "SERVERE",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapore 2026 Pick’Em și Tablou Buchholz Live",
+      "title": "Cele Mai Bune Servere Aim, Retake, Surf, KZ și Hartă Goală CS2",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "13 Dec 2026",
+      "badge": "ARHIVĂ MAJOR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Arhiva PGL Major Singapore 2026 (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "Actualizare Țintă Oct 2026 (Coduri CS... 46 car. și Pro)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "Actualizare Găini CS2: Ouă, Hrană (2 sloturi), Tier List & Consolă",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 CHEATS",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "Cum activezi Wallhack 1v1 în CS2 din consolă? (ent_skeleton PLAYER)",
+      "title": "Wallhack 1v1 CS2 din Consolă (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

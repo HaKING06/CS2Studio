@@ -1,5 +1,105 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "Parhaat CS2-yhteisöpalvelimet (Aim, Retake, Surf, KZ) & Tyhjän Kartan Koodit (2026)",
+      "metaTitle": "Parhaat CS2-palvelimet & Tyhjän Kartan Opas (2026) — CS2 Studio",
+      "metaDesc": "Vahvistetut Aim DM, Retake, 1v1, Surf, KZ ja Skin Inspect -palvelimet (connect mirage.epidemic.gg), Workshop-ID:t ja tyhjän kartan komennot.",
+      "keywords": [
+        "CS2 palvelimet",
+        "tyhjä kartta CS2 komento",
+        "liity CS2 palvelimelle",
+        "CS2 aim palvelimet",
+        "CS2 surf",
+        "connect mirage.epidemic.gg"
+      ],
+      "tags": [
+        "CS2-palvelimet",
+        "Tyhjä Kartta",
+        "Aim DM",
+        "Surf & KZ",
+        "Skinitestaus"
+      ],
+      "summary": "Ammattitason Aim DM- ja Retake-palvelimista 0 pingin tyhjän kartan tutkimiseen (map de_mirage / connect mirage.epidemic.gg) ja Steam Workshop -karttoihin.",
+      "ctaLabels": [
+        "Avaa CS2-palvelimet & Tyhjän Kartan Generaattori",
+        "Selaa 88+ CS2-komentoa"
+      ],
+      "sections": [
+        {
+          "heading": "1. Miten Pääset Yksin Tyhjälle CS2-kartalle (0 Ping)",
+          "body": "Avaa konsoli (~), kirjoita map de_mirage (tai de_dust2, de_cache, de_cbble) ja liitä latauksen jälkeen: sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\"."
+        },
+        {
+          "heading": "2. Skinitestaus Tyhjällä Kartalla (Epidemic / CS2Inspects)",
+          "body": "Kirjoita konsoliin connect mirage.epidemic.gg (8 karttaa). Valitse joukkue ja lähetä !g [koodi] tai !i [linkki] chattiin (Y)."
+        },
+        {
+          "heading": "3. Parhaat Vahvistetut Verkot Pelimuodoittain",
+          "body": "Aim DM: WarmupServer, CYBERSHOKE, XPLAY.GG. Retake: BrutalCS, CYBERSHOKE Retake, PRACC. Liikkuminen: SurfHeaven (connect 51.89.8.28:27019), CS2KZ. Paikallinen: Aim Botz (map_workshop 3070244462) & CSStats (map_workshop 3070389038)."
+        },
+        {
+          "heading": "4. VAC-turvallisuus & !ws / !g",
+          "body": "Yhteisöpalvelimet käyttävät palvelinpuolen lisäosia eivätkä muokkaa CS2-tiedostojasi — ei VAC-riskiä."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Mikä on nopein tapa liittyä CS2-palvelimelle IP:llä?",
+          "a": "Ota konsoli käyttöön Asetukset → Peli, paina ~, kirjoita connect IP:PORT ja Enter."
+        },
+        {
+          "q": "Mistä saan tyhjän kartan koodin ilman botteja?",
+          "a": "Käytä CS2-palvelimet-sivun Tyhjän Kartan Generaattoria 11 kartalle tai lataa freeroam.cfg."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "CS2 Päivitys 16.12.2026: 2027 Service Medal -värit, 75% FURIA-tarra-ale & Premier Kausi 5",
+      "metaTitle": "CS2 Päivitys 16.12.2026: 2027 Mitali, 75% Ale & Karttakorjaukset — CS2 Studio",
+      "metaDesc": "Viikon haetuimmat CS2-aiheet: 16.12. päivitys, FURIA-mestaruustarrat -75%, 2027 Service Medal 6 väriä, Cache/Mirage/Inferno-korjaukset ja Premier Kausi 5 päättyy 11.1.",
+      "keywords": [
+        "CS2 päivitys joulukuu 2026",
+        "2027 Service Medal CS2 värit",
+        "FURIA tarra ale 75%",
+        "Premier Kausi 5 päättyy"
+      ],
+      "tags": [
+        "16.12. Päivitys",
+        "Mitali 2027",
+        "FURIA Mestari",
+        "75% Ale",
+        "Premier S5"
+      ],
+      "summary": "16. joulukuuta 2026 julkaistu CS2-päivitys on viikon suosituin aihe: FURIA-mestaruustarrat 75% alennuksessa, 2027 Service Medal 1. tammikuuta varten sekä korjaukset Cacheen, Mirageen ja Infernoon.",
+      "ctaLabels": [
+        "Tutki Cache/Mirage/Inferno Tyhjällä Kartalla",
+        "Avaa PGL Major Singapore 2026 Arkisto"
+      ],
+      "sections": [
+        {
+          "heading": "1. FURIA-mestaruustarrat & 75% Major-ale",
+          "body": "FURIAn 3–1-voiton jälkeen NAVIsta (MVP: molodoy) Valve julkaisi FalleN-, KSCERATO-, yuurih-, YEKINDAR- ja molodoy-nimikirjoitukset sekä jopa 75% alennuksen."
+        },
+        {
+          "heading": "2. 2027 Service Medal — 6 Väritasoa",
+          "body": "Avautuu 1.1.2027 tasolla 40 (195 000 XP/taso): Valkoinen/Harmaa → Vihreä → Vaaleansininen → Violetti → Pinkki → Punainen."
+        },
+        {
+          "heading": "3. Karttakorjaukset & Premier Kausi 5 Päättyy 11.1.2027",
+          "body": "Cache- ja Mirage-pikseliraot sekä Infernon näkyvyys ja kaivonkansi korjattiin. Premier Kausi 5 päättyy 11.1.2027 (25 voittoa vaaditaan)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Milloin 2027 Service Medal on lunastettavissa?",
+          "a": "1. tammikuuta 2027 alkaen saavuttamalla ja nollaamalla profiilitason 40."
+        },
+        {
+          "q": "Milloin Premier Kausi 5 päättyy?",
+          "a": "11. tammikuuta 2027; mitaliin vaaditaan 25 voittoa."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "Miten Saada 1v1 Wallhack Päälle CS2 Konsolista (ent_skeleton PLAYER)",
       "metaTitle": "CS2 1v1 Wallhack Päälle Konsolilla (ent_skeleton PLAYER & Privaatti) — CS2 Studio",
@@ -539,31 +639,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "16.12.2026",
+      "badge": "PÄIVITYS",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "16.12. Päivitys: 2027 Mitali, 75% FURIA-ale & Karttakorjaukset",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "20.12.2026",
+      "badge": "PALVELIMET",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapore 2026 Pick’Em & Live Buchholz -kaavio",
+      "title": "Parhaat CS2 Aim, Retake, Surf, KZ -palvelimet & Tyhjä Kartta",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "13.12.2026",
+      "badge": "MAJOR-ARKISTO",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "PGL Major Singapore 2026 Arkisto (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "Lokakuu 2026 Crosshair Shader -päivitys (46 mrk CS... & Pro)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "CS2 Kanapäivitys: Munat, Rehu (2 paikkaa), Tier List & Konsoli",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 KOODIT",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "Miten laittaa 1v1 Wallhack päälle CS2-konsolista? (ent_skeleton PLAYER)",
+      "title": "CS2 1v1 Wallhack & Konsolikomennot (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

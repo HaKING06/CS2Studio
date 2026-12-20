@@ -1,5 +1,105 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "CS2 最佳社区服务器（练枪、回防、滑翔、KZ）与空图跑图连接代码大全 (2026)",
+      "metaTitle": "CS2 最佳社区服务器与空图跑图代码 (2026) — CS2 Studio",
+      "metaDesc": "精选已验证的 CS2 练枪 DM、回防、1v1、滑翔、KZ 与皮肤检视服（connect mirage.epidemic.gg）、创意工坊 ID 及 0 延迟单人空图指令。",
+      "keywords": [
+        "CS2 社区服务器",
+        "CS2 空图跑图指令",
+        "CS2 连接服务器方法",
+        "CS2 练枪服",
+        "CS2 滑翔服",
+        "connect mirage.epidemic.gg"
+      ],
+      "tags": [
+        "CS2 服务器",
+        "空图跑图",
+        "Aim DM",
+        "滑翔与KZ",
+        "皮肤检视服"
+      ],
+      "summary": "从职业级练枪死斗、回防服务器到 0 延迟单人空图逛图（map de_mirage / connect mirage.epidemic.gg）与创意工坊练枪图，全面解析 CS2 社区服原理与安全连接方法。",
+      "ctaLabels": [
+        "打开精选服务器目录与空图生成器",
+        "浏览 88+ CS2 控制台指令"
+      ],
+      "sections": [
+        {
+          "heading": "1. 如何独自进入一张完全空荡的 CS2 地图（0 延迟）",
+          "body": "打开控制台 (~) 输入 map de_mirage（或 de_dust2、de_cache、de_cbble），加载完成后粘贴：sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\"。按 V 即可自由穿墙飞行。"
+        },
+        {
+          "heading": "2. 空图皮肤检视服务器（Epidemic / CS2Inspects）",
+          "body": "控制台输入 connect mirage.epidemic.gg（支持 8 张主流地图）。选好阵营后在游戏聊天框 (Y) 发送 !g [生成码] 或 !i [检视链接]，切勿输在控制台。"
+        },
+        {
+          "heading": "3. 各模式精选已验证平台",
+          "body": "练枪热身：WarmupServer、CYBERSHOKE、XPLAY.GG。回防与战队约战：BrutalCS、CYBERSHOKE Retake、PRACC。身法：SurfHeaven（connect 51.89.8.28:27019）、CS2KZ。本地 0 延迟工坊图：Aim Botz（map_workshop 3070244462）与 CSStats（map_workshop 3070389038）。"
+        },
+        {
+          "heading": "4. 社区服务器原理与 VAC 安全性",
+          "body": "社区服通过服务器端插件运行，不会修改本地 CS2 文件，进入社区服或使用临时 !ws / !g 皮肤检视绝不会导致 VAC 封禁。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "如何通过 IP 快速连接 CS2 服务器？",
+          "a": "在设置 → 游戏中开启开发者控制台，按 ~ 输入 connect IP:PORT 回车即可。"
+        },
+        {
+          "q": "如何生成无机器人、无时间限制的空图跑图代码？",
+          "a": "前往 CS2 服务器页面的空图生成器，任选 11 张地图（含 Cache 与冬季古堡）即可一键复制或下载 freeroam.cfg。"
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "CS2 2026年12月16日更新：2027服役勋章颜色、FURIA Major印花2.5折与优先S5截止日期",
+      "metaTitle": "CS2 12月16日更新：2027勋章颜色、75%印花促销与地图修复 — CS2 Studio",
+      "metaDesc": "近7天 CS2 最热搜索汇总：12月16日官方更新日志、FURIA 新加坡冠军签名与 Major 商店 75% 折扣、2027 服役勋章 6 级配色、Cache/Mirage/Inferno 修复及优先模式 S5 1月11日截止。",
+      "keywords": [
+        "CS2 2026年12月更新",
+        "CS2 2027 服役勋章颜色",
+        "FURIA Major 印花打折",
+        "CS2 优先模式第5赛季结束时间"
+      ],
+      "tags": [
+        "12月16日更新",
+        "2027服役勋章",
+        "FURIA冠军",
+        "2.5折促销",
+        "优先S5"
+      ],
+      "summary": "Valve 12 月 16 日更新成为本周 CS2 最热门话题：FURIA 新加坡 Major 冠军签名印花上架并开启最高 75% 折扣，2027 服役勋章 6 级配色实装文件，Cache、Mirage 与 Inferno 同步修复。",
+      "ctaLabels": [
+        "用空图跑图器查看 Cache/Mirage/Inferno 修复",
+        "查看新加坡 Major 2026 完整档案"
+      ],
+      "sections": [
+        {
+          "heading": "1. FURIA 冠军签名印花与 Major 商店 2.5 折促销",
+          "body": "FURIA 3–1 击败 NAVI 夺得新加坡 Major 后（MVP：molodoy），Valve 上架 FalleN、KSCERATO、yuurih、YEKINDAR、molodoy 冠军签名，并对全部新加坡 Major 印花开启最高 75% 折扣（金色由 3000 代币降至 750）。"
+        },
+        {
+          "heading": "2. 2027 服役勋章 6 级颜色（2027年1月1日开放）",
+          "body": "达到个人资料 40 级并重置即可领取（每级 195,000 XP）：1级白/灰 → 2级绿 → 3级浅蓝 → 4级紫 → 5级粉 → 6级红。"
+        },
+        {
+          "heading": "3. Cache/Mirage/Inferno 修复与优先模式 S5（1月11日结束）",
+          "body": "修复了 Cache A 点弹药箱缝隙、Mirage A 点像素缝隙与穿射问题以及 Inferno 视野与井盖投掷物碰撞。优先模式 S5 将于 2027 年 1 月 11 日结束（需 25 胜）。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "什么时候可以领取 CS2 2027 服役勋章？",
+          "a": "2027 年 1 月 1 日起达到 40 级并重置军衔即可领取。"
+        },
+        {
+          "q": "CS2 优先模式第 5 赛季何时结束？",
+          "a": "将于 2027 年 1 月 11 日结束，领取赛季勋章需满足 25 胜及有效段位。"
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "CS2 1v1 怎么开控制台透视 (ent_skeleton PLAYER) — 单挑透视与防封全教程",
       "metaTitle": "CS2 1v1 控制台开透视指令 (ent_skeleton PLAYER & 私人房) — CS2 Studio",
@@ -546,31 +646,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "2026年12月16日",
+      "badge": "更新日志",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "12月16日更新：2027服役勋章、FURIA 印花 2.5 折与地图修复",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "2026年12月20日",
+      "badge": "服务器",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL 2026 新加坡 Major Pick’Em 预测与实时布赫霍尔茨 (Buchholz) 对阵树",
+      "title": "CS2 最佳练枪、回防、滑翔、KZ 服务器与空图连接代码",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "2026年12月13日",
+      "badge": "MAJOR 档案",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "PGL 新加坡 Major 2026 完整档案 (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "2026年10月准星着色器更新（46字符 CS... 代码与职业历史）",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "CS2 宠物小鸡更新：鸡蛋、每周掉落 2 格饲料、品种榜与控制台查过期",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 指令",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "CS2 1v1 怎么在控制台开透视？(ent_skeleton PLAYER 完整教程)",
+      "title": "CS2 1v1 透视控制台指令 (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

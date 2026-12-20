@@ -1,5 +1,105 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "Nejlepší CS2 Komunitní Servery (Aim, Retake, Surf, KZ) a Kódy Prázdné Mapy (2026)",
+      "metaTitle": "Nejlepší CS2 Servery a Návod Prázdná Mapa (2026) — CS2 Studio",
+      "metaDesc": "Ověřené servery Aim DM, Retake, 1v1, Surf, KZ a Skin Inspect (connect mirage.epidemic.gg), Workshop ID a příkazy pro prázdnou mapu.",
+      "keywords": [
+        "CS2 servery",
+        "prázdná mapa CS2 příkazy",
+        "připojení CS2 server",
+        "CS2 aim servery",
+        "CS2 surf",
+        "connect mirage.epidemic.gg"
+      ],
+      "tags": [
+        "CS2 Servery",
+        "Prázdná Mapa",
+        "Aim DM",
+        "Surf a KZ",
+        "Inspekce Skinů"
+      ],
+      "summary": "Od profi Aim DM a Retake serverů po prázdnou mapu s 0 pingem (map de_mirage / connect mirage.epidemic.gg) a Workshop mapy — jak fungují a jak se bezpečně připojit.",
+      "ctaLabels": [
+        "Otevřít CS2 Servery a Generátor Prázdné Mapy",
+        "Prohlédnout 88+ Příkazů CS2"
+      ],
+      "sections": [
+        {
+          "heading": "1. Jak Vstoupit Sám na Prázdnou Mapu CS2 (0 Ping)",
+          "body": "Otevřete konzoli (~), napište map de_mirage (nebo de_dust2, de_cache, de_cbble) a po načtení vložte: sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\"."
+        },
+        {
+          "heading": "2. Servery pro Inspekci Skinů (Epidemic / CS2Inspects)",
+          "body": "Napište connect mirage.epidemic.gg v konzoli (8 map). Vyberte tým a pošlete !g [kód] nebo !i [odkaz] do chatu (Y)."
+        },
+        {
+          "heading": "3. Nejlepší Ověřené Sítě Podle Režimu",
+          "body": "Aim DM: WarmupServer, CYBERSHOKE, XPLAY.GG. Retake: BrutalCS, CYBERSHOKE Retake, PRACC. Pohyb: SurfHeaven (connect 51.89.8.28:27019), CS2KZ. Offline: Aim Botz (map_workshop 3070244462) a CSStats (map_workshop 3070389038)."
+        },
+        {
+          "heading": "4. Bezpečnost VAC a Příkazy !ws / !g",
+          "body": "Komunitní servery běží přes serverové pluginy a nemění lokální soubory — nehrozí VAC ban."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Jak se nejrychleji připojit přes IP v CS2?",
+          "a": "Povolte konzoli v Nastavení → Hra, stiskněte ~, napište connect IP:PORT a Enter."
+        },
+        {
+          "q": "Kde získám kód pro prázdnou mapu bez botů?",
+          "a": "Použijte Generátor Prázdné Mapy na stránce CS2 Servery pro všech 11 map nebo stáhněte freeroam.cfg."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "Aktualizace CS2 16. Prosince 2026: Barvy Medaile 2027, 75% Sleva Samolepek FURIA a Premier S5",
+      "metaTitle": "CS2 Update 16. Pro 2026: Medaile 2027, 75% Sleva a Mapy — CS2 Studio",
+      "metaDesc": "Nejvyhledávanější témata CS2 tohoto týdne: poznámky z 16. pro, podpisy mistrů FURIA se slevou 75%, 6 barev Služební Medaile 2027, opravy Cache/Mirage/Inferno a konec Premier S5 11. ledna.",
+      "keywords": [
+        "CS2 update prosinec 2026",
+        "Služební Medaile 2027 CS2 barvy",
+        "samolepky FURIA sleva 75%",
+        "konec Premier Sezóny 5 CS2"
+      ],
+      "tags": [
+        "Patch 16. Pro",
+        "Medaile 2027",
+        "Mistr FURIA",
+        "75% Sleva",
+        "Premier S5"
+      ],
+      "summary": "Patch ze 16. prosince 2026 vede týdenní vyhledávání: mistrovské podpisy FURIA se slevou 75%, Služební Medaile 2027 připravená na 1. leden a opravy Cache, Mirage a Inferna.",
+      "ctaLabels": [
+        "Prohlédnout Cache/Mirage/Inferno na Prázdné Mapě",
+        "Otevřít Archiv PGL Major Singapore 2026"
+      ],
+      "sections": [
+        {
+          "heading": "1. Samolepky Mistrů FURIA a 75% Výprodej Major Shopu",
+          "body": "Po výhře FURIA 3–1 nad NAVI v Singapuru (MVP: molodoy) Valve vydalo podpisy FalleN, KSCERATO, yuurih, YEKINDAR a molodoy se slevou až 75%."
+        },
+        {
+          "heading": "2. Služební Medaile 2027 — 6 Barev",
+          "body": "Od 1. ledna 2027 po dosažení Ranku 40 (195 000 XP za úroveň): Bílá/Šedá → Zelená → Světle Modrá → Fialová → Růžová → Červená."
+        },
+        {
+          "heading": "3. Opravy Map a Konec Premier Sezóny 5 (11. ledna 2027)",
+          "body": "Opraveny pixel gapy na Cache a Mirage i viditelnost a kanál na Infernu. Premier Sezóna 5 končí 11. ledna 2027 (vyžaduje 25 výher)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Kdy lze vyzvednout Služební Medaili 2027?",
+          "a": "Od 1. ledna 2027 po dosažení a resetu profilového Ranku 40."
+        },
+        {
+          "q": "Kdy končí 5. sezóna Premier?",
+          "a": "11. ledna 2027; pro medaili je potřeba 25 výher."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "Jak Zapnout 1v1 Wallhack v CS2 Přes Konzoli (ent_skeleton PLAYER)",
       "metaTitle": "Jak Zapnout 1v1 Wallhack v CS2 (ent_skeleton PLAYER & Privátní Lobby) — CS2 Studio",
@@ -540,31 +640,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "16. Pro 2026",
+      "badge": "UPDATE",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "Update 16. Pro: Medaile 2027, 75% Sleva FURIA a Opravy Map",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "20. Pro 2026",
+      "badge": "SERVERY",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapore 2026 Pick’Em & Živý pavouk Buchholz",
+      "title": "Nejlepší CS2 Aim, Retake, Surf, KZ Servery a Prázdná Mapa",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "13. Pro 2026",
+      "badge": "ARCHIV MAJORU",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Archiv PGL Major Singapore 2026 (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "Aktualizace Crosshair Říj 2026 (46zn. kódy CS... & Pro éry)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "CS2 Kuřecí Update: Vejce, Krmivo (2 sloty), Tier List & Konzole",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 CHEATS",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "Jak zapnout 1v1 Wallhack v CS2 přes konzoli? (ent_skeleton PLAYER)",
+      "title": "CS2 1v1 Wallhack přes Konzoli (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

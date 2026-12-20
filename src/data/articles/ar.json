@@ -1,5 +1,105 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "أفضل خوادم مجتمع CS2 (Aim وRetake وSurf وKZ) وأوامر الخريطة الفارغة (2026)",
+      "metaTitle": "أفضل خوادم CS2 ودليل الخريطة الفارغة (2026) — CS2 Studio",
+      "metaDesc": "خوادم Aim DM وRetake و1v1 وSurf وKZ ومعاينة السكنات الموثقة (connect mirage.epidemic.gg)، معرفات Workshop وأوامر التجول في خريطة فارغة بـ 0 بينج.",
+      "keywords": [
+        "خوادم CS2",
+        "خريطة فارغة CS2",
+        "الاتصال بسيرفر CS2",
+        "خوادم Aim CS2",
+        "خوادم Surf CS2",
+        "connect mirage.epidemic.gg"
+      ],
+      "tags": [
+        "خوادم CS2",
+        "خريطة فارغة",
+        "Aim DM",
+        "Surf وKZ",
+        "معاينة السكنات"
+      ],
+      "summary": "من خوادم Aim DM وRetake الاحترافية إلى التجول في خريطة فارغة بـ 0 بينج (map de_mirage / connect mirage.epidemic.gg) وخرائط Steam Workshop — كيف تعمل وكيف تتصل بأمان.",
+      "ctaLabels": [
+        "افتح خوادم CS2 الموثقة ومنشئ الخريطة الفارغة",
+        "تصفح 88+ أمر كونسول CS2"
+      ],
+      "sections": [
+        {
+          "heading": "1. كيف تدخل خريطة CS2 فارغة بمفردك (0 بينج)",
+          "body": "افتح الكونسول (~)، اكتب map de_mirage (أو de_dust2، de_cache، de_cbble) وبعد التحميل الصق: sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\"."
+        },
+        {
+          "heading": "2. خوادم معاينة السكنات على خريطة فارغة (Epidemic / CS2Inspects)",
+          "body": "اكتب connect mirage.epidemic.gg في الكونسول (8 خرائط). اختر فريقاً ثم أرسل !g [الكود] أو !i [الرابط] في دردشة اللعبة (Y) وليس الكونسول."
+        },
+        {
+          "heading": "3. أفضل الشبكات الموثقة حسب الوضع",
+          "body": "للتصويب: WarmupServer وCYBERSHOKE وXPLAY.GG. لـ Retake: BrutalCS وCYBERSHOKE Retake وPRACC. للحركة: SurfHeaven (connect 51.89.8.28:27019) وCS2KZ. محلياً بـ 0 بينج: Aim Botz (map_workshop 3070244462) وCSStats (map_workshop 3070389038)."
+        },
+        {
+          "heading": "4. أمان VAC وإضافات !ws / !g",
+          "body": "تعمل خوادم المجتمع عبر إضافات على الخادم فقط دون تعديل ملفات CS2 المحلية — لا يوجد أي خطر لحظر VAC."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "ما أسرع طريقة للاتصال بخادم CS2 عبر IP؟",
+          "a": "فعّل الكونسول من الإعدادات → اللعبة، اضغط ~، اكتب connect IP:PORT ثم Enter."
+        },
+        {
+          "q": "أين أجد كود الخريطة الفارغة بدون بوتات؟",
+          "a": "استخدم منشئ الخريطة الفارغة في صفحة خوادم CS2 لأي من الخرائط الـ 11 أو نزّل ملف freeroam.cfg."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "تحديث CS2 في 16 ديسمبر 2026: ألوان ميدالية 2027 وتخفيض 75% لملصقات FURIA ونهاية Premier S5",
+      "metaTitle": "تحديث CS2 16 ديسمبر 2026: ميدالية 2027 وتخفيض 75% — CS2 Studio",
+      "metaDesc": "الأكثر بحثاً في CS2 هذا الأسبوع: ملاحظات تحديث 16 ديسمبر، ملصقات أبطال FURIA بتخفيض 75%، ألوان ميدالية الخدمة 2027 الـ 6، إصلاحات Cache/Mirage/Inferno وموعد نهاية الموسم 5 في 11 يناير.",
+      "keywords": [
+        "تحديث CS2 ديسمبر 2026",
+        "ألوان ميدالية الخدمة 2027 CS2",
+        "تخفيض ملصقات FURIA 75%",
+        "نهاية Premier الموسم 5 CS2"
+      ],
+      "tags": [
+        "تحديث 16 ديسمبر",
+        "ميدالية 2027",
+        "أبطال FURIA",
+        "خصم 75%",
+        "Premier S5"
+      ],
+      "summary": "يتصدر تحديث 16 ديسمبر 2026 عمليات البحث هذا الأسبوع: ملصقات أبطال FURIA وتخفيض 75% في متجر الميجور، ميدالية الخدمة 2027 قبل 1 يناير وإصلاحات Cache وMirage وInferno.",
+      "ctaLabels": [
+        "افحص Cache/Mirage/Inferno على خريطة فارغة",
+        "أرشيف PGL Major Singapore 2026"
+      ],
+      "sections": [
+        {
+          "heading": "1. ملصقات أبطال FURIA وتخفيض 75% في متجر الميجور",
+          "body": "عقب فوز FURIA بنتيجة 3–1 على NAVI في سنغافورة (MVP: molodoy)، أضافت Valve تواقيع FalleN وKSCERATO وyuurih وYEKINDAR وmolodoy مع تخفيض يصل إلى 75%."
+        },
+        {
+          "heading": "2. ميدالية الخدمة 2027 — 6 مستويات لونية (1 يناير 2027)",
+          "body": "تُمنح عند الوصول للمستوى 40 وإعادة الضبط (195,000 XP لكل مستوى): أبيض/رمادي ← أخضر ← أزرق فاتح ← بنفسجي ← وردي ← أحمر."
+        },
+        {
+          "heading": "3. إصلاحات الخرائط ونهاية Premier الموسم 5 (11 يناير 2027)",
+          "body": "أُصلحت فجوات البكسل في Cache وMirage ومشاكل الرؤية وغطاء البالوعة في Inferno. ينتهي الموسم 5 من Premier في 11 يناير 2027 (يتطلب 25 فوزاً)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "متى يمكنني الحصول على ميدالية الخدمة 2027؟",
+          "a": "بدءاً من 1 يناير 2027 عند بلوغ المستوى 40 وإعادة ضبط رتبتك."
+        },
+        {
+          "q": "متى ينتهي الموسم الخامس من Premier؟",
+          "a": "في 11 يناير 2027؛ تحتاج إلى 25 فوزاً لنيل الميدالية."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "كيف تفعل Wallhack في 1v1 داخل CS2 عبر الكونسول (ent_skeleton PLAYER)",
       "metaTitle": "تفعيل Wallhack في 1v1 بلعبة CS2 (أمر ent_skeleton PLAYER وسيرفر خاص) — CS2 Studio",
@@ -541,31 +641,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "16 ديسمبر 2026",
+      "badge": "تحديث",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "تحديث 16 ديسمبر: ميدالية 2027، خصم 75% لملصقات FURIA وإصلاحات",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "20 ديسمبر 2026",
+      "badge": "خوادم",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "بطولة PGL Major Singapore 2026 توقعات Pick’Em وشجرة Buchholz المباشرة",
+      "title": "أفضل خوادم Aim وRetake وSurf وKZ وأوامر الخريطة الفارغة",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "13 ديسمبر 2026",
+      "badge": "أرشيف ميجور",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "أرشيف PGL Major Singapore 2026 (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "تحديث مؤشر التصويب أكتوبر 2026 (أكواد CS... بـ 46 حرفًا وتاريخ المحترفين)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "تحديث الدجاج في CS2: البيض، العلف (خانتين سقوط)، Tier List وفحص الكونسول",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "أوامر 1V1",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "كيف تفعل Wallhack في 1v1 داخل CS2 عبر الكونسول؟ (ent_skeleton PLAYER)",
+      "title": "أوامر Wallhack في 1v1 عبر الكونسول (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

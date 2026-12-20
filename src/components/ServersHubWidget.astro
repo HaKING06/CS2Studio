@@ -1,0 +1,751 @@
+---
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+import {
+  CS2_SERVERS_CATALOG,
+  EMPTY_ROAM_MAPS,
+  SERVER_CATEGORIES,
+  SERVER_REGIONS,
+  SERVERS_LAST_VERIFIED,
+} from '../data/cs2Servers.js';
+import { fmtServer, getServersUi } from '../utils/serversI18n.js';
+
+interface Props {
+  lang?: string;
+  isPrefixed?: boolean;
+}
+
+const { lang = 'en', isPrefixed = true } = Astro.props;
+const ui = getServersUi(lang);
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+
+const workshopCount = CS2_SERVERS_CATALOG.filter((s) => s.category === 'workshop').length;
+const defaultMap = EMPTY_ROAM_MAPS[0];
+const defaultStep1 = `map ${defaultMap.id}`;
+const defaultStep2 =
+  'sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_roundtime 60; mp_freezetime 0; mp_warmup_end; mp_buy_anywhere 1; mp_maxmoney 60000; mp_startmoney 60000; mp_restartgame 1; bind "v" "noclip"';
+const defaultOnlineCmd = defaultMap.inspectHost ? `connect ${defaultMap.inspectHost}` : '';
+
+const catCounts = Object.fromEntries(
+  SERVER_CATEGORIES.map((c) => [
+    c.id,
+    c.id === 'all'
+      ? CS2_SERVERS_CATALOG.length
+      : CS2_SERVERS_CATALOG.filter((s) => s.category === c.id).length,
+  ]),
+);
+
+const categoryBadgeTone = (cat: string) => {
+  if (cat === 'aim') return 'border-amber-500/35 bg-amber-500/10 text-amber-300';
+  if (cat === 'retake') return 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300';
+  if (cat === 'duels') return 'border-rose-500/35 bg-rose-500/10 text-rose-300';
+  if (cat === 'movement') return 'border-sky-500/35 bg-sky-500/10 text-sky-300';
+  if (cat === 'inspect') return 'border-violet-500/35 bg-violet-500/10 text-violet-300';
+  return 'border-cyan-500/35 bg-cyan-500/10 text-cyan-300';
+};
+
+const connectKindLabel = (kind: string) => {
+  if (kind === 'domain') return ui.badgeStableDomain;
+  if (kind === 'dynamic_ip') return ui.badgeDynamicIp;
+  if (kind === 'workshop') return ui.badgeWorkshop;
+  if (kind === 'command') return ui.badgeBindPack;
+  return ui.badgeLivePortal;
+};
+
+const mapsClientPayload = EMPTY_ROAM_MAPS.map((m) => ({
+  id: m.id,
+  name: m.name,
+  pool: m.pool,
+  image: m.image,
+  inspectHost: m.inspectHost,
+  note: ui[m.noteKey] || '',
+}));
+
+const clientUiPayload = {
+  btnCopy: ui.btnCopy,
+  btnCopied: ui.btnCopied,
+  resultsCount: ui.resultsCount,
+  roamOnlineUnavailable: ui.roamOnlineUnavailable,
+};
+
+const updateArticleHref = getLocalizedPath(
+  lang,
+  'articles',
+  isPrefixed,
+  'cs2-dec-2026-update-2027-service-medal-furia-stickers',
+);
+const perfCheckHref = getLocalizedPath(lang, 'performance-check', isPrefixed);
+const tournamentsHref = getLocalizedPath(lang, 'tournaments', isPrefixed);
+const commandsHref = getLocalizedPath(lang, 'commands', isPrefixed);
+const crosshairHref = getLocalizedPath(lang, 'crosshair', isPrefixed);
+const sprayHref = getLocalizedPath(lang, 'spray-arena', isPrefixed);
+const autoexecHref = getLocalizedPath(lang, 'autoexec', isPrefixed);
+---
+
+<section
+  id="cs2-servers-hub"
+  class="w-full max-w-[1320px] mx-auto flex flex-col gap-7 sm:gap-8"
+  data-maps={JSON.stringify(mapsClientPayload)}
+  data-ui={JSON.stringify(clientUiPayload)}
+>
+  <!-- 1. Editorial Obsidian Hero Banner -->
+  <header class="relative overflow-hidden rounded-2xl border border-white/[0.09] bg-[#111113] shadow-2xl">
+    <img
+      src="/assets/maps/de_mirage_mid.webp"
+      alt=""
+      width="1200"
+      height="630"
+      loading="eager"
+      decoding="async"
+      aria-hidden="true"
+      class="absolute inset-0 h-full w-full object-cover opacity-[0.14] pointer-events-none select-none"
+    />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#09090b] via-[#09090b]/92 to-[#09090b]/75 pointer-events-none"></div>
+
+    <div class="relative z-10 p-6 sm:p-8 flex flex-col gap-6">
+      <div class="flex flex-col gap-3 max-w-3xl">
+        <span class="inline-flex w-fit items-center gap-2 rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-mono font-semibold tracking-wider text-amber-300">
+          {ui.heroBadge}
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight">
+          {ui.heroTitle}
+        </h1>
+        <p class="text-sm sm:text-base text-zinc-300 leading-relaxed">
+          {ui.heroSubtitle}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-white/[0.08] bg-[#09090b]/85 px-4 py-3">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">{ui.statServers}</div>
+          <div class="mt-1 text-xl sm:text-2xl font-bold font-mono text-white">{CS2_SERVERS_CATALOG.length}</div>
+        </div>
+        <div class="rounded-xl border border-white/[0.08] bg-[#09090b]/85 px-4 py-3">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">{ui.statMaps}</div>
+          <div class="mt-1 text-xl sm:text-2xl font-bold font-mono text-amber-400">{EMPTY_ROAM_MAPS.length}</div>
+        </div>
+        <div class="rounded-xl border border-white/[0.08] bg-[#09090b]/85 px-4 py-3">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">{ui.statWorkshop}</div>
+          <div class="mt-1 text-xl sm:text-2xl font-bold font-mono text-emerald-400">{workshopCount}</div>
+        </div>
+        <div class="rounded-xl border border-white/[0.08] bg-[#09090b]/85 px-4 py-3">
+          <div class="text-[10px] font-mono uppercase tracking-wider text-zinc-500">{ui.statVerified}</div>
+          <div class="mt-1 text-base sm:text-lg font-bold font-mono text-zinc-200" dir="ltr">{SERVERS_LAST_VERIFIED}</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Interactive Empty Map Free-Roam & Skin-Inspect Connect Code Builder -->
+  <section
+    id="empty-map-roam"
+    aria-labelledby="roam-builder-title"
+    class="rounded-2xl border border-amber-500/25 bg-[#111113] p-5 sm:p-7 flex flex-col gap-5 shadow-xl"
+  >
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-white/[0.08] pb-4">
+      <div class="flex flex-col gap-2 max-w-3xl">
+        <span class="inline-flex w-fit items-center rounded-md border border-amber-500/35 bg-amber-500/10 px-2.5 py-0.5 text-[10px] font-mono uppercase tracking-wider text-amber-300">
+          {ui.roamBadge}
+        </span>
+        <h2 id="roam-builder-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+          {ui.roamTitle}
+        </h2>
+        <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+          {ui.roamSubtitle}
+        </p>
+      </div>
+
+      <!-- 3 Quick Presets -->
+      <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label={ui.roamTitle}>
+        <button
+          type="button"
+          data-roam-preset="roam"
+          aria-pressed="true"
+          class="roam-preset-btn rounded-lg border border-amber-500/60 bg-amber-500/15 px-3 py-1.5 text-xs font-medium text-amber-200 cursor-pointer transition-colors"
+        >
+          {ui.presetRoam}
+        </button>
+        <button
+          type="button"
+          data-roam-preset="utility"
+          aria-pressed="false"
+          class="roam-preset-btn rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-white cursor-pointer transition-colors"
+        >
+          {ui.presetUtility}
+        </button>
+        <button
+          type="button"
+          data-roam-preset="cinematic"
+          aria-pressed="false"
+          class="roam-preset-btn rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-1.5 text-xs font-medium text-zinc-300 hover:border-zinc-700 hover:text-white cursor-pointer transition-colors"
+        >
+          {ui.presetCinematic}
+        </button>
+      </div>
+    </div>
+
+    <!-- 11 Official CS2 Map Picker Pills -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2" role="radiogroup" aria-label={ui.statMaps}>
+      {EMPTY_ROAM_MAPS.map((m, idx) => (
+        <button
+          type="button"
+          data-roam-map={m.id}
+          aria-pressed={idx === 0 ? 'true' : 'false'}
+          class={`roam-map-btn group relative overflow-hidden rounded-xl border p-2.5 text-start transition-all cursor-pointer ${
+            idx === 0
+              ? 'border-amber-400/70 bg-amber-500/15 text-white'
+              : 'border-white/[0.08] bg-[#09090b] text-zinc-300 hover:border-white/25 hover:text-white'
+          }`}
+        >
+          <img
+            src={m.image}
+            alt=""
+            width="240"
+            height="135"
+            loading="lazy"
+            aria-hidden="true"
+            class="absolute inset-0 h-full w-full object-cover opacity-20 group-hover:opacity-30 transition-opacity pointer-events-none"
+          />
+          <div class="relative z-10 flex flex-col gap-0.5">
+            <span class="text-xs sm:text-sm font-semibold leading-tight">{m.name}</span>
+            <span class="text-[10px] font-mono text-zinc-400" dir="ltr">{m.id}</span>
+          </div>
+        </button>
+      ))}
+    </div>
+
+    <!-- Selected Map Preview + Toggles + Generated Copyable Console Commands -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- Left: Visual Map Card & Mode Toggles -->
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <div class="relative overflow-hidden rounded-xl border border-white/[0.09] bg-[#09090b] aspect-[16/9]">
+          <img
+            id="roam-preview-img"
+            src={defaultMap.image}
+            alt={defaultMap.name}
+            width="640"
+            height="360"
+            class="h-full w-full object-cover opacity-85"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/40 to-transparent"></div>
+          <div class="absolute bottom-3 inset-x-3 flex items-end justify-between gap-2">
+            <div>
+              <div id="roam-preview-name" class="text-base font-bold text-white">{defaultMap.name}</div>
+              <div id="roam-preview-note" class="text-[11px] text-zinc-300 leading-snug mt-0.5">
+                {ui[defaultMap.noteKey]}
+              </div>
+            </div>
+            <span
+              id="roam-preview-pool"
+              class="rounded border border-amber-500/35 bg-[#09090b]/90 px-2 py-0.5 text-[10px] font-mono text-amber-300 shrink-0"
+              dir="ltr"
+            >
+              {defaultMap.pool}
+            </span>
+          </div>
+        </div>
+
+        <!-- Custom Option Toggles -->
+        <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-3.5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2 text-xs text-zinc-200">
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="roam-opt-kick" type="checkbox" checked class="accent-amber-400 w-4 h-4 rounded" />
+            <span>{ui.toggleKickBots}</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="roam-opt-noclip" type="checkbox" checked class="accent-amber-400 w-4 h-4 rounded" />
+            <span>{ui.toggleNoclip}</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="roam-opt-ammo" type="checkbox" class="accent-amber-400 w-4 h-4 rounded" />
+            <span>{ui.toggleInfiniteAmmo}</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="roam-opt-nadecam" type="checkbox" class="accent-amber-400 w-4 h-4 rounded" />
+            <span>{ui.toggleNadeCam}</span>
+          </label>
+          <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input id="roam-opt-hud" type="checkbox" class="accent-amber-400 w-4 h-4 rounded" />
+            <span>{ui.toggleCleanHud}</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Right: Step 1 + Step 2 + Online Epidemic Inspect Code Boxes -->
+      <div class="lg:col-span-7 flex flex-col gap-3.5">
+        <!-- Step 1 -->
+        <div class="rounded-xl border border-white/[0.09] bg-[#09090b] p-4 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-amber-300">{ui.roamStep1Label}</span>
+            <button
+              type="button"
+              id="roam-copy-step1"
+              data-copy-target="roam-cmd-step1"
+              class="inline-flex items-center gap-1.5 rounded-lg bg-zinc-100 hover:bg-white px-3 py-1 text-xs font-semibold text-zinc-950 transition-colors cursor-pointer"
+            >
+              {ui.btnCopy}
+            </button>
+          </div>
+          <pre
+            id="roam-cmd-step1"
+            dir="ltr"
+            class="overflow-x-auto rounded-lg border border-white/[0.07] bg-[#111113] px-3 py-2.5 text-xs sm:text-sm font-mono text-emerald-300 select-all"
+          >{defaultStep1}</pre>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="rounded-xl border border-white/[0.09] bg-[#09090b] p-4 flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-zinc-100">{ui.roamStep2Label}</span>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="roam-download-cfg"
+                class="inline-flex items-center gap-1.5 rounded-lg border border-zinc-700 bg-zinc-900 hover:border-amber-500/50 hover:text-amber-200 px-2.5 py-1 text-xs font-medium text-zinc-200 transition-colors cursor-pointer"
+              >
+                {ui.btnDownloadCfg}
+              </button>
+              <button
+                type="button"
+                id="roam-copy-step2"
+                data-copy-target="roam-cmd-step2"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 px-3 py-1 text-xs font-semibold text-zinc-950 transition-colors cursor-pointer"
+              >
+                {ui.btnCopy}
+              </button>
+            </div>
+          </div>
+          <pre
+            id="roam-cmd-step2"
+            dir="ltr"
+            class="overflow-x-auto rounded-lg border border-white/[0.07] bg-[#111113] px-3 py-2.5 text-xs font-mono text-amber-200 whitespace-pre-wrap break-words select-all"
+          >{defaultStep2}</pre>
+          <p class="text-[11px] text-zinc-400">{ui.roamHudHint}</p>
+        </div>
+
+        <!-- Online Empty-Map Skin Inspect Shortcut -->
+        <div class="rounded-xl border border-violet-500/30 bg-violet-500/[0.06] p-4 flex flex-col gap-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-violet-200">{ui.roamOnlineLabel}</span>
+            <button
+              type="button"
+              id="roam-copy-online"
+              data-copy-target="roam-cmd-online"
+              class="inline-flex items-center gap-1.5 rounded-lg border border-violet-400/50 bg-violet-500/20 hover:bg-violet-500/30 px-3 py-1 text-xs font-semibold text-violet-100 transition-colors cursor-pointer"
+            >
+              {ui.btnCopy}
+            </button>
+          </div>
+          <pre
+            id="roam-cmd-online"
+            dir="ltr"
+            class="overflow-x-auto rounded-lg border border-violet-500/20 bg-[#09090b] px-3 py-2 text-xs sm:text-sm font-mono text-violet-200 select-all"
+          >{defaultOnlineCmd}</pre>
+          <p id="roam-online-note" class="text-[11px] text-zinc-400">
+            {ui.inspectChatHint}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Verified Community Servers & Steam Workshop Directory -->
+  <section aria-labelledby="servers-dir-title" class="flex flex-col gap-4">
+    <div class="flex flex-col gap-1">
+      <h2 id="servers-dir-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+        {ui.dirTitle}
+      </h2>
+      <p class="text-xs sm:text-sm text-zinc-400 max-w-3xl leading-relaxed">
+        {ui.dirSubtitle}
+      </p>
+    </div>
+
+    <!-- Filter Controls (Category Pills + Region Select + Live Search + Count) -->
+    <div class="rounded-2xl border border-white/[0.08] bg-[#111113] p-4 sm:p-5 flex flex-col gap-4">
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label={ui.dirTitle}>
+        {SERVER_CATEGORIES.map((cat, idx) => (
+          <button
+            type="button"
+            data-srv-cat={cat.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+            class={`srv-cat-btn inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs sm:text-sm font-medium transition-colors cursor-pointer ${
+              idx === 0
+                ? 'border-amber-500/60 bg-amber-500/15 text-amber-200'
+                : 'border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:border-zinc-700 hover:text-white'
+            }`}
+          >
+            <span>{ui[cat.key]}</span>
+            <span class="rounded bg-black/40 px-1.5 py-0.5 text-[11px] font-mono text-zinc-400">
+              {catCounts[cat.id]}
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+        <div class="sm:col-span-6">
+          <label for="srv-search-input" class="sr-only">{ui.searchPlaceholder}</label>
+          <input
+            id="srv-search-input"
+            type="search"
+            placeholder={ui.searchPlaceholder}
+            autocomplete="off"
+            class="w-full rounded-xl border border-zinc-800 bg-[#09090b] px-3.5 py-2 text-sm text-zinc-100 placeholder:text-zinc-500 focus:border-amber-500/60 focus:outline-none focus:ring-2 focus:ring-amber-500/20"
+          />
+        </div>
+
+        <div class="sm:col-span-3">
+          <label for="srv-region-select" class="sr-only">{ui.regionAll}</label>
+          <select
+            id="srv-region-select"
+            class="w-full rounded-xl border border-zinc-800 bg-[#09090b] px-3 py-2 text-sm text-zinc-100 focus:border-amber-500/60 focus:outline-none focus:ring-2 focus:ring-amber-500/20 cursor-pointer"
+          >
+            {SERVER_REGIONS.map((reg) => (
+              <option value={reg.id}>{ui[reg.key]}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="sm:col-span-3 flex items-center justify-between sm:justify-end gap-2">
+          <span id="srv-results-count" class="text-xs font-mono text-zinc-400">
+            {fmtServer(ui.resultsCount, {
+              shown: CS2_SERVERS_CATALOG.length,
+              total: CS2_SERVERS_CATALOG.length,
+            })}
+          </span>
+          <button
+            id="srv-clear-btn"
+            type="button"
+            class="hidden rounded-lg border border-zinc-700 bg-zinc-900 px-2.5 py-1.5 text-xs font-medium text-zinc-200 hover:border-amber-500/50 hover:text-amber-300 transition-colors cursor-pointer"
+          >
+            {ui.clearFilters}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Server Cards Grid (100% static crawlable HTML!) -->
+    <div id="srv-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+      {CS2_SERVERS_CATALOG.map((srv) => {
+        const purposeText = ui[srv.purposeKey] || '';
+        const catObj = SERVER_CATEGORIES.find((c) => c.id === srv.category);
+        const catText = catObj ? ui[catObj.key] : srv.category;
+        const searchBlob = `${srv.name} ${srv.category} ${catText} ${srv.regionLabel} ${srv.modes.join(' ')} ${srv.connectCmd || ''} ${srv.workshopId || ''} ${srv.sourceName} ${purposeText}`.toLowerCase();
+
+        return (
+          <article
+            class="srv-card rounded-2xl border border-white/[0.08] bg-[#111113] hover:border-amber-500/35 p-5 flex flex-col justify-between gap-4 transition-colors"
+            data-srv-id={srv.id}
+            data-cat={srv.category}
+            data-region={srv.region}
+            data-search={searchBlob}
+          >
+            <div class="flex flex-col gap-3">
+              <!-- Top Badges -->
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class={`rounded-md border px-2 py-0.5 text-[10px] font-mono font-semibold uppercase tracking-wider ${categoryBadgeTone(srv.category)}`}>
+                    {catText}
+                  </span>
+                  <span class="rounded-md border border-white/10 bg-[#09090b] px-2 py-0.5 text-[10px] font-mono text-zinc-300" dir="ltr">
+                    {srv.regionLabel}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
+                    {ui.badgeVacSafe}
+                  </span>
+                  <span class="rounded-md border border-white/10 bg-zinc-900 px-2 py-0.5 text-[10px] font-mono text-zinc-400">
+                    {connectKindLabel(srv.connectKind)}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Title & Purpose -->
+              <div class="flex flex-col gap-1.5">
+                <h3 class="text-base sm:text-lg font-semibold text-white leading-snug">{srv.name}</h3>
+                <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">{purposeText}</p>
+              </div>
+
+              <!-- Modes Chips -->
+              <div class="flex flex-wrap gap-1.5">
+                {srv.modes.map((mode) => (
+                  <span class="rounded border border-white/[0.08] bg-[#09090b] px-2 py-0.5 text-[11px] font-mono text-zinc-400">
+                    {mode}
+                  </span>
+                ))}
+              </div>
+
+              <!-- Connect Command / Subdomain Picker / Portal Action -->
+              {srv.connectCmd ? (
+                <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-3 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <code
+                      id={`cmd-${srv.id}`}
+                      dir="ltr"
+                      class="text-xs font-mono text-amber-200 overflow-x-auto whitespace-nowrap py-0.5"
+                    >
+                      {srv.connectCmd}
+                    </code>
+                    <button
+                      type="button"
+                      data-copy-text={srv.connectCmd}
+                      class="srv-copy-btn shrink-0 rounded-lg bg-zinc-100 hover:bg-white px-2.5 py-1 text-[11px] font-semibold text-zinc-950 transition-colors cursor-pointer"
+                    >
+                      {ui.btnCopy}
+                    </button>
+                  </div>
+
+                  {srv.secondaryCmd && (
+                    <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/[0.06]">
+                      <code dir="ltr" class="text-xs font-mono text-zinc-300 overflow-x-auto whitespace-nowrap py-0.5">
+                        {srv.secondaryCmd}
+                      </code>
+                      <button
+                        type="button"
+                        data-copy-text={srv.secondaryCmd}
+                        class="srv-copy-btn shrink-0 rounded-lg border border-zinc-700 bg-zinc-900 hover:border-amber-500/50 px-2.5 py-1 text-[11px] font-medium text-zinc-200 transition-colors cursor-pointer"
+                      >
+                        {ui.btnCopy}
+                      </button>
+                    </div>
+                  )}
+
+                  {srv.extraConnects && (
+                    <div class="pt-2 border-t border-white/[0.06] flex flex-wrap gap-1.5">
+                      {srv.extraConnects.map((ex) => (
+                        <button
+                          type="button"
+                          data-copy-text={ex.cmd}
+                          title={ex.cmd}
+                          class="srv-copy-btn rounded-md border border-violet-500/30 bg-violet-500/10 hover:bg-violet-500/20 px-2 py-1 text-[11px] font-mono text-violet-200 transition-colors cursor-pointer"
+                        >
+                          {ex.label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {srv.connectKind === 'dynamic_ip' && (
+                    <p class="text-[11px] text-zinc-500 leading-snug">{ui.dynamicIpHint}</p>
+                  )}
+                  {srv.connectKind === 'domain' && (
+                    <p class="text-[11px] text-zinc-400 leading-snug">{ui.inspectChatHint}</p>
+                  )}
+                </div>
+              ) : (
+                <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-3 flex flex-wrap items-center justify-between gap-3">
+                  <span class="text-xs text-zinc-400">{ui.dynamicIpHint}</span>
+                  <a
+                    href={srv.portalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-colors shrink-0"
+                  >
+                    <span>{ui.btnOpenPortal}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              )}
+            </div>
+
+            <!-- Source Attribution Footer -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.07] text-[11px] font-mono text-zinc-500">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span>{ui.sourceLabel}:</span>
+                <a
+                  href={srv.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-amber-400 hover:text-amber-300 underline underline-offset-2 truncate"
+                  dir="ltr"
+                >
+                  {srv.sourceName}
+                </a>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                {srv.connectKind === 'workshop' && (
+                  <a
+                    href={srv.portalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-cyan-300 hover:text-cyan-200 underline underline-offset-2"
+                  >
+                    {ui.btnOpenWorkshop} ↗
+                  </a>
+                )}
+                <span dir="ltr">{srv.verifiedAt}</span>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <!-- Empty Filter State -->
+    <div id="srv-empty-state" class="hidden rounded-2xl border border-white/[0.08] bg-[#111113] p-8 text-center flex-col items-center gap-2">
+      <div class="text-base font-semibold text-white">{ui.noResultsTitle}</div>
+      <p class="text-xs sm:text-sm text-zinc-400">{ui.noResultsDesc}</p>
+      <button
+        id="srv-empty-reset"
+        type="button"
+        class="mt-2 rounded-lg bg-amber-400 hover:bg-amber-300 px-4 py-1.5 text-xs font-semibold text-zinc-950 cursor-pointer"
+      >
+        {ui.clearFilters}
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. Trending This Week in CS2 (Dec 13–20, 2026) Cross-Discovery Strip -->
+  <section
+    aria-labelledby="trending-week-title"
+    class="rounded-2xl border border-white/[0.09] bg-[#111113] p-5 sm:p-6 flex flex-col gap-4"
+  >
+    <div class="flex flex-col gap-1">
+      <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-emerald-300">
+        {ui.trendingBadge}
+      </span>
+      <h2 id="trending-week-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+        {ui.trendingTitle}
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <a
+        href={updateArticleHref}
+        class="group rounded-xl border border-amber-500/30 bg-amber-500/[0.05] hover:bg-amber-500/[0.11] p-4 flex flex-col justify-between gap-3 transition-colors"
+      >
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-amber-300">
+            {ui.trendingCard1Tag}
+          </span>
+          <h3 class="text-sm font-semibold text-zinc-100 group-hover:text-white leading-snug">
+            {ui.trendingCard1Title}
+          </h3>
+        </div>
+        <span class="text-xs font-medium text-amber-300 inline-flex items-center gap-1">
+          <span>{ui.trendingCard1Cta}</span>
+          <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+        </span>
+      </a>
+
+      <a
+        href={perfCheckHref}
+        class="group rounded-xl border border-emerald-500/25 bg-emerald-500/[0.05] hover:bg-emerald-500/[0.10] p-4 flex flex-col justify-between gap-3 transition-colors"
+      >
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-300">
+            {ui.trendingCard2Tag}
+          </span>
+          <h3 class="text-sm font-semibold text-zinc-100 group-hover:text-white leading-snug">
+            {ui.trendingCard2Title}
+          </h3>
+        </div>
+        <span class="text-xs font-medium text-emerald-300 inline-flex items-center gap-1">
+          <span>{ui.trendingCard2Cta}</span>
+          <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+        </span>
+      </a>
+
+      <a
+        href={tournamentsHref}
+        class="group rounded-xl border border-white/[0.10] bg-[#09090b] hover:border-amber-500/40 p-4 flex flex-col justify-between gap-3 transition-colors"
+      >
+        <div class="flex flex-col gap-1.5">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-zinc-400">
+            {ui.trendingCard3Tag}
+          </span>
+          <h3 class="text-sm font-semibold text-zinc-100 group-hover:text-white leading-snug">
+            {ui.trendingCard3Title}
+          </h3>
+        </div>
+        <span class="text-xs font-medium text-zinc-200 group-hover:text-amber-300 inline-flex items-center gap-1">
+          <span>{ui.trendingCard3Cta}</span>
+          <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 5. Complete Beginner-to-Pro "How to Connect & How Community Servers Work" Guide -->
+  <section
+    id="how-to-connect"
+    aria-labelledby="connect-guide-title"
+    class="rounded-2xl border border-white/[0.08] bg-[#111113] p-5 sm:p-7 flex flex-col gap-5"
+  >
+    <div class="flex flex-col gap-1.5 max-w-3xl">
+      <h2 id="connect-guide-title" class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+        {ui.guideTitle}
+      </h2>
+      <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">{ui.guideSubtitle}</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4 flex flex-col gap-2">
+        <h3 class="text-sm sm:text-base font-semibold text-amber-300">{ui.step1Title}</h3>
+        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.step1Body}</p>
+      </div>
+      <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4 flex flex-col gap-2">
+        <h3 class="text-sm sm:text-base font-semibold text-amber-300">{ui.step2Title}</h3>
+        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.step2Body}</p>
+      </div>
+      <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4 flex flex-col gap-2">
+        <h3 class="text-sm sm:text-base font-semibold text-amber-300">{ui.step3Title}</h3>
+        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.step3Body}</p>
+      </div>
+      <div class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4 flex flex-col gap-2">
+        <h3 class="text-sm sm:text-base font-semibold text-emerald-300">{ui.step4Title}</h3>
+        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">{ui.step4Body}</p>
+      </div>
+    </div>
+
+    <!-- Direct Studio Cross-Links -->
+    <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-white/[0.07] text-xs">
+      <a href={commandsHref} class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#09090b] hover:border-amber-500/40 px-3 py-1.5 text-zinc-200 hover:text-amber-200 transition-colors">
+        <span>{t('nav.commands')}</span>
+        <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+      </a>
+      <a href={crosshairHref} class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#09090b] hover:border-amber-500/40 px-3 py-1.5 text-zinc-200 hover:text-amber-200 transition-colors">
+        <span>{t('nav.crosshair')}</span>
+        <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+      </a>
+      <a href={sprayHref} class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#09090b] hover:border-amber-500/40 px-3 py-1.5 text-zinc-200 hover:text-amber-200 transition-colors">
+        <span>{t('nav.arena')}</span>
+        <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+      </a>
+      <a href={autoexecHref} class="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-[#09090b] hover:border-amber-500/40 px-3 py-1.5 text-zinc-200 hover:text-amber-200 transition-colors">
+        <span>{t('nav.autoexec')}</span>
+        <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. Visible FAQ Section (Matches FAQPage JSON-LD) -->
+  <section aria-labelledby="srv-faq-title" class="rounded-2xl border border-white/[0.08] bg-[#111113] p-5 sm:p-6 flex flex-col gap-4">
+    <h2 id="srv-faq-title" class="text-lg sm:text-xl font-bold text-white tracking-tight">
+      {ui.faqTitle}
+    </h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      <details open class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4">
+        <summary class="text-sm font-semibold text-zinc-100 cursor-pointer list-none">{ui.faq1Q}</summary>
+        <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">{ui.faq1A}</p>
+      </details>
+      <details open class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4">
+        <summary class="text-sm font-semibold text-zinc-100 cursor-pointer list-none">{ui.faq2Q}</summary>
+        <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">{ui.faq2A}</p>
+      </details>
+      <details open class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4">
+        <summary class="text-sm font-semibold text-zinc-100 cursor-pointer list-none">{ui.faq3Q}</summary>
+        <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">{ui.faq3A}</p>
+      </details>
+      <details open class="rounded-xl border border-white/[0.08] bg-[#09090b] p-4">
+        <summary class="text-sm font-semibold text-zinc-100 cursor-pointer list-none">{ui.faq4Q}</summary>
+        <p class="mt-2 text-xs sm:text-sm text-zinc-400 leading-relaxed">{ui.faq4A}</p>
+      </details>
+    </div>
+  </section>
+</section>
+
+<script>
+  import { mountServersHub } from '../scripts/serversStudio.js';
+  mountServersHub();
+</script>

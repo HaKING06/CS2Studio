@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.14.0
+
+- **Launch 20-Language CS2 Community Servers & Empty-Map Free-Roam Hub (`/servers/` & `/[lang]/servers/`):**
+  - Added `23` source-verified entries across `6` filterable categories (`Aim & DM`, `Retake & Scrim`, `1v1 & AWP`, `Surf, KZ & Bhop`, `Skin Inspect`, `Steam Workshop · 0 Ping`) and region/search filters persisted in shareable query URLs (`?cat=&region=&q=`, excluded from sitemaps), covering CYBERSHOKE, WarmupServer, XPLAY.GG, BrutalCS, PRACC, SurfHeaven, CS2KZ (with one-click KZ checkpoint binds), Epidemic.gg / CS2Inspects (all `8` official map subdomains `mirage.epidemic.gg`–`vertigo.epidemic.gg`), RunAway TR, XION TR, AXI-S TR, ASGARD TR, and `6` verified CS2 Steam Workshop training IDs (`3070244462` Aim Botz, `3070389038` CSStats, `3100869952` Recoil Master, `3070758981` Fast Aim/Reflex, `3070715607` Yprac Hub, `3070193546` crashz’ Crosshair v4).
+  - Built an interactive **Empty-Map Free-Roam & Practice Connect Code Builder** covering `11` CS2 maps (including `de_cache` and Winter `de_cbble` Cobblestone), `3` instant presets (`Empty Free-Roam`, `Smoke & Utility`, `Clean HUD / Screenshot`), custom toggles, one-click clipboard copy, downloadable `freeroam_<map>.cfg`, and direct online Epidemic skin-inspect command shortcuts.
+  - Added a beginner-to-pro **4-Step How-to-Connect & VAC Safety Guide** (`HowTo` + `FAQPage` + `BreadcrumbList` JSON-LD across all 20 languages including Arabic RTL), added `Servers` to desktop/mobile navigation (zero `1280px` overflow across all 20 languages), Home quick workflows, and Commands cross-links.
+- **Publish 2 New 20-Language Standalone SEO Articles Based on Last-7-Days CS2 Search Trends (Dec 13–20, 2026):**
+  - `/articles/cs2-community-servers-empty-map-connect-guide/` (`2026-12-20`) — full community server, Workshop ID & empty-map connect guide across all `20` languages (`+21` indexed pages).
+  - `/articles/cs2-dec-2026-update-2027-service-medal-furia-stickers/` (`2026-12-16`) — official December 16, 2026 patch coverage (FURIA Singapore Champions Autographs & `75%` Major Shop sticker sale, `2027` Service Medal `6` color tiers unlocking Jan 1, 2027, Cache/Mirage/Inferno bug fixes, and Premier Season 5 Jan 11 deadline) across all `20` languages (`+21` indexed pages), plus refreshed `newsFeed` tickers in all `20` locales.
+- **Technical SEO & Sitemap Expansion:** Static pages increased from `12,054` → **`12,117`** (`12,096` unique canonical URLs across `24` sub-sitemaps: `core.xml` `+21` with `<lastmod>2026-12-20</lastmod>` for `/servers/`, `articles.xml` `+42` = `294` editorial article URLs).
+
 ## 0.13.1
 
 - **Restore Original 6-Column PGL Swiss Tree & Connected Playoffs Bracket Across All Suitable Tournaments (`SwissTreeBracket.astro`, `PlayoffsTreeBracket.astro`, `GslGroupsBoard.astro`, `tournamentTreeConnectors.js`):**

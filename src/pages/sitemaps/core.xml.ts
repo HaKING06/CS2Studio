@@ -12,6 +12,7 @@ const SITE = 'https://cs2studio.haking.tr';
 // Tournaments hub & event archives live in /sitemaps/tournaments.xml to prevent duplicates.
 const PAGE_KEYS = Object.keys(PAGE_SLUGS).filter((k) => k !== 'tournaments');
 const SINGAPORE_ARCHIVE_LASTMOD = '2026-12-13';
+const SERVERS_HUB_LASTMOD = '2026-12-20';
 
 function escapeXml(str: string): string {
   return String(str || '')
@@ -37,10 +38,15 @@ function buildAlternateLinks(pageKey: string, subSlug = ''): string {
 export function GET() {
   const urls: string[] = [];
 
-  // 1. Root unprefixed flagship routes (12 URLs)
+  // 1. Root unprefixed flagship routes (13 URLs)
   for (const pageKey of PAGE_KEYS) {
     const loc = `${SITE}${getLocalizedPath('en', pageKey, false)}`;
-    const lastmodLine = pageKey === 'singapore-major' ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>` : null;
+    const lastmodLine =
+      pageKey === 'singapore-major'
+        ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>`
+        : pageKey === 'servers'
+          ? `    <lastmod>${SERVERS_HUB_LASTMOD}</lastmod>`
+          : null;
     urls.push(
       [
         '  <url>',
@@ -52,11 +58,16 @@ export function GET() {
     );
   }
 
-  // 2. Localized /[lang]/... core routes (20 x 12 = 240 URLs)
+  // 2. Localized /[lang]/... core routes (20 x 13 = 260 URLs)
   for (const l of SUPPORTED_LANGUAGES) {
     for (const pageKey of PAGE_KEYS) {
       const loc = `${SITE}${getLocalizedPath(l.code, pageKey, true)}`;
-      const lastmodLine = pageKey === 'singapore-major' ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>` : null;
+      const lastmodLine =
+        pageKey === 'singapore-major'
+          ? `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>`
+          : pageKey === 'servers'
+            ? `    <lastmod>${SERVERS_HUB_LASTMOD}</lastmod>`
+            : null;
       urls.push(
         [
           '  <url>',

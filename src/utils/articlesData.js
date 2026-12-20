@@ -21,6 +21,34 @@ export const ARTICLE_CATEGORIES = [
  */
 export const EDITORIAL_ARTICLE_REGISTRY = [
   {
+    id: 'cs2-community-servers-empty-map-connect-guide',
+    slug: 'cs2-community-servers-empty-map-connect-guide',
+    category: 'commands',
+    date: '2026-12-20',
+    readTime: '6 min',
+    image: '/assets/maps/de_mirage_mid.webp',
+    codeSnippet:
+      'map de_mirage\nsv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind "v" "noclip"\n// Online Empty-Map Skin Inspect: connect mirage.epidemic.gg\n// Aim Botz (0 Ping): map_workshop 3070244462 aim_botz',
+    ctas: [
+      { targetPage: 'servers', query: '' },
+      { targetPage: 'commands', query: '' },
+    ],
+  },
+  {
+    id: 'cs2-dec-2026-update-2027-service-medal-furia-stickers',
+    slug: 'cs2-dec-2026-update-2027-service-medal-furia-stickers',
+    category: 'updates',
+    date: '2026-12-16',
+    readTime: '5 min',
+    image: '/assets/maps/de_cache_mid.webp',
+    codeSnippet:
+      '// Inspect Dec 16 Cache, Mirage & Inferno fixes locally (0 ping):\nmap de_cache\nsv_cheats 1; bot_kick; mp_roundtime_defuse 60; bind "v" "noclip"\n// Winter Cobblestone rework:\nmap de_cbble',
+    ctas: [
+      { targetPage: 'servers', query: '#empty-map-roam' },
+      { targetPage: 'singapore-major', query: '' },
+    ],
+  },
+  {
     id: 'cs2-1v1-wallhack-console-commands',
     slug: 'cs2-1v1-wallhack-console-commands',
     category: 'commands',

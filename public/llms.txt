@@ -6,6 +6,8 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
 
 ## Flagship Tools & Hubs
 
+- **CS2 Community Servers, Empty Map Free-Roam & How to Connect Hub (20 Languages)**: https://cs2studio.haking.tr/servers/ (TR: https://cs2studio.haking.tr/tr/servers/)
+  23 source-verified Aim DM, Retake, 1v1, Surf, KZ, Skin Inspect (`connect mirage.epidemic.gg` .. `vertigo.epidemic.gg`) & Steam Workshop training listings (`Aim Botz 3070244462`, `CSStats 3070389038`, `Recoil Master 3100869952`, `Fast Aim 3070758981`, `Yprac 3070715607`, `crashz 3070193546`), interactive 11-map empty free-roam command & `.cfg` builder (`de_mirage`..`de_cache` + Winter `de_cbble`), and beginner How-to-Connect & VAC safety guide.
 - **CS2 & CS:GO Tournaments Archive (2013–2026, 20 Languages)**: https://cs2studio.haking.tr/tournaments/ (TR: https://cs2studio.haking.tr/tr/tournaments/)
   All 25 official Valve Counter-Strike Majors (DreamHack Winter 2013 through PGL Major Singapore 2026) plus the verified 2020 RMR Valve Sticker Capsule event: filterable ticket-style archive (`Majors only`, `Sticker capsule`, `Pick'Em`, `Viewer Pass`, year & search), authentic historical stages, complete match history, match-proven eliminations, and primary-source Valve announcements.
 - **PGL Major Singapore 2026 Official Results Archive**: https://cs2studio.haking.tr/singapore-major/ (TR: https://cs2studio.haking.tr/tr/singapore-major/)
@@ -21,7 +23,9 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
 - **CS2 Chicken Update Guide & Breed Tier List**: https://cs2studio.haking.tr/chickens (TR: https://cs2studio.haking.tr/tr/chickens)
   Complete Rush Hour Pet Chicken & Egg guide: Prime Weekly Care Package 2-slot rules for Chicken Egg (4948) & Chicken Feed (4949), ~7d hatch & ~140d lifecycle, console Food Expiration check, and all 34 official Valve 3D renders across Catalana (S-Tier), Polish (A-Tier), and Silkie (B-Tier).
 - **CS2 Articles, Patch News & Dedicated Standalone Guides (20 Languages)**: https://cs2studio.haking.tr/articles (TR: https://cs2studio.haking.tr/tr/articles)
-  Searchable editorial hub linking to 12 dedicated standalone guide pages (each translated across all 20 languages, with direct interactive studio tool links):
+  Searchable editorial hub linking to 14 dedicated standalone guide pages (each translated across all 20 languages, with direct interactive studio tool links):
+  - `/articles/cs2-community-servers-empty-map-connect-guide`
+  - `/articles/cs2-dec-2026-update-2027-service-medal-furia-stickers`
   - `/articles/cs2-1v1-wallhack-console-commands`
   - `/articles/cs2-cheats-console-guide`
   - `/articles/cs2-chicken-update-egg-feed-tier-list`
@@ -40,7 +44,7 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
 - **Autoexec.cfg Generator & Exporter**: https://cs2studio.haking.tr/autoexec
 
 ## Sitemaps & Data
-- XML Sitemap Index (`24` sub-sitemaps, `12,033` canonical URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
+- XML Sitemap Index (`24` sub-sitemaps, `12,096` canonical URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
 - Tournaments Sitemap (`546` canonical URLs): https://cs2studio.haking.tr/sitemaps/tournaments.xml
 - Robots Policy: https://cs2studio.haking.tr/robots.txt
 - Frozen Singapore 2026 Archive Snapshot: https://cs2studio.haking.tr/data/singapore2026.json

@@ -18,8 +18,8 @@
     "commands": "Команды",
     "chickens": "Куры",
     "articles": "Статьи",
-    "performanceCheck": "ФПС / Пинг",
-    "configLab": "Конфиг-лаб",
+    "performanceCheck": "FPS/Пинг",
+    "configLab": "Конфиг",
     "tournaments": "Турниры"
   },
   "hero": {

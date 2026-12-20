@@ -1,5 +1,107 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "Beste CS2 Community-Server (Aim, Retake, Surf, KZ) & Leere Map Connect-Befehle (2026)",
+      "metaTitle": "Beste CS2 Server & Leere Map Guide (2026) — CS2 Studio",
+      "metaDesc": "Geprüfte CS2 Aim DM, Retake, 1v1, Surf, KZ & Skin-Inspect Server (connect mirage.epidemic.gg), Workshop-IDs und Konsolenbefehle für leere Karten.",
+      "keywords": [
+        "CS2 Server",
+        "CS2 leere Map Befehl",
+        "CS2 Server verbinden",
+        "CS2 Aim Server",
+        "CS2 Surf",
+        "connect mirage.epidemic.gg",
+        "Aim Botz CS2"
+      ],
+      "tags": [
+        "CS2 Server",
+        "Leere Map",
+        "Aim DM",
+        "Surf & KZ",
+        "Skin Inspect"
+      ],
+      "summary": "Von Pro-Aim-DM und Retakes über leere Karten bei 0 Ping (map de_mirage / connect mirage.epidemic.gg) bis zu Steam Workshop-Maps — so funktionieren CS2-Server und so verbindest du dich sicher.",
+      "ctaLabels": [
+        "CS2 Server-Verzeichnis & Leere-Map-Generator öffnen",
+        "88+ CS2 Konsolenbefehle ansehen"
+      ],
+      "sections": [
+        {
+          "heading": "1. Alleine eine leere CS2-Map laden (0 Ping)",
+          "body": "Öffne die Konsole (~), gib map de_mirage (oder de_dust2, de_cache, de_cbble) ein und füge nach dem Laden ein: sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\"."
+        },
+        {
+          "heading": "2. Skin-Inspect auf leerer Map (Epidemic / CS2Inspects)",
+          "body": "Mit connect mirage.epidemic.gg (auch dust2, inferno, nuke, ancient, anubis, overpass, vertigo) landest du auf ruhigen Inspect-Servern. Sende !g [Code] oder !i [Link] im Spielchat (Y)."
+        },
+        {
+          "heading": "3. Top-Netzwerke nach Modus",
+          "body": "Aim DM: WarmupServer, CYBERSHOKE, XPLAY.GG. Retake & Scrims: BrutalCS, CYBERSHOKE Retakes, PRACC. Movement: SurfHeaven (connect 51.89.8.28:27019), CS2KZ. Offline 0 Ping: Aim Botz (map_workshop 3070244462) und CSStats (map_workshop 3070389038)."
+        },
+        {
+          "heading": "4. Funktionsweise & VAC-Sicherheit",
+          "body": "Community-Server nutzen serverseitige Plugins und ändern keine lokalen CS2-Dateien. Weder das Beitreten noch !ws/!g-Befehle bergen ein VAC-Risiko."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Wie verbinde ich mich am schnellsten per IP mit einem CS2-Server?",
+          "a": "Entwicklerkonsole aktivieren, ~ drücken, connect IP:PORT eingeben und Enter drücken."
+        },
+        {
+          "q": "Wie erkunde ich eine leere Map ohne Bots und Zeitlimit?",
+          "a": "Nutze unseren Leere-Map-Generator auf der CS2-Server-Seite für alle 11 Maps (inkl. Cache und Cobblestone) oder lade freeroam.cfg herunter."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "CS2 Update 16. Dezember 2026: 2027 Verdienstmedaille Farben, 75% FURIA Sticker-Sale & Premier S5",
+      "metaTitle": "CS2 Update 16. Dez 2026: 2027 Medaille, 75% Sale & Map-Fixes — CS2 Studio",
+      "metaDesc": "Die meistgesuchten CS2-Themen der Woche: Patchnotes vom 16. Dez., FURIA-Champion-Sticker mit 75% Rabatt, 6 Farben der 2027 Service Medal, Cache/Mirage/Inferno Fixes & Premier S5 Ende am 11. Jan.",
+      "keywords": [
+        "CS2 Update Dezember 2026",
+        "CS2 2027 Verdienstmedaille Farben",
+        "FURIA Sticker Sale",
+        "CS2 Premier Season 5 Ende",
+        "CS2 Cache Mirage Inferno Fix"
+      ],
+      "tags": [
+        "Patch 16. Dez",
+        "Medaille 2027",
+        "FURIA Champion",
+        "75% Sale",
+        "Premier S5"
+      ],
+      "summary": "Das CS2-Update vom 16. Dezember 2026 dominiert die Woche: FURIA-Sieger-Autogramme mit bis zu 75% Rabatt im Major-Shop, die 2027 Service Medal für den 1. Januar und gezielte Fixes auf Cache, Mirage und Inferno.",
+      "ctaLabels": [
+        "Cache/Mirage/Inferno auf leerer Map prüfen",
+        "PGL Major Singapore 2026 Archiv öffnen"
+      ],
+      "sections": [
+        {
+          "heading": "1. FURIA Singapur-Champion-Sticker & 75% Major-Sale",
+          "body": "Nach FURIAs 3–1-Finalsieg gegen NAVI (MVP: molodoy) veröffentlichte Valve Champion-Autogramme für FalleN, KSCERATO, yuurih, YEKINDAR und molodoy und startete den 75%-Sticker-Sale (Gold: 750 statt 3.000 Tokens)."
+        },
+        {
+          "heading": "2. 2027 Service Medal — Alle 6 Stufen (ab 1. Jan. 2027)",
+          "body": "Ab Profilrang 40 (195.000 XP pro Stufe) ab 1. Januar 2027 verfügbar: Weiß/Grau → Grün → Hellblau → Lila → Pink → Rot."
+        },
+        {
+          "heading": "3. Map-Fixes & Premier Season 5 endet am 11. Jan. 2027",
+          "body": "Cache (A-Site Pixel-Gap), Mirage (A-Site Pixel-Gap & Durchschuss) und Inferno (Sichtbarkeit & Kanaldeckel) wurden behoben. Premier Season 5 endet am 11. Januar 2027 (25 Siege nötig)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Ab wann kann die 2027 Service Medal eingelöst werden?",
+          "a": "Ab dem 1. Januar 2027 nach Erreichen und Zurücksetzen von Profilrang 40."
+        },
+        {
+          "q": "Wann endet CS2 Premier Season 5?",
+          "a": "Am 11. Januar 2027. Für die Medaille werden 25 Premier-Siege benötigt."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "CS2 1v1 Wallhack über Konsole aktivieren (ent_skeleton PLAYER) — Komplett-Guide",
       "metaTitle": "CS2 1v1 Wallhack aktivieren (ent_skeleton PLAYER & private Lobbys) — CS2 Studio",
@@ -549,31 +651,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "16. Dez 2026",
+      "badge": "UPDATE",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "CS2 Update 16. Dez: 2027 Medaille, 75% FURIA Sale & Map-Fixes",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "20. Dez 2026",
+      "badge": "SERVER",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapore 2026 Pick’Em & Live-Buchholz-Turnierbaum",
+      "title": "Beste CS2 Aim, Retake, Surf, KZ Server & Leere-Map-Codes",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "13. Dez 2026",
+      "badge": "MAJOR-ARCHIV",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "PGL Major Singapore 2026 Ergebnisse (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "Oktober 2026 Crosshair-Shader-Update (CS... 46 Zeichen & Pro-Ären)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "CS2 Hühner-Update: Eier, 2-Slot-Futter, Tier List & Food Expiration",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 CHEATS",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "Wie aktiviert man 1v1 Wallhack in CS2? (ent_skeleton PLAYER)",
+      "title": "CS2 1v1 Wallhack & Konsolenbefehle (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

@@ -1,5 +1,105 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "Beste CS2 Community Servers (Aim, Retake, Surf, KZ) & Lege Map Connect-codes (2026)",
+      "metaTitle": "Beste CS2 Servers & Lege Map Gids (2026) — CS2 Studio",
+      "metaDesc": "Geverifieerde Aim DM, Retake, 1v1, Surf, KZ & Skin Inspect servers (connect mirage.epidemic.gg), Workshop-ID’s en lege map commando’s.",
+      "keywords": [
+        "CS2 servers",
+        "lege map CS2 commando",
+        "verbinden CS2 server",
+        "CS2 aim servers",
+        "CS2 surf",
+        "connect mirage.epidemic.gg"
+      ],
+      "tags": [
+        "CS2 Servers",
+        "Lege Map",
+        "Aim DM",
+        "Surf & KZ",
+        "Skin Inspect"
+      ],
+      "summary": "Van pro Aim DM- en Retake-servers tot lege maps op 0 ping (map de_mirage / connect mirage.epidemic.gg) en Steam Workshop-maps.",
+      "ctaLabels": [
+        "Open CS2 Servers & Lege Map Generator",
+        "Bekijk 88+ CS2 Consolecommando’s"
+      ],
+      "sections": [
+        {
+          "heading": "1. Alleen een Lege CS2-map Laden (0 Ping)",
+          "body": "Open de console (~), typ map de_mirage (of de_dust2, de_cache, de_cbble) en plak daarna: sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\"."
+        },
+        {
+          "heading": "2. Skin Inspect op Lege Map (Epidemic / CS2Inspects)",
+          "body": "Typ connect mirage.epidemic.gg in de console (8 maps). Kies een team en stuur !g [code] of !i [link] in de chat (Y)."
+        },
+        {
+          "heading": "3. Beste Geverifieerde Netwerken per Modus",
+          "body": "Aim DM: WarmupServer, CYBERSHOKE, XPLAY.GG. Retake: BrutalCS, CYBERSHOKE Retake, PRACC. Movement: SurfHeaven (connect 51.89.8.28:27019), CS2KZ. Offline: Aim Botz (map_workshop 3070244462) & CSStats (map_workshop 3070389038)."
+        },
+        {
+          "heading": "4. VAC-veiligheid & !ws / !g",
+          "body": "Community servers draaien server-side plugins en passen geen lokale CS2-bestanden aan — nul VAC-risico."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hoe verbind ik het snelst via IP met een CS2-server?",
+          "a": "Schakel de console in via Instellingen → Spel, druk ~, typ connect IP:PORT en druk Enter."
+        },
+        {
+          "q": "Hoe krijg ik een lege map zonder bots?",
+          "a": "Gebruik onze Lege Map Generator op de CS2 Servers-pagina voor alle 11 maps of download freeroam.cfg."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "CS2 Update 16 Dec 2026: 2027 Service Medal Kleuren, 75% FURIA Sticker-sale & Premier S5",
+      "metaTitle": "CS2 Patch 16 Dec 2026: 2027 Medaille, 75% Sale & Mapfixes — CS2 Studio",
+      "metaDesc": "Meest gezocht deze week in CS2: patchnotes 16 dec, FURIA kampioensstickers met 75% korting, 2027 Service Medal 6 kleuren, Cache/Mirage/Inferno fixes en Premier S5 eindigt 11 jan.",
+      "keywords": [
+        "CS2 update december 2026",
+        "2027 Service Medal CS2 kleuren",
+        "FURIA sticker korting 75%",
+        "Premier Season 5 einde"
+      ],
+      "tags": [
+        "Patch 16 Dec",
+        "Medaille 2027",
+        "FURIA Kampioen",
+        "75% Sale",
+        "Premier S5"
+      ],
+      "summary": "De CS2-update van 16 december 2026 domineert het nieuws: FURIA-kampioensstickers met 75% korting, de 2027 Service Medal voor 1 januari en fixes voor Cache, Mirage en Inferno.",
+      "ctaLabels": [
+        "Inspecteer Cache/Mirage/Inferno op Lege Map",
+        "Open PGL Major Singapore 2026 Archief"
+      ],
+      "sections": [
+        {
+          "heading": "1. FURIA Champion Stickers & 75% Major-korting",
+          "body": "Na FURIAs 3–1 winst op NAVI (MVP: molodoy) voegde Valve handtekeningen van FalleN, KSCERATO, yuurih, YEKINDAR en molodoy toe met tot 75% korting."
+        },
+        {
+          "heading": "2. 2027 Service Medal — 6 Kleurniveaus",
+          "body": "Beschikbaar vanaf 1 januari 2027 bij Rank 40 (195.000 XP per niveau): Wit/Grijs → Groen → Lichtblauw → Paars → Roze → Rood."
+        },
+        {
+          "heading": "3. Mapfixes & Premier Seizoen 5 Eindigt 11 Jan 2027",
+          "body": "Pixel-gaps op Cache en Mirage en zichtbaarheid/putdeksel op Inferno zijn opgelost. Premier Seizoen 5 sluit op 11 januari 2027 (25 zeges vereist)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Wanneer kan ik de 2027 Service Medal claimen?",
+          "a": "Vanaf 1 januari 2027 bij het bereiken en resetten van Rank 40."
+        },
+        {
+          "q": "Wanneer eindigt Premier Seizoen 5?",
+          "a": "Op 11 januari 2027; je hebt 25 zeges nodig voor de medaille."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "Hoe 1v1 Wallhack Aanzetten via CS2 Console (ent_skeleton PLAYER) — Complete Gids",
       "metaTitle": "CS2 1v1 Wallhack Aanzetten (ent_skeleton PLAYER & Privélobby) — CS2 Studio",
@@ -544,31 +644,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "16 Dec 2026",
+      "badge": "UPDATE",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "Patch 16 Dec: 2027 Medaille, 75% FURIA Sale & Mapfixes",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "20 Dec 2026",
+      "badge": "SERVERS",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapore 2026 Pick’Em & Live Buchholz-schema",
+      "title": "Beste CS2 Aim, Retake, Surf, KZ Servers & Lege Map Codes",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "13 Dec 2026",
+      "badge": "MAJOR-ARCHIEF",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "PGL Major Singapore 2026 Archief (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "Oktober 2026 Crosshair Shader Update (CS... 46 tekens & Pro)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "CS2 Kippen Update: Eieren, Voer (2 slots), Tier List & Console",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 CHEATS",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "Hoe zet je 1v1 Wallhack aan in CS2? (ent_skeleton PLAYER)",
+      "title": "CS2 1v1 Wallhack & Consolecommando’s (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

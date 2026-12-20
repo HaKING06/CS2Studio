@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ServersHubWidget from '../components/ServersHubWidget.astro';
+import { getServersUi } from '../utils/serversI18n.js';
+
+const ui = getServersUi('en');
+const faqs = [
+  { q: ui.faq1Q, a: ui.faq1A },
+  { q: ui.faq2Q, a: ui.faq2A },
+  { q: ui.faq3Q, a: ui.faq3A },
+  { q: ui.faq4Q, a: ui.faq4A },
+];
+---
+
+<BaseLayout
+  lang="en"
+  pageKey="servers"
+  isPrefixed={false}
+  title={ui.pageTitle}
+  description={ui.pageDesc}
+  keywords={ui.pageKeywords}
+  articleImage="/assets/maps/de_mirage_mid.webp"
+  faqs={faqs}
+>
+  <ServersHubWidget lang="en" isPrefixed={false} />
+</BaseLayout>

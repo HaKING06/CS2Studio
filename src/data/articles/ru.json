@@ -1,5 +1,107 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "Лучшие серверы CS2 (Aim, Retake, Surf, KZ) и коды для пустой карты (2026)",
+      "metaTitle": "Лучшие серверы CS2 и коды пустой карты (2026) — CS2 Studio",
+      "metaDesc": "Проверенные серверы Aim DM, Retake, 1v1, Surf, KZ и осмотра скинов (connect mirage.epidemic.gg), ID карт Мастерской и консольные команды для пустой карты.",
+      "keywords": [
+        "серверы CS2",
+        "пустая карта CS2 команды",
+        "как подключиться к серверу CS2",
+        "CS2 aim серверы",
+        "CS2 surf",
+        "connect mirage.epidemic.gg",
+        "Aim Botz CS2"
+      ],
+      "tags": [
+        "Серверы CS2",
+        "Пустая карта",
+        "Aim DM",
+        "Surf и KZ",
+        "Осмотр скинов"
+      ],
+      "summary": "От разминочных Aim DM и Retake до прогулки по пустой карте с 0 пингом (map de_mirage / connect mirage.epidemic.gg) и карт Мастерской Steam — как работают серверы CS2 и как подключиться безопасно.",
+      "ctaLabels": [
+        "Открыть каталог серверов и конструктор пустой карты",
+        "Смотреть 88+ консольных команд CS2"
+      ],
+      "sections": [
+        {
+          "heading": "1. Как зайти на пустую карту CS2 одному (0 пинг)",
+          "body": "Откройте консоль (~), введите map de_mirage (или de_dust2, de_cache, de_cbble), а после загрузки вставьте: sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\". Клавиша V включает свободный полёт."
+        },
+        {
+          "heading": "2. Серверы осмотра скинов на пустой карте (Epidemic / CS2Inspects)",
+          "body": "Введите connect mirage.epidemic.gg (работает также для dust2, inferno, nuke, ancient, anubis, overpass, vertigo). Выберите команду и отправьте !g [код] или !i [ссылка] в игровой чат (Y), а не в консоль."
+        },
+        {
+          "heading": "3. Лучшие проверенные сети по режимам",
+          "body": "Для стрельбы: WarmupServer, CYBERSHOKE и XPLAY.GG. Для Retake и командных праков: BrutalCS, CYBERSHOKE Retake и PRACC. Для передвижения: SurfHeaven (connect 51.89.8.28:27019) и CS2KZ. Локально без пинга: Aim Botz (map_workshop 3070244462) и CSStats Training Map (map_workshop 3070389038)."
+        },
+        {
+          "heading": "4. Безопасность VAC и плагины !ws / !g",
+          "body": "Серверы сообщества работают через серверные плагины и не меняют локальные файлы CS2 — VAC-бан за вход или временный просмотр скинов невозможен."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Как быстрее всего подключиться к серверу CS2 по IP?",
+          "a": "Включите консоль в настройках игры, нажмите ~, введите connect IP:PORT и нажмите Enter."
+        },
+        {
+          "q": "Где взять готовый код для пустой карты без ботов?",
+          "a": "На странице Серверы CS2 выберите любую из 11 карт (включая Cache и зимний Cobblestone) и скопируйте команды или скачайте freeroam.cfg."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "Обновление CS2 от 16 декабря 2026: цвета Медали 2027, скидка 75% на стикеры FURIA и Premier S5",
+      "metaTitle": "Обновление CS2 16 дек 2026: Медаль 2027, скидка 75% и фиксы карт — CS2 Studio",
+      "metaDesc": "Главные темы недели в CS2: патч от 16 декабря, автографы чемпионов FURIA со скидкой 75%, 6 цветов Медали за службу 2027, фиксы Cache/Mirage/Inferno и окончание Premier S5 11 января.",
+      "keywords": [
+        "обновление CS2 декабрь 2026",
+        "медаль за службу 2027 CS2 цвета",
+        "скидка на стикеры FURIA",
+        "конец 5 сезона Premier CS2",
+        "фиксы Cache Mirage Inferno"
+      ],
+      "tags": [
+        "Патч 16 дек",
+        "Медаль 2027",
+        "Чемпионы FURIA",
+        "Скидка 75%",
+        "Premier S5"
+      ],
+      "summary": "Патч CS2 от 16 декабря 2026 — главный запрос недели: автографы чемпионов FURIA со скидкой до 75% в магазине мейджора, 6 уровней Медали за службу 2027 и исправления на Cache, Mirage и Inferno.",
+      "ctaLabels": [
+        "Проверить Cache/Mirage/Inferno на пустой карте",
+        "Открыть архив PGL Major Singapore 2026"
+      ],
+      "sections": [
+        {
+          "heading": "1. Стикеры чемпионов FURIA и распродажа 75%",
+          "body": "После победы FURIA 3–1 над NAVI в Сингапуре (MVP: molodoy) Valve добавила чемпионские автографы (FalleN, KSCERATO, yuurih, YEKINDAR, molodoy) и снизила цены в магазине мейджора до 75% (золотые стикеры — 750 токенов вместо 3000)."
+        },
+        {
+          "heading": "2. Медаль за службу 2027 — 6 цветовых уровней",
+          "body": "Откроется 1 января 2027 при достижении 40-го ранга (195 000 XP на уровень): Белый/Серый → Зелёный → Голубой → Фиолетовый → Розовый → Красный."
+        },
+        {
+          "heading": "3. Фиксы Cache, Mirage, Inferno и дедлайн Premier S5 (11 янв 2027)",
+          "body": "Исправлены пиксельные щели на точке A карт Cache и Mirage, видимость и люк на Inferno. 5-й сезон Premier завершится 11 января 2027 — для медали нужны 25 побед."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Когда можно получить Медаль за службу 2027?",
+          "a": "Начиная с 1 января 2027 года при сбросе 40-го ранга профиля."
+        },
+        {
+          "q": "Когда заканчивается 5-й сезон Premier?",
+          "a": "11 января 2027 года. Для медали требуется 25 побед и активный рейтинг."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "Как включить ВХ в 1 на 1 в CS2 через консоль (ent_skeleton PLAYER) — Полный гайд",
       "metaTitle": "Как включить ВХ 1 на 1 в CS2 (ent_skeleton PLAYER и частное лобби) — CS2 Studio",
@@ -545,31 +647,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "16 дек 2026",
+      "badge": "ПАТЧ",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "Патч 16 дек: Медаль 2027, скидка 75% на стикеры FURIA и фиксы карт",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "20 дек 2026",
+      "badge": "СЕРВЕРЫ",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapore 2026 Pick’Em и живая сетка Бухгольца",
+      "title": "Лучшие серверы Aim, Retake, Surf, KZ и коды пустой карты CS2",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "13 дек 2026",
+      "badge": "МЕЙДЖОР",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "Итоги PGL Major Singapore 2026 (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "Обновление прицела окт. 2026 (46-символьные коды CS... и Про)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "Обновление куриц в CS2: Яйца, Корм (2 слота), Tier List и Консоль",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 ЧИТЫ",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "Как включить ВХ в 1 на 1 в CS2 через консоль? (ent_skeleton PLAYER)",
+      "title": "Валлхак в CS2 1v1 через консоль (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

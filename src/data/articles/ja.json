@@ -1,5 +1,105 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "CS2 おすすめコミュニティサーバー（Aim・Retake・Surf・KZ）＆空きマップ接続コード (2026)",
+      "metaTitle": "CS2 おすすめサーバー＆空きマップ接続ガイド (2026) — CS2 Studio",
+      "metaDesc": "検証済みの Aim DM・Retake・1v1・Surf・KZ・スキン検証サーバー（connect mirage.epidemic.gg）、ワークショップID、0 Ping 空きマップ散策コマンド完全ガイド。",
+      "keywords": [
+        "CS2 サーバー",
+        "CS2 空きマップ コマンド",
+        "CS2 サーバー 接続方法",
+        "CS2 Aimサーバー",
+        "CS2 Surf",
+        "connect mirage.epidemic.gg"
+      ],
+      "tags": [
+        "CS2 サーバー",
+        "空きマップ",
+        "Aim DM",
+        "Surf & KZ",
+        "スキン検証"
+      ],
+      "summary": "プロ御用達の Aim DM・Retake から 0 Ping の空きマップ散策（map de_mirage / connect mirage.epidemic.gg）やワークショップ練習マップまで、仕組みと安全な接続方法を徹底解説。",
+      "ctaLabels": [
+        "検証済み CS2 サーバー＆空きマップ生成を開く",
+        "88+ CS2 コンソールコマンドを見る"
+      ],
+      "sections": [
+        {
+          "heading": "1. ボットなしの空きマップを一人で歩く方法 (0 Ping)",
+          "body": "コンソール (~) で map de_mirage（または de_dust2・de_cache・de_cbble）を開き、読み込み後に sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\" を貼り付けます。"
+        },
+        {
+          "heading": "2. 空きマップ・スキン検証サーバー (Epidemic / CS2Inspects)",
+          "body": "connect mirage.epidemic.gg（8マップ対応）で入室しチームを選んだら、コンソールではなくチャット (Y) に !g [コード] または !i [リンク] を送信します。"
+        },
+        {
+          "heading": "3. モード別おすすめ検証済みネットワーク",
+          "body": "Aim DM：WarmupServer・CYBERSHOKE・XPLAY.GG。Retake/スクリム：BrutalCS・CYBERSHOKE Retake・PRACC。ムーブメント：SurfHeaven（connect 51.89.8.28:27019）・CS2KZ。ローカル：Aim Botz（map_workshop 3070244462）・CSStats（map_workshop 3070389038）。"
+        },
+        {
+          "heading": "4. コミュニティサーバーの仕組みと VAC 安全性",
+          "body": "サーバー側プラグインのみで動作するためローカルファイルを一切変更せず、参加や !ws / !g プレビューで VAC BAN されることはありません。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "IP アドレスで最速接続する方法は？",
+          "a": "設定 → ゲームで開発者コンソールを有効にし、~ を押して connect IP:PORT と入力して Enter を押します。"
+        },
+        {
+          "q": "ボットなしの空きマップコードはどこで生成できますか？",
+          "a": "CS2 サーバーページの空きマップビルダーで 11 マップ（Cache・Cobblestone 含む）から選択し、ワンクリックでコピーまたは freeroam.cfg を保存できます。"
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "CS2 2026年12月16日アップデート：2027 サービスメダル色・FURIA ステッカー75%セール＆Premier S5",
+      "metaTitle": "CS2 12月16日アプデ：2027 メダル・75% セール＆マップ修正 — CS2 Studio",
+      "metaDesc": "今週 CS2 で最も検索された話題：12月16日パッチノート、FURIA 優勝ステッカー 75% オフ、2027 サービスメダル 6 色、Cache/Mirage/Inferno 修正、Premier S5 1月11日終了。",
+      "keywords": [
+        "CS2 アップデート 2026年12月",
+        "CS2 2027 サービスメダル 色",
+        "FURIA ステッカー セール 75%",
+        "Premier シーズン5 終了"
+      ],
+      "tags": [
+        "12/16 アプデ",
+        "2027 メダル",
+        "FURIA 優勝",
+        "75% セール",
+        "Premier S5"
+      ],
+      "summary": "12 月 16 日の公式 CS2 アップデートが今週のトレンド首位：FURIA 優勝サインステッカーと Major ショップ 75% セール開始、1 月 1 日解禁の 2027 サービスメダル追加、Cache・Mirage・Inferno の修正を実施。",
+      "ctaLabels": [
+        "空きマップで Cache/Mirage/Inferno を確認",
+        "PGL Major Singapore 2026 アーカイブを見る"
+      ],
+      "sections": [
+        {
+          "heading": "1. FURIA 優勝サインステッカー＆Major ショップ 75% セール",
+          "body": "FURIA が NAVI を 3–1 で下したシンガポール大会（MVP：molodoy）を受け、FalleN・KSCERATO・yuurih・YEKINDAR・molodoy の優勝サインが登場し、全ステッカーが最大 75% オフになりました。"
+        },
+        {
+          "heading": "2. 2027 サービスメダル 全 6 色（2027年1月1日解禁）",
+          "body": "プロフィールランク 40 到達＆リセット（各 195,000 XP）で獲得：白/灰 → 緑 → 水色 → 紫 → ピンク → 赤。"
+        },
+        {
+          "heading": "3. マップ修正＆Premier シーズン 5 は 2027年1月11日終了",
+          "body": "Cache・Mirage の A サイト隙間や壁抜き、Inferno の視認性とマンホール投げ物判定を修正。Premier S5 終了まで残りわずか（メダルには 25 勝が必要）。"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "2027 サービスメダルはいつから受け取れますか？",
+          "a": "2027 年 1 月 1 日以降、ランク 40 到達時にリセットして獲得できます。"
+        },
+        {
+          "q": "Premier シーズン 5 はいつ終了しますか？",
+          "a": "2027 年 1 月 11 日終了です。メダル獲得には 25 勝が必要です。"
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "CS2 1v1 コンソールでウォールハックを有効にする方法 (ent_skeleton PLAYER)",
       "metaTitle": "CS2 1v1 ウォールハック手順 (ent_skeleton PLAYER & プライベート部屋) — CS2 Studio",
@@ -542,31 +642,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "2026年12月16日",
+      "badge": "アプデ",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "12/16 アプデ：2027 メダル・FURIA 75% セール＆マップ修正",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "2026年12月20日",
+      "badge": "サーバー",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapore 2026 Pick’Em & ライブ Buchholz トーナメント表",
+      "title": "CS2 おすすめ Aim・Retake・Surf・KZ サーバー＆空きマップ接続コード",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "2026年12月13日",
+      "badge": "MAJOR",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "PGL Major Singapore 2026 結果アーカイブ (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "2026年10月クロスヘアシェーダー更新 (46文字 CS... コード & プロ履歴)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "CS2 ニワトリ更新：卵・エサ(2スロット消費)・Tier表 & コンソール確認",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 コマンド",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "CS2 1v1 コンソールでウォールハックを出す方法 (ent_skeleton PLAYER)",
+      "title": "CS2 1v1 ウォールハックコマンド (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

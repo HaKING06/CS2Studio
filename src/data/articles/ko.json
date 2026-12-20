@@ -1,5 +1,105 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "CS2 추천 커뮤니티 서버 (에임·리테이크·서프·KZ) 및 빈 맵 접속 명령어 (2026)",
+      "metaTitle": "CS2 추천 서버 및 빈 맵 접속 가이드 (2026) — CS2 Studio",
+      "metaDesc": "검증된 에임 DM, 리테이크, 1v1, 서프, KZ 및 스킨 테스트 서버(connect mirage.epidemic.gg), 창작마당 ID, 0핑 빈 맵 탐험 콘솔 코드 모음.",
+      "keywords": [
+        "CS2 서버",
+        "CS2 빈 맵 명령어",
+        "CS2 서버 접속 방법",
+        "CS2 에임 서버",
+        "CS2 서프",
+        "connect mirage.epidemic.gg"
+      ],
+      "tags": [
+        "CS2 서버",
+        "빈 맵 탐험",
+        "Aim DM",
+        "서프 & KZ",
+        "스킨 테스트"
+      ],
+      "summary": "프로급 에임 DM·리테이크 서버부터 0핑 빈 맵 자유 탐험(map de_mirage / connect mirage.epidemic.gg)과 창작마당 맵까지 작동 원리와 안전한 접속법을 안내합니다.",
+      "ctaLabels": [
+        "검증된 CS2 서버 및 빈 맵 생성기 열기",
+        "88+ CS2 콘솔 명령어 보기"
+      ],
+      "sections": [
+        {
+          "heading": "1. 혼자서 완전히 빈 CS2 맵에 들어가는 법 (0핑)",
+          "body": "콘솔(~)에 map de_mirage(또는 de_dust2, de_cache, de_cbble)를 입력하고 로딩 후 sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\"을 붙여넣으세요."
+        },
+        {
+          "heading": "2. 빈 맵 스킨 테스트 서버 (Epidemic / CS2Inspects)",
+          "body": "콘솔에 connect mirage.epidemic.gg 입력(8개 맵 지원). 팀 선택 후 콘솔이 아닌 채팅(Y)에 !g [코드] 또는 !i [링크]를 보내세요."
+        },
+        {
+          "heading": "3. 모드별 추천 검증 네트워크",
+          "body": "에임 DM: WarmupServer, CYBERSHOKE, XPLAY.GG. 리테이크/스크림: BrutalCS, CYBERSHOKE Retake, PRACC. 무브먼트: SurfHeaven(connect 51.89.8.28:27019), CS2KZ. 로컬 0핑: Aim Botz(map_workshop 3070244462), CSStats(map_workshop 3070389038)."
+        },
+        {
+          "heading": "4. 커뮤니티 서버 원리 및 VAC 안전성",
+          "body": "서버 측 플러그인으로만 작동하며 로컬 게임 파일을 건드리지 않으므로 접속이나 !ws / !g 미리보기로 VAC 차단이 발생하지 않습니다."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "IP로 CS2 서버에 가장 빠르게 접속하는 방법은?",
+          "a": "설정 → 게임에서 개발자 콘솔을 켜고 ~ 를 눌러 connect IP:PORT 입력 후 Enter를 누르세요."
+        },
+        {
+          "q": "봇 없는 빈 맵 코드는 어디서 복사하나요?",
+          "a": "CS2 서버 페이지의 빈 맵 생성기에서 11개 맵(Cache·Cobblestone 포함) 중 선택해 복사하거나 freeroam.cfg를 다운로드하세요."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "CS2 2026년 12월 16일 패치: 2027 복무 훈장 색상, FURIA 스티커 75% 세일 및 프리미어 S5",
+      "metaTitle": "CS2 12월 16일 패치: 2027 훈장, 75% 세일 및 맵 수정 — CS2 Studio",
+      "metaDesc": "이번 주 CS2 최다 검색 이슈: 12월 16일 패치 노트, FURIA 우승 스티커 75% 할인, 2027 복무 훈장 6단계 색상, Cache/Mirage/Inferno 버그 수정, 프리미어 S5 1월 11일 종료.",
+      "keywords": [
+        "CS2 2026년 12월 업데이트",
+        "CS2 2027 복무 훈장 색상",
+        "FURIA 스티커 75% 세일",
+        "프리미어 시즌 5 종료일"
+      ],
+      "tags": [
+        "12월 16일 패치",
+        "2027 훈장",
+        "FURIA 우승",
+        "75% 세일",
+        "프리미어 S5"
+      ],
+      "summary": "12월 16일 CS2 공식 업데이트가 이번 주 화제입니다: FURIA 싱가포르 우승 스티커 및 75% 메이저 상점 세일, 1월 1일 열리는 2027 복무 훈장, Cache·Mirage·Inferno 맵 수정까지 한눈에 정리했습니다.",
+      "ctaLabels": [
+        "빈 맵 생성기로 Cache/Mirage/Inferno 확인",
+        "PGL 싱가포르 메이저 2026 아카이브 보기"
+      ],
+      "sections": [
+        {
+          "heading": "1. FURIA 우승 사인 스티커 및 75% 메이저 세일",
+          "body": "FURIA가 NAVI를 3–1로 꺾은 싱가포르 메이저(MVP: molodoy) 이후 Valve가 FalleN, KSCERATO, yuurih, YEKINDAR, molodoy 우승 스티커를 출시하고 최대 75% 할인을 시작했습니다."
+        },
+        {
+          "heading": "2. 2027 복무 훈장 6가지 색상 (2027년 1월 1일 개시)",
+          "body": "프로필 40레벨 달성 후 초기화(단계당 195,000 XP): 흰색/회색 → 초록 → 하늘색 → 보라 → 분홍 → 빨강."
+        },
+        {
+          "heading": "3. 맵 수정 및 프리미어 시즌 5 종료 (2027년 1월 11일)",
+          "body": "Cache와 Mirage A사이트 픽셀 틈·관통 버그, Inferno 시야 및 맨홀 투척물 판정이 수정되었습니다. 프리미어 S5는 1월 11일 종료됩니다(훈장 조건 25승)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "2027 복무 훈장은 언제 받을 수 있나요?",
+          "a": "2027년 1월 1일부터 프로필 40레벨 달성 후 초기화하여 획득할 수 있습니다."
+        },
+        {
+          "q": "프리미어 시즌 5는 언제 끝나나요?",
+          "a": "2027년 1월 11일 종료되며 훈장을 위해 25승이 필요합니다."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "CS2 1대1 콘솔 월핵 켜는 법 (ent_skeleton PLAYER) — 완벽 가이드",
       "metaTitle": "CS2 1대1 월핵 콘솔 명령어 (ent_skeleton PLAYER & 비공개 방) — CS2 Studio",
@@ -542,31 +642,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "2026.12.16",
+      "badge": "업데이트",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "12/16 패치: 2027 훈장 색상, FURIA 75% 세일 및 맵 수정",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "2026.12.20",
+      "badge": "서버",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapore 2026 Pick’Em & 실시간 부흐홀츠(Buchholz) 대진표",
+      "title": "CS2 추천 에임·리테이크·서프·KZ 서버 및 빈 맵 접속 코드",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "2026.12.13",
+      "badge": "메이저",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "PGL 싱가포르 메이저 2026 아카이브 (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "2026년 10월 크로스헤어 셰이더 업데이트 (46자 CS... 코드 & 프로 히스토리)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "CS2 닭 업데이트: 달걀·사료(주간 드롭 2슬롯)·품종 티어표 & 콘솔 확인법",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 치트",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "CS2 1대1 콘솔 월핵 켜는 법 (ent_skeleton PLAYER 완벽 가이드)",
+      "title": "CS2 1v1 월핵 콘솔 명령어 (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

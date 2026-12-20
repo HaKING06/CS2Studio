@@ -1,5 +1,108 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "CS2 En İyi Topluluk Sunucuları (Aim, Retake, Surf, KZ) & Boş Harita Gezme Bağlanma Kodları (2026)",
+      "metaTitle": "CS2 En İyi Sunucular & Boş Harita Bağlanma Kodu (2026) — CS2 Stüdyo",
+      "metaDesc": "Doğrulanmış CS2 Aim DM, Retake, 1v1, Surf, KZ ve Skin İnceleme sunucuları (connect mirage.epidemic.gg), Atölye harita ID’leri ve tek tıkla boş harita gezme konsol kodları.",
+      "keywords": [
+        "CS2 topluluk sunucuları",
+        "CS2 boş harita gezme kodu",
+        "CS2 sunucuya nasıl bağlanılır",
+        "CS2 aim sunucuları",
+        "CS2 surf sunucuları",
+        "connect mirage.epidemic.gg",
+        "Aim Botz CS2 ID"
+      ],
+      "tags": [
+        "CS2 Sunucuları",
+        "Boş Harita Gezme",
+        "Aim DM",
+        "Surf & KZ",
+        "Skin İnceleme"
+      ],
+      "summary": "Pro seviye Aim Deathmatch ve Retake sunucularından kimse olmadan boş haritada gezmeye (map de_mirage / connect mirage.epidemic.gg) ve 0 ping Steam Atölye haritalarına kadar — CS2 topluluk sunucuları nasıl çalışır, amacı ne ve nasıl güvenle bağlanılır?",
+      "ctaLabels": [
+        "Doğrulanmış CS2 Sunucuları & Boş Harita Oluşturucuyu Aç",
+        "88+ CS2 Konsol Komutunu İncele"
+      ],
+      "sections": [
+        {
+          "heading": "1. Sadece Tek Başına Boş Bir CS2 Haritasında Nasıl Gezilir? (0 Ping)",
+          "body": "Kimse olmadan haritada dolaşmak, 16 Aralık harita düzeltmelerine bakmak veya smoke denemek için konsolu (\" veya ~) açıp map de_mirage (veya de_dust2, de_cache, de_cbble) yaz. Harita açılınca şu tek satırı yapıştır: sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\". Artık V tuşuyla duvarlardan uçabilirsin."
+        },
+        {
+          "heading": "2. Boş Haritada Skin & Bıçak İnceleme Sunucuları (Epidemic / CS2Inspects)",
+          "body": "Satın almadan önce bıçak, eldiven, float değeri, Doppler fazı veya sticker kombinasyonu denemek için konsola connect mirage.epidemic.gg yaz (dust2, inferno, nuke, ancient, anubis, overpass ve vertigo için de geçerlidir). Takım seçtikten sonra konsola değil, oyun içi sohbete (Y) !g [gen kodu] veya !i [inceleme linki] yapıştır."
+        },
+        {
+          "heading": "3. Moduna Göre En İyi Doğrulanmış Sunucu Ağları (Aim, Retake, Surf, KZ)",
+          "body": "Saf nişan ve ısınma için WarmupServer, CYBERSHOKE, XPLAY.GG ve düşük pingli RunAway TR (FFA DM / HSDM). Bomba sonrası pratik için BrutalCS, CYBERSHOKE Retake, XION TR ve takım scrim’leri için PRACC. Hareket (Surf/KZ) için SurfHeaven (connect 51.89.8.28:27019), RunAway TR Surf ve CS2KZ. 0 ping çevrimdışı antrenman için Aim Botz (map_workshop 3070244462) veya CSStats Training Map (map_workshop 3070389038) kullan."
+        },
+        {
+          "heading": "4. Topluluk Sunucuları Nasıl Çalışır & VAC Ban Riski Var Mı?",
+          "body": "Topluluk sunucuları sunucu taraflı eklentilerle çalışır ve senin bilgisayarındaki CS2 dosyalarını değiştirmez. Bu sunuculara girmek veya !ws, !knife, !g gibi komutlarla geçici skin incelemek kesinlikle VAC ban sebebi değildir. Görünen skinler envanterine eklenmez, yalnızca o sunucuda görünür."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "CS2 sunucusuna IP ile bağlanmanın en hızlı yolu nedir?",
+          "a": "Ayarlar → Oyun menüsünden Geliştirici Konsolunu aç, \" (veya ~) tuşuna basıp connect IP:PORT (ör. connect mirage.epidemic.gg) yaz ve Enter’a bas."
+        },
+        {
+          "q": "Botsuz ve süresiz boş CS2 haritası kodunu nereden kopyalarım?",
+          "a": "CS2 Sunucular sayfamızdaki Boş Harita Oluşturucu ile 11 haritadan (Cache ve kış Cobblestone dahil) birini seçip tek tıkla kopyalayabilir veya freeroam.cfg indirebilirsin."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "CS2 16 Aralık 2026 Güncellemesi: 2027 Hizmet Madalyası Renkleri, %75 FURIA Sticker İndirimi & Premier 5. Sezon",
+      "metaTitle": "CS2 Aralık 2026 Güncellemesi: 2027 Hizmet Madalyası & %75 Sticker İndirimi — CS2 Stüdyo",
+      "metaDesc": "Son 1 haftada CS2’de en çok arananlar: 16 Aralık 2026 yama notları, FURIA Singapur Şampiyonu stickerları ve %75 indirim, 2027 Hizmet Madalyası 6 seviye rengi, Cache/Mirage/Inferno düzeltmeleri ve Premier 5. Sezon bitiş tarihi.",
+      "keywords": [
+        "CS2 Aralık 2026 güncellemesi",
+        "CS2 2027 Hizmet Madalyası renkleri",
+        "FURIA Singapur Major sticker indirimi",
+        "CS2 Premier 5. Sezon ne zaman bitiyor",
+        "CS2 Cache Mirage Inferno düzeltmesi",
+        "CS2 Cobblestone de_cbble"
+      ],
+      "tags": [
+        "16 Aralık Yaması",
+        "2027 Hizmet Madalyası",
+        "FURIA Şampiyon",
+        "%75 İndirim",
+        "Premier 5. Sezon"
+      ],
+      "summary": "Valve’ın 16 Aralık 2026 CS2 güncellemesi son haftanın en çok aranan konusu: FURIA Singapur Major Şampiyonu imza stickerları ve %75 Major Mağazası indirimi başladı, 1 Ocak’ta açılacak 2027 Hizmet Madalyası dosyalara eklendi ve Cache, Mirage ile Inferno’da kritik hatalar giderildi.",
+      "ctaLabels": [
+        "Cache/Mirage/Inferno’yu Boş Haritada İncele",
+        "PGL Major Singapur 2026 Final Arşivine Git"
+      ],
+      "sections": [
+        {
+          "heading": "1. FURIA Singapur 2026 Şampiyon Stickerları ve %75 Major Mağazası İndirimi",
+          "body": "FURIA’nın NAVI’yi 3–1 yenerek kazandığı PGL Major Singapur zaferi sonrası (MVP: molodoy; FalleN’ın tarihî dönüşü), Valve şampiyon kadronun (FalleN, KSCERATO, yuurih, YEKINDAR, molodoy) Kağıt, Parlak, Holo ve Altın imza stickerlarını Major Mağazasına ekledi ve tüm Singapur 2026 stickerlarında %75’e varan indirim başlattı (Altın stickerlar 3.000 jetondan 750 jetona düştü)."
+        },
+        {
+          "heading": "2. 2027 Hizmet Madalyası — 6 Seviye Rengi (1 Ocak 2027’de Açılıyor)",
+          "body": "16 Aralık yamasıyla oyuna eklenen 2027 Hizmet Madalyası, 1 Ocak 2027’den itibaren Profil Rütbesi 40’a (Küresel General) ulaşıp rütbe sıfırlayan oyunculara verilecek. Her seviye 195.000 XP gerektirir ve 6 renk katmanından oluşur: 1. Seviye Beyaz/Gri → 2. Yeşil → 3. Açık Mavi → 4. Mor → 5. Pembe → 6. Kırmızı. İpucu: Şu an 40. seviyeye yakınsan 2027 madalyasını ilk gün almak için 1 Ocak’ı bekle!"
+        },
+        {
+          "heading": "3. Cache, Mirage & Inferno Düzeltmeleri + Premier 5. Sezon 11 Ocak 2027’de Bitiyor",
+          "body": "Güncellemede Cache A-site cephane sandığındaki piksel boşluğu, Mirage A-site piksel boşluğu ve mermi delme hatası giderildi; Inferno’da kaybolan geometri düzeltilip rögar kapağı altına bomba klipsleri eklendi. Öte yandan Premier 5. Sezon 11 Ocak 2027’de kapanıyor — sezon madalyası için 25 galibiyetini tamamlamadan önce Aim DM sunucularında ısınıp Performans Teşhisi aracımızla FPS/takılma kontrolü yapmayı unutma."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "CS2 2027 Hizmet Madalyası ne zaman alınabilir?",
+          "a": "1 Ocak 2027 tarihinden itibaren Profil Rütbesi 40’a ulaşıp rütbeni sıfırlayarak 2027 Hizmet Madalyasını alabilirsin."
+        },
+        {
+          "q": "CS2 Premier 5. Sezon ne zaman bitiyor?",
+          "a": "Premier 5. Sezon 11 Ocak 2027 tarihinde sona eriyor; sezon madalyası için 25 galibiyet ve aktif/temiz derecelendirme gerekiyor."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "CS2 1v1’de Hile Nasıl Açılır? Konsoldan Wallhack (ent_skeleton PLAYER) & Arkadaşla VS Kodları",
       "metaTitle": "CS2 1v1 Hile Açma & Wallhack Kodu (ent_skeleton PLAYER) — CS2 Stüdyo",
@@ -541,25 +644,25 @@
   },
   "newsFeed": [
     {
-      "date": "Ara 2026",
-      "badge": "MAJOR",
-      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapur 2026 Pick’Em & Canlı Buchholz Eşleşmeleri",
-      "slug": "pgl-major-singapore-2026-pickem-buchholz"
-    },
-    {
-      "date": "Eki 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "Ekim 2026 Crosshair Güncellemesi & Eski/Yeni Pro Ayarları",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "22 Eyl 2026",
-      "badge": "TAVUK YAMASI",
+      "date": "16 Ara 2026",
+      "badge": "GÜNCELLEME",
       "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "CS2 Tavuk Güncellemesi: Yumurta, 2 Slot Yem, Tier List & Yem Kodu",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
+      "title": "16 Aralık Yaması: 2027 Hizmet Madalyası, %75 FURIA Sticker İndirimi & Harita Fixleri",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "20 Ara 2026",
+      "badge": "SUNUCULAR",
+      "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
+      "title": "CS2 En İyi Aim, Retake, Surf, KZ Sunucuları & Boş Harita Bağlanma Kodları",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "13 Ara 2026",
+      "badge": "MAJOR ARŞİVİ",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "PGL Major Singapur 2026 Resmî Sonuç Arşivi (FURIA 3–1 NAVI)",
+      "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
       "date": "2026",

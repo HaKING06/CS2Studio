@@ -1,5 +1,105 @@
 {
   "articles": {
+    "cs2-community-servers-empty-map-connect-guide": {
+      "title": "Bästa CS2 Community-servrarna (Aim, Retake, Surf, KZ) & Tom Karta-koder (2026)",
+      "metaTitle": "Bästa CS2-servrar & Tom Karta Guide (2026) — CS2 Studio",
+      "metaDesc": "Verifierade Aim DM, Retake, 1v1, Surf, KZ och Skin Inspect-servrar (connect mirage.epidemic.gg), Workshop-ID:n och kommandon för tomma kartor.",
+      "keywords": [
+        "CS2 servrar",
+        "tom karta CS2 kommando",
+        "anslut CS2 server",
+        "CS2 aim servrar",
+        "CS2 surf",
+        "connect mirage.epidemic.gg"
+      ],
+      "tags": [
+        "CS2-servrar",
+        "Tom Karta",
+        "Aim DM",
+        "Surf & KZ",
+        "Skin Inspect"
+      ],
+      "summary": "Från proffsiga Aim DM- och Retake-servrar till tomma kartor med 0 ping (map de_mirage / connect mirage.epidemic.gg) och Steam Workshop-kartor.",
+      "ctaLabels": [
+        "Öppna CS2-servrar & Tom Karta-generatorn",
+        "Utforska 88+ CS2-kommandon"
+      ],
+      "sections": [
+        {
+          "heading": "1. Så Går Du In På en Tom CS2-karta Själv (0 Ping)",
+          "body": "Öppna konsolen (~), skriv map de_mirage (eller de_dust2, de_cache, de_cbble) och klistra sedan in: sv_cheats 1; bot_kick; mp_roundtime_defuse 60; mp_freezetime 0; mp_restartgame 1; bind \"v\" \"noclip\"."
+        },
+        {
+          "heading": "2. Skin Inspect på Tom Karta (Epidemic / CS2Inspects)",
+          "body": "Skriv connect mirage.epidemic.gg i konsolen (8 kartor). Välj lag och skicka !g [kod] eller !i [länk] i chatten (Y)."
+        },
+        {
+          "heading": "3. Bästa Verifierade Nätverken per Läge",
+          "body": "Aim DM: WarmupServer, CYBERSHOKE, XPLAY.GG. Retake: BrutalCS, CYBERSHOKE Retake, PRACC. Movement: SurfHeaven (connect 51.89.8.28:27019), CS2KZ. Offline: Aim Botz (map_workshop 3070244462) & CSStats (map_workshop 3070389038)."
+        },
+        {
+          "heading": "4. VAC-säkerhet & !ws / !g",
+          "body": "Community-servrar använder server-plugins och ändrar aldrig lokala CS2-filer — ingen VAC-risk."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Hur ansluter jag snabbast till en CS2-server via IP?",
+          "a": "Aktivera konsolen i Inställningar → Spel, tryck ~, skriv connect IP:PORT och Enter."
+        },
+        {
+          "q": "Hur skapar jag kod för en tom karta utan bottar?",
+          "a": "Använd vår Tom Karta-generator på CS2-servrar-sidan för alla 11 kartor eller ladda ner freeroam.cfg."
+        }
+      ]
+    },
+    "cs2-dec-2026-update-2027-service-medal-furia-stickers": {
+      "title": "CS2 Uppdatering 16 Dec 2026: 2027 Service Medal Färger, 75% FURIA Sticker-rea & Premier S5",
+      "metaTitle": "CS2 Patch 16 Dec 2026: 2027 Medalj, 75% Rea & Kartfixar — CS2 Studio",
+      "metaDesc": "Veckans mest sökta i CS2: patchnoter 16 dec, FURIA-mästarklistermärken med 75% rabatt, 2027 Service Medal 6 färger, Cache/Mirage/Inferno-fixar och Premier S5 slutar 11 jan.",
+      "keywords": [
+        "CS2 uppdatering december 2026",
+        "2027 Service Medal CS2 färger",
+        "FURIA sticker rea 75%",
+        "Premier Season 5 slut"
+      ],
+      "tags": [
+        "Patch 16 Dec",
+        "Medalj 2027",
+        "FURIA Mästare",
+        "75% Rea",
+        "Premier S5"
+      ],
+      "summary": "Valves uppdatering den 16 december 2026 är veckans hetaste CS2-nyhet: FURIA-mästarklistermärken med 75% rea, 2027 Service Medal inför 1 januari samt fixar på Cache, Mirage och Inferno.",
+      "ctaLabels": [
+        "Testa Cache/Mirage/Inferno i Tom Karta-generatorn",
+        "Öppna PGL Major Singapore 2026 Arkiv"
+      ],
+      "sections": [
+        {
+          "heading": "1. FURIA Champion Stickers & 75% Major-rea",
+          "body": "Efter FURIAs 3–1-seger mot NAVI (MVP: molodoy) släppte Valve autografer för FalleN, KSCERATO, yuurih, YEKINDAR och molodoy med upp till 75% rabatt."
+        },
+        {
+          "heading": "2. 2027 Service Medal — 6 Färgnivåer",
+          "body": "Låses upp 1 januari 2027 vid Rank 40 (195 000 XP/nivå): Vit/Grå → Grön → Ljusblå → Lila → Rosa → Röd."
+        },
+        {
+          "heading": "3. Kartfixar & Premier Säsong 5 Slutar 11 Jan 2027",
+          "body": "Pixel-gaps på Cache och Mirage samt synlighet/brunnslock på Inferno har lagats. Premier Säsong 5 avslutas 11 januari 2027 (25 vinster krävs)."
+        }
+      ],
+      "faqs": [
+        {
+          "q": "När kan man ta ut 2027 Service Medal?",
+          "a": "Från 1 januari 2027 när du når och återställer Rank 40."
+        },
+        {
+          "q": "När slutar Premier Säsong 5?",
+          "a": "Den 11 januari 2027; 25 vinster krävs för medaljen."
+        }
+      ]
+    },
     "cs2-1v1-wallhack-console-commands": {
       "title": "Hur man Slår På 1v1 Wallhack i CS2-konsolen (ent_skeleton PLAYER)",
       "metaTitle": "Aktivera 1v1 Wallhack i CS2 (ent_skeleton PLAYER & Privat Lobby) — CS2 Studio",
@@ -539,31 +639,31 @@
   },
   "newsFeed": [
     {
-      "date": "Dec 2026",
-      "badge": "MAJOR",
+      "date": "16 Dec 2026",
+      "badge": "PATCH",
+      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
+      "title": "CS2 Patch 16 Dec: 2027 Medalj, 75% FURIA Rea & Kartfixar",
+      "slug": "cs2-dec-2026-update-2027-service-medal-furia-stickers"
+    },
+    {
+      "date": "20 Dec 2026",
+      "badge": "SERVRAR",
       "badgeClass": "bg-emerald-500/15 text-emerald-300 border-emerald-500/40",
-      "title": "PGL Major Singapore 2026 Pick’Em & Live Buchholz-träd",
+      "title": "Bästa CS2 Aim, Retake, Surf, KZ-servrar & Tom Karta-koder",
+      "slug": "cs2-community-servers-empty-map-connect-guide"
+    },
+    {
+      "date": "13 Dec 2026",
+      "badge": "MAJOR-ARKIV",
+      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
+      "title": "PGL Major Singapore 2026 Arkiv (FURIA 3–1 NAVI)",
       "slug": "pgl-major-singapore-2026-pickem-buchholz"
     },
     {
-      "date": "Oct 2026",
-      "badge": "CROSSHAIR",
-      "badgeClass": "bg-sky-500/15 text-sky-300 border-sky-500/40",
-      "title": "Oktober 2026 Crosshair Shader Update (CS... 46 tecken & Pro)",
-      "slug": "cs2-oct-2026-crosshair-shader-codes"
-    },
-    {
-      "date": "Sep 22, 2026",
-      "badge": "RUSH HOUR",
-      "badgeClass": "bg-amber-500/15 text-amber-300 border-amber-500/40",
-      "title": "CS2 Kyckling-uppdatering: Ägg, Foder (2 slots), Tier List & Konsol",
-      "slug": "cs2-chicken-update-egg-feed-tier-list"
-    },
-    {
       "date": "2026",
-      "badge": "1V1 / CONSOLE",
+      "badge": "1V1 CHEATS",
       "badgeClass": "bg-zinc-800 text-zinc-200 border-white/15",
-      "title": "Hur slår man på 1v1 Wallhack i CS2? (ent_skeleton PLAYER)",
+      "title": "CS2 1v1 Wallhack & Konsolkommandon (ent_skeleton PLAYER)",
       "slug": "cs2-1v1-wallhack-console-commands"
     }
   ]

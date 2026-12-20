@@ -1,5 +1,6 @@
 ---
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+import { getServersUi } from '../utils/serversI18n.js';
 
 import PerformanceCheck from './PerformanceCheck.astro';
 
@@ -11,7 +12,9 @@ interface Props {
 const { lang, isPrefixed = lang !== 'en' } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
+const serversUi = getServersUi(lang);
 const chickensGuideHref = getLocalizedPath(lang, 'chickens', isPrefixed);
+const serversHubHref = getLocalizedPath(lang, 'servers', isPrefixed);
 ---
 
 <section id="commands-studio" class="space-y-6 studio-reveal">
@@ -27,6 +30,13 @@ const chickensGuideHref = getLocalizedPath(lang, 'chickens', isPrefixed);
     </div>
 
     <div class="flex flex-wrap items-center gap-2 text-xs">
+      <a
+        href={serversHubHref}
+        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-sky-200 font-medium transition-colors whitespace-nowrap"
+      >
+        <span>{serversUi.homeCtaTitle}</span>
+        <span aria-hidden="true" class="inline-block rtl:rotate-180">→</span>
+      </a>
       <a
         href={chickensGuideHref}
         class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#09090b] hover:bg-zinc-900 border border-white/10 text-zinc-200 font-medium transition-colors whitespace-nowrap"

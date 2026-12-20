@@ -13,12 +13,14 @@ import {
 } from '../utils/i18n.js';
 import { PLAYOFFS_OFFICIAL, SINGAPORE_TEAMS } from '../utils/singaporeMajorData.js';
 import { getTournamentsUi } from '../utils/tournamentsI18n.js';
+import { getServersUi } from '../utils/serversI18n.js';
 
 interface Props {
   lang?: string;
   pageKey?:
     | 'home'
     | 'tournaments'
+    | 'servers'
     | 'singapore-major'
     | 'crosshair'
     | 'spray-arena'
@@ -85,7 +87,7 @@ const pageTitle = title || t('meta.title');
 const pageDescription = description || t('meta.description');
 const pageKeywords =
   keywords ||
-  'CS2 Studio, CS2 Stüdyo, CS2 crosshair generator, PGL Major Singapore 2026 PickEm, Singapur Major 2026 tahmin, CS2 Buchholz simulator, CS2 console commands, CS2 konsol komutları, CS2 1v1 wallhack command, ent_skeleton PLAYER, CS2 spray test, CS2 autoexec generator';
+  'CS2 Studio, CS2 Stüdyo, CS2 crosshair generator, CS2 community servers, CS2 empty map connect, PGL Major Singapore 2026 archive, CS2 console commands, CS2 konsol komutları, CS2 1v1 wallhack command, ent_skeleton PLAYER, CS2 spray test, CS2 autoexec generator';
 
 const siteOrigin = 'https://cs2studio.haking.tr';
 const pageLanguages = SUPPORTED_LANGUAGES.filter(({ code }) => !availableLanguages || availableLanguages.includes(code));
@@ -127,6 +129,7 @@ const clientDict = {
 };
 
 const tournamentsUi = getTournamentsUi(lang);
+const serversUi = getServersUi(lang);
 const tournamentsUrl = `${siteOrigin}${getLocalizedPath(lang, 'tournaments', isPrefixed)}`;
 const majorWinnerId =
   PLAYOFFS_OFFICIAL?.gf?.status === 'finished' ? PLAYOFFS_OFFICIAL?.gf?.winnerId : null;
@@ -135,6 +138,7 @@ const majorWinnerTeam = majorWinnerId ? SINGAPORE_TEAMS[majorWinnerId] : null;
 const navLinks = [
   { key: 'home' as const, label: t('nav.home'), href: getLocalizedPath(lang, 'home', isPrefixed), isLive: false },
   { key: 'tournaments' as const, label: tournamentsUi.navLabel, href: getLocalizedPath(lang, 'tournaments', isPrefixed), isLive: false },
+  { key: 'servers' as const, label: serversUi.navLabel, href: getLocalizedPath(lang, 'servers', isPrefixed), isLive: false },
   { key: 'crosshair' as const, label: t('nav.crosshair'), href: getLocalizedPath(lang, 'crosshair', isPrefixed), isLive: false },
   { key: 'spray-arena' as const, label: t('nav.arena'), href: getLocalizedPath(lang, 'spray-arena', isPrefixed), isLive: false },
   { key: 'viewmodel' as const, label: t('nav.viewmodel'), href: getLocalizedPath(lang, 'viewmodel', isPrefixed), isLive: false },
@@ -239,7 +243,7 @@ const primarySchema =
             name: 'CS2 Studio',
             applicationCategory: 'GameApplication',
             operatingSystem: 'Web Browser',
-            softwareVersion: '0.13.1',
+            softwareVersion: '0.14.0',
             url: canonicalUrl,
             inLanguage: lang,
             description: pageDescription,
@@ -323,6 +327,20 @@ if (pageKey === 'commands') {
   });
 }
 
+if (pageKey === 'servers') {
+  graphNodes.push({
+    '@type': 'HowTo',
+    name: serversUi.guideTitle,
+    description: pageDescription,
+    step: [
+      { '@type': 'HowToStep', position: 1, name: serversUi.step1Title, text: serversUi.step1Body },
+      { '@type': 'HowToStep', position: 2, name: serversUi.step2Title, text: serversUi.step2Body },
+      { '@type': 'HowToStep', position: 3, name: serversUi.step3Title, text: serversUi.step3Body },
+      { '@type': 'HowToStep', position: 4, name: serversUi.step4Title, text: serversUi.step4Body },
+    ],
+  });
+}
+
 if (Array.isArray(faqs) && faqs.length > 0) {
   graphNodes.push({
     '@type': 'FAQPage',
@@ -353,7 +371,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content={robotsContent} />
-    <meta name="app-version" content="0.13.1" />
+    <meta name="app-version" content="0.14.0" />
     {pageKey === "home" && !isPrefixed && <meta name="msvalidate.01" content="E82AAF4D7208066EC038B7355E117B11" />}
     <meta name="theme-color" content="#09090b" />
 
@@ -444,17 +462,17 @@ const jsonLd = {
             height="24"
             class="w-6 h-6 object-contain transition-transform duration-200 group-hover:scale-105 shrink-0"
           />
-          <span class="font-semibold tracking-tight text-zinc-100 text-[15px] whitespace-nowrap">{t('nav.brand')}</span>
+          <span class="font-semibold tracking-tight text-zinc-100 text-[14px] 2xl:text-[15px] whitespace-nowrap">{t('nav.brand')}</span>
         </a>
 
         <!-- Desktop Single-Row Links Navigation -->
-        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0.5 text-[11px] 2xl:text-[11.5px] font-medium min-w-0 overflow-x-auto">
+        <nav aria-label="Main Navigation" class="hidden xl:flex items-center gap-0 2xl:gap-0.5 text-[10px] 2xl:text-[11.5px] font-medium min-w-0 overflow-x-auto">
           {navLinks.map((item) => {
             const active = item.key === pageKey || (item.key === 'tournaments' && pageKey === 'singapore-major');
             return (
               <a
                 href={item.href}
-                class={`inline-flex items-center gap-1 px-1.5 2xl:px-2 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
+                class={`inline-flex items-center gap-1 px-1 2xl:px-2 py-1.5 rounded-lg whitespace-nowrap shrink-0 transition-colors ${
                   active
                     ? 'bg-zinc-800 text-zinc-50'
                     : 'text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.04]'
@@ -517,7 +535,7 @@ const jsonLd = {
           <div class="text-xs text-zinc-400">
             <span class="font-medium text-zinc-200">CS2 Studio (CS2 Stüdyo)</span>
             <span class="text-zinc-600 mx-1.5">·</span>
-            <span>v0.13.1</span>
+            <span>v0.14.0</span>
             <span class="text-zinc-600 mx-1.5">·</span>
             <span>{t('footer.madeFor')}</span>
           </div>
@@ -526,6 +544,10 @@ const jsonLd = {
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
           <a href={getLocalizedPath(lang, 'tournaments', isPrefixed)} class="hover:text-zinc-100 transition-colors">
             {tournamentsUi.navLabel}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'servers', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {serversUi.navLabel}
           </a>
           <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'singapore-major', isPrefixed)} class="hover:text-zinc-100 transition-colors">
