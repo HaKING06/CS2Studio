@@ -7,6 +7,7 @@ import {
   DIRECTORY_TOTAL_PAGES,
   getDirectorySubSlug,
 } from '../../utils/proDirectory.js';
+import { getCorePosterPath } from '../../utils/posterPaths.js';
 
 const SITE = 'https://cs2studio.haking.tr';
 // Tournaments hub & event archives live in /sitemaps/tournaments.xml to prevent duplicates.
@@ -50,32 +51,40 @@ function buildAlternateLinks(pageKey: string, subSlug = ''): string {
 export function GET() {
   const urls: string[] = [];
 
-  // 1. Root unprefixed flagship routes (19 URLs)
+  // 1. Root unprefixed flagship routes (21 URLs, each paired with its EN localized 1200x630 poster)
   for (const pageKey of PAGE_KEYS) {
     const loc = `${SITE}${getLocalizedPath('en', pageKey, false)}`;
     const lastmodLine = getLastmodLine(pageKey);
+    const imgLoc = escapeXml(`${SITE}${getCorePosterPath('en', pageKey)}`);
     urls.push(
       [
         '  <url>',
         `    <loc>${loc}</loc>`,
         ...(lastmodLine ? [lastmodLine] : []),
         buildAlternateLinks(pageKey),
+        '    <image:image>',
+        `      <image:loc>${imgLoc}</image:loc>`,
+        '    </image:image>',
         '  </url>',
       ].join('\n'),
     );
   }
 
-  // 2. Localized /[lang]/... core routes (20 x 19 = 380 URLs)
+  // 2. Localized /[lang]/... core routes (20 x 21 = 420 URLs, each paired with its native-language poster)
   for (const l of SUPPORTED_LANGUAGES) {
     for (const pageKey of PAGE_KEYS) {
       const loc = `${SITE}${getLocalizedPath(l.code, pageKey, true)}`;
       const lastmodLine = getLastmodLine(pageKey);
+      const imgLoc = escapeXml(`${SITE}${getCorePosterPath(l.code, pageKey)}`);
       urls.push(
         [
           '  <url>',
           `    <loc>${loc}</loc>`,
           ...(lastmodLine ? [lastmodLine] : []),
           buildAlternateLinks(pageKey),
+          '    <image:image>',
+          `      <image:loc>${imgLoc}</image:loc>`,
+          '    </image:image>',
           '  </url>',
         ].join('\n'),
       );
@@ -83,23 +92,24 @@ export function GET() {
   }
 
   // 3. Server-rendered paginated Pro Player Directory pages (root + 20 languages)
-  const dirCover = escapeXml(`${SITE}/assets/editorial/pro-directory-arena.webp`);
   for (let p = 1; p <= DIRECTORY_TOTAL_PAGES; p++) {
     const subSlug = getDirectorySubSlug(p);
     const rootLoc = `${SITE}${getLocalizedPath('en', 'crosshair', false, subSlug)}`;
+    const enDirCover = escapeXml(`${SITE}${getCorePosterPath('en', 'crosshair', subSlug)}`);
     urls.push(
       [
         '  <url>',
         `    <loc>${rootLoc}</loc>`,
         buildAlternateLinks('crosshair', subSlug),
         '    <image:image>',
-        `      <image:loc>${dirCover}</image:loc>`,
+        `      <image:loc>${enDirCover}</image:loc>`,
         '    </image:image>',
         '  </url>',
       ].join('\n'),
     );
     for (const l of SUPPORTED_LANGUAGES) {
       const loc = `${SITE}${getLocalizedPath(l.code, 'crosshair', true, subSlug)}`;
+      const dirCover = escapeXml(`${SITE}${getCorePosterPath(l.code, 'crosshair', subSlug)}`);
       urls.push(
         [
           '  <url>',

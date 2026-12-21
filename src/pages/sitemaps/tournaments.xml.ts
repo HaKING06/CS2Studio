@@ -3,6 +3,7 @@ import {
   getAllTournaments,
   SINGAPORE_MAJOR_SLUG,
 } from '../../utils/tournaments.js';
+import { getCorePosterPath, getTournamentPosterPath } from '../../utils/posterPaths.js';
 
 const SITE = 'https://cs2studio.haking.tr';
 const HUB_LASTMOD = '2026-12-13';
@@ -30,17 +31,18 @@ function buildAlternateLinks(subSlug = ''): string {
 
 export function GET() {
   const urls: string[] = [];
-  const hubCover = escapeXml(`${SITE}/assets/editorial/tournaments/tournaments-hub.webp`);
 
   // 1. Tournaments Hub (root + 20 localized routes = 21 canonical URLs)
   const hubEntries = [
-    { loc: `${SITE}${getLocalizedPath('en', 'tournaments', false)}` },
+    { loc: `${SITE}${getLocalizedPath('en', 'tournaments', false)}`, lang: 'en' },
     ...SUPPORTED_LANGUAGES.map((l) => ({
       loc: `${SITE}${getLocalizedPath(l.code, 'tournaments', true)}`,
+      lang: l.code,
     })),
   ];
 
   for (const entry of hubEntries) {
+    const hubCover = escapeXml(`${SITE}${getCorePosterPath(entry.lang, 'tournaments')}`);
     urls.push(
       [
         '  <url>',
@@ -61,19 +63,22 @@ export function GET() {
 
   for (const ev of detailEvents) {
     const lastmod = ev.lastVerifiedAt || HUB_LASTMOD;
-    const coverLoc = escapeXml(`${SITE}${ev.coverImage}`);
     const altLinks = buildAlternateLinks(ev.slug);
 
     const locales = [
-      `${SITE}${getLocalizedPath('en', 'tournaments', false, ev.slug)}`,
-      ...SUPPORTED_LANGUAGES.map((l) => `${SITE}${getLocalizedPath(l.code, 'tournaments', true, ev.slug)}`),
+      { loc: `${SITE}${getLocalizedPath('en', 'tournaments', false, ev.slug)}`, lang: 'en' },
+      ...SUPPORTED_LANGUAGES.map((l) => ({
+        loc: `${SITE}${getLocalizedPath(l.code, 'tournaments', true, ev.slug)}`,
+        lang: l.code,
+      })),
     ];
 
-    for (const loc of locales) {
+    for (const item of locales) {
+      const coverLoc = escapeXml(`${SITE}${getTournamentPosterPath(item.lang, ev.slug)}`);
       urls.push(
         [
           '  <url>',
-          `    <loc>${loc}</loc>`,
+          `    <loc>${item.loc}</loc>`,
           `    <lastmod>${lastmod}</lastmod>`,
           altLinks,
           '    <image:image>',

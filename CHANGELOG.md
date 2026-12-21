@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.18.0
+
+- **20-Language Editorial Poster System (`1,820` Native `1200×630` WebP Posters + `12` Text-Free Master Artworks, `scripts/build_localized_posters.py`, `src/utils/posterPaths.js`):**
+  - Generated `12` new text-free `16:9` CS2Studio master artworks via Nano Banana (`home`, `spray-arena`, `weapons`, `sensitivity`, `binds`, `trade-up`, `calculators`, `servers`, `commands`, `performance`, `chickens`, `about`), combined with `10` existing clean CS2Studio editorial/tournament/map masters (`22` total, stored in `public/assets/posters/masters/*.webp`).
+  - Built a headless Chromium + Pillow multi-worker localized poster pipeline rendering crisp `1200×630` WebP (`quality=80`, avg `~37.6 KB`) posters across all `20` languages with native typography (`DM Sans`, `Segoe UI`, `Yu Gothic UI` JA, `Microsoft YaHei UI` ZH, `Malgun Gothic` KO), true horizontally mirrored Arabic RTL layouts (`dir="rtl"`, `scaleX(-1)` backgrounds + flipped scrims), contextual SVG pro reticles, Aim Lab optical scopes, and verified Valve Major Diamond Coin / Singapore Lion crests:
+    - `24` core & crosshair sub-pages × `20` languages = `480` posters (`core-*.webp`)
+    - `17` editorial guides × `20` languages = `340` posters (`art-*.webp`)
+    - `25` historical Valve Majors/RMR × `20` languages = `500` posters (`tourn-*.webp`)
+    - Top `25` most-searched verified pro profiles (`donk`, `ZywOo`, `m0NESY`, `NiKo`, `s1mple`, `XANTARES`, `ropz`, `molodoy`, `Techno4K`, `rain`, `FalleN`, `KSCERATO`, `b1t`, `sh1ro`, `jL`, `device`, `karrigan`, `frozen`, `EliGE`, `Twistzz`, `woxic`, `Wicadia`, `Calyx`, `blameF`, `electroNic`) × `20` languages = `500` posters (`pro-*.webp`; remaining `490` verified pro profiles keep their data-driven `/assets/editorial/players/{slug}-og.webp` covers).
+- **Open Graph, Twitter Cards, Structured Data & Visible Article Covers (`BaseLayout.astro`, `ArticlesWidget.astro`, `ArticleDetailWidget.astro`, `articlesData.js`, `proCrosshairArticles.js`):**
+  - Wired every single page across all `20` languages to its matching localized `1200×630` WebP poster in `og:image`, `og:image:type="image/webp"`, `og:image:alt`, `twitter:image`, `twitter:image:alt`, and JSON-LD (`SoftwareApplication`, `TechArticle`, `Article`, `SportsEvent`).
+  - Updated `/articles/` hub cards and individual editorial guide hero visuals to display uncropped `aspect-[1200/630]` localized posters while preserving the official Valve Chicken Egg / Catalana / Feed sprite trio on the Rush Hour chicken guide.
+- **Full Google Image Sitemaps Coverage (`core.xml.ts`, `articles.xml.ts`, `tournaments.xml.ts`, `players-[lang].xml.ts`, `players-root.xml.ts`):**
+  - Upgraded all `24` sub-sitemaps so every core page (`441`), paginated player directory page (`336`), editorial guide (`357`), tournament hub & historical Major (`546`), and top pro profile emits its own native-language `<image:image><image:loc>` poster URL while keeping `dist/` safely below Cloudflare Workers' `20,000`-file limit.
+
 ## 0.17.0
 
 - **3D Spray Arena v2.0 — Real Tactical CC0 Audio, 3D Shell Ejection, Authentic AWP Scope & Live 2D Recoil Telemetry (`SprayArenaWidget.astro`, `sprayArena.js`, `arenaAudioEngine.js`, `sprayArenaV2I18n.js`, `public/audio/*.ogg`):**

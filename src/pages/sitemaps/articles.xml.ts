@@ -1,5 +1,6 @@
 import { SUPPORTED_LANGUAGES, getLocalizedPath } from '../../utils/i18n.js';
 import { EDITORIAL_ARTICLE_REGISTRY } from '../../utils/articlesData.js';
+import { getArticlePosterPath } from '../../utils/posterPaths.js';
 
 const SITE = 'https://cs2studio.haking.tr';
 
@@ -28,7 +29,7 @@ export function GET() {
   const urls: string[] = [];
 
   for (const art of EDITORIAL_ARTICLE_REGISTRY) {
-    const imgLoc = escapeXml(`${SITE}${art.image}`);
+    const enImgLoc = escapeXml(`${SITE}${getArticlePosterPath('en', art.slug)}`);
     const altLinks = buildAlternateLinks(art.slug);
 
     // Root unprefixed editorial guide
@@ -40,15 +41,16 @@ export function GET() {
         `    <lastmod>${art.date}</lastmod>`,
         altLinks,
         '    <image:image>',
-        `      <image:loc>${imgLoc}</image:loc>`,
+        `      <image:loc>${enImgLoc}</image:loc>`,
         '    </image:image>',
         '  </url>',
       ].join('\n'),
     );
 
-    // 20 localized editorial guides
+    // 20 localized editorial guides (each referencing its own native-language 1200x630 WebP poster)
     for (const l of SUPPORTED_LANGUAGES) {
       const loc = `${SITE}${getLocalizedPath(l.code, 'articles', true, art.slug)}`;
+      const langImgLoc = escapeXml(`${SITE}${getArticlePosterPath(l.code, art.slug)}`);
       urls.push(
         [
           '  <url>',
@@ -56,7 +58,7 @@ export function GET() {
           `    <lastmod>${art.date}</lastmod>`,
           altLinks,
           '    <image:image>',
-          `      <image:loc>${imgLoc}</image:loc>`,
+          `      <image:loc>${langImgLoc}</image:loc>`,
           '    </image:image>',
           '  </url>',
         ].join('\n'),

@@ -1,4 +1,5 @@
 import { SUPPORTED_LANGUAGES } from './i18n.js';
+import { getArticlePosterPath } from './posterPaths.js';
 import {
   CROSSHAIR_ARCHIVE_SLUG,
   FEATURED_PRO_ARTICLES,
@@ -292,6 +293,8 @@ function localizeEditorialMeta(meta, lang = 'en') {
   const tArt = pack.articles?.[meta.slug] || enPack.articles?.[meta.slug] || {};
   return {
     ...meta,
+    rawImage: meta.image,
+    image: getArticlePosterPath(lang, meta.slug),
     title: tArt.title || meta.slug,
     metaTitle: tArt.metaTitle || `${tArt.title || meta.slug} — CS2 Studio`,
     metaDesc: tArt.metaDesc || tArt.summary || '',

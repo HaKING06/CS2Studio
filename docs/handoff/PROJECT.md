@@ -34,20 +34,20 @@
 | **Tavuk Rehberi** (`/chickens`) | `ChickenGuideWidget.astro`, `chickens.astro` | `src/scripts/chickenTierWidget.js`, `src/utils/chickensData.js` | `4` temel yaşam döngüsü öğesi, `34` Valve 3D tavuk ırkı render’ı ve katman listesi |
 | **Makaleler & Rehberler** (`/articles`, `/articles/[slug]`) | `ArticlesWidget.astro`, `ArticleDetailWidget.astro`, `articles.astro`, `articles/[slug].astro`, `[lang]/articles.astro`, `[lang]/articles/[slug].astro` | `src/scripts/articlesWidget.js`, `src/utils/articlesData.js`, `src/data/articles/*.json` | `14` bağımsız rehber makalesi (`20` dil × `14` + `14` kök = `294` makale HTML sayfası; Aralık 2026 güncelleme & CS2 Sunucular rehberi dahil) ve stüdyo içi bağlantılar |
 | **Autoexec** (`/autoexec`) | `AutoexecWidget.astro`, `autoexec.astro` | `src/scripts/autoexecStudio.js`, `src/utils/autoexecCompiler.js` | Crosshair, viewmodel, buy bind, hassasiyet, FPS ve radar ayarlarını tek `autoexec.cfg` çıktısına derleme |
-| **Ortak Çekirdek & SEO** | `BaseLayout.astro`, `QuickSearchModal.astro`, `SupportModal.astro`, `LanguageSwitcher.astro`, `ModuleSeoGuide.astro` | `src/scripts/clientBridge.js`, `src/styles/global.css`, `src/utils/i18n.js`, `src/utils/navV016I18n.js`, `src/utils/storage.js`, `src/pages/sitemap.xml.ts`, `src/pages/sitemaps/*`, `public/robots.txt`, `public/llms.txt`, `public/_headers`, `public/_redirects` | `5` gruplu cam açılır masaüstü üst menü, kategorili mobil çekmece, `Ctrl+K` Hızlı Arama paleti, `20` dil sözlüğü (`src/locales/*.json`), JSON-LD (`SportsEvent`, `FAQPage`, `HowTo`, `BreadcrumbList`), `hreflang`, `24` alt sitemap ve `12.474` kanonik URL’li `/sitemap.xml` indeksi |
+| **Ortak Çekirdek, Afişler & SEO** | `BaseLayout.astro`, `QuickSearchModal.astro`, `SupportModal.astro`, `LanguageSwitcher.astro`, `ModuleSeoGuide.astro` | `src/scripts/clientBridge.js`, `src/styles/global.css`, `src/utils/i18n.js`, `src/utils/navV016I18n.js`, `src/utils/navV017I18n.js`, `src/utils/posterPaths.js`, `src/utils/storage.js`, `scripts/build_localized_posters.py`, `public/assets/posters/*`, `src/pages/sitemap.xml.ts`, `src/pages/sitemaps/*`, `public/robots.txt`, `public/llms.txt`, `public/_headers`, `public/_redirects` | `5` gruplu cam açılır masaüstü üst menü, kategorili mobil çekmece, `20` dilde Evrensel `Ctrl+K` Arama, `1.820` yerelleştirilmiş `1200×630` WebP afiş (`12` yeni Nano Banana + `10` mevcut metinsiz master, gerçek aynalanmış Arapça RTL & CJK), `og:image`/`twitter:image`/JSON-LD/Image Sitemap kapsamı (`12.516/12.516` URL), `24` alt sitemap ve `/sitemap.xml` indeksi |
 
 ## 3. Dil ve Rota Yapısı
 
 - **Desteklenen 20 Dil (`src/utils/i18n.js`):** `en`, `tr`, `ru`, `de`, `pt`, `es`, `pl`, `fr`, `zh`, `uk`, `sv`, `da`, `fi`, `nl`, `it`, `ja`, `ko`, `ar` (`RTL`), `cs`, `ro`.
 - **22 Ana Sayfa Kimliği (`PAGE_SLUGS`):** `home`, `tournaments`, `servers`, `singapore-major`, `crosshair`, `spray-arena`, `aim-test`, `weapons`, `sensitivity`, `binds`, `callouts`, `trade-up`, `calculators`, `viewmodel`, `buy-binds`, `commands`, `performance-check`, `config-lab`, `autoexec`, `chickens`, `articles`, `about`.
-- **Statik Üretim Toplamı (`npm run build`, `v0.17.0`):**
-  - `21` köksüz + `420` yerelleştirilmiş çekirdek rota (`441`, `/sitemaps/core.xml` — `/weapons/` ve `/aim-test/` dahil)
-  - `21` Turnuvalar Merkezi + `525` tarihî etkinlik detay arşivi (`546`, `/sitemaps/tournaments.xml`; Singapur 2026 kanonik `/singapore-major/` rotasında kalır, `/tournaments/pgl-major-singapore-2026/` için `301` yönlendirme vardır)
+- **Statik Üretim Toplamı (`npm run build`, `v0.18.0`):**
+  - `21` köksüz + `420` yerelleştirilmiş çekirdek rota (`441`, `/sitemaps/core.xml` — her biri kendi dilindeki `1200×630` WebP `<image:loc>` afişiyle)
+  - `21` Turnuvalar Merkezi + `525` tarihî etkinlik detay arşivi (`546`, `/sitemaps/tournaments.xml`; her etkinlik kendi dilinde Valve Jeton/Amblem destekli afişiyle; Singapur 2026 kanonik `/singapore-major/` rotasında kalır, `/tournaments/pgl-major-singapore-2026/` için `301` yönlendirme vardır)
   - `336` sunucu tarafı sayfalı Pro Oyuncu Dizini sayfası (`21` yerel × `16` sayfa)
-  - `357` editoryal makale sayfası (`21` yerel × `17` makale)
-  - `10.815` kaynakla doğrulanmış Pro Crosshair oyuncu profili (`21` yerel × `515` oyuncu)
+  - `357` editoryal makale sayfası (`21` yerel × `17` makale; her makale kendi dilindeki `1200×630` WebP afişiyle)
+  - `10.815` kaynakla doğrulanmış Pro Crosshair oyuncu profili (`21` yerel × `515` oyuncu; en çok aranan `25` pro × `20` dil = `500` yerel retiküllü afiş, kalan `490` pro mevcut veri tabanlı OG kapakla)
   - `21` Yan Yana Crosshair Karşılaştırma sayfası (`/crosshair/compare/` ve `/[lang]/crosshair/compare/`, `noindex, follow`, sitemap dışında)
-  - **Toplam:** `12.537` statik HTML sayfası (`12.516` dizinlenebilir kanonik URL `/sitemap.xml` Sitemap Index altında `24` modüler alt sitemap: `core.xml`, `tournaments.xml`, `articles.xml`, `players-root.xml`, `players-[lang].xml` × `20`).
+  - **Toplam:** `12.537` statik HTML sayfası (`dist/` toplam `16.286` dosya < `20.000` Cloudflare Workers sınırı; `12.516/12.516` kanonik URL `<image:loc>` ile `/sitemap.xml` Sitemap Index altındaki `24` modüler alt sitemapta).
 
 ## 4. Veri Senkronizasyonu ve Kaynakları
 
@@ -61,7 +61,7 @@
 
 | Anahtar | Tür | Dosya | Saklanan Veri |
 | :--- | :--- | :--- | :--- |
-| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.17.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena`, `gameplayBindsCfg`, `customRadar` |
+| `cs2studio_state_v1` | `localStorage` | `src/utils/storage.js` | `version` (`0.18.0`), `crosshair`, `viewmodel`, `buyBinds`, `autoexecOpts`, `arena`, `gameplayBindsCfg`, `customRadar` |
 | `cs2_perf_check_v1` | `localStorage` | `src/scripts/performanceCheckStudio.js` | Kaydedilen Önce (Before) telemetri baz çizgisi ve işaretlenen tek değişkenli test adımları |
 | `cs2studio_singapore2026_v1` | `localStorage` | `src/scripts/singaporeArchivePicks.js` (salt okunur) | Kullanıcıların önceki Singapur 2026 Pick’Em kayıtları — silinmez/değiştirilmez, `"Tahminlerim"` altında salt okunur karşılaştırılır |
 | `cs2_command_queue_v1` | `localStorage` | `src/scripts/commandsStudio.js` | Tek satır konsol komut kuyruğu |
@@ -163,5 +163,10 @@ Donk ve XANTARES için bağımsız kaynaklı Singapur Major 2026 crosshair prese
   - `/weapons/` — Tüm `30` CS2 silahında yan yana Source 2 hitbox hasarı, mesafe düşüşü, zırh/kask delme, TTK (`ms`), tek kafa mesafesi ve MR12 Kaybetme Bonusu (`$1.400–$3.400`) + 5 kişilik takım buy planlayıcı.
   - `/aim-test/` — Dust2 Orta Kapı AWP Refleks Testi (`ms`), gerçek Source 2 `A↔D` Counter-Strafe hız/frenleme eğitmeni (`<73 u/s` eşiği) ve kayıtlı nişangâhla `30` sn Micro-Flick ısınması.
 - **20 Dilde Evrensel `Ctrl+K` Hızlı Arama (`QuickSearchModal.astro`, `navV017I18n.js`):** Türkçe `İ/ı`, Lehçe `ł`, Avrupa aksanları (NFD) ve Arapça elif/hemze normalizasyonu; `20` aracın tamamında yerel anahtar kelimeler, `17` yerelleştirilmiş makale araması, `/data/pro-directory-index.json` üzerinden `515` doğrulanmış esporcuda canlı arama ve klavye ok tuşlarıyla gezinme.
+
+### v0.18.0
+
+- **20 Dilde `1.820` Yerelleştirilmiş `1200×630` WebP Afiş Sistemi (`scripts/build_localized_posters.py`, `src/utils/posterPaths.js`, `public/assets/posters/*`):** Nano Banana ile metinsiz `12` yeni konuya özel master görsel (`home`, `spray-arena`, `weapons`, `sensitivity`, `binds`, `trade-up`, `calculators`, `servers`, `commands`, `performance`, `chickens`, `about`) üretilip mevcut `10` temiz arka planla birleştirildi (`22` master). Playwright Chromium + Pillow hattıyla `20` dilde (`DM Sans`, `Segoe UI`, `Yu Gothic UI`, `Microsoft YaHei UI`, `Malgun Gothic` + yatay aynalanmış gerçek Arapça RTL) `480` çekirdek/dizin/karşılaştırma, `340` editoryal rehber, `500` tarihî Valve Major (gerçek jeton/amblem rozetli) ve `500` Top 25 doğrulanmış pro profil (gerçek SVG retiküllü) afişi üretildi (`dist/` toplam `16.286` dosya < `20.000` Cloudflare sınırı).
+- **Tam Görsel SEO, Open Graph & Google Image Sitemaps (`BaseLayout.astro`, `ArticlesWidget.astro`, `ArticleDetailWidget.astro`, `sitemaps/*.xml.ts`):** Her sayfa kendi dilindeki `1200×630` WebP afişine (`og:image`, `og:image:type`, `og:image:alt`, `twitter:image`, JSON-LD `image`) bağlandı; `/articles/` kartları ve rehber kapakları kırpmasız `aspect-[1200/630]` yerel afişlere güncellendi; `24` alt sitemaptaki `12.516/12.516` kanonik URL doğrulanmış `<image:loc>` etiketiyle yayınlandı.
 
 Doğrudan araştırılmış maç presetleri proMatchCrosshairs.json içinde tutulur ve canlı pro kataloğuna birleştirilir. Bu dosya Liquipedia senkronizasyonundan ayrıdır.

@@ -9,6 +9,7 @@ import {
   fmtPro,
   getProUiPack,
 } from './proCrosshairI18n.js';
+import { getProPosterPath } from './posterPaths.js';
 
 export const CROSSHAIR_ARCHIVE_SLUG = 'cs2-pro-players-crosshair-archive-2012-2026';
 
@@ -174,6 +175,7 @@ export function localizeProCrosshairArticle(article, lang = 'en') {
 
   return {
     ...article,
+    image: getProPosterPath(lang, article.playerSlug, article.image),
     title,
     metaTitle: `${title} | CS2 Studio`,
     metaDesc: summary,

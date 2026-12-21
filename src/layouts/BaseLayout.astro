@@ -19,6 +19,7 @@ import { getServersUi } from '../utils/serversI18n.js';
 import { getSupportAboutUi } from '../utils/supportAboutI18n.js';
 import { getNavV016Ui } from '../utils/navV016I18n.js';
 import { getNavV017Ui } from '../utils/navV017I18n.js';
+import { getCorePosterPath } from '../utils/posterPaths.js';
 
 interface Props {
   lang?: string;
@@ -109,7 +110,13 @@ const canonicalUrl = `${siteOrigin}${canonicalPath}`;
 const xDefaultUrl = `${siteOrigin}${getLocalizedPath('en', pageKey, false, subSlug)}`;
 const homeUrl = `${siteOrigin}${getLocalizedPath(lang, 'home', isPrefixed)}`;
 const sectionUrl = `${siteOrigin}${getLocalizedPath(lang, pageKey, isPrefixed)}`;
-const resolvedOgImage = articleImage ? `${siteOrigin}${articleImage}` : `${siteOrigin}/assets/og-banner.png`;
+const resolvedOgPath = articleImage || getCorePosterPath(lang, pageKey, subSlug);
+const resolvedOgImage = `${siteOrigin}${resolvedOgPath}`;
+const resolvedOgType = resolvedOgPath.endsWith('.webp')
+  ? 'image/webp'
+  : resolvedOgPath.endsWith('.png')
+    ? 'image/png'
+    : 'image/jpeg';
 
 const clientDict = {
   arena: {
@@ -240,6 +247,7 @@ const primarySchema =
             }
           : {}),
         url: canonicalUrl,
+        image: resolvedOgImage,
         description: pageDescription,
       }
     : pageKey === 'singapore-major'
@@ -263,6 +271,7 @@ const primarySchema =
             }
           : {}),
         url: canonicalUrl,
+        image: resolvedOgImage,
         description: pageDescription,
       }
     : subSlug && pageKey === 'articles'
@@ -292,6 +301,7 @@ const primarySchema =
             keywords: pageKeywords,
             inLanguage: lang,
             url: canonicalUrl,
+            image: resolvedOgImage,
             author: { '@type': 'Organization', name: 'CS2 Studio', url: siteOrigin },
             publisher: {
               '@type': 'Organization',
@@ -304,8 +314,9 @@ const primarySchema =
             name: 'CS2 Studio',
             applicationCategory: 'GameApplication',
             operatingSystem: 'Web Browser',
-            softwareVersion: '0.17.0',
+            softwareVersion: '0.18.0',
             url: canonicalUrl,
+            image: resolvedOgImage,
             inLanguage: lang,
             description: pageDescription,
             keywords: pageKeywords,
@@ -432,7 +443,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content={robotsContent} />
-    <meta name="app-version" content="0.17.0" />
+    <meta name="app-version" content="0.18.0" />
     {pageKey === "home" && !isPrefixed && <meta name="msvalidate.01" content="E82AAF4D7208066EC038B7355E117B11" />}
     <meta name="theme-color" content="#09090b" />
 
@@ -465,8 +476,10 @@ const jsonLd = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={lang} />
     <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:image:type" content={resolvedOgType} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle} />
     {articlePublished && <meta property="article:published_time" content={articlePublished} />}
     {articleTags.map((tag) => (
       <meta property="article:tag" content={tag} />
@@ -477,6 +490,7 @@ const jsonLd = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
     <meta name="twitter:image" content={resolvedOgImage} />
+    <meta name="twitter:image:alt" content={pageTitle} />
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline define:vars={{ clientDict, pageLang: lang, isPrefixed, pageSlug: PAGE_SLUGS[pageKey] ?? '', subSlug, supportedCodes: availableLanguages || LANGUAGE_CODES, langStorageKey: LANG_STORAGE_KEY }}>

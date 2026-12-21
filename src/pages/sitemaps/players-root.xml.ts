@@ -1,5 +1,6 @@
 import { SUPPORTED_LANGUAGES, getLocalizedPath } from '../../utils/i18n.js';
 import { PRO_CROSSHAIR_ARTICLES } from '../../utils/proCrosshairArticles.js';
+import { getProPosterPath } from '../../utils/posterPaths.js';
 
 const SITE = 'https://cs2studio.haking.tr';
 
@@ -27,7 +28,7 @@ function buildAlternateLinks(slug: string): string {
 export function GET() {
   const urls = PRO_CROSSHAIR_ARTICLES.map((art) => {
     const loc = `${SITE}${getLocalizedPath('en', 'articles', false, art.slug)}`;
-    const imgLoc = escapeXml(`${SITE}${art.image}`);
+    const imgLoc = escapeXml(`${SITE}${getProPosterPath('en', art.playerSlug, art.image)}`);
     return [
       '  <url>',
       `    <loc>${loc}</loc>`,

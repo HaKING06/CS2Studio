@@ -2,11 +2,11 @@
 
 ![CS2 Studio promotional banner](./public/assets/promo-banner.png)
 
-# CS2 STUDIO `v0.17.0`
+# CS2 STUDIO `v0.18.0`
 
-**The 100% Client-Side Counter-Strike 2 Competitive Suite — 3D Spray Arena v2.0 (Real CC0 Tactical Audio, 3D Brass Shell Ejection, AWP 1×/2× Scope, Recoil Master Toggles & Live 2D Recoil Telemetry), 30-Weapon Hitbox Damage/TTK & MR12 Economy Studio, Aim Lab (Dust2 Reaction Test, A↔D Counter-Strafe & 30s Micro-Flick), 20-Language Universal `Ctrl+K` Search (20 Tools + 17 Guides + 515 Pros), Grouped Glass Navigation, Sensitivity/eDPI/PSA, Safe Source 2 Binds & Video Matrix, 8-Map Callouts & Live Radar, Trade-Up/Armory/Case Odds, 2027 Medal/Premier/SteamID, 20-Language Tournaments Archive, 59 Community Servers, Config Lab, Performance Check & Autoexec Exporter.**
+**The 100% Client-Side Counter-Strike 2 Competitive Suite — 1,820 Native 20-Language `1200×630` WebP Editorial Posters (22 Text-Free Master Artworks, True Mirrored Arabic RTL & Crisp CJK Typography, Open Graph & Google Image Sitemaps), 3D Spray Arena v2.0 (Real CC0 Tactical Audio, 3D Brass Shell Ejection, AWP 1×/2× Scope, Recoil Master Toggles & Live 2D Recoil Telemetry), 30-Weapon Hitbox Damage/TTK & MR12 Economy Studio, Aim Lab (Dust2 Reaction Test, A↔D Counter-Strafe & 30s Micro-Flick), 20-Language Universal `Ctrl+K` Search (20 Tools + 17 Guides + 515 Pros), Grouped Glass Navigation, Sensitivity/eDPI/PSA, Safe Source 2 Binds & Video Matrix, 8-Map Callouts & Live Radar, Trade-Up/Armory/Case Odds, 2027 Medal/Premier/SteamID, 20-Language Tournaments Archive, 59 Community Servers, Config Lab, Performance Check & Autoexec Exporter.**
 
-[![Version](https://img.shields.io/badge/Version-0.17.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
+[![Version](https://img.shields.io/badge/Version-0.18.0-f5a623?style=for-the-badge&logo=counter-strike&logoColor=white)](https://cs2studio.haking.tr)
 [![License: MIT](https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge)](./LICENSE)
 [![Build](https://img.shields.io/badge/Astro-Static%20MPA-0ea5e9?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build)
 [![Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-f38020?style=for-the-badge&logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)

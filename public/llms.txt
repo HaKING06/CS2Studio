@@ -2,7 +2,7 @@
 
 > Free 100% client-side Counter-Strike 2 suite, Pick'Em simulator & Source 2 command center at https://cs2studio.haking.tr
 
-Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdyo, cs2 studio, cs2 stüdyo, cs2studio.haking.tr. Zero login required; all configurations save automatically in LocalStorage across 20 languages (`/en/`, `/tr/`, `/ru/`, `/de/`, `/fr/`, `/es/`, `/pt/`, `/pl/`, `/uk/`, `/zh/`, `/ko/`, `/ja/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/cs/`, `/ro/`, `/ar/`).
+Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdyo, cs2 studio, cs2 stüdyo, cs2studio.haking.tr. Zero login required; all configurations save automatically in LocalStorage across 20 languages (`/en/`, `/tr/`, `/ru/`, `/de/`, `/fr/`, `/es/`, `/pt/`, `/pl/`, `/uk/`, `/zh/`, `/ko/`, `/ja/`, `/sv/`, `/da/`, `/fi/`, `/nl/`, `/it/`, `/cs/`, `/ro/`, `/ar/`), with 1,820 native 20-language `1200×630` WebP editorial posters indexed via Open Graph and Google Image Sitemaps.
 
 ## Flagship Tools & Hubs
 

@@ -7,6 +7,7 @@ import {
   getTournamentDetailSlugs,
 } from '../../utils/tournaments.js';
 import { fmtT, getTournamentsUi } from '../../utils/tournamentsI18n.js';
+import { getTournamentPosterPath } from '../../utils/posterPaths.js';
 
 export function getStaticPaths() {
   return getTournamentDetailSlugs().map((slug) => ({ params: { slug } }));
@@ -42,7 +43,7 @@ const pageDesc = ev.isMajor
   title={pageTitle}
   description={pageDesc}
   keywords={`${ev.name}, ${ev.shortName}, ${ev.city}, ${ev.game} Major, ${ev.championName || 'Valve RMR'}, CS2 Studio`}
-  articleImage={ev.coverImage}
+  articleImage={getTournamentPosterPath('en', ev.slug)}
   breadcrumbLabel={ev.name}
   tournamentEvent={ev}
 >

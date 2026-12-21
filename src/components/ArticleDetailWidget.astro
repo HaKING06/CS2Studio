@@ -83,22 +83,24 @@ function readTimeText(raw: string) {
       {article.summary}
     </p>
 
-    <!-- Featured Visual / Official Chicken Trio -->
-    {article.secondaryImage ? (
-      <div class="bg-[#09090b] border border-white/[0.08] rounded-2xl p-6 grid grid-cols-3 gap-4 items-center">
-        <img src={article.secondaryImage} alt="CS2 Chicken Egg (Def 4948)" width="160" height="160" class="w-full h-32 sm:h-40 object-contain" />
-        <img src={article.image} alt="CS2 Pet Chicken Catalana" width="160" height="160" class="w-full h-32 sm:h-40 object-contain" />
-        <img src={article.feedImage} alt="CS2 Chicken Feed (Def 4949)" width="160" height="160" class="w-full h-32 sm:h-40 object-contain" />
-      </div>
-    ) : (
-      <div class="bg-[#09090b] border border-white/[0.08] rounded-2xl overflow-hidden aspect-[16/9] max-h-[420px]">
-        <img
-          src={article.image}
-          alt={article.title}
-          width="960"
-          height="540"
-          class="w-full h-full object-cover opacity-95"
-        />
+    <!-- Localized 1200x630 Editorial Poster Hero -->
+    <div class="bg-[#09090b] border border-white/[0.08] rounded-2xl overflow-hidden aspect-[1200/630]">
+      <img
+        src={article.image}
+        alt={article.title}
+        width="1200"
+        height="630"
+        fetchpriority="high"
+        class="w-full h-full object-cover"
+      />
+    </div>
+
+    {/* Official Valve Chicken Sprites Trio for Rush Hour Chicken Guide */}
+    {article.secondaryImage && (
+      <div class="bg-[#09090b] border border-white/[0.08] rounded-2xl p-5 grid grid-cols-3 gap-4 items-center">
+        <img src={article.secondaryImage} alt="CS2 Chicken Egg (Def 4948)" width="160" height="160" loading="lazy" class="w-full h-28 sm:h-36 object-contain" />
+        <img src={article.rawImage || '/assets/chickens/pet-3_11.png'} alt="CS2 Pet Chicken Catalana" width="160" height="160" loading="lazy" class="w-full h-28 sm:h-36 object-contain" />
+        <img src={article.feedImage} alt="CS2 Chicken Feed (Def 4949)" width="160" height="160" loading="lazy" class="w-full h-28 sm:h-36 object-contain" />
       </div>
     )}
 
