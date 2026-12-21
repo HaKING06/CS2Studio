@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AimLabWidget from '../components/AimLabWidget.astro';
+import { getAimLabUi } from '../utils/aimLabI18n.js';
+
+const ui = getAimLabUi('en');
+---
+
+<BaseLayout lang="en" isPrefixed={false} pageKey="aim-test" title={ui.seoTitle} description={ui.seoDesc} faqs={ui.faqs}>
+  <AimLabWidget lang="en" isPrefixed={false} />
+</BaseLayout>

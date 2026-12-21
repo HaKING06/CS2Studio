@@ -18,6 +18,7 @@ import { getTournamentsUi } from '../utils/tournamentsI18n.js';
 import { getServersUi } from '../utils/serversI18n.js';
 import { getSupportAboutUi } from '../utils/supportAboutI18n.js';
 import { getNavV016Ui } from '../utils/navV016I18n.js';
+import { getNavV017Ui } from '../utils/navV017I18n.js';
 
 interface Props {
   lang?: string;
@@ -41,7 +42,9 @@ interface Props {
     | 'binds'
     | 'callouts'
     | 'trade-up'
-    | 'calculators';
+    | 'calculators'
+    | 'weapons'
+    | 'aim-test';
   subSlug?: string;
   breadcrumbLabel?: string;
   tournamentEvent?: any;
@@ -142,6 +145,7 @@ const tournamentsUi = getTournamentsUi(lang);
 const serversUi = getServersUi(lang);
 const supportAboutUi = getSupportAboutUi(lang);
 const navV016Ui = getNavV016Ui(lang);
+const navV017Ui = getNavV017Ui(lang);
 const aboutHref = getLocalizedPath(lang, 'about', isPrefixed);
 const tournamentsUrl = `${siteOrigin}${getLocalizedPath(lang, 'tournaments', isPrefixed)}`;
 const majorWinnerId =
@@ -152,15 +156,16 @@ const navGroups = [
   {
     id: 'aim',
     label: navV016Ui.groupAimConfig,
-    keys: ['crosshair', 'sensitivity', 'spray-arena', 'viewmodel', 'buy-binds', 'binds', 'autoexec', 'config-lab'],
+    keys: ['crosshair', 'spray-arena', 'aim-test', 'sensitivity', 'viewmodel', 'buy-binds', 'binds', 'autoexec', 'config-lab'],
     wide: true,
     items: [
+      { key: 'spray-arena', icon: '◈', label: t('nav.arena'), sub: navV016Ui.subSpray, href: getLocalizedPath(lang, 'spray-arena', isPrefixed), isNew: true },
+      { key: 'aim-test', icon: '⚡', label: navV017Ui.navAimTest, sub: navV017Ui.subAimTest, href: getLocalizedPath(lang, 'aim-test', isPrefixed), isNew: true },
       { key: 'crosshair', icon: '⊕', label: t('nav.crosshair'), sub: navV016Ui.subCrosshair, href: getLocalizedPath(lang, 'crosshair', isPrefixed) },
-      { key: 'sensitivity', icon: '🎯', label: navV016Ui.navSensitivity, sub: navV016Ui.subSensitivity, href: getLocalizedPath(lang, 'sensitivity', isPrefixed), isNew: true },
-      { key: 'spray-arena', icon: '◈', label: t('nav.arena'), sub: navV016Ui.subSpray, href: getLocalizedPath(lang, 'spray-arena', isPrefixed) },
+      { key: 'sensitivity', icon: '🎯', label: navV016Ui.navSensitivity, sub: navV016Ui.subSensitivity, href: getLocalizedPath(lang, 'sensitivity', isPrefixed) },
       { key: 'viewmodel', icon: '▣', label: t('nav.viewmodel'), sub: navV016Ui.subViewmodel, href: getLocalizedPath(lang, 'viewmodel', isPrefixed) },
       { key: 'buy-binds', icon: '⌨', label: t('nav.buyBinds'), sub: navV016Ui.subBuyBinds, href: getLocalizedPath(lang, 'buy-binds', isPrefixed) },
-      { key: 'binds', icon: '⚡', label: navV016Ui.navBinds, sub: navV016Ui.subBinds, href: getLocalizedPath(lang, 'binds', isPrefixed), isNew: true },
+      { key: 'binds', icon: '✦', label: navV016Ui.navBinds, sub: navV016Ui.subBinds, href: getLocalizedPath(lang, 'binds', isPrefixed) },
       { key: 'autoexec', icon: '⤓', label: t('nav.autoexec'), sub: navV016Ui.subAutoexec, href: getLocalizedPath(lang, 'autoexec', isPrefixed) },
       { key: 'config-lab', icon: '⚙', label: t('nav.configLab') || 'Config Lab', sub: navV016Ui.subConfigLab, href: getLocalizedPath(lang, 'config-lab', isPrefixed) },
     ],
@@ -171,7 +176,7 @@ const navGroups = [
     keys: ['callouts', 'servers', 'commands', 'performance-check'],
     wide: false,
     items: [
-      { key: 'callouts', icon: '🗺', label: navV016Ui.navCallouts, sub: navV016Ui.subCallouts, href: getLocalizedPath(lang, 'callouts', isPrefixed), isNew: true },
+      { key: 'callouts', icon: '🗺', label: navV016Ui.navCallouts, sub: navV016Ui.subCallouts, href: getLocalizedPath(lang, 'callouts', isPrefixed) },
       { key: 'servers', icon: '◉', label: serversUi.navLabel, sub: navV016Ui.subServers, href: getLocalizedPath(lang, 'servers', isPrefixed) },
       { key: 'commands', icon: '>_', label: t('nav.commands') || 'Commands', sub: navV016Ui.subCommands, href: getLocalizedPath(lang, 'commands', isPrefixed) },
       { key: 'performance-check', icon: '⚡', label: t('nav.performanceCheck') || 'Perf Check', sub: navV016Ui.subPerfCheck, href: getLocalizedPath(lang, 'performance-check', isPrefixed) },
@@ -180,11 +185,12 @@ const navGroups = [
   {
     id: 'calc',
     label: navV016Ui.groupCalculators,
-    keys: ['trade-up', 'calculators', 'chickens'],
+    keys: ['weapons', 'trade-up', 'calculators', 'chickens'],
     wide: false,
     items: [
-      { key: 'trade-up', icon: '◆', label: navV016Ui.navTradeUp, sub: navV016Ui.subTradeUp, href: getLocalizedPath(lang, 'trade-up', isPrefixed), isNew: true },
-      { key: 'calculators', icon: '🏅', label: navV016Ui.navCalculators, sub: navV016Ui.subCalculators, href: getLocalizedPath(lang, 'calculators', isPrefixed), isNew: true },
+      { key: 'weapons', icon: '🔫', label: navV017Ui.navWeapons, sub: navV017Ui.subWeapons, href: getLocalizedPath(lang, 'weapons', isPrefixed), isNew: true },
+      { key: 'trade-up', icon: '◆', label: navV016Ui.navTradeUp, sub: navV016Ui.subTradeUp, href: getLocalizedPath(lang, 'trade-up', isPrefixed) },
+      { key: 'calculators', icon: '🏅', label: navV016Ui.navCalculators, sub: navV016Ui.subCalculators, href: getLocalizedPath(lang, 'calculators', isPrefixed) },
       { key: 'chickens', icon: '✦', label: t('nav.chickens') || 'Chickens', sub: navV016Ui.subChickens, href: getLocalizedPath(lang, 'chickens', isPrefixed) },
     ],
   },
@@ -298,7 +304,7 @@ const primarySchema =
             name: 'CS2 Studio',
             applicationCategory: 'GameApplication',
             operatingSystem: 'Web Browser',
-            softwareVersion: '0.16.0',
+            softwareVersion: '0.17.0',
             url: canonicalUrl,
             inLanguage: lang,
             description: pageDescription,
@@ -426,7 +432,7 @@ const jsonLd = {
     <meta name="author" content="CS2 Studio (CS2 Stüdyo)" />
     <meta name="application-name" content="CS2 Studio · CS2 Stüdyo" />
     <meta name="robots" content={robotsContent} />
-    <meta name="app-version" content="0.16.0" />
+    <meta name="app-version" content="0.17.0" />
     {pageKey === "home" && !isPrefixed && <meta name="msvalidate.01" content="E82AAF4D7208066EC038B7355E117B11" />}
     <meta name="theme-color" content="#09090b" />
 
@@ -720,6 +726,14 @@ const jsonLd = {
         </div>
 
         <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-zinc-400">
+          <a href={getLocalizedPath(lang, 'weapons', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {navV017Ui.navWeapons}
+          </a>
+          <span class="text-zinc-700">|</span>
+          <a href={getLocalizedPath(lang, 'aim-test', isPrefixed)} class="hover:text-zinc-100 transition-colors">
+            {navV017Ui.navAimTest}
+          </a>
+          <span class="text-zinc-700">|</span>
           <a href={getLocalizedPath(lang, 'sensitivity', isPrefixed)} class="hover:text-zinc-100 transition-colors">
             {navV016Ui.navSensitivity}
           </a>

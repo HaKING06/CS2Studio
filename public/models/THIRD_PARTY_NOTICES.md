@@ -1,9 +1,19 @@
 # Third-Party Assets & Libraries
 
-## 3D Dust2 Map Slice (`public/models/de_dust2_slice.glb`)
-Authentic Dust2 A-site & Long corridor GLB environment mesh:
-- **Source**: `StarKnightt/counter-strike-in-browser` (`public/models/dust2_a.webp.glb`) — MIT License, Copyright (c) 2026 StarKnightt.
+## 3D Dust2 Map Slice (`public/models/de_dust2_slice.glb`) & Ejected Brass Shell Physics
+Authentic Dust2 A-site & Long corridor GLB environment mesh and pooled instanced brass shell casing ejection system:
+- **Source**: `StarKnightt/counter-strike-in-browser` (`public/models/dust2_a.webp.glb`, `src/fx/Shells.js`) — MIT License, Copyright (c) 2026 StarKnightt.
 - **Textures**: Baked Poly Haven CC0 WebP PBR maps (`diff`, `nor`, `rough`) optimized for <25 MiB Cloudflare Pages static delivery.
+
+## Tactical Range Audio Bank (`public/audio/*.ogg`)
+28 real-world tactical gunshot, distant echo, reload Foley, bolt-action cycling, brass shell drop, bullet impact, ricochet, headshot, and concrete footstep recordings (290.8 KB total):
+- **License**: **CC0 1.0 Universal (Public Domain)** via Freesound contributors, sliced and normalized from `StarKnightt/counter-strike-in-browser/public/audio/`:
+  - Rifle & Distant Shots (`ak47_fire.ogg`, `ak47_distant_a/b.ogg`): ninebilly (`freesound.org/s/520934/`), serøutōnin--deprivəd (`freesound.org/s/855654/`), SuperPhat (`freesound.org/s/404560/`), morganpurkis (`freesound.org/s/384717/`, `384715/`) — CC0.
+  - Rifle Reload Sequence (`ak47_reload_1..3.ogg`): serøutōnin--deprivəd (`freesound.org/s/674742/`) — CC0.
+  - Sniper Shot & Bolt Cycle (`awp_fire.ogg`, `awp_bolt_1..2.ogg`): qubodup (`freesound.org/s/816114/`), SuperPhat (`freesound.org/s/514228/`), Zott820 (`freesound.org/s/370345/`) — CC0.
+  - Brass Shell Drops (`brass_1..5.ogg`): GrayJoy (`freesound.org/s/210102/`) — CC0.
+  - Headshot, Flesh & Concrete Impacts / Ricochets (`headshot.ogg`, `impact_flesh_1..3.ogg`, `impact_concrete_1..4.ogg`, `ricochet_1..2.ogg`): MadPanCake (`660769`), Pablobd (`511194`), u1769092 (`423301`), pushkin (`144444`), modusmogulus (`789388`), aust_paul (`30932`) — CC0.
+  - Concrete Footsteps (`step_concrete_1..4.ogg`): florianreichelt (`freesound.org/s/459964/`) — CC0.
 
 ## 3D CS2 Weapon Models (`public/models/*.glb`)
 Realistic Source 2 Counter-Strike 2 `.glb` weapon meshes (`ak47.glb`, `awp.glb`, `deagle.glb`, `famas.glb`, `galil.glb`, `glock.glb`, `m4a1s.glb`, `m4a4.glb`, `mp9.glb`, `usps.glb`):

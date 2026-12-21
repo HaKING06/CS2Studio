@@ -1,0 +1,211 @@
+---
+import { getAimLabUi } from '../utils/aimLabI18n.js';
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+
+interface Props {
+  lang: string;
+  isPrefixed?: boolean;
+}
+
+const { lang = 'en', isPrefixed = true } = Astro.props;
+const ui = getAimLabUi(lang);
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+---
+
+<section id="aim-lab-studio" class="space-y-6 studio-reveal" data-ui={JSON.stringify(ui)}>
+  <div class="border-b border-white/[0.08] pb-5 space-y-2">
+    <div class="text-xs font-medium text-amber-400">{ui.badge}</div>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">{ui.h1}</h1>
+    <p class="text-sm text-zinc-400 max-w-3xl">{ui.subtitle}</p>
+
+    <div class="pt-3 flex flex-wrap items-center gap-2" role="tablist">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-aim-tab="reaction"
+        class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-amber-500/15 border-amber-500/45 text-amber-200"
+      >
+        {ui.tabReaction}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-aim-tab="strafe"
+        class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#09090b] border-white/10 text-zinc-400 hover:text-zinc-200"
+      >
+        {ui.tabStrafe}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-aim-tab="flick"
+        class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#09090b] border-white/10 text-zinc-400 hover:text-zinc-200"
+      >
+        {ui.tabFlick}
+      </button>
+      <a
+        href={getLocalizedPath(lang, 'crosshair', isPrefixed)}
+        class="ms-auto text-xs font-medium text-amber-400 hover:text-amber-300"
+      >
+        {t('nav.crosshair')} →
+      </a>
+    </div>
+  </div>
+
+  <!-- TAB 1: Dust2 Mid-Doors Reaction Test -->
+  <div id="aim-panel-reaction" class="cs2-panel p-5 space-y-4">
+    <div>
+      <h2 class="text-lg font-semibold text-zinc-100">{ui.rxTitle}</h2>
+      <p class="text-xs sm:text-sm text-zinc-400 mt-1">{ui.rxSub}</p>
+    </div>
+
+    <div class="flex flex-col items-center space-y-3">
+      <canvas
+        id="aim-rx-canvas"
+        width="640"
+        height="340"
+        class="w-full max-w-2xl aspect-[16/8.5] rounded-xl border border-white/15 bg-[#050507] cursor-crosshair select-none"
+      ></canvas>
+      <p id="aim-rx-status" class="text-xs font-medium text-amber-300">{ui.rxIdle}</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.rxLast}</div>
+        <div id="aim-rx-last" dir="ltr" class="font-mono text-xl font-bold text-zinc-100 mt-0.5">—</div>
+      </div>
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.rxAvg}</div>
+        <div id="aim-rx-avg" dir="ltr" class="font-mono text-xl font-bold text-amber-400 mt-0.5">—</div>
+      </div>
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.rxBest}</div>
+        <div id="aim-rx-best" dir="ltr" class="font-mono text-xl font-bold text-emerald-400 mt-0.5">—</div>
+      </div>
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.rxTier}</div>
+        <div id="aim-rx-tier" class="text-xs sm:text-sm font-semibold text-sky-300 mt-1.5">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: Counter-Strafe A↔D Timing Trainer -->
+  <div id="aim-panel-strafe" class="hidden cs2-panel p-5 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-semibold text-zinc-100">{ui.csTitle}</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">{ui.csSub}</p>
+      </div>
+      <button id="aim-cs-reset" type="button" class="self-start px-3 py-1.5 rounded-lg border border-white/10 bg-[#09090b] text-xs text-zinc-300 hover:text-white cursor-pointer">
+        {ui.csResetBtn}
+      </button>
+    </div>
+
+    <canvas
+      id="aim-cs-canvas"
+      width="720"
+      height="240"
+      class="w-full h-[210px] sm:h-[240px] rounded-xl border border-white/10 bg-[#09090b] cursor-crosshair select-none"
+    ></canvas>
+
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <span class="text-xs text-zinc-400">{ui.csPrompt}</span>
+      <div class="flex items-center gap-2" dir="ltr">
+        <button id="aim-cs-btn-a" type="button" class="px-3.5 py-1.5 rounded-lg border border-white/15 bg-[#09090b] font-mono text-xs font-bold text-zinc-100 active:bg-amber-500/20 cursor-pointer">A ←</button>
+        <button id="aim-cs-btn-d" type="button" class="px-3.5 py-1.5 rounded-lg border border-white/15 bg-[#09090b] font-mono text-xs font-bold text-zinc-100 active:bg-amber-500/20 cursor-pointer">→ D</button>
+        <button id="aim-cs-btn-fire" type="button" class="px-3.5 py-1.5 rounded-lg border border-amber-500/45 bg-amber-500/15 font-mono text-xs font-bold text-amber-200 cursor-pointer">FIRE (SPACE)</button>
+      </div>
+    </div>
+
+    <div id="aim-cs-feedback" class="rounded-lg border border-white/10 bg-[#09090b] px-3 py-2 text-xs text-zinc-300">
+      {ui.csPrompt}
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.csVelLabel}</div>
+        <div id="aim-cs-vel" dir="ltr" class="font-mono text-xl font-bold text-zinc-100 mt-0.5">0 u/s</div>
+      </div>
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.csDelayLabel}</div>
+        <div id="aim-cs-delay" dir="ltr" class="font-mono text-xl font-bold text-amber-400 mt-0.5">—</div>
+      </div>
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.csAccLabel}</div>
+        <div id="aim-cs-acc" dir="ltr" class="font-mono text-lg font-bold text-emerald-400 mt-0.5">—</div>
+      </div>
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.csGradeLabel}</div>
+        <div id="aim-cs-grade" dir="ltr" class="font-mono text-2xl font-bold text-sky-400 mt-0.5">—</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: 30s Crosshair Micro-Flick Warmup -->
+  <div id="aim-panel-flick" class="hidden cs2-panel p-5 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div>
+        <h2 class="text-lg font-semibold text-zinc-100">{ui.flTitle}</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">{ui.flSub}</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="aim-fl-size" class="bg-[#09090b] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-100">
+          <option value="13">{ui.flSizeSmall}</option>
+          <option value="18" selected>{ui.flSizeMed}</option>
+          <option value="25">{ui.flSizeLarge}</option>
+        </select>
+        <button id="aim-fl-start" type="button" class="px-4 py-1.5 rounded-lg border border-amber-500/50 bg-amber-500/15 text-xs font-semibold text-amber-200 hover:bg-amber-500/25 cursor-pointer">
+          {ui.flStartBtn}
+        </button>
+      </div>
+    </div>
+
+    <canvas
+      id="aim-fl-canvas"
+      width="720"
+      height="360"
+      class="w-full aspect-[2/1] rounded-xl border border-white/15 bg-[#09090b] cursor-none select-none"
+    ></canvas>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.flTime}</div>
+        <div id="aim-fl-time" dir="ltr" class="font-mono text-xl font-bold text-amber-400 mt-0.5">30.0s</div>
+      </div>
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.flHits}</div>
+        <div id="aim-fl-hits" dir="ltr" class="font-mono text-xl font-bold text-emerald-400 mt-0.5">0</div>
+      </div>
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.flAcc}</div>
+        <div id="aim-fl-acc" dir="ltr" class="font-mono text-xl font-bold text-zinc-100 mt-0.5">100%</div>
+      </div>
+      <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+        <div class="text-[11px] text-zinc-400">{ui.flBest}</div>
+        <div id="aim-fl-best" dir="ltr" class="font-mono text-xl font-bold text-sky-400 mt-0.5">0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Localized FAQ Section -->
+  <div class="cs2-panel p-5 space-y-4">
+    <h2 class="text-base sm:text-lg font-semibold text-zinc-100">{ui.faqHeading}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      {ui.faqs.map((item) => (
+        <div class="rounded-xl bg-[#09090b] border border-white/[0.07] p-4 space-y-1.5">
+          <h3 class="text-sm font-semibold text-zinc-100">{item.q}</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">{item.a}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountAimLabStudio } from '../scripts/aimLabStudio.js';
+  mountAimLabStudio();
+</script>

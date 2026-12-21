@@ -6,6 +6,12 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
 
 ## Flagship Tools & Hubs
 
+- **CS2 3D Spray Arena v2.0 — Real Tactical Audio, 3D Shell Ejection, AWP Scope & Live 2D Recoil Telemetry (20 Languages)**: https://cs2studio.haking.tr/spray-arena/ (TR: https://cs2studio.haking.tr/tr/spray-arena/)
+  Authentic Source 2 3D Dust2 firing range powered by 28 verified CC0 real weapon/reload/bolt/headshot/brass/concrete recordings with per-weapon caliber DSP, pooled 3D ejected brass casings with floor bounce physics, authentic AWP right-click `1×/2×` scope, Crouch (`Ctrl`) spread reduction, `0.5×` Bullet Time slow-mo, Infinite Ammo, No-Spread Recoil Master mode, Strafing Target, and a live 2D Spray Pattern Telemetry & Control Score analyzer.
+- **CS2 Weapons Ballistics, Hitbox Damage/TTK & MR12 Economy Studio (20 Languages)**: https://cs2studio.haking.tr/weapons/ (TR: https://cs2studio.haking.tr/tr/weapons/)
+  Side-by-side comparison for all 30 competitive CS2 weapons with exact Source 2 hitbox multipliers (`Head 4×`, `Chest 1×`, `Stomach 1.25×`, `Legs 0.75×`), distance falloff (`0–60m`), Kevlar/Helmet penetration, 1-tap helmet range, TTK (`ms`), Helmet tactical advice, plus MR12 Loss-Bonus (`$1,400–$3,400`, `+$800` plant) and 5-player Squad Buy-Round Planner.
+- **CS2 Aim Lab: Dust2 Mid-Doors Reaction Test, Counter-Strafe A↔D Trainer & 30s Micro-Flick (20 Languages)**: https://cs2studio.haking.tr/aim-test/ (TR: https://cs2studio.haking.tr/tr/aim-test/)
+  Browser-based Premier & FACEIT warmup featuring 5-trial Dust2 Double-Doors AWP reaction timing (`ms`), exact CS2 `A↔D` counter-strafe friction/velocity trainer (`<73 u/s` AK-47 accurate threshold, stop-to-shot `ms` & `S/A/B/C` grades), and 30-second micro-flick warmup using the player's saved CS2 Studio crosshair.
 - **CS2 Sensitivity, eDPI, cm/360°, Cross-Game Converter, 534 Pro Matcher & 7-Step PSA Finder (20 Languages)**: https://cs2studio.haking.tr/sensitivity/ (TR: https://cs2studio.haking.tr/tr/sensitivity/)
   Exact yaw conversion across 8 FPS games (`CS2`, `Valorant`, `Apex Legends`, `Overwatch 2`, `Call of Duty`, `Rainbow Six Siege`, `Fortnite`, `PUBG`), live nearest-neighbor matching against 534 verified pro mouse profiles (`ZywOo`, `m0NESY`, `donk`, `NiKo`, `XANTARES`, `molodoy`), interactive 7-step PSA sensitivity convergence, and direct Autoexec export.
 - **CS2 Safe Source 2 Gameplay Bind Wizard & Competitive Video FPS Matrix (20 Languages)**: https://cs2studio.haking.tr/binds/ (TR: https://cs2studio.haking.tr/tr/binds/)
@@ -59,7 +65,7 @@ Alternate brand spellings supported for search discovery: CS2 Studio, CS2 Stüdy
 - **Autoexec.cfg Generator & Exporter**: https://cs2studio.haking.tr/autoexec
 
 ## Sitemaps & Data
-- XML Sitemap Index (`24` sub-sitemaps, `12,474` canonical URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
+- XML Sitemap Index (`24` sub-sitemaps, `12,516` canonical URLs, 20 hreflang alternates + `<image:image>`): https://cs2studio.haking.tr/sitemap.xml
 - Tournaments Sitemap (`546` canonical URLs): https://cs2studio.haking.tr/sitemaps/tournaments.xml
 - Robots Policy: https://cs2studio.haking.tr/robots.txt
 - Frozen Singapore 2026 Archive Snapshot: https://cs2studio.haking.tr/data/singapore2026.json

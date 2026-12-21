@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AimLabWidget from '../../components/AimLabWidget.astro';
+import { getStaticLangPaths } from '../../utils/i18n.js';
+import { getAimLabUi } from '../../utils/aimLabI18n.js';
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const { lang } = Astro.params;
+const ui = getAimLabUi(lang);
+---
+
+<BaseLayout lang={lang} isPrefixed={true} pageKey="aim-test" title={ui.seoTitle} description={ui.seoDesc} faqs={ui.faqs}>
+  <AimLabWidget lang={lang} isPrefixed={true} />
+</BaseLayout>

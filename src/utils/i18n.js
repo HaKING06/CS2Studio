@@ -45,6 +45,8 @@ export const PAGE_SLUGS = {
   callouts: 'callouts',
   'trade-up': 'trade-up',
   calculators: 'calculators',
+  weapons: 'weapons',
+  'aim-test': 'aim-test',
 };
 
 const localeModules = import.meta.glob('../locales/*.json', { eager: true });

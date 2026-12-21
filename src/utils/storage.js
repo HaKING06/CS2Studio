@@ -83,7 +83,7 @@ export const DEFAULT_ARENA_SETTINGS = {
 
 export function getDefaultState() {
   return {
-    version: '0.16.0',
+    version: '0.17.0',
     crosshair: { ...DEFAULT_CROSSHAIR },
     viewmodel: { ...DEFAULT_VIEWMODEL },
     buyBinds: structuredClone(DEFAULT_BUY_BINDS),
@@ -102,7 +102,7 @@ export function loadState() {
     if (!raw) return defaults;
     const parsed = JSON.parse(raw);
     return {
-      version: '0.16.0',
+      version: '0.17.0',
       crosshair: { ...defaults.crosshair, ...(parsed.crosshair || {}) },
       viewmodel: { ...defaults.viewmodel, ...(parsed.viewmodel || {}) },
       buyBinds: parsed.buyBinds && typeof parsed.buyBinds === 'object' ? parsed.buyBinds : defaults.buyBinds,
@@ -119,7 +119,7 @@ export function loadState() {
 export function saveState(state) {
   if (typeof localStorage === 'undefined') return;
   try {
-    state.version = '0.16.0';
+    state.version = '0.17.0';
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     window.dispatchEvent(new CustomEvent('cs2studio:state-updated', { detail: state }));
   } catch {

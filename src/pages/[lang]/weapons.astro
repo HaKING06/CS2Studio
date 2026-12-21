@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WeaponsEconomyWidget from '../../components/WeaponsEconomyWidget.astro';
+import { getStaticLangPaths } from '../../utils/i18n.js';
+import { getWeaponsEconomyUi } from '../../utils/weaponsEconomyI18n.js';
+
+export function getStaticPaths() {
+  return getStaticLangPaths();
+}
+
+const { lang } = Astro.params;
+const ui = getWeaponsEconomyUi(lang);
+---
+
+<BaseLayout lang={lang} isPrefixed={true} pageKey="weapons" title={ui.seoTitle} description={ui.seoDesc} faqs={ui.faqs}>
+  <WeaponsEconomyWidget lang={lang} isPrefixed={true} />
+</BaseLayout>

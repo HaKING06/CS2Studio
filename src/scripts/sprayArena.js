@@ -25,9 +25,196 @@ import { CS2_MAP_BACKDROPS, DEFAULT_FALLBACK_BACKDROP } from '../utils/mapBackdr
 import { loadState, saveState } from '../utils/storage.js';
 import { attachGlbDropHandler, notify } from './clientBridge.js';
 import { mountProDatabase } from './proDatabaseWidget.js';
+import { TacticalArenaAudio } from '../utils/arenaAudioEngine.js';
 
 const RECOIL_RAD_SCALE = 0.00055;
 const MAX_DECALS = 120;
+const SHELL_POOL_SIZE = 48;
+const SHELL_GRAVITY = 15.24;
+
+// Pooled 3D brass shell casing ejection with floor bounce & audio callback (MIT physics pattern)
+class PooledBrassShells {
+  constructor(scene, onBounce) {
+    this.onBounce = onBounce;
+    this.slots = [];
+    this.nextSlot = 0;
+    this._dummy = new THREE.Object3D();
+    this._zeroMat = new THREE.Matrix4().makeScale(0, 0, 0);
+
+    const geom = new THREE.CylinderGeometry(0.0046, 0.0052, 0.022, 7);
+    const mat = new THREE.MeshStandardMaterial({
+      color: 0xd9ab4c,
+      metalness: 0.88,
+      roughness: 0.24,
+    });
+    this.mesh = new THREE.InstancedMesh(geom, mat, SHELL_POOL_SIZE);
+    this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.mesh.frustumCulled = false;
+
+    for (let i = 0; i < SHELL_POOL_SIZE; i++) {
+      this.slots.push({
+        active: false,
+        life: 0,
+        bounced: false,
+        pos: new THREE.Vector3(),
+        vel: new THREE.Vector3(),
+        rot: new THREE.Euler(),
+        angVel: new THREE.Vector3(),
+        floorY: 0,
+        leftHanded: false,
+      });
+      this.mesh.setMatrixAt(i, this._zeroMat);
+    }
+    this.mesh.instanceMatrix.needsUpdate = true;
+    scene.add(this.mesh);
+  }
+
+  eject(camera, floorY, leftHanded = false, isRifle = true) {
+    const s = this.slots[this.nextSlot];
+    this.nextSlot = (this.nextSlot + 1) % SHELL_POOL_SIZE;
+
+    const handSign = leftHanded ? -1 : 1;
+    const right = new THREE.Vector3(1, 0, 0).applyEuler(camera.rotation);
+    const up = new THREE.Vector3(0, 1, 0).applyEuler(camera.rotation);
+    const fwd = new THREE.Vector3(0, 0, -1).applyEuler(camera.rotation);
+
+    s.active = true;
+    s.life = 4.5;
+    s.bounced = false;
+    s.floorY = floorY + 0.012;
+    s.leftHanded = leftHanded;
+
+    s.pos
+      .copy(camera.position)
+      .addScaledVector(right, 0.2 * handSign)
+      .addScaledVector(up, -0.1)
+      .addScaledVector(fwd, 0.32);
+
+    const ejectSpeed = (isRifle ? 2.1 : 1.55) + Math.random() * 0.7;
+    s.vel
+      .copy(right)
+      .multiplyScalar(ejectSpeed * handSign)
+      .addScaledVector(up, 1.15 + Math.random() * 0.45)
+      .addScaledVector(fwd, 0.2 + (Math.random() - 0.5) * 0.4);
+
+    s.rot.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+    s.angVel.set(
+      (Math.random() - 0.5) * 28,
+      (Math.random() - 0.5) * 28,
+      (Math.random() - 0.5) * 28,
+    );
+  }
+
+  update(dt) {
+    let dirty = false;
+    for (let i = 0; i < SHELL_POOL_SIZE; i++) {
+      const s = this.slots[i];
+      if (!s.active) continue;
+      dirty = true;
+      s.life -= dt;
+      if (s.life <= 0) {
+        s.active = false;
+        this.mesh.setMatrixAt(i, this._zeroMat);
+        continue;
+      }
+
+      if (s.pos.y > s.floorY || s.vel.y > 0) {
+        s.vel.y -= SHELL_GRAVITY * dt;
+        s.pos.addScaledVector(s.vel, dt);
+        s.rot.x += s.angVel.x * dt;
+        s.rot.y += s.angVel.y * dt;
+        s.rot.z += s.angVel.z * dt;
+
+        if (s.pos.y <= s.floorY) {
+          s.pos.y = s.floorY;
+          if (!s.bounced) {
+            s.bounced = true;
+            this.onBounce?.(s.leftHanded);
+          }
+          if (Math.abs(s.vel.y) > 0.35) {
+            s.vel.y = -s.vel.y * 0.38;
+            s.vel.x *= 0.65;
+            s.vel.z *= 0.65;
+            s.angVel.multiplyScalar(0.55);
+          } else {
+            s.vel.set(0, 0, 0);
+            s.angVel.set(0, 0, 0);
+            s.rot.x = Math.PI / 2;
+          }
+        }
+      }
+
+      this._dummy.position.copy(s.pos);
+      this._dummy.rotation.copy(s.rot);
+      this._dummy.scale.setScalar(s.life < 0.5 ? s.life / 0.5 : 1);
+      this._dummy.updateMatrix();
+      this.mesh.setMatrixAt(i, this._dummy.matrix);
+    }
+    if (dirty) this.mesh.instanceMatrix.needsUpdate = true;
+  }
+}
+
+function drawAwpScopeOverlay(ctx, w, h, zoomLevel, swayX = 0, swayY = 0) {
+  ctx.clearRect(0, 0, w, h);
+  const cx = w / 2 + swayX * 140;
+  const cy = h / 2 + swayY * 140;
+  const radius = Math.min(w, h) * (zoomLevel === 2 ? 0.44 : 0.41);
+
+  // Subtle lens tint inside optic
+  ctx.save();
+  ctx.fillStyle = 'rgba(10, 14, 18, 0.08)';
+  ctx.fillRect(0, 0, w, h);
+
+  // Authentic matte black CS2 scope mask outside circular aperture
+  ctx.beginPath();
+  ctx.rect(0, 0, w, h);
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2, true);
+  ctx.fillStyle = '#040406';
+  ctx.fill('evenodd');
+
+  // Optical edge falloff ring
+  const edgeGrad = ctx.createRadialGradient(cx, cy, radius * 0.84, cx, cy, radius);
+  edgeGrad.addColorStop(0, 'rgba(0,0,0,0)');
+  edgeGrad.addColorStop(0.75, 'rgba(0,0,0,0.28)');
+  edgeGrad.addColorStop(1, 'rgba(0,0,0,0.96)');
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.fillStyle = edgeGrad;
+  ctx.fill();
+
+  // Razor-thin authentic CS2 sniper crosshairs + range ticks
+  ctx.strokeStyle = 'rgba(8, 8, 10, 0.92)';
+  ctx.lineWidth = 1.35;
+  ctx.beginPath();
+  ctx.moveTo(cx - radius, cy);
+  ctx.lineTo(cx + radius, cy);
+  ctx.moveTo(cx, cy - radius);
+  ctx.lineTo(cx, cy + radius);
+  ctx.stroke();
+
+  // Subtle mil-dot stadia marks
+  ctx.lineWidth = 1.1;
+  const step = radius * 0.14;
+  for (let i = 1; i <= 4; i++) {
+    const tick = i === 2 ? 5 : 3;
+    ctx.beginPath();
+    ctx.moveTo(cx - tick, cy + i * step);
+    ctx.lineTo(cx + tick, cy + i * step);
+    ctx.moveTo(cx - tick, cy - i * step);
+    ctx.lineTo(cx + tick, cy - i * step);
+    ctx.moveTo(cx + i * step, cy - tick);
+    ctx.lineTo(cx + i * step, cy + tick);
+    ctx.moveTo(cx - i * step, cy - tick);
+    ctx.lineTo(cx - i * step, cy + tick);
+    ctx.stroke();
+  }
+
+  // Zoom level corner readout cleanly inside bright optic
+  ctx.fillStyle = 'rgba(245, 158, 11, 0.9)';
+  ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
+  ctx.fillText(zoomLevel === 2 ? 'AWP 2×' : 'AWP 1×', cx + radius * 0.36, cy + radius * 0.56);
+  ctx.restore();
+}
 
 function createTargetTexture(type = 'silhouette') {
   const canvas = document.createElement('canvas');
@@ -207,123 +394,36 @@ function createMuzzleStarTexture() {
   return tex;
 }
 
-class SynthAudio {
-  constructor() {
-    this.ctx = null;
-    this.muted = false;
-  }
-
-  ensureCtx() {
-    if (this.muted) return null;
-    if (!this.ctx) {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return null;
-      this.ctx = new AudioCtx();
-    }
-    if (this.ctx.state === 'suspended') {
-      this.ctx.resume().catch(() => {});
-    }
-    return this.ctx;
-  }
-
-  playShot(weaponId) {
-    const ctx = this.ensureCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const isSilenced = weaponId === 'm4a1s' || weaponId === 'usps';
-    const isHeavy = weaponId === 'awp' || weaponId === 'deagle' || weaponId === 'ak47';
-
-    const duration = isSilenced ? 0.065 : isHeavy ? 0.16 : 0.1;
-    const bufSize = Math.floor(ctx.sampleRate * duration);
-    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.24));
-    }
-
-    const noise = ctx.createBufferSource();
-    noise.buffer = buffer;
-
-    const filter = ctx.createBiquadFilter();
-    filter.type = isSilenced ? 'bandpass' : 'lowpass';
-    filter.frequency.setValueAtTime(isSilenced ? 1750 : isHeavy ? 1450 : 2300, now);
-    filter.frequency.exponentialRampToValueAtTime(220, now + duration);
-
-    const gain = ctx.createGain();
-    const vol = isSilenced ? 0.12 : isHeavy ? 0.24 : 0.18;
-    gain.gain.setValueAtTime(vol, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    noise.start(now);
-
-    const osc = ctx.createOscillator();
-    const oscGain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(isHeavy ? 140 : 185, now);
-    osc.frequency.exponentialRampToValueAtTime(40, now + 0.085);
-    oscGain.gain.setValueAtTime(isSilenced ? 0.07 : 0.2, now);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
-    osc.connect(oscGain);
-    oscGain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.09);
-  }
-
-  playHeadshotDing() {
-    const ctx = this.ensureCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    // Subtle authentic CS2 helmet dink metallic transient
-    for (const [freq, vol] of [[2480, 0.11], [3720, 0.06]]) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(freq, now);
-      osc.frequency.exponentialRampToValueAtTime(freq * 0.82, now + 0.085);
-      gain.gain.setValueAtTime(vol, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.095);
-    }
-  }
-
-  playMechanicalClick(pitch = 680, duration = 0.045, vol = 0.08) {
-    const ctx = this.ensureCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const bufSize = Math.floor(ctx.sampleRate * duration);
-    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufSize; i++) {
-      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.18));
-    }
-    const noise = ctx.createBufferSource();
-    noise.buffer = buffer;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'bandpass';
-    filter.frequency.setValueAtTime(pitch, now);
-    filter.Q.setValueAtTime(3.2, now);
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(vol, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
-    noise.start(now);
-  }
-}
-
 export function mountSprayArenaPage() {
+  const sectionEl = document.getElementById('arena-section');
   const stageEl = document.getElementById('arena-stage');
   const glCanvas = document.getElementById('arena-webgl');
   const fallbackImg = document.getElementById('arena-fallback-bg');
   const hudCanvas = document.getElementById('arena-crosshair');
   if (!stageEl || !glCanvas || !hudCanvas) return;
+
+  let v2Ui = {
+    sfxOn: 'Audio On',
+    sfxOff: 'Muted',
+    fpsModeBtn: 'FPS Mode',
+    fpsActiveBtn: 'FPS Active (ESC)',
+    fpsLockedHud: 'FPS LOCKED · WASD MOVE · CTRL CROUCH · ESC EXIT',
+    virtualFpsHud: 'VIRTUAL FPS · WASD MOVE · CTRL CROUCH · ESC EXIT',
+    reloadingHud: 'RELOADING…',
+    tipIdle: 'Hold LMB to spray at least 5 bullets — track the moving amber ghost dot.',
+    tipHigh: 'Bullets landing high — pull down faster on shots 2–8.',
+    tipLow: 'Over-pulling downward — ease your vertical pull slightly.',
+    tipGreat: 'Tight pro-level grouping — lock in that muscle memory!',
+    tipMid: 'Solid control — smooth out the horizontal pull after bullet 8.',
+    sprayWord: 'Spray',
+  };
+  try {
+    if (sectionEl?.dataset.v2Ui) {
+      v2Ui = { ...v2Ui, ...JSON.parse(sectionEl.dataset.v2Ui) };
+    }
+  } catch {
+    // Keep defaults
+  }
 
   const state = loadState();
   const persist = () => saveState(state);
@@ -334,6 +434,13 @@ export function mountSprayArenaPage() {
   const modeBtns = document.querySelectorAll('[data-arena-mode]');
   const targetBtns = document.querySelectorAll('[data-arena-target]');
   const ghostToggleEl = document.getElementById('arena-ghost-toggle');
+  const slowmoToggleEl = document.getElementById('arena-slowmo-toggle');
+  const infAmmoToggleEl = document.getElementById('arena-infammo-toggle');
+  const noSpreadToggleEl = document.getElementById('arena-nospread-toggle');
+  const strafeToggleEl = document.getElementById('arena-strafe-toggle');
+  const sensInputEl = document.getElementById('arena-sens-input');
+  const volSliderEl = document.getElementById('arena-vol-slider');
+  const volValEl = document.getElementById('arena-vol-val');
   const switchHandsBtnEl = document.getElementById('btn-switch-hands');
   const inspectBtnEl = document.getElementById('btn-inspect-weapon');
   const recenterBtnEl = document.getElementById('btn-recenter-aim');
@@ -352,6 +459,20 @@ export function mountSprayArenaPage() {
   const fpsStatusBadgeEl = document.getElementById('arena-fps-status');
   const telemetryHudEl = document.getElementById('arena-telemetry-hud');
   const burstReportEl = document.getElementById('arena-burst-report');
+
+  // Live 2D Spray Telemetry DOM
+  const sprayGraphCanvas = document.getElementById('arena-spray-graph');
+  const sprayGraphCtx = sprayGraphCanvas ? sprayGraphCanvas.getContext('2d') : null;
+  const telemetryWeaponEl = document.getElementById('arena-telemetry-weapon');
+  const metricScoreEl = document.getElementById('arena-metric-score');
+  const metricFirst10El = document.getElementById('arena-metric-first10');
+  const metricDriftEl = document.getElementById('arena-metric-drift');
+  const metricBestEl = document.getElementById('arena-metric-best');
+  const coachTipEl = document.getElementById('arena-coach-tip');
+
+  if (sensInputEl) {
+    sensInputEl.value = String(Number(state.autoexecOpts.sensitivity ?? 1.85).toFixed(2));
+  }
 
   if (weaponSelectEl) {
     weaponSelectEl.innerHTML = ARENA_WEAPON_LIST.map((id) => {
@@ -376,7 +497,7 @@ export function mountSprayArenaPage() {
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.12;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -549,6 +670,8 @@ export function mountSprayArenaPage() {
   }
 
   const moveOffset = new THREE.Vector3(0, 0, 0);
+  const targetBasePos = new THREE.Vector3();
+  const targetRightTangent = new THREE.Vector3(0, 0, 1);
 
   function applyRangePosition() {
     rangeLayout = computeDust2RangeLayout(mapMeshes, Number(state.arena.distanceMeters || 20));
@@ -559,11 +682,14 @@ export function mountSprayArenaPage() {
     const boardCenter = rangeLayout.wallPoint.clone();
     boardCenter.y = (rangeLayout.floorY ?? 0) + (getTargetAimOffsetY() > 0 ? 1.08 : 1.56);
 
-    targetWallGroup.position.copy(boardCenter).addScaledVector(rangeLayout.wallNormal, 0.02);
+    targetBasePos.copy(boardCenter).addScaledVector(rangeLayout.wallNormal, 0.02);
+    targetRightTangent.set(0, 1, 0).cross(rangeLayout.wallNormal).normalize();
+    targetWallGroup.position.copy(targetBasePos);
     targetWallGroup.lookAt(boardCenter.clone().addScaledVector(rangeLayout.wallNormal, 2));
     guideDotMesh.position.set(0, getTargetAimOffsetY(), 0.025);
     rebuildGhostPattern();
     applyBackdropMode();
+    updateTelemetryBadge();
   }
 
   applyRangePosition();
@@ -577,9 +703,11 @@ export function mountSprayArenaPage() {
     }
   });
 
-  // Impact Decals, Tracers & Sparks
+  // Impact Decals (world + target-attached), Tracers, Sparks & Dust Puffs
   const decalsWorldGroup = new THREE.Group();
   worldScene.add(decalsWorldGroup);
+  const targetDecalsGroup = new THREE.Group();
+  targetWallGroup.add(targetDecalsGroup);
   const decalPool = [];
   const tracers = [];
   const sparks = [];
@@ -594,21 +722,32 @@ export function mountSprayArenaPage() {
   });
   const decalGeom = new THREE.PlaneGeometry(0.105, 0.105);
 
-  function addBulletDecalWorld(worldPt, worldNormal) {
+  function addBulletDecalWorld(worldPt, worldNormal, onTarget = false) {
     const mesh = new THREE.Mesh(decalGeom, decalMat);
-    mesh.position.copy(worldPt).addScaledVector(worldNormal, 0.014 + (decalPool.length % 40) * 0.00025);
-    mesh.lookAt(worldPt.clone().add(worldNormal));
-    mesh.rotateZ(Math.random() * Math.PI * 2);
-    decalsWorldGroup.add(mesh);
-    decalPool.push(mesh);
+    const zOff = 0.014 + (decalPool.length % 40) * 0.00025;
+    if (onTarget) {
+      const localPt = targetWallGroup.worldToLocal(worldPt.clone());
+      mesh.position.set(localPt.x, localPt.y, zOff);
+      mesh.rotateZ(Math.random() * Math.PI * 2);
+      targetDecalsGroup.add(mesh);
+      decalPool.push({ mesh, parent: targetDecalsGroup });
+    } else {
+      mesh.position.copy(worldPt).addScaledVector(worldNormal, zOff);
+      mesh.lookAt(worldPt.clone().add(worldNormal));
+      mesh.rotateZ(Math.random() * Math.PI * 2);
+      decalsWorldGroup.add(mesh);
+      decalPool.push({ mesh, parent: decalsWorldGroup });
+    }
     if (decalPool.length > MAX_DECALS) {
-      decalsWorldGroup.remove(decalPool.shift());
+      const oldest = decalPool.shift();
+      oldest.parent.remove(oldest.mesh);
     }
   }
 
   function clearDecals() {
     while (decalPool.length) {
-      decalsWorldGroup.remove(decalPool.pop());
+      const entry = decalPool.pop();
+      entry.parent.remove(entry.mesh);
     }
   }
 
@@ -631,21 +770,36 @@ export function mountSprayArenaPage() {
   }
 
   function spawnImpactSparks(point, normal, isWoodOrConcrete = true) {
-    const count = isWoodOrConcrete ? 5 : 4;
+    const count = isWoodOrConcrete ? 6 : 4;
     for (let i = 0; i < count; i++) {
-      const tone = i === 0 ? '#a8a29e' : '#cfc5b4';
+      const tone = i === 0 ? '#a8a29e' : '#d6cbb8';
       const m = new THREE.Mesh(
-        new THREE.BoxGeometry(0.011, 0.011, 0.011),
-        new THREE.MeshBasicMaterial({ color: tone, transparent: true, opacity: 0.72 }),
+        new THREE.BoxGeometry(0.012, 0.012, 0.012),
+        new THREE.MeshBasicMaterial({ color: tone, transparent: true, opacity: 0.78 }),
       );
       m.position.copy(point).addScaledVector(normal, 0.025);
       const vel = normal
         .clone()
-        .multiplyScalar(0.9 + Math.random() * 1.3)
-        .add(new THREE.Vector3((Math.random() - 0.5) * 1.4, 0.3 + Math.random() * 1.0, (Math.random() - 0.5) * 1.4));
+        .multiplyScalar(1.0 + Math.random() * 1.4)
+        .add(new THREE.Vector3((Math.random() - 0.5) * 1.5, 0.35 + Math.random() * 1.1, (Math.random() - 0.5) * 1.5));
       worldScene.add(m);
-      sparks.push({ mesh: m, vel, life: 0.15, maxLife: 0.15, grow: false });
+      sparks.push({ mesh: m, vel, life: 0.17, maxLife: 0.17, grow: false });
     }
+    // Volumetric concrete/paper dust puff
+    const puff = new THREE.Mesh(
+      new THREE.CircleGeometry(isWoodOrConcrete ? 0.085 : 0.055, 10),
+      new THREE.MeshBasicMaterial({
+        color: isWoodOrConcrete ? '#cfc2ad' : '#9ca3af',
+        transparent: true,
+        opacity: isWoodOrConcrete ? 0.34 : 0.22,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      }),
+    );
+    puff.position.copy(point).addScaledVector(normal, 0.04);
+    puff.lookAt(worldCamera.position);
+    worldScene.add(puff);
+    sparks.push({ mesh: puff, vel: normal.clone().multiplyScalar(0.28), life: 0.32, maxLife: 0.32, grow: true });
   }
 
   // Viewmodel Rig inside isolated vmScene
@@ -750,9 +904,11 @@ export function mountSprayArenaPage() {
       notify('error', `Could not load model: ${data.modelUrl}`);
     }
 
+    burstPoints = [];
     resetWeaponBurst(true);
     rebuildGhostPattern();
     updateHudStats();
+    renderSprayTelemetry();
   }
 
   attachGlbDropHandler(stageEl, async (file) => {
@@ -761,8 +917,10 @@ export function mountSprayArenaPage() {
     notify('success', file.name);
   });
 
-  // Ballistic, Recoil & FPS State
-  const audio = new SynthAudio();
+  // Ballistic, Recoil, Scope, Shell Ejection & Telemetry State
+  const audio = new TacticalArenaAudio();
+  audio.preload();
+  const brassShells = new PooledBrassShells(worldScene, (leftHanded) => audio.playBrassDrop(leftHanded));
   const stats = { shots: 0, hits: 0, headshots: 0 };
   const shotRaycaster = new THREE.Raycaster();
   const keysDown = new Set();
@@ -771,6 +929,157 @@ export function mountSprayArenaPage() {
   let isRightOrbiting = false;
   let isPointerLocked = false;
   let virtualFpsActive = false;
+
+  // Recoil Master Pro Modifiers
+  let bulletTime = false;
+  let infiniteAmmo = false;
+  let noSpread = false;
+  let strafingTarget = false;
+  let strafePhase = 0;
+
+  // Authentic AWP Scope & Crouch State
+  let awpZoomLevel = 0; // 0 = hipfire, 1 = 1x (40deg), 2 = 2x (15deg)
+  let crouchLerp = 0;
+  let fovKick = 0;
+  let lastFootstepSign = 1;
+  let awpBoltStage1Played = false;
+  let awpBoltStage2Played = false;
+  let awpShellEjected = false;
+
+  // Live 2D Spray Telemetry State
+  let burstPoints = [];
+  let burstOriginYaw = 0;
+  let burstOriginPitch = 0;
+  let bestBurstScore = 0;
+
+  function updateTelemetryBadge() {
+    if (!telemetryWeaponEl) return;
+    const w = getWeaponData(state.arena.weaponId || 'ak47');
+    const dist = Math.round(rangeLayout.actualDistance || Number(state.arena.distanceMeters || 20));
+    telemetryWeaponEl.textContent = `${w.name} · ${dist}m`;
+  }
+
+  function renderSprayTelemetry() {
+    if (!sprayGraphCtx || !sprayGraphCanvas) return;
+    const size = 220;
+    const cx = size / 2;
+    const cy = size / 2;
+    const scalePxPerCm = 2.05; // 50cm radius fits nicely inside 102px
+
+    sprayGraphCtx.clearRect(0, 0, size, size);
+    sprayGraphCtx.fillStyle = '#09090b';
+    sprayGraphCtx.fillRect(0, 0, size, size);
+
+    // Concentric calibration rings (10cm head, 25cm chest, 45cm outer)
+    const rings = [
+      { cm: 45, stroke: 'rgba(161, 161, 170, 0.16)' },
+      { cm: 25, stroke: 'rgba(245, 158, 11, 0.22)' },
+      { cm: 10, stroke: 'rgba(16, 185, 129, 0.34)' },
+    ];
+    rings.forEach((r) => {
+      sprayGraphCtx.beginPath();
+      sprayGraphCtx.arc(cx, cy, r.cm * scalePxPerCm, 0, Math.PI * 2);
+      sprayGraphCtx.strokeStyle = r.stroke;
+      sprayGraphCtx.lineWidth = 1.2;
+      sprayGraphCtx.stroke();
+    });
+
+    // Subtle crosshair axes
+    sprayGraphCtx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    sprayGraphCtx.lineWidth = 1;
+    sprayGraphCtx.beginPath();
+    sprayGraphCtx.moveTo(cx, 8);
+    sprayGraphCtx.lineTo(cx, size - 8);
+    sprayGraphCtx.moveTo(8, cy);
+    sprayGraphCtx.lineTo(size - 8, cy);
+    sprayGraphCtx.stroke();
+
+    // Faint ideal uncompensated pattern silhouette so user sees the weapon shape
+    const wId = state.arena.weaponId || 'ak47';
+    const dist = rangeLayout.actualDistance || Number(state.arena.distanceMeters || 20);
+    const idealPts = getCumulativeWallPoints(wId, 1);
+    if (idealPts.length > 1) {
+      sprayGraphCtx.save();
+      sprayGraphCtx.strokeStyle = 'rgba(161, 161, 170, 0.22)';
+      sprayGraphCtx.setLineDash([3, 3]);
+      sprayGraphCtx.lineWidth = 1.2;
+      sprayGraphCtx.beginPath();
+      idealPts.forEach((p, idx) => {
+        const ix = cx + Math.tan(p.cumX * RECOIL_RAD_SCALE) * dist * 100 * scalePxPerCm * 0.45;
+        const iy = cy - Math.tan(p.cumY * RECOIL_RAD_SCALE) * dist * 100 * scalePxPerCm * 0.45;
+        if (idx === 0) sprayGraphCtx.moveTo(ix, iy);
+        else sprayGraphCtx.lineTo(ix, iy);
+      });
+      sprayGraphCtx.stroke();
+      sprayGraphCtx.restore();
+    }
+
+    // Plot actual burst impacts relative to initial aim point
+    if (burstPoints.length > 0) {
+      sprayGraphCtx.strokeStyle = 'rgba(245, 158, 11, 0.45)';
+      sprayGraphCtx.lineWidth = 1.4;
+      sprayGraphCtx.beginPath();
+      burstPoints.forEach((pt, idx) => {
+        const px = Math.max(8, Math.min(size - 8, cx + pt.dxCm * scalePxPerCm));
+        const py = Math.max(8, Math.min(size - 8, cy - pt.dyCm * scalePxPerCm));
+        if (idx === 0) sprayGraphCtx.moveTo(px, py);
+        else sprayGraphCtx.lineTo(px, py);
+      });
+      sprayGraphCtx.stroke();
+
+      burstPoints.forEach((pt, idx) => {
+        const px = Math.max(8, Math.min(size - 8, cx + pt.dxCm * scalePxPerCm));
+        const py = Math.max(8, Math.min(size - 8, cy - pt.dyCm * scalePxPerCm));
+        sprayGraphCtx.beginPath();
+        sprayGraphCtx.arc(px, py, idx === 0 ? 4.2 : 3.2, 0, Math.PI * 2);
+        sprayGraphCtx.fillStyle =
+          idx === 0
+            ? '#ffffff'
+            : pt.distCm <= 15
+              ? '#10b981'
+              : pt.distCm <= 32
+                ? '#f59e0b'
+                : '#f43f5e';
+        sprayGraphCtx.fill();
+      });
+    }
+
+    // Update telemetry numbers & localized coach tip
+    if (burstPoints.length === 0) {
+      if (metricScoreEl) metricScoreEl.textContent = '—';
+      if (metricFirst10El) metricFirst10El.textContent = '—';
+      if (metricDriftEl) metricDriftEl.textContent = '—';
+      if (metricBestEl) metricBestEl.textContent = bestBurstScore > 0 ? `${bestBurstScore}%` : '—';
+      if (coachTipEl) coachTipEl.textContent = v2Ui.tipIdle;
+      return;
+    }
+
+    const avgDrift = burstPoints.reduce((acc, p) => acc + p.distCm, 0) / burstPoints.length;
+    const score = Math.max(0, Math.min(100, Math.round(100 - avgDrift * 1.45)));
+    const first10 = burstPoints.slice(0, 10);
+    const first10Drift = first10.reduce((acc, p) => acc + p.distCm, 0) / first10.length;
+    const first10Score = Math.max(0, Math.min(100, Math.round(100 - first10Drift * 1.45)));
+    if (burstPoints.length >= 5 && score > bestBurstScore) {
+      bestBurstScore = score;
+    }
+
+    if (metricScoreEl) metricScoreEl.textContent = `${score}%`;
+    if (metricFirst10El) metricFirst10El.textContent = `${first10Score}%`;
+    if (metricDriftEl) metricDriftEl.textContent = `${avgDrift.toFixed(1)} cm`;
+    if (metricBestEl) metricBestEl.textContent = bestBurstScore > 0 ? `${bestBurstScore}%` : `${score}%`;
+
+    if (coachTipEl) {
+      if (burstPoints.length < 5) {
+        coachTipEl.textContent = v2Ui.tipIdle;
+      } else {
+        const avgY = burstPoints.reduce((acc, p) => acc + p.dyCm, 0) / burstPoints.length;
+        if (score >= 82) coachTipEl.textContent = v2Ui.tipGreat;
+        else if (avgY > 12) coachTipEl.textContent = v2Ui.tipHigh;
+        else if (avgY < -12) coachTipEl.textContent = v2Ui.tipLow;
+        else coachTipEl.textContent = v2Ui.tipMid;
+      }
+    }
+  }
 
   let magAmmo = getWeaponData(state.arena.weaponId || 'ak47').magSize;
   let burstIndex = 0;
@@ -820,8 +1129,10 @@ export function mountSprayArenaPage() {
     inspectTimer = 0;
     reloadTimer = 0;
     boltCycleTimer = 0;
+    awpZoomLevel = 0;
+    viewmodelRig.visible = true;
     drawTimer = drawDuration;
-    audio.playMechanicalClick(920, 0.04, 0.07);
+    if (audio.ctx) audio.playDraw();
   }
 
   function startReload() {
@@ -830,6 +1141,8 @@ export function mountSprayArenaPage() {
     isFiring = false;
     inspectTimer = 0;
     boltCycleTimer = 0;
+    awpZoomLevel = 0;
+    viewmodelRig.visible = true;
     reloadDuration = w.id === 'awp' ? 1.48 : w.category === 'Pistol' ? 1.05 : 1.28;
     reloadTimer = reloadDuration;
     reloadMagOutPlayed = false;
@@ -840,21 +1153,27 @@ export function mountSprayArenaPage() {
   }
 
   function triggerInspect() {
-    if (reloadTimer > 0 || isFiring) return;
+    if (reloadTimer > 0 || isFiring || awpZoomLevel > 0) return;
     inspectTimer = inspectTimer > 0.25 ? 0 : inspectDuration;
   }
 
   function updateMagCounter() {
     const w = getWeaponData(state.arena.weaponId || 'ak47');
     if (magCounterEl) {
-      magCounterEl.textContent = reloadTimer > 0 ? 'RELOADING...' : `${Math.max(0, magAmmo)} / ${w.magSize}`;
+      if (reloadTimer > 0) {
+        magCounterEl.textContent = v2Ui.reloadingHud;
+      } else if (infiniteAmmo) {
+        magCounterEl.textContent = `∞ / ${w.magSize}`;
+      } else {
+        magCounterEl.textContent = `${Math.max(0, magAmmo)} / ${w.magSize}`;
+      }
     }
   }
 
   function finishBurstSummary() {
     if (burstShots >= 2 && burstReportEl) {
       const pct = Math.round((burstHits / burstShots) * 100);
-      burstReportEl.textContent = `Spray: ${burstHits}/${burstShots} (${pct}%) · ${burstHs} HS`;
+      burstReportEl.textContent = `${v2Ui.sprayWord}: ${burstHits}/${burstShots} (${pct}%) · ${burstHs} HS`;
       burstReportEl.classList.remove('hidden');
     }
     burstShots = 0;
@@ -872,6 +1191,7 @@ export function mountSprayArenaPage() {
       reloadTimer = 0;
     }
     updateMagCounter();
+    updateTelemetryBadge();
   }
 
   function updateHudStats() {
@@ -897,9 +1217,7 @@ export function mountSprayArenaPage() {
     stageEl.classList.toggle('is-aiming', fpsActive);
     if (fpsStatusBadgeEl) {
       fpsStatusBadgeEl.classList.toggle('hidden', !fpsActive);
-      fpsStatusBadgeEl.textContent = isPointerLocked
-        ? 'FPS LOCKED · WASD MOVE · ESC EXIT'
-        : 'VIRTUAL FPS · WASD MOVE · ESC EXIT';
+      fpsStatusBadgeEl.textContent = isPointerLocked ? v2Ui.fpsLockedHud : v2Ui.virtualFpsHud;
     }
     if (pointerLockBtnEl) {
       pointerLockBtnEl.setAttribute('aria-pressed', String(fpsActive));
@@ -910,7 +1228,7 @@ export function mountSprayArenaPage() {
       pointerLockBtnEl.classList.toggle('bg-amber-500/10', !fpsActive);
       pointerLockBtnEl.classList.toggle('border-amber-500/40', !fpsActive);
       pointerLockBtnEl.classList.toggle('text-amber-200', !fpsActive);
-      pointerLockBtnEl.textContent = fpsActive ? 'FPS Active (ESC)' : 'FPS Mode';
+      pointerLockBtnEl.textContent = fpsActive ? v2Ui.fpsActiveBtn : v2Ui.fpsModeBtn;
     }
   }
 
@@ -920,7 +1238,7 @@ export function mountSprayArenaPage() {
     const weaponId = state.arena.weaponId || 'ak47';
     const w = getWeaponData(weaponId);
 
-    if (magAmmo <= 0) {
+    if (!infiniteAmmo && magAmmo <= 0) {
       finishBurstSummary();
       startReload();
       return;
@@ -931,21 +1249,39 @@ export function mountSprayArenaPage() {
     if (burstIndex === 0) {
       recoilYaw = 0;
       recoilPitch = 0;
+      burstOriginYaw = aimYaw;
+      burstOriginPitch = aimPitch;
+      burstPoints = [];
     } else {
       recoilYaw -= step.bulletDx * RECOIL_RAD_SCALE;
       recoilPitch += step.bulletDy * RECOIL_RAD_SCALE;
     }
 
+    const isCrouching = keysDown.has('control') || keysDown.has('c');
     const isMoving =
-      (keysDown.has('w') || keysDown.has('a') || keysDown.has('s') || keysDown.has('d')) && !keysDown.has('shift');
+      (keysDown.has('w') || keysDown.has('a') || keysDown.has('s') || keysDown.has('d')) && !keysDown.has('shift') && !isCrouching;
     const moveSpreadBonus = isMoving ? 0.022 : 0;
-    const spreadRad = w.spreadBase * (1 + burstIndex * 0.04) + moveSpreadBonus;
+    const crouchMul = isCrouching ? 0.75 : 1.0;
+    const awpHipSpread = weaponId === 'awp' && awpZoomLevel === 0 ? 0.045 : 0;
+    const spreadRad = noSpread ? 0 : (w.spreadBase * (1 + burstIndex * 0.04) * crouchMul + moveSpreadBonus + awpHipSpread);
     const randYaw = (Math.random() - 0.5) * spreadRad;
     const randPitch = (Math.random() - 0.5) * spreadRad;
 
     // ALWAYS shoot directly along where the player is looking (in both Control & Pattern Wall modes)
     const effectiveYaw = aimYaw + recoilYaw + randYaw;
     const effectivePitch = aimPitch + recoilPitch + randPitch;
+
+    // Record live 2D spray telemetry point relative to initial shot aim
+    const telemetryDist = rangeLayout.actualDistance || Number(state.arena.distanceMeters || 20);
+    const dxCm = Math.tan(-(effectiveYaw - burstOriginYaw)) * telemetryDist * 100;
+    const dyCm = Math.tan(effectivePitch - burstOriginPitch) * telemetryDist * 100;
+    burstPoints.push({
+      shotIdx: burstIndex + 1,
+      dxCm,
+      dyCm,
+      distCm: Math.hypot(dxCm, dyCm),
+    });
+    renderSprayTelemetry();
 
     const shootEuler = new THREE.Euler(effectivePitch, rangeLayout.yaw + effectiveYaw, 0, 'YXZ');
     const shootDir = new THREE.Vector3(0, 0, -1).applyEuler(shootEuler).normalize();
@@ -956,11 +1292,15 @@ export function mountSprayArenaPage() {
 
     let isHit = false;
     let isHs = false;
+    let hitSurfaceDist = telemetryDist;
+    let hitTargetBoard = false;
     let tracerEnd = worldCamera.position.clone().addScaledVector(shootDir, 85);
 
     if (hits.length > 0) {
       const hitObj = hits[0].object;
       const hitPoint = hits[0].point.clone();
+      hitSurfaceDist = hits[0].distance;
+      hitTargetBoard = hitObj === targetPlane;
       tracerEnd = hitPoint;
       const hitNormal = rangeLayout.wallNormal.clone();
       if (hits[0].face) {
@@ -974,10 +1314,10 @@ export function mountSprayArenaPage() {
         hitNormal.negate();
       }
 
-      addBulletDecalWorld(hitPoint, hitNormal);
-      spawnImpactSparks(hitPoint, hitNormal, hitObj !== targetPlane);
+      addBulletDecalWorld(hitPoint, hitNormal, hitTargetBoard);
+      spawnImpactSparks(hitPoint, hitNormal, !hitTargetBoard);
 
-      if (hitObj === targetPlane) {
+      if (hitTargetBoard) {
         const localImpact = targetWallGroup.worldToLocal(hitPoint.clone());
         const tType = state.arena.targetType || 'silhouette';
         if (tType === 'silhouette') {
@@ -1001,9 +1341,13 @@ export function mountSprayArenaPage() {
       const dist = rangeLayout.actualDistance || Number(state.arena.distanceMeters || 20);
       if (state.arena.mode === 'control') {
         guideDotMesh.position.set(Math.tan(recoilYaw) * dist, yBase + Math.tan(-recoilPitch) * dist, 0.025);
-      } else if (hitObj === targetPlane) {
+        // Emerald ghosthair confirmation when user is tracking within sweet-spot recoil curve
+        const aimErr = Math.hypot((aimYaw - burstOriginYaw) + recoilYaw, (aimPitch - burstOriginPitch) + recoilPitch);
+        guideDotMesh.material.color.set(aimErr <= 0.026 ? '#10b981' : '#f59e0b');
+      } else if (hitTargetBoard) {
         const localImpact = targetWallGroup.worldToLocal(hitPoint.clone());
         guideDotMesh.position.set(localImpact.x, localImpact.y, 0.025);
+        guideDotMesh.material.color.set('#38bdf8');
       }
     }
 
@@ -1017,11 +1361,15 @@ export function mountSprayArenaPage() {
       if (isHs) {
         stats.headshots += 1;
         burstHs += 1;
-        audio.playHeadshotDing();
+        audio.playHeadshot();
+      } else {
+        audio.playBodyHit();
       }
+    } else if (hits.length > 0) {
+      audio.playConcreteImpact(hitSurfaceDist);
     }
 
-    // Authentic CS2 weapon-tuned recoil spring impulse
+    // Authentic CS2 weapon-tuned recoil spring impulse + FOV punch + 3D brass casing
     const handSign = state.viewmodel.leftHanded ? -1 : 1;
     const dxImpulse = (step.bulletDx || 0) * 0.0025;
     if (weaponId === 'awp') {
@@ -1029,23 +1377,38 @@ export function mountSprayArenaPage() {
       vmSpring.vy += 0.35;
       vmSpring.vPitch += 2.35;
       vmSpring.vRoll += -0.45 * handSign;
+      fovKick = Math.min(2.2, fovKick + 1.35);
       boltCycleTimer = boltCycleDuration;
-    } else if (weaponId === 'deagle') {
-      vmSpring.vz += 0.95;
-      vmSpring.vy += 0.32;
-      vmSpring.vPitch += 3.15;
-      vmSpring.vRoll += (Math.random() - 0.5) * 0.4;
-    } else if (w.category === 'Pistol') {
-      vmSpring.vz += 0.62;
-      vmSpring.vy += 0.14;
-      vmSpring.vPitch += 1.25;
+      awpBoltStage1Played = false;
+      awpBoltStage2Played = false;
+      awpShellEjected = false;
+      // Auto-unscope after AWP shot just like CS2
+      if (awpZoomLevel > 0) {
+        awpZoomLevel = 0;
+        viewmodelRig.visible = true;
+      }
     } else {
-      const kickMul = weaponId === 'ak47' || weaponId === 'galil' ? 1.15 : weaponId === 'm4a1s' ? 0.72 : 0.85;
-      vmSpring.vz += 0.88 * kickMul;
-      vmSpring.vy += 0.16 * kickMul;
-      vmSpring.vPitch += 1.05 * kickMul;
-      vmSpring.vRoll += (-dxImpulse * 6.5 + (Math.random() - 0.5) * 0.42) * handSign;
-      vmSpring.vYaw += (Math.random() - 0.5) * 0.28;
+      brassShells.eject(worldCamera, rangeLayout.floorY ?? 0, Boolean(state.viewmodel.leftHanded), w.category !== 'Pistol');
+      if (weaponId === 'deagle') {
+        vmSpring.vz += 0.95;
+        vmSpring.vy += 0.32;
+        vmSpring.vPitch += 3.15;
+        vmSpring.vRoll += (Math.random() - 0.5) * 0.4;
+        fovKick = Math.min(1.6, fovKick + 0.65);
+      } else if (w.category === 'Pistol') {
+        vmSpring.vz += 0.62;
+        vmSpring.vy += 0.14;
+        vmSpring.vPitch += 1.25;
+        fovKick = Math.min(1.0, fovKick + 0.25);
+      } else {
+        const kickMul = weaponId === 'ak47' || weaponId === 'galil' ? 1.15 : weaponId === 'm4a1s' ? 0.72 : 0.85;
+        vmSpring.vz += 0.88 * kickMul;
+        vmSpring.vy += 0.16 * kickMul;
+        vmSpring.vPitch += 1.05 * kickMul;
+        vmSpring.vRoll += (-dxImpulse * 6.5 + (Math.random() - 0.5) * 0.42) * handSign;
+        vmSpring.vYaw += (Math.random() - 0.5) * 0.28;
+        fovKick = Math.min(1.4, fovKick + 0.38 * kickMul);
+      }
     }
 
     const limitScale = Math.max(0.2, Math.min(2.2, Number(state.crosshair.dynamicSpreadLimit ?? 227) / 140));
@@ -1053,11 +1416,17 @@ export function mountSprayArenaPage() {
     muzzleFlashTimer = 0.042;
     audio.playShot(weaponId);
 
-    magAmmo -= 1;
+    if (!infiniteAmmo) {
+      magAmmo -= 1;
+    }
     burstIndex += 1;
-    nextShotTime = nowMs + (step.delayMs || w.fireIntervalMs || 100);
+    if (infiniteAmmo && burstIndex >= w.magSize) {
+      burstIndex = 0;
+    }
+    const baseDelay = step.delayMs || w.fireIntervalMs || 100;
+    nextShotTime = nowMs + (bulletTime ? baseDelay * 2.0 : baseDelay);
     if (!w.auto) isFiring = false;
-    if (magAmmo <= 0) {
+    if (!infiniteAmmo && magAmmo <= 0) {
       isFiring = false;
       finishBurstSummary();
       startReload();
@@ -1079,7 +1448,19 @@ export function mountSprayArenaPage() {
     lastPointer = { x: e.clientX, y: e.clientY };
     pointerInitialized = true;
 
-    if (e.button === 2 || e.button === 1) {
+    if (e.button === 2) {
+      if ((state.arena.weaponId || 'ak47') === 'awp' && reloadTimer <= 0 && boltCycleTimer <= 0) {
+        awpZoomLevel = (awpZoomLevel + 1) % 3;
+        viewmodelRig.visible = awpZoomLevel === 0;
+        audio.playScopeZoom(awpZoomLevel);
+        return;
+      }
+      isRightOrbiting = true;
+      stageEl.setPointerCapture?.(e.pointerId);
+      return;
+    }
+
+    if (e.button === 1) {
       isRightOrbiting = true;
       stageEl.setPointerCapture?.(e.pointerId);
       return;
@@ -1087,12 +1468,15 @@ export function mountSprayArenaPage() {
 
     if (e.button === 0) {
       if (reloadTimer > 0) return;
-      if (magAmmo <= 0) {
+      if (!infiniteAmmo && magAmmo <= 0) {
         startReload();
         return;
       }
       isFiring = true;
-      nextShotTime = performance.now();
+      const nowDown = performance.now();
+      if (nowDown >= nextShotTime) {
+        fireSingleShot(nowDown);
+      }
       if (!isPointerLocked && !virtualFpsActive) {
         stageEl.setPointerCapture?.(e.pointerId);
       }
@@ -1104,7 +1488,8 @@ export function mountSprayArenaPage() {
     if (!isFiring && !isRightOrbiting && !fpsActive) return;
 
     const sens = Number(state.autoexecOpts.sensitivity ?? 1.85);
-    const radPerPx = 0.00072 * (sens / 1.85);
+    const zoomSensMul = awpZoomLevel === 2 ? 0.24 : awpZoomLevel === 1 ? 0.52 : 1.0;
+    const radPerPx = 0.00072 * (sens / 1.85) * zoomSensMul;
     let dx = 0;
     let dy = 0;
     if (isPointerLocked) {
@@ -1223,7 +1608,7 @@ export function mountSprayArenaPage() {
       persist();
       return;
     }
-    if (['w', 'a', 's', 'd', 'shift'].includes(k)) {
+    if (['w', 'a', 's', 'd', 'shift', 'control', 'c'].includes(k)) {
       keysDown.add(k);
     }
   });
@@ -1343,15 +1728,62 @@ export function mountSprayArenaPage() {
     persist();
   });
 
+  slowmoToggleEl?.addEventListener('change', () => {
+    bulletTime = slowmoToggleEl.checked;
+  });
+
+  infAmmoToggleEl?.addEventListener('change', () => {
+    infiniteAmmo = infAmmoToggleEl.checked;
+    updateMagCounter();
+  });
+
+  noSpreadToggleEl?.addEventListener('change', () => {
+    noSpread = noSpreadToggleEl.checked;
+  });
+
+  strafeToggleEl?.addEventListener('change', () => {
+    strafingTarget = strafeToggleEl.checked;
+    if (!strafingTarget) {
+      strafePhase = 0;
+      targetWallGroup.position.copy(targetBasePos);
+    }
+  });
+
+  sensInputEl?.addEventListener('input', () => {
+    const val = parseFloat(sensInputEl.value);
+    if (Number.isFinite(val) && val >= 0.1 && val <= 10) {
+      state.autoexecOpts.sensitivity = Number(val.toFixed(2));
+      persist();
+    }
+  });
+
+  volSliderEl?.addEventListener('input', () => {
+    const pct = Math.max(0, Math.min(100, Number(volSliderEl.value) || 0));
+    audio.setVolume(pct / 100);
+    if (volValEl) volValEl.textContent = `${pct}%`;
+    if (pct > 0 && audio.muted) {
+      audio.setMuted(false);
+      if (soundToggleEl) {
+        soundToggleEl.textContent = v2Ui.sfxOn;
+        soundToggleEl.setAttribute('aria-pressed', 'true');
+        soundToggleEl.classList.remove('text-zinc-500');
+        soundToggleEl.classList.add('text-zinc-200');
+      }
+    }
+  });
+
   soundToggleEl?.addEventListener('click', () => {
-    audio.muted = !audio.muted;
-    soundToggleEl.textContent = audio.muted ? 'SFX Off' : 'SFX On';
+    audio.setMuted(!audio.muted);
+    soundToggleEl.textContent = audio.muted ? v2Ui.sfxOff : v2Ui.sfxOn;
+    soundToggleEl.setAttribute('aria-pressed', String(!audio.muted));
     soundToggleEl.classList.toggle('text-zinc-500', audio.muted);
     soundToggleEl.classList.toggle('text-zinc-200', !audio.muted);
   });
 
   clearBtnEl?.addEventListener('click', () => {
     clearDecals();
+    burstPoints = [];
+    renderSprayTelemetry();
     resetWeaponBurst(true);
     burstReportEl?.classList.add('hidden');
   });
@@ -1360,10 +1792,13 @@ export function mountSprayArenaPage() {
     stats.shots = 0;
     stats.hits = 0;
     stats.headshots = 0;
+    bestBurstScore = 0;
+    burstPoints = [];
     clearDecals();
     resetWeaponBurst(true);
     burstReportEl?.classList.add('hidden');
     updateHudStats();
+    renderSprayTelemetry();
   });
 
   const hudCtx = hudCanvas.getContext('2d');
@@ -1493,6 +1928,7 @@ export function mountSprayArenaPage() {
     requestAnimationFrame(animate);
     const frameDeltaMs = Math.max(0.5, now - lastFrame);
     const dt = Math.min(0.05, frameDeltaMs / 1000);
+    const simDt = bulletTime ? dt * 0.5 : dt;
     lastFrame = now;
 
     // Telemetry FPS counter (skip background/screenshot pauses > 250ms so readings stay crisp)
@@ -1522,15 +1958,15 @@ export function mountSprayArenaPage() {
       const p = THREE.MathUtils.clamp(1 - reloadTimer / Math.max(0.1, reloadDuration), 0, 1);
       if (p > 0.14 && !reloadMagOutPlayed) {
         reloadMagOutPlayed = true;
-        audio.playMechanicalClick(540, 0.04, 0.06);
+        audio.playReloadStage(1);
       }
       if (p > 0.5 && !reloadMagInPlayed) {
         reloadMagInPlayed = true;
-        audio.playMechanicalClick(410, 0.05, 0.09);
+        audio.playReloadStage(2);
       }
       if (p > 0.72 && !reloadRackPlayed) {
         reloadRackPlayed = true;
-        audio.playMechanicalClick(1180, 0.045, 0.08);
+        audio.playReloadStage(3);
       }
 
       const dip = p < 0.25 ? p / 0.25 : p > 0.8 ? (1 - p) / 0.2 : 1;
@@ -1575,10 +2011,22 @@ export function mountSprayArenaPage() {
       animPitch -= 0.18 * u;
     }
 
-    // AWP Bolt-Action Cycle Animation post-shot
+    // AWP Bolt-Action Cycle Animation & Real 2-Stage Bolt Audio + Brass Ejection
     if (boltCycleTimer > 0) {
-      boltCycleTimer = Math.max(0, boltCycleTimer - dt);
+      boltCycleTimer = Math.max(0, boltCycleTimer - simDt);
       const bp = 1 - boltCycleTimer / boltCycleDuration;
+      if (bp > 0.2 && !awpBoltStage1Played) {
+        awpBoltStage1Played = true;
+        audio.playAwpBolt(1);
+      }
+      if (bp > 0.44 && !awpShellEjected) {
+        awpShellEjected = true;
+        brassShells.eject(worldCamera, rangeLayout.floorY ?? 0, Boolean(state.viewmodel.leftHanded), true);
+      }
+      if (bp > 0.56 && !awpBoltStage2Played) {
+        awpBoltStage2Played = true;
+        audio.playAwpBolt(2);
+      }
       if (bp > 0.18 && bp < 0.88) {
         const w = Math.sin(((bp - 0.18) / 0.7) * Math.PI);
         animRoll -= 0.22 * w;
@@ -1603,11 +2051,22 @@ export function mountSprayArenaPage() {
       animZ += 0.035 * sEnv;
     }
 
-    // WASD FPS Movement inside active Dust2 firing box + Authentic Walk Strafe Bob
+    // Strafing Target Peek/Strafe Motion
+    if (strafingTarget) {
+      strafePhase += simDt * 1.45;
+      const offset = Math.sin(strafePhase) * 1.55;
+      targetWallGroup.position.copy(targetBasePos).addScaledVector(targetRightTangent, offset);
+    }
+
+    // Smooth Crouch Eye-Height Transition (Ctrl or C)
+    const isCrouchingNow = keysDown.has('control') || keysDown.has('c');
+    crouchLerp += ((isCrouchingNow ? 1 : 0) - crouchLerp) * Math.min(1, dt * 12);
+
+    // WASD FPS Movement inside active Dust2 firing box + Authentic Walk Strafe Bob & Concrete Footsteps
     let moveIntensity = 0;
     if (isPointerLocked || virtualFpsActive || document.activeElement === stageEl) {
-      const isSlow = keysDown.has('shift');
-      const speed = isSlow ? 1.6 : 3.2;
+      const isSlow = keysDown.has('shift') || isCrouchingNow;
+      const speed = isCrouchingNow ? 1.35 : keysDown.has('shift') ? 1.6 : 3.2;
       const yawFwd = new THREE.Vector3(-Math.sin(rangeLayout.yaw + aimYaw), 0, -Math.cos(rangeLayout.yaw + aimYaw));
       const yawRight = new THREE.Vector3(Math.cos(rangeLayout.yaw + aimYaw), 0, -Math.sin(rangeLayout.yaw + aimYaw));
       let moved = false;
@@ -1618,16 +2077,22 @@ export function mountSprayArenaPage() {
       if (moved) {
         moveOffset.x = THREE.MathUtils.clamp(moveOffset.x, -4.5, 4.5);
         moveOffset.z = THREE.MathUtils.clamp(moveOffset.z, -4.5, 4.5);
-        worldCamera.position.copy(rangeLayout.cameraPos).add(moveOffset);
         moveIntensity = isSlow ? 0.45 : 1.0;
         if (!isSlow) {
           dynamicSpreadPx = Math.min(18, dynamicSpreadPx + 1.8);
         }
       }
     }
+    worldCamera.position.copy(rangeLayout.cameraPos).add(moveOffset);
+    worldCamera.position.y -= crouchLerp * 0.42;
 
     walkBobWeight += (moveIntensity - walkBobWeight) * Math.min(1, dt * 10);
-    walkBobPhase += dt * (keysDown.has('shift') ? 6.2 : 9.6);
+    walkBobPhase += dt * (keysDown.has('shift') || isCrouchingNow ? 6.2 : 9.6);
+    const curStepSign = Math.sin(walkBobPhase) >= 0 ? 1 : -1;
+    if (moveIntensity > 0.7 && curStepSign !== lastFootstepSign) {
+      lastFootstepSign = curStepSign;
+      audio.playFootstep();
+    }
     const bobScale = state.viewmodel.classicBob ? 0.55 : 1.0;
     const strideX = Math.sin(walkBobPhase) * 0.009 * walkBobWeight * bobScale;
     const strideY = -Math.abs(Math.cos(walkBobPhase)) * 0.008 * walkBobWeight * bobScale;
@@ -1639,10 +2104,15 @@ export function mountSprayArenaPage() {
     swayYaw += (swayTargetYaw - swayYaw) * Math.min(1, dt * 16);
     swayPitch += (swayTargetPitch - swayPitch) * Math.min(1, dt * 16);
 
-    if (isFiring && now >= nextShotTime) {
-      fireSingleShot(now);
-    } else if (!isFiring) {
-      const recover = Math.exp(-8.5 * dt);
+    if (isFiring) {
+      const fireNow = performance.now();
+      let shotsThisFrame = 0;
+      while (isFiring && fireNow >= nextShotTime && shotsThisFrame < 3) {
+        fireSingleShot(nextShotTime > 0 ? nextShotTime : fireNow);
+        shotsThisFrame += 1;
+      }
+    } else {
+      const recover = Math.exp(-8.5 * simDt);
       recoilYaw *= recover;
       recoilPitch *= recover;
       if (Math.abs(recoilPitch) < 0.0005 && Math.abs(recoilYaw) < 0.0005) {
@@ -1650,7 +2120,15 @@ export function mountSprayArenaPage() {
       }
     }
 
-    dynamicSpreadPx *= Math.exp(-10 * dt);
+    // Dynamic FOV (AWP Scope 1x/2x + subtle recoil kick recovery)
+    fovKick *= Math.exp(-14 * simDt);
+    const targetFov = awpZoomLevel === 2 ? 15 : awpZoomLevel === 1 ? 40 : 74 + fovKick;
+    if (Math.abs(worldCamera.fov - targetFov) > 0.04) {
+      worldCamera.fov += (targetFov - worldCamera.fov) * Math.min(1, dt * 18);
+      worldCamera.updateProjectionMatrix();
+    }
+
+    dynamicSpreadPx *= Math.exp(-10 * simDt);
 
     const camPunchScale = state.arena.mode === 'wall' ? 0.14 : 0.42;
     worldCamera.rotation.y = rangeLayout.yaw + aimYaw + recoilYaw * camPunchScale;
@@ -1661,9 +2139,12 @@ export function mountSprayArenaPage() {
     const d = 23;
     for (const [valKey, velKey] of [['z', 'vz'], ['y', 'vy'], ['pitch', 'vPitch'], ['roll', 'vRoll'], ['yaw', 'vYaw']]) {
       const accel = -k * vmSpring[valKey] - d * vmSpring[velKey];
-      vmSpring[velKey] += accel * dt;
-      vmSpring[valKey] += vmSpring[velKey] * dt;
+      vmSpring[velKey] += accel * simDt;
+      vmSpring[valKey] += vmSpring[velKey] * simDt;
     }
+
+    // Update 3D Ejected Brass Shell Casings
+    brassShells.update(simDt);
 
     const idleBobY = Math.sin(now * 0.0022) * (state.viewmodel.classicBob ? 0.0012 : 0.0024);
     weaponContainer.position.set(
@@ -1736,15 +2217,19 @@ export function mountSprayArenaPage() {
     const offsetX = projectedRecoil.x * (stageWidth / 2);
     const offsetY = -projectedRecoil.y * (stageHeight / 2);
 
-    drawCrosshairOnCanvas(
-      hudCtx,
-      stageWidth,
-      stageHeight,
-      state.crosshair,
-      dynamicSpreadPx,
-      { x: offsetX, y: offsetY },
-      1.65,
-    );
+    if (awpZoomLevel > 0) {
+      drawAwpScopeOverlay(hudCtx, stageWidth, stageHeight, awpZoomLevel, swayYaw, swayPitch);
+    } else {
+      drawCrosshairOnCanvas(
+        hudCtx,
+        stageWidth,
+        stageHeight,
+        state.crosshair,
+        dynamicSpreadPx,
+        { x: offsetX, y: offsetY },
+        1.65,
+      );
+    }
   }
 
   syncArenaControls();
@@ -1753,5 +2238,6 @@ export function mountSprayArenaPage() {
   recenterAim();
   equipWeapon(state.arena.weaponId || 'ak47');
   updateHudStats();
+  renderSprayTelemetry();
   requestAnimationFrame(animate);
 }

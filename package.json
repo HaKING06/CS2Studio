@@ -1,7 +1,7 @@
 {
   "name": "cs2-studio",
-  "version": "0.16.0",
-  "description": "Free 20-language browser-based Counter-Strike 2 suite with grouped Quick Search navigation, Sensitivity/eDPI/cm360 Cross-Game Converter & 534 Pro Matcher, Safe Source 2 Bind Wizard & Pro Video Matrix, 8-Map Callouts Atlas & Live Radar Lab, Trade-Up Contract Float & Armory/Case Odds Calculator, 2027 Service Medal XP / Premier Tiers / Offline SteamID Converter, 515 Pro Profiles, CS2/CS:GO Tournaments Archive, 59 Community Servers, Performance Check, Config Lab, 3D Spray Arena, Viewmodel, Buy Binds & Autoexec.",
+  "version": "0.17.0",
+  "description": "Free 20-language browser-based Counter-Strike 2 suite with 3D Spray Arena v2.0 (real CC0 weapon audio, brass shell ejection, AWP 1x/2x scope, Recoil Master toggles & 2D spray telemetry), 30-Weapon Ballistics/TTK & MR12 Economy Studio, Aim Lab (Dust2 reaction, A-D counter-strafe & 30s micro-flick), 20-language Universal Ctrl+K Search (20 tools + 17 guides + 515 pros), Sensitivity/eDPI/PSA, Safe Binds & Video Matrix, 8-Map Callouts & Live Radar, Trade-Up/Armory/Case Odds, 2027 Medal/Premier/SteamID, Tournaments Archive, 59 Servers, Performance Check, Config Lab & Autoexec.",
   "type": "module",
   "private": true,
   "scripts": {

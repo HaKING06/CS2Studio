@@ -15,11 +15,14 @@ const SINGAPORE_ARCHIVE_LASTMOD = '2026-12-13';
 const V015_ROUTES_LASTMOD = '2026-12-20';
 const V016_ROUTES = new Set(['sensitivity', 'binds', 'callouts', 'trade-up', 'calculators']);
 const V016_ROUTES_LASTMOD = '2026-12-20';
+const V017_ROUTES = new Set(['weapons', 'aim-test', 'spray-arena']);
+const V017_ROUTES_LASTMOD = '2026-12-21';
 
 function getLastmodLine(pageKey: string): string | null {
   if (pageKey === 'singapore-major') return `    <lastmod>${SINGAPORE_ARCHIVE_LASTMOD}</lastmod>`;
   if (pageKey === 'servers' || pageKey === 'about') return `    <lastmod>${V015_ROUTES_LASTMOD}</lastmod>`;
   if (V016_ROUTES.has(pageKey)) return `    <lastmod>${V016_ROUTES_LASTMOD}</lastmod>`;
+  if (V017_ROUTES.has(pageKey)) return `    <lastmod>${V017_ROUTES_LASTMOD}</lastmod>`;
   return null;
 }
 

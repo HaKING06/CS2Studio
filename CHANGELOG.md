@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.17.0
+
+- **3D Spray Arena v2.0 — Real Tactical CC0 Audio, 3D Shell Ejection, Authentic AWP Scope & Live 2D Recoil Telemetry (`SprayArenaWidget.astro`, `sprayArena.js`, `arenaAudioEngine.js`, `sprayArenaV2I18n.js`, `public/audio/*.ogg`):**
+  - Integrated `28` verified CC0 1.0 Public Domain `.ogg` weapon/reload/bolt/brass/headshot/flesh/concrete/ricochet/footstep recordings routed through a Web Audio `DynamicsCompressorNode` with per-weapon caliber EQ & outdoor acoustic tail shaping across all `16` arena weapons (attributed in `public/models/THIRD_PARTY_NOTICES.md`).
+  - Added pooled 3D ejected brass shell casings (`InstancedMesh`, gravity `15.24 m/s²`, floor bounce + stereo brass-drop audio), concrete dust impact puffs, dynamic FOV micro-kick, authentic right-click **AWP `1×/2×` sniper scope** (auto-unscoping on shot/bolt cycle), **Crouch (`Ctrl`/`C`)** eye-drop & `25%` tighter spread, **Recoil Master Pro modifiers** (`0.5×` Bullet Time Slow-Mo, `Infinite Ammo`, `No Spread`, `Strafing Target` with target-attached bullet decals), inline CS2 sensitivity sync, SFX volume slider, emerald/amber Ghosthair tracking feedback, and a **Live 2D Spray Telemetry & Recoil Analyzer** (`Control Score`, `First 10 Shots`, `Avg Drift cm`, `Best Burst`, localized coaching tips) across all `20` languages with zero hardcoded English HUD labels.
+- **CS2 Weapons Ballistics, Hitbox Damage/TTK & MR12 Economy Studio (`/weapons/` & `/[lang]/weapons/`):**
+  - Built a side-by-side ballistics studio for all `30` competitive CS2 weapons using Valve's exact Source 2 hitbox multipliers (`Head 4.0×`, `Chest/Arms 1.0×`, `Stomach 1.25×`, `Legs 0.75×` unarmored), distance drop-off (`0–60m`), Kevlar/Helmet penetration, `STK` & `TTK (ms)`, 1-tap helmet range, Helmet tactical advice, filterable 30-weapon live ballistics table, and an **MR12 Loss-Bonus (`$1,400–$3,400`, `+$800` T bomb plant) & 5-Player Squad Economy Buy Planner** in all `20` languages (`FAQPage` JSON-LD included).
+- **CS2 Aim Lab: Dust2 Mid-Doors Reaction, Counter-Strafe `A↔D` Trainer & 30s Micro-Flick (`/aim-test/` & `/[lang]/aim-test/`):**
+  - Added a 3-mode browser warmup suite in all `20` languages: 5-trial **Dust2 Double-Doors AWP Reaction Test** (`ms` + pro/FACEIT/Premier benchmarks), exact Source 2 **`A↔D` Counter-Strafe Velocity & Timing Trainer** (`215 u/s` AK-47 physics, `<73 u/s` accurate cutoff, real-time velocity timeline graph, stop-to-shot `ms`, `S/A/B/C` grades), and **30-second Micro-Flick Warmup** blitting the player's own saved CS2 Studio crosshair (`FAQPage` JSON-LD included).
+- **20-Language Universal `Ctrl+K` Quick Search Upgrade (`QuickSearchModal.astro`, `navV017I18n.js`):**
+  - Added Unicode NFD diacritic stripping, Turkish `İ/ı`, Polish `ł`, and Arabic alef/hamza/tashkeel normalization, multi-token matching, native 20-language keyword synonyms for all `20` CS2 Studio tools, live search across all `17` localized editorial guides, lazy-loaded live search across all `515` verified pro player profiles (`/data/pro-directory-index.json`), and keyboard `ArrowUp`/`ArrowDown`/`Enter` navigation.
+- **Technical SEO & Sitemap Growth:** Added `+42` new canonical URLs (`2 × 21`) to `/sitemaps/core.xml` with `<lastmod>2026-12-21</lastmod>`, reaching **`12,537`** static HTML pages (`12,516` unique canonical URLs across `24` sub-sitemaps, `dist/` safely under Cloudflare's `20,000`-file limit).
+
 ## 0.16.0
 
 - **Aesthetic 5-Group Glass Header Redesign, Categorized Mobile Drawer & `Ctrl+K` Quick Search (`BaseLayout.astro`, `QuickSearchModal.astro`, `navV016I18n.js`):**

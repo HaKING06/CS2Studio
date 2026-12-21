@@ -1,0 +1,306 @@
+---
+import { CS2_WEAPONS_DATA, calcWeaponHitboxStats } from '../data/cs2WeaponsData.js';
+import { getWeaponsEconomyUi } from '../utils/weaponsEconomyI18n.js';
+import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
+
+interface Props {
+  lang: string;
+  isPrefixed?: boolean;
+}
+
+const { lang = 'en', isPrefixed = true } = Astro.props;
+const ui = getWeaponsEconomyUi(lang);
+const dict = getDictionary(lang);
+const t = (key: string) => translateKey(dict, key);
+
+const initialA = CS2_WEAPONS_DATA.find((w) => w.id === 'ak47') || CS2_WEAPONS_DATA[0];
+const initialB = CS2_WEAPONS_DATA.find((w) => w.id === 'm4a1s') || CS2_WEAPONS_DATA[2];
+const initStatsA = calcWeaponHitboxStats(initialA, 15, true, true);
+const initStatsB = calcWeaponHitboxStats(initialB, 15, true, true);
+---
+
+<section id="weapons-economy-studio" class="space-y-6 studio-reveal" data-ui={JSON.stringify(ui)}>
+  <div class="border-b border-white/[0.08] pb-5 space-y-2">
+    <div class="text-xs font-medium text-amber-400">{ui.badge}</div>
+    <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-50">{ui.h1}</h1>
+    <p class="text-sm text-zinc-400 max-w-3xl">{ui.subtitle}</p>
+
+    <div class="pt-3 flex flex-wrap items-center gap-2" role="tablist">
+      <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-we-tab="weapons"
+        class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-amber-500/15 border-amber-500/45 text-amber-200"
+      >
+        {ui.tabWeapons}
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-we-tab="economy"
+        class="px-4 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer bg-[#09090b] border-white/10 text-zinc-400 hover:text-zinc-200"
+      >
+        {ui.tabEconomy}
+      </button>
+      <a
+        href={getLocalizedPath(lang, 'spray-arena', isPrefixed)}
+        class="ms-auto text-xs font-medium text-amber-400 hover:text-amber-300"
+      >
+        {t('nav.arena')} →
+      </a>
+    </div>
+  </div>
+
+  <!-- TAB 1: Weapon Ballistics, Damage & TTK -->
+  <div id="we-panel-weapons" class="space-y-5">
+    <div class="cs2-panel p-4 sm:p-5 grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+      <div class="md:col-span-3">
+        <label for="we-select-a" class="block text-xs text-zinc-400 mb-1.5">{ui.weaponA}</label>
+        <select id="we-select-a" class="w-full bg-[#09090b] border border-white/10 rounded-lg px-3 py-2 text-xs sm:text-sm text-zinc-100 cursor-pointer">
+          {CS2_WEAPONS_DATA.map((w) => (
+            <option value={w.id} selected={w.id === 'ak47'}>{w.name} (${w.price})</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="md:col-span-3">
+        <label for="we-select-b" class="block text-xs text-zinc-400 mb-1.5">{ui.weaponB}</label>
+        <select id="we-select-b" class="w-full bg-[#09090b] border border-white/10 rounded-lg px-3 py-2 text-xs sm:text-sm text-zinc-100 cursor-pointer">
+          {CS2_WEAPONS_DATA.map((w) => (
+            <option value={w.id} selected={w.id === 'm4a1s'}>{w.name} (${w.price})</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="md:col-span-3">
+        <div class="flex justify-between text-xs mb-1.5">
+          <label for="we-distance-slider" class="text-zinc-400">{ui.distanceLabel}</label>
+          <span id="we-distance-val" dir="ltr" class="font-mono text-amber-300">15 m (591u)</span>
+        </div>
+        <input id="we-distance-slider" type="range" min="0" max="60" step="1" value="15" class="w-full cs2-slider cursor-pointer" />
+      </div>
+
+      <div class="md:col-span-3 flex flex-wrap items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#09090b] border border-white/10 text-xs text-zinc-200 cursor-pointer select-none">
+          <input id="we-kevlar-toggle" type="checkbox" checked class="accent-amber-500 cursor-pointer" />
+          <span>{ui.kevlarLabel}</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-[#09090b] border border-white/10 text-xs text-zinc-200 cursor-pointer select-none">
+          <input id="we-helmet-toggle" type="checkbox" checked class="accent-amber-500 cursor-pointer" />
+          <span>{ui.helmetLabel}</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Side-by-Side Comparison Cards (SSR pre-populated for zero-JS crawlability) -->
+    <div id="we-compare-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+      <div class="rounded-xl border border-white/[0.09] bg-[#0c0c0f] p-5 space-y-3">
+        <div class="flex justify-between border-b border-white/[0.07] pb-2">
+          <strong class="text-white text-lg">{initialA.name}</strong>
+          <span dir="ltr" class="font-mono text-emerald-400">${initialA.price}</span>
+        </div>
+        <p class="text-xs text-zinc-300 font-mono" dir="ltr">
+          Head: {initStatsA.head} ({initStatsA.headStk}) · Chest: {initStatsA.chest} ({initStatsA.chestStk}, {initStatsA.chestTtkMs}ms) · Stomach: {initStatsA.stomach} · Legs: {initStatsA.legs}
+        </p>
+      </div>
+      <div class="rounded-xl border border-white/[0.09] bg-[#0c0c0f] p-5 space-y-3">
+        <div class="flex justify-between border-b border-white/[0.07] pb-2">
+          <strong class="text-white text-lg">{initialB.name}</strong>
+          <span dir="ltr" class="font-mono text-emerald-400">${initialB.price}</span>
+        </div>
+        <p class="text-xs text-zinc-300 font-mono" dir="ltr">
+          Head: {initStatsB.head} ({initStatsB.headStk}) · Chest: {initStatsB.chest} ({initStatsB.chestStk}, {initStatsB.chestTtkMs}ms) · Stomach: {initStatsB.stomach} · Legs: {initStatsB.legs}
+        </p>
+      </div>
+    </div>
+
+    <!-- Helmet Tactical Advisory -->
+    <div class="rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-4 py-3 text-xs sm:text-sm text-amber-100/95">
+      <strong class="text-amber-300 me-1.5">{ui.helmetAdviceTitle}:</strong>
+      <span id="we-helmet-advice">{ui.helmetSave}</span>
+    </div>
+
+    <!-- Complete 30-Weapon Live Table -->
+    <div class="cs2-panel p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-base font-semibold text-zinc-100">{ui.tableTitle}</h2>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button type="button" data-we-cat="all" class="px-2.5 py-1 rounded-lg border bg-amber-500/20 border-amber-500/50 text-amber-200 cursor-pointer">{ui.filterAll}</button>
+          <button type="button" data-we-cat="rifle" class="px-2.5 py-1 rounded-lg border bg-[#09090b] border-white/10 text-zinc-400 cursor-pointer">{ui.filterRifle}</button>
+          <button type="button" data-we-cat="sniper" class="px-2.5 py-1 rounded-lg border bg-[#09090b] border-white/10 text-zinc-400 cursor-pointer">{ui.filterSniper}</button>
+          <button type="button" data-we-cat="smg" class="px-2.5 py-1 rounded-lg border bg-[#09090b] border-white/10 text-zinc-400 cursor-pointer">{ui.filterSmg}</button>
+          <button type="button" data-we-cat="pistol" class="px-2.5 py-1 rounded-lg border bg-[#09090b] border-white/10 text-zinc-400 cursor-pointer">{ui.filterPistol}</button>
+          <button type="button" data-we-cat="heavy" class="px-2.5 py-1 rounded-lg border bg-[#09090b] border-white/10 text-zinc-400 cursor-pointer">{ui.filterHeavy}</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="border-b border-white/10 text-zinc-400">
+              <th class="py-2 px-3 font-medium">{ui.colWeapon}</th>
+              <th class="py-2 px-3 font-medium">{ui.colPrice}</th>
+              <th class="py-2 px-3 font-medium">{ui.colHead}</th>
+              <th class="py-2 px-3 font-medium">{ui.colChest}</th>
+              <th class="py-2 px-3 font-medium">{ui.colTtk}</th>
+              <th class="py-2 px-3 font-medium">{ui.colAward}</th>
+            </tr>
+          </thead>
+          <tbody id="we-table-body">
+            {CS2_WEAPONS_DATA.map((w) => {
+              const st = calcWeaponHitboxStats(w, 15, true, true);
+              return (
+                <tr data-pick-weapon={w.id} class="border-b border-white/[0.05] hover:bg-white/[0.04] cursor-pointer">
+                  <td class="py-2.5 px-3 font-medium text-zinc-100 whitespace-nowrap">{w.name}</td>
+                  <td dir="ltr" class="py-2.5 px-3 font-mono text-emerald-400">${w.price}</td>
+                  <td dir="ltr" class="py-2.5 px-3 font-mono text-zinc-200">{st.head} ({st.headStk})</td>
+                  <td dir="ltr" class="py-2.5 px-3 font-mono text-zinc-200">{st.chest} ({st.chestStk})</td>
+                  <td dir="ltr" class="py-2.5 px-3 font-mono text-amber-300">{st.chestTtkMs} ms</td>
+                  <td dir="ltr" class="py-2.5 px-3 font-mono text-zinc-400">${w.killAward}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: MR12 Loss-Bonus & 5-Player Squad Economy Planner -->
+  <div id="we-panel-economy" class="hidden space-y-5">
+    <div class="cs2-panel p-5 space-y-5">
+      <div>
+        <h2 class="text-lg font-semibold text-zinc-100">{ui.ecoTitle}</h2>
+        <p class="text-xs sm:text-sm text-zinc-400 mt-1">{ui.ecoSub}</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div>
+          <label for="eco-side" class="block text-xs text-zinc-400 mb-1.5">{ui.sideLabel}</label>
+          <select id="eco-side" class="w-full bg-[#09090b] border border-white/10 rounded-lg px-3 py-2 text-xs sm:text-sm text-zinc-100">
+            <option value="CT">{ui.sideCT}</option>
+            <option value="T">{ui.sideT}</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="eco-loss-tier" class="block text-xs text-zinc-400 mb-1.5">{ui.lossTierLabel}</label>
+          <select id="eco-loss-tier" class="w-full bg-[#09090b] border border-white/10 rounded-lg px-3 py-2 text-xs sm:text-sm text-zinc-100 font-mono">
+            <option value="0">0 — $1,400</option>
+            <option value="1" selected>1 — $1,900</option>
+            <option value="2">2 — $2,400</option>
+            <option value="3">3 — $2,900</option>
+            <option value="4">4 — $3,400 (MAX)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="eco-money" class="block text-xs text-zinc-400 mb-1.5">{ui.currentMoneyLabel}</label>
+          <input
+            id="eco-money"
+            type="number"
+            min="0"
+            max="16000"
+            step="50"
+            value="2400"
+            dir="ltr"
+            class="w-full bg-[#09090b] border border-white/10 rounded-lg px-3 py-2 text-xs sm:text-sm font-mono text-zinc-100"
+          />
+        </div>
+
+        <div>
+          <label for="eco-target-buy" class="block text-xs text-zinc-400 mb-1.5">{ui.targetBuyLabel}</label>
+          <select id="eco-target-buy" class="w-full bg-[#09090b] border border-white/10 rounded-lg px-3 py-2 text-xs sm:text-sm text-zinc-100">
+            <option value="4700">{ui.presetCtFull}</option>
+            <option value="5200">{ui.presetCtHeavy}</option>
+            <option value="6150">{ui.presetCtAwp}</option>
+            <option value="4700">{ui.presetTFull}</option>
+            <option value="3700">{ui.presetTLight}</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="inline-flex items-center gap-2 text-xs text-zinc-300 cursor-pointer select-none">
+        <input id="eco-bomb-planted" type="checkbox" class="accent-amber-500 cursor-pointer" />
+        <span>{ui.bombPlantedLabel}</span>
+      </label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-4">
+          <div class="text-xs text-zinc-400">{ui.nextRoundIncome}</div>
+          <div id="eco-out-income" dir="ltr" class="font-mono text-2xl font-bold text-amber-400 mt-1">$1,900</div>
+        </div>
+        <div class="rounded-xl bg-[#09090b] border border-white/[0.08] p-4">
+          <div class="text-xs text-zinc-400">{ui.nextRoundBank}</div>
+          <div id="eco-out-bank" dir="ltr" class="font-mono text-2xl font-bold text-zinc-100 mt-1">$4,300</div>
+        </div>
+        <div class="rounded-xl bg-[#09090b] border border-emerald-500/30 p-4">
+          <div class="text-xs text-zinc-400">{ui.safeSpendNow}</div>
+          <div id="eco-out-safe" dir="ltr" class="font-mono text-2xl font-bold text-emerald-400 mt-1">$0</div>
+        </div>
+      </div>
+
+      <p class="text-xs text-zinc-500 font-mono" dir="ltr">{ui.winBonusNote}</p>
+    </div>
+
+    <!-- 5-Player Squad Planner -->
+    <div class="cs2-panel p-5 space-y-4">
+      <h2 class="text-base font-semibold text-zinc-100">{ui.teamTitle}</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        {[4200, 3850, 5100, 2900, 4450].map((val, idx) => (
+          <div>
+            <label for={`eco-p-${idx + 1}`} class="block text-[11px] text-zinc-400 mb-1">{ui.playerLabel} #{idx + 1}</label>
+            <input
+              id={`eco-p-${idx + 1}`}
+              data-team-money
+              type="number"
+              min="0"
+              max="16000"
+              step="50"
+              value={val}
+              dir="ltr"
+              class="w-full bg-[#09090b] border border-white/10 rounded-lg px-2.5 py-1.5 font-mono text-xs sm:text-sm text-zinc-100"
+            />
+          </div>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center pt-2">
+        <div class="md:col-span-3 rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+          <div class="text-[11px] text-zinc-400">{ui.teamTotal}</div>
+          <div id="eco-team-total" dir="ltr" class="font-mono text-lg font-bold text-zinc-100 mt-0.5">$20,500</div>
+        </div>
+        <div class="md:col-span-3 rounded-xl bg-[#09090b] border border-white/[0.08] p-3">
+          <div class="text-[11px] text-zinc-400">{ui.teamAvg}</div>
+          <div id="eco-team-avg" dir="ltr" class="font-mono text-lg font-bold text-amber-300 mt-0.5">$4,100</div>
+        </div>
+        <div class="md:col-span-6 space-y-1">
+          <div class="text-[11px] text-zinc-400">{ui.teamCall}</div>
+          <div id="eco-team-call" class="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-amber-200">
+            {ui.callHeroDrop}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Localized FAQ Section -->
+  <div class="cs2-panel p-5 space-y-4">
+    <h2 class="text-base sm:text-lg font-semibold text-zinc-100">{ui.faqHeading}</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {ui.faqs.map((item) => (
+        <div class="rounded-xl bg-[#09090b] border border-white/[0.07] p-4 space-y-1.5">
+          <h3 class="text-sm font-semibold text-zinc-100">{item.q}</h3>
+          <p class="text-xs text-zinc-400 leading-relaxed">{item.a}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { mountWeaponsEconomyStudio } from '../scripts/weaponsEconomyStudio.js';
+  mountWeaponsEconomyStudio();
+</script>

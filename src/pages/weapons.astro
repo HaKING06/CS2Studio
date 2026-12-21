@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WeaponsEconomyWidget from '../components/WeaponsEconomyWidget.astro';
+import { getWeaponsEconomyUi } from '../utils/weaponsEconomyI18n.js';
+
+const ui = getWeaponsEconomyUi('en');
+---
+
+<BaseLayout lang="en" isPrefixed={false} pageKey="weapons" title={ui.seoTitle} description={ui.seoDesc} faqs={ui.faqs}>
+  <WeaponsEconomyWidget lang="en" isPrefixed={false} />
+</BaseLayout>

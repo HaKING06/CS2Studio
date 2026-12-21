@@ -1,6 +1,7 @@
 ---
 import { getDictionary, getLocalizedPath, translateKey } from '../utils/i18n.js';
 import { CS2_MAP_BACKDROPS } from '../utils/mapBackdrops.js';
+import { getSprayArenaV2Ui } from '../utils/sprayArenaV2I18n.js';
 import ProDatabaseSection from './ProDatabaseSection.astro';
 import ModuleSeoGuide from './ModuleSeoGuide.astro';
 
@@ -11,12 +12,13 @@ interface Props {
 const { lang } = Astro.props;
 const dict = getDictionary(lang);
 const t = (key: string) => translateKey(dict, key);
+const v2Ui = getSprayArenaV2Ui(lang);
 ---
 
-<section id="arena-section" class="space-y-5 studio-reveal">
+<section id="arena-section" class="space-y-5 studio-reveal" data-v2-ui={JSON.stringify(v2Ui)}>
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/[0.08] pb-5">
     <div>
-      <div class="text-xs font-medium text-amber-400">Source 2 Dual-Pass Ballistic Recoil &amp; FPS Range</div>
+      <div class="text-xs font-medium text-amber-400">{v2Ui.subtitleTag}</div>
       <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-50 mt-1">{t('arena.title')}</h1>
       <p class="text-sm text-zinc-400 mt-1">{t('pages.arenaDesc')}</p>
     </div>
@@ -41,89 +43,148 @@ const t = (key: string) => translateKey(dict, key);
     </div>
   </div>
 
-  <!-- Arena Toolbar -->
-  <div class="cs2-panel p-4 flex flex-wrap items-center justify-between gap-3">
-    <div class="flex flex-wrap items-center gap-2.5">
-      <div class="flex items-center gap-1.5">
-        <label for="arena-weapon" class="text-xs font-medium text-zinc-400">{t('arena.weapon')}</label>
-        <select
-          id="arena-weapon"
-          class="bg-[#09090b] border border-white/10 text-zinc-100 text-xs rounded-lg px-2.5 py-1.5 focus:border-white/30 focus:outline-none cursor-pointer"
-        ></select>
+  <!-- Arena Toolbar + Recoil Master Pro Controls -->
+  <div class="cs2-panel p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-1.5">
+          <label for="arena-weapon" class="text-xs font-medium text-zinc-400">{t('arena.weapon')}</label>
+          <select
+            id="arena-weapon"
+            class="bg-[#09090b] border border-white/10 text-zinc-100 text-xs rounded-lg px-2.5 py-1.5 focus:border-white/30 focus:outline-none cursor-pointer"
+          ></select>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <label for="arena-backdrop-select" class="sr-only">Map Stage</label>
+          <select
+            id="arena-backdrop-select"
+            class="bg-[#09090b] border border-white/10 text-zinc-200 text-xs rounded-lg px-2.5 py-1.5 focus:border-white/30 focus:outline-none cursor-pointer"
+          >
+            <option value="3d-dust2">3D Dust2 · Long A (.GLB)</option>
+            {CS2_MAP_BACKDROPS.map((m) => (
+              <option value={m.id}>CS2 1080p · {m.label}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <span class="text-xs font-medium text-zinc-500 hidden sm:inline mr-0.5">{t('arena.range')}</span>
+          <button type="button" data-arena-range="10" class="px-2 py-1.5 text-xs font-mono rounded-lg border transition-colors cursor-pointer">10m</button>
+          <button type="button" data-arena-range="20" class="px-2 py-1.5 text-xs font-mono rounded-lg border transition-colors cursor-pointer">20m</button>
+          <button type="button" data-arena-range="35" class="px-2 py-1.5 text-xs font-mono rounded-lg border transition-colors cursor-pointer">35m</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1">
+          <button type="button" data-arena-mode="control" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
+            {t('arena.modeSprayControl')}
+          </button>
+          <button type="button" data-arena-mode="wall" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
+            {t('arena.modePatternWall')}
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1">
+          <button type="button" data-arena-target="silhouette" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
+            {t('arena.targetAgent')}
+          </button>
+          <button type="button" data-arena-target="rings" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
+            {t('arena.targetRings')}
+          </button>
+        </div>
       </div>
 
-      <div class="flex items-center gap-1.5">
-        <label for="arena-backdrop-select" class="sr-only">Map Stage</label>
-        <select
-          id="arena-backdrop-select"
-          class="bg-[#09090b] border border-white/10 text-zinc-200 text-xs rounded-lg px-2.5 py-1.5 focus:border-white/30 focus:outline-none cursor-pointer"
-        >
-          <option value="3d-dust2">3D Dust2 · Long A (.GLB)</option>
-          {CS2_MAP_BACKDROPS.map((m) => (
-            <option value={m.id}>CS2 1080p · {m.label}</option>
-          ))}
-        </select>
-      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer select-none px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 whitespace-nowrap">
+          <input id="arena-ghost-toggle" type="checkbox" class="accent-amber-500 rounded cursor-pointer" />
+          <span>{t('arena.showGhost')}</span>
+        </label>
 
-      <div class="flex items-center gap-1">
-        <span class="text-xs font-medium text-zinc-500 hidden sm:inline mr-0.5">{t('arena.range')}</span>
-        <button type="button" data-arena-range="10" class="px-2 py-1.5 text-xs font-mono rounded-lg border transition-colors cursor-pointer">10m</button>
-        <button type="button" data-arena-range="20" class="px-2 py-1.5 text-xs font-mono rounded-lg border transition-colors cursor-pointer">20m</button>
-        <button type="button" data-arena-range="35" class="px-2 py-1.5 text-xs font-mono rounded-lg border transition-colors cursor-pointer">35m</button>
-      </div>
-
-      <div class="flex flex-wrap items-center gap-1">
-        <button type="button" data-arena-mode="control" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
-          {t('arena.modeSprayControl')}
+        <button id="btn-switch-hands" type="button" title={`${t('arena.switchHandsBtn')} (V)`} class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
+          {t('arena.switchHandsBtn')} (V)
         </button>
-        <button type="button" data-arena-mode="wall" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
-          {t('arena.modePatternWall')}
-        </button>
-      </div>
 
-      <div class="flex flex-wrap items-center gap-1">
-        <button type="button" data-arena-target="silhouette" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
-          {t('arena.targetAgent')}
+        <button id="btn-inspect-weapon" type="button" title={`${v2Ui.inspectBtn} (F)`} class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
+          {v2Ui.inspectBtn} (F)
         </button>
-        <button type="button" data-arena-target="rings" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap">
-          {t('arena.targetRings')}
+
+        <button id="btn-sound-toggle" type="button" aria-pressed="true" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
+          {v2Ui.sfxOn}
+        </button>
+
+        <button id="btn-pointer-lock" type="button" data-tooltip={t('arena.fpsLockTooltip')} class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 cursor-pointer whitespace-nowrap">
+          {v2Ui.fpsModeBtn}
+        </button>
+
+        <button id="btn-recenter-aim" type="button" title={t('arena.recenterBtn')} class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-300 hover:text-white cursor-pointer whitespace-nowrap">
+          {t('arena.recenterBtn')}
+        </button>
+
+        <button id="btn-clear-decals" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
+          {t('arena.clearDecals')}
+        </button>
+
+        <button id="btn-reset-stats" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-400 hover:text-zinc-100 cursor-pointer whitespace-nowrap">
+          {t('arena.resetStats')}
         </button>
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2">
-      <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer select-none px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 whitespace-nowrap">
-        <input id="arena-ghost-toggle" type="checkbox" class="accent-amber-500 rounded cursor-pointer" />
-        <span>{t('arena.showGhost')}</span>
-      </label>
+    <!-- Recoil Master Training Modifiers & Sensitivity / Audio Strip -->
+    <div class="pt-3 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2">
+        <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer select-none px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 hover:border-amber-500/35 whitespace-nowrap">
+          <input id="arena-slowmo-toggle" type="checkbox" class="accent-amber-500 rounded cursor-pointer" />
+          <span>{v2Ui.bulletTimeLabel}</span>
+        </label>
 
-      <button id="btn-switch-hands" type="button" title="Switch Hands (V)" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
-        {t('arena.switchHandsBtn')} (V)
-      </button>
+        <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer select-none px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 hover:border-amber-500/35 whitespace-nowrap">
+          <input id="arena-infammo-toggle" type="checkbox" class="accent-amber-500 rounded cursor-pointer" />
+          <span>{v2Ui.infAmmoLabel}</span>
+        </label>
 
-      <button id="btn-inspect-weapon" type="button" title="Inspect Weapon (F)" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
-        Inspect (F)
-      </button>
+        <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer select-none px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 hover:border-amber-500/35 whitespace-nowrap">
+          <input id="arena-nospread-toggle" type="checkbox" class="accent-amber-500 rounded cursor-pointer" />
+          <span>{v2Ui.noSpreadLabel}</span>
+        </label>
 
-      <button id="btn-sound-toggle" type="button" title="Audio SFX" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
-        SFX On
-      </button>
+        <label class="inline-flex items-center gap-1.5 text-xs text-zinc-300 cursor-pointer select-none px-2.5 py-1.5 rounded-lg bg-[#09090b] border border-white/10 hover:border-amber-500/35 whitespace-nowrap">
+          <input id="arena-strafe-toggle" type="checkbox" class="accent-amber-500 rounded cursor-pointer" />
+          <span>{v2Ui.strafeLabel}</span>
+        </label>
+      </div>
 
-      <button id="btn-pointer-lock" type="button" data-tooltip={t('arena.fpsLockTooltip')} class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 cursor-pointer whitespace-nowrap">
-        FPS Mode
-      </button>
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#09090b] border border-white/10">
+          <label for="arena-sens-input" class="text-zinc-400 whitespace-nowrap">{v2Ui.sensLabel}</label>
+          <input
+            id="arena-sens-input"
+            type="number"
+            min="0.1"
+            max="10"
+            step="0.05"
+            value="1.85"
+            dir="ltr"
+            class="w-16 bg-transparent font-mono text-zinc-100 text-xs text-right focus:outline-none"
+          />
+        </div>
 
-      <button id="btn-recenter-aim" type="button" title="Recenter Aim" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-300 hover:text-white cursor-pointer whitespace-nowrap">
-        {t('arena.recenterBtn')}
-      </button>
+        <div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-[#09090b] border border-white/10">
+          <label for="arena-vol-slider" class="text-zinc-400 whitespace-nowrap">{v2Ui.volLabel}</label>
+          <input
+            id="arena-vol-slider"
+            type="range"
+            min="0"
+            max="100"
+            step="2"
+            value="78"
+            class="w-20 cs2-slider cursor-pointer"
+          />
+          <span id="arena-vol-val" dir="ltr" class="font-mono text-[11px] text-zinc-300 w-7 text-right">78%</span>
+        </div>
 
-      <button id="btn-clear-decals" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-200 hover:bg-zinc-900 cursor-pointer whitespace-nowrap">
-        {t('arena.clearDecals')}
-      </button>
-
-      <button id="btn-reset-stats" type="button" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-white/10 bg-[#09090b] text-zinc-400 hover:text-zinc-100 cursor-pointer whitespace-nowrap">
-        {t('arena.resetStats')}
-      </button>
+        <span class="hidden lg:inline-block text-[11px] text-zinc-500">{v2Ui.scopeBadge}</span>
+      </div>
     </div>
   </div>
 
@@ -142,18 +203,18 @@ const t = (key: string) => translateKey(dict, key);
         <!-- Top HUD telemetry bar -->
         <div class="pointer-events-none absolute top-3 left-3 right-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap items-center gap-2">
-            <span id="arena-weapon-badge" class="px-2.5 py-1 rounded-md bg-zinc-950/85 border border-white/10 text-xs font-mono text-zinc-100 backdrop-blur-sm">
+            <span id="arena-weapon-badge" dir="ltr" class="px-2.5 py-1 rounded-md bg-zinc-950/85 border border-white/10 text-xs font-mono text-zinc-100 backdrop-blur-sm">
               AK-47 · $2700
             </span>
-            <span id="arena-map-badge" class="px-2.5 py-1 rounded-md bg-zinc-950/85 border border-white/10 text-[11px] font-mono text-zinc-300 backdrop-blur-sm">
+            <span id="arena-map-badge" dir="ltr" class="px-2.5 py-1 rounded-md bg-zinc-950/85 border border-white/10 text-[11px] font-mono text-zinc-300 backdrop-blur-sm">
               de_dust2 · 20m
             </span>
             <span id="arena-fps-status" class="hidden px-2.5 py-1 rounded-md bg-emerald-500/20 border border-emerald-500/50 text-[11px] font-mono font-semibold text-emerald-300 backdrop-blur-sm">
-              FPS LOCKED · ESC TO EXIT
+              {v2Ui.fpsLockedHud}
             </span>
           </div>
 
-          <span id="arena-telemetry-hud" class="px-2.5 py-1 rounded-md bg-zinc-950/85 border border-white/10 text-[11px] font-mono text-emerald-400 backdrop-blur-sm">
+          <span id="arena-telemetry-hud" dir="ltr" class="px-2.5 py-1 rounded-md bg-zinc-950/85 border border-white/10 text-[11px] font-mono text-emerald-400 backdrop-blur-sm">
             60 FPS · 0.0ms
           </span>
         </div>
@@ -165,15 +226,64 @@ const t = (key: string) => translateKey(dict, key);
           </div>
           <div class="flex items-center gap-2">
             <div id="arena-burst-report" class="hidden px-2.5 py-1.5 rounded-md bg-zinc-950/85 border border-amber-500/30 text-[11px] font-mono text-amber-300 backdrop-blur-sm"></div>
-            <div id="arena-mag-counter" class="px-3 py-1.5 rounded-md bg-zinc-950/90 border border-white/15 font-mono font-semibold text-zinc-100 backdrop-blur-sm">
+            <div id="arena-mag-counter" dir="ltr" class="px-3 py-1.5 rounded-md bg-zinc-950/90 border border-white/15 font-mono font-semibold text-zinc-100 backdrop-blur-sm">
               30 / 30
             </div>
           </div>
         </div>
       </div>
 
+      <!-- Live 2D Spray Telemetry & Recoil Analyzer -->
+      <div id="arena-telemetry-panel" class="cs2-panel p-4 sm:p-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/[0.07]">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-zinc-100">{v2Ui.coachTitle}</h2>
+            <p class="text-xs text-zinc-400 mt-0.5">{v2Ui.coachSub}</p>
+          </div>
+          <span id="arena-telemetry-weapon" dir="ltr" class="self-start sm:self-auto px-2.5 py-1 rounded-md bg-[#09090b] border border-amber-500/30 font-mono text-[11px] text-amber-300">
+            AK-47 · 20m
+          </span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+          <div class="md:col-span-5 flex justify-center">
+            <canvas
+              id="arena-spray-graph"
+              width="220"
+              height="220"
+              class="w-[210px] h-[210px] sm:w-[220px] sm:h-[220px] rounded-xl border border-white/10 bg-[#09090b]"
+            ></canvas>
+          </div>
+
+          <div class="md:col-span-7 space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-lg bg-[#09090b] border border-white/[0.08] p-3">
+                <div class="text-[11px] text-zinc-400">{v2Ui.scoreLabel}</div>
+                <div id="arena-metric-score" dir="ltr" class="font-mono text-xl font-bold text-amber-400 mt-0.5">—</div>
+              </div>
+              <div class="rounded-lg bg-[#09090b] border border-white/[0.08] p-3">
+                <div class="text-[11px] text-zinc-400">{v2Ui.first10Label}</div>
+                <div id="arena-metric-first10" dir="ltr" class="font-mono text-xl font-bold text-emerald-400 mt-0.5">—</div>
+              </div>
+              <div class="rounded-lg bg-[#09090b] border border-white/[0.08] p-3">
+                <div class="text-[11px] text-zinc-400">{v2Ui.driftLabel}</div>
+                <div id="arena-metric-drift" dir="ltr" class="font-mono text-lg font-semibold text-zinc-100 mt-0.5">—</div>
+              </div>
+              <div class="rounded-lg bg-[#09090b] border border-white/[0.08] p-3">
+                <div class="text-[11px] text-zinc-400">{v2Ui.bestLabel}</div>
+                <div id="arena-metric-best" dir="ltr" class="font-mono text-lg font-semibold text-sky-400 mt-0.5">—</div>
+              </div>
+            </div>
+
+            <div id="arena-coach-tip" class="rounded-lg bg-amber-500/[0.07] border border-amber-500/25 px-3 py-2.5 text-xs text-amber-100/90 leading-relaxed">
+              {v2Ui.tipIdle}
+            </div>
+          </div>
+        </div>
+      </div>
+
       <p class="text-xs text-zinc-500">
-        {t('arena.dropGlbHint')} · <code class="font-mono text-zinc-400">/public/models/</code>
+        {t('arena.dropGlbHint')} · <code dir="ltr" class="font-mono text-zinc-400">/public/models/</code>
       </p>
 
       <ProDatabaseSection lang={lang} />
@@ -185,9 +295,9 @@ const t = (key: string) => translateKey(dict, key);
         <h2 class="text-base font-semibold text-zinc-100">{t('arena.crosshairEditor')}</h2>
         <a
           href={getLocalizedPath(lang, 'crosshair', true)}
-          class="text-xs font-medium text-zinc-400 hover:text-zinc-100"
+          class="text-xs font-medium text-amber-400 hover:text-amber-300"
         >
-          Full Editor →
+          {v2Ui.fullEditorLink} →
         </a>
       </div>
 
@@ -207,9 +317,9 @@ const t = (key: string) => translateKey(dict, key);
         <div>
           <label for="ch-outline" class="block text-xs text-zinc-400 mb-1.5">{t('arena.outline')}</label>
           <select id="ch-outline" class="w-full bg-[#09090b] border border-white/10 rounded-lg px-2.5 py-1.5 text-xs text-zinc-100 focus:border-white/30 focus:outline-none">
-            <option value="0">Off</option>
-            <option value="1">Full Outline</option>
-            <option value="2">Half Outline</option>
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
           </select>
         </div>
       </div>
